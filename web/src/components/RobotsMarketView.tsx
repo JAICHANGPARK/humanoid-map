@@ -605,7 +605,7 @@ export function RobotsMarketView({
                 <p className="dir-item-body">{s.notes}</p>
                 <div className="dir-item-meta">
                   <strong>{s.flagship_products.join(', ')}</strong>
-                  {s.used_by.length > 0 ? ` — ${s.used_by.join(', ')}` : ''}
+                  {s.used_by.length > 0 ? ` · ${s.used_by.join(', ')}` : ''}
                 </div>
                 <div className="inline-links" style={{ marginTop: 4 }}>
                   <a href={s.official_url} target="_blank" rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>

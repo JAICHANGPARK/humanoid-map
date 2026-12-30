@@ -5,24 +5,24 @@
   "description": "Canonical namespace contract for next-intl / react-i18next message bundles across 30 locales.",
   "namespaces": {
     "nav": {
-      "app_title": "string — Product brand title",
-      "explore_map": "string — Primary interactive globe/map route",
-      "research": "string — Academic papers & institution affiliations route",
-      "opensource": "string — Open-source repositories explorer route",
-      "market": "string — Market size forecasts & BOM curve route",
-      "investments": "string — Funding rounds & sovereign funds route",
-      "policies": "string — National strategies & ISO standards route",
-      "media": "string — YouTube, podcasts, newsletters & conferences route",
-      "glossary": "string — Multilingual robotics taxonomy & glossary route"
+      "app_title": "string: Product brand title",
+      "explore_map": "string: Primary interactive globe/map route",
+      "research": "string: Academic papers & institution affiliations route",
+      "opensource": "string: Open-source repositories explorer route",
+      "market": "string: Market size forecasts & BOM curve route",
+      "investments": "string: Funding rounds & sovereign funds route",
+      "policies": "string: National strategies & ISO standards route",
+      "media": "string: YouTube, podcasts, newsletters & conferences route",
+      "glossary": "string: Multilingual robotics taxonomy & glossary route"
     },
     "layers": {
-      "layer_countries": "string — Country macro choropleth layer toggle",
-      "layer_robots": "string — Humanoid OEM & robot hardware pin layer toggle",
-      "layer_institutions": "string — Universities & research labs layer toggle",
-      "layer_opensource": "string — Open-source repositories layer toggle",
-      "layer_investments": "string — Funding rounds & capital flow arcs toggle",
-      "layer_policies": "string — Policies, alliances & regulatory zones toggle",
-      "layer_media": "string — Conferences & media hubs layer toggle"
+      "layer_countries": "string: Country macro choropleth layer toggle",
+      "layer_robots": "string: Humanoid OEM & robot hardware pin layer toggle",
+      "layer_institutions": "string: Universities & research labs layer toggle",
+      "layer_opensource": "string: Open-source repositories layer toggle",
+      "layer_investments": "string: Funding rounds & capital flow arcs toggle",
+      "layer_policies": "string: Policies, alliances & regulatory zones toggle",
+      "layer_media": "string: Conferences & media hubs layer toggle"
     },
     "filters": {
       "search_placeholder": "string",

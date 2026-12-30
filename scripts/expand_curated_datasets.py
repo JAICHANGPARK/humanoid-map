@@ -315,7 +315,7 @@ SUPPLY_CHAIN: list[dict[str, Any]] = [
     sc("sc-kinco", "Kinco Automation (步科)", "CN", "Shenzhen", 22.5431, 114.0579, "motors_actuators", "Tier 2", ["Frameless Torque Motors", "Servo Drives"], ["Cobots", "AGVs", "Humanoids"], "https://www.kinco.cn/", "Dedicated frameless torque motor supplier for lightweight cobots and humanoids."),
     sc("sc-robotis-sc", "ROBOTIS (DYNAMIXEL)", "KR", "Seoul", 37.5608, 126.8266, "motors_actuators", "Tier 1", ["DYNAMIXEL-X/P/Y Smart Actuators"], ["Global Labs", "ALOHA", "SO-100"], "https://www.robotis.com/", "De-facto standard modular smart servo actuator for academic manipulation and humanoids."),
     sc("sc-delta", "Delta Electronics", "TW", "Taipei", 25.0780, 121.5730, "motors_actuators", "Tier 1", ["Servo Systems", "Power Supplies", "Smart Factories"], ["Global Automation"], "https://www.deltaww.com/", "Taiwanese industrial power and servo drive leader."),
-    sc("sc-beckhoff", "Beckhoff Automation", "DE", "Verl", 51.8830, 8.5140, "motors_actuators", "Tier 1", ["EtherCAT", "TwinCAT Real-Time Control"], ["Humanoids", "Industrial OEMs"], "https://www.beckhoff.com/", "Creator of EtherCAT—the dominant real-time communication bus inside humanoid robots."),
+    sc("sc-beckhoff", "Beckhoff Automation", "DE", "Verl", 51.8830, 8.5140, "motors_actuators", "Tier 1", ["EtherCAT", "TwinCAT Real-Time Control"], ["Humanoids", "Industrial OEMs"], "https://www.beckhoff.com/", "Creator of EtherCAT, the dominant real-time communication bus inside humanoid robots."),
     # Dexterous Hands
     sc("sc-shadow", "Shadow Robot Company", "GB", "London", 51.5072, -0.1276, "dexterous_hands", "Tier 1", ["Shadow Dexterous Hand (24-DOF)", "Teleop Rig"], ["OpenAI", "DeepMind", "Labs"], "https://www.shadowrobot.com/", "Gold-standard 24-DOF anthropomorphic research hand used in seminal RL manipulation papers."),
     sc("sc-schunk", "SCHUNK", "DE", "Lauffen am Neckar", 49.0770, 9.1560, "dexterous_hands", "Tier 1", ["SVH 5-Finger Hand", "Parallel Grippers"], ["European OEMs"], "https://schunk.com/", "Major German gripping systems maker offering industrial 5-finger anthropomorphic hands."),
@@ -478,7 +478,7 @@ NEW_POLICIES: list[dict[str, Any]] = [
     pol("pol-iso-8373-2021", "ISO 8373:2021 Robotics Vocabulary", "CH", 46.2244, 6.1355, "international_standard", 2021, "published", "Core international ontology defining robot, industrial/service robot, autonomy, and manipulator terms.", "https://www.iso.org/standard/75539.html"),
     pol("pol-iso-13482-2014", "ISO 13482 Personal Care Robot Safety", "CH", 46.2244, 6.1355, "international_standard", 2014, "under_revision", "Safety requirements for personal care, mobile servant, and physical assistant robots (revision underway for humanoids).", "https://www.iso.org/standard/53820.html"),
     pol("pol-iso-ts-15066", "ISO/TS 15066 Collaborative Robots", "CH", 46.2244, 6.1355, "international_standard", 2016, "absorbed_by_10218", "Bio-mechanical force/pressure limits for human-robot contact; integrated into ISO 10218:2025.", "https://www.iso.org/standard/62996.html"),
-    pol("pol-iso-12100", "ISO 12100 Safety of Machinery — Risk Assessment", "CH", 46.2244, 6.1355, "international_standard", 2010, "published", "Foundational risk-assessment methodology required for CE marking and humanoid deployment approvals.", "https://www.iso.org/standard/51528.html"),
+    pol("pol-iso-12100", "ISO 12100 Safety of Machinery: Risk Assessment", "CH", 46.2244, 6.1355, "international_standard", 2010, "published", "Foundational risk-assessment methodology required for CE marking and humanoid deployment approvals.", "https://www.iso.org/standard/51528.html"),
     pol("pol-iso-13849-2023", "ISO 13849-1:2023 Safety-Related Control Systems", "CH", 46.2244, 6.1355, "international_standard", 2023, "published", "Performance Level (PL) requirements for safety-rated hardware/software in robotics.", "https://www.iso.org/standard/73481.html"),
     pol("pol-iec-61508", "IEC 61508 Functional Safety (SIL)", "CH", 46.2244, 6.1355, "international_standard", 2010, "published", "Cross-industry functional safety standard defining Safety Integrity Levels (SIL 1–4).", "https://www.iec.ch/"),
     pol("pol-iec-62443", "IEC 62443 Industrial & Robot Cybersecurity", "CH", 46.2244, 6.1355, "international_standard", 2024, "published", "Cybersecurity framework referenced by ISO 10218:2025 and EU Machinery Regulation.", "https://www.iec.ch/"),
@@ -525,7 +525,7 @@ def med(mid: str, name: str, platform: str, cat: str, cc: str, lang: str, url: s
 
 
 NEW_MEDIA: list[dict[str, Any]] = [
-    # YouTube — OEMs & Companies
+    # YouTube: OEMs & Companies
     med("yt-fourier", "Fourier Intelligence", "YouTube", "oem_official", "CN", "en", "https://www.youtube.com/@FourierIntelligence-Robotics-Robotics", "GR-1, GR-2, and GR-3 care humanoid demos."),
     med("yt-limx", "LimX Dynamics", "YouTube", "oem_official", "CN", "en", "https://www.youtube.com/@LimXDynamics", "TRON 1 and CL-1/CL-2 dynamic locomotion tests."),
     med("yt-robotera", "RobotEra", "YouTube", "oem_official", "CN", "en", "https://www.robotera.com/", "STAR1, XBot-L Great Wall climb, and L7 demos."),
@@ -548,7 +548,7 @@ NEW_MEDIA: list[dict[str, Any]] = [
     med("yt-enchanted", "Enchanted Tools", "YouTube", "oem_official", "FR", "en", "https://www.youtube.com/@EnchantedTools", "Mirokaï expressive healthcare service humanoids."),
     med("yt-agile-robots", "Agile Robots", "YouTube", "oem_official", "DE", "en", "https://www.youtube.com/@AgileRobots", "Agile ONE and industrial AI robotics."),
     med("yt-foundation", "Foundation Robotics", "YouTube", "oem_official", "US", "en", "https://www.youtube.com/@foundation_bot", "Phantom MK-1 factory humanoid updates."),
-    # YouTube — University Labs & Educators
+    # YouTube: University Labs & Educators
     med("yt-stanford-ai", "Stanford AI Lab / IRIS", "YouTube", "research_lab", "US", "en", "https://ai.stanford.edu/", "Imitation learning, Mobile ALOHA, and embodied AI lectures."),
     med("yt-berkeley-bair", "UC Berkeley Hybrid Robotics", "YouTube", "research_lab", "US", "en", "https://hybrid-robotics.berkeley.edu/", "Berkeley Humanoid, Cassie/Digit RL, and control videos."),
     med("yt-snu-dyros", "SNU DYROS Lab", "YouTube", "research_lab", "KR", "ko", "https://dyros.snu.ac.kr/", "TOCABI whole-body control and Korean humanoid research."),

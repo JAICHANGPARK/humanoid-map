@@ -31,29 +31,29 @@
 
 ## 3. 전신 제어(WBC), 동역학 & 미들웨어
 
-- **OpenLoong Dyn-Control** (CN, Shanghai Humanoid Innovation Center): 청룡(Qinglong) 풀사이즈 휴머노이드용 MPC+WBC 제어 — https://github.com/loongOpen/OpenLoong-Dyn-Control
-- **ASAP** (US, CMU LeCAR Lab): 시뮬-현실 물리 차이를 델타 액션 학습으로 보정 — https://github.com/LeCAR-Lab/ASAP
-- **OmniH2O** (US, CMU LeCAR Lab): 범용 인간→휴머노이드 전신 텔레옵 및 자율 학습 — https://github.com/LeCAR-Lab/human2humanoid
-- **HumanPlus** (US, Stanford IRIS): 단안 RGB 영상 기반 휴머노이드 섀도잉/모방학습 — https://github.com/MarkFzp/humanplus
-- **Pinocchio** (FR, Inria / LAAS-CNRS): 글로벌 최고속 강체 동역학/미분 라이브러리 — https://github.com/stack-of-tasks/pinocchio
-- **OCS2** (CH, ETH Zurich RSL): 실시간 NMPC/전신 최적제어 툴박스 — https://github.com/leggedrobotics/ocs2
-- **MuJoCo MPC (MJPC)** (GB, Google DeepMind): 인터랙티브 예측제어 — https://github.com/google-deepmind/mujoco_mpc
-- **ROS 2** (US, Open Robotics / Intrinsic): 사실상 표준 로봇 미들웨어 — https://github.com/ros2/ros2
-- **DYNAMIXEL SDK** (KR, ROBOTIS): 글로벌 스마트 액추에이터 제어 SDK — https://github.com/ROBOTIS-GIT/DynamixelSDK
-- **Open-RMF** (SG, Open Robotics Singapore): 이기종 로봇 플릿 상호운용성 표준 — https://github.com/open-rmf/rmf
+- **OpenLoong Dyn-Control** (CN, Shanghai Humanoid Innovation Center): 청룡(Qinglong) 풀사이즈 휴머노이드용 MPC+WBC 제어: https://github.com/loongOpen/OpenLoong-Dyn-Control
+- **ASAP** (US, CMU LeCAR Lab): 시뮬-현실 물리 차이를 델타 액션 학습으로 보정: https://github.com/LeCAR-Lab/ASAP
+- **OmniH2O** (US, CMU LeCAR Lab): 범용 인간→휴머노이드 전신 텔레옵 및 자율 학습: https://github.com/LeCAR-Lab/human2humanoid
+- **HumanPlus** (US, Stanford IRIS): 단안 RGB 영상 기반 휴머노이드 섀도잉/모방학습: https://github.com/MarkFzp/humanplus
+- **Pinocchio** (FR, Inria / LAAS-CNRS): 글로벌 최고속 강체 동역학/미분 라이브러리: https://github.com/stack-of-tasks/pinocchio
+- **OCS2** (CH, ETH Zurich RSL): 실시간 NMPC/전신 최적제어 툴박스: https://github.com/leggedrobotics/ocs2
+- **MuJoCo MPC (MJPC)** (GB, Google DeepMind): 인터랙티브 예측제어: https://github.com/google-deepmind/mujoco_mpc
+- **ROS 2** (US, Open Robotics / Intrinsic): 사실상 표준 로봇 미들웨어: https://github.com/ros2/ros2
+- **DYNAMIXEL SDK** (KR, ROBOTIS): 글로벌 스마트 액추에이터 제어 SDK: https://github.com/ROBOTIS-GIT/DynamixelSDK
+- **Open-RMF** (SG, Open Robotics Singapore): 이기종 로봇 플릿 상호운용성 표준: https://github.com/open-rmf/rmf
 
 ## 4. VLA / 로봇 파운데이션 모델
 
-- **LeRobot** (FR, Hugging Face): 데이터셋 포맷(`LeRobotDataset`) + ACT/Diffusion/SmolVLA/$\pi_0$ 통합 생태계 — https://github.com/huggingface/lerobot
-- **openpi** (US, Physical Intelligence): $\pi_0$ / $\pi_0$-FAST / $\pi_{0.5}$ 오픈 웨이트 플로우 매칭 VLA — https://github.com/Physical-Intelligence/openpi
-- **OpenVLA** (US, Stanford/Berkeley/TRI): 97만 시범 데이터 학습 7B 오픈 VLA — https://github.com/openvla/openvla
-- **Isaac-GR00T** (US, NVIDIA): 범용 휴머노이드 추론·행동 파운데이션 모델 — https://github.com/NVIDIA/Isaac-GR00T
-- **Octo** (US, Berkeley/Stanford/CMU): 80만 궤적 기반 범용 트랜스포머 정책 — https://github.com/octo-models/octo
+- **LeRobot** (FR, Hugging Face): 데이터셋 포맷(`LeRobotDataset`) + ACT/Diffusion/SmolVLA/$\pi_0$ 통합 생태계: https://github.com/huggingface/lerobot
+- **openpi** (US, Physical Intelligence): $\pi_0$ / $\pi_0$-FAST / $\pi_{0.5}$ 오픈 웨이트 플로우 매칭 VLA: https://github.com/Physical-Intelligence/openpi
+- **OpenVLA** (US, Stanford/Berkeley/TRI): 97만 시범 데이터 학습 7B 오픈 VLA: https://github.com/openvla/openvla
+- **Isaac-GR00T** (US, NVIDIA): 범용 휴머노이드 추론·행동 파운데이션 모델: https://github.com/NVIDIA/Isaac-GR00T
+- **Octo** (US, Berkeley/Stanford/CMU): 80만 궤적 기반 범용 트랜스포머 정책: https://github.com/octo-models/octo
 
 ## 5. 대규모 데이터셋 & 원격조작(Teleoperation)
 
-- **AgiBot-World** (CN, AgiBot / Shanghai AI Lab): 100만+ 실측 조작 궤적 및 GO-1 베이스라인 — https://github.com/OpenDriveLab/AgiBot-World
-- **Open X-Embodiment** (US/Global, DeepMind & 34+ 기관): 22개 로봇 형태, 100만+ 궤적 — https://github.com/google-deepmind/open_x_embodiment
-- **OpenTeleVision** (US, UCSD/MIT): 스테레오 VR 기반 덱스터러스 원격조작 — https://github.com/OpenTeleVision/TeleVision
-- **Bunny-VisionPro** (US, UCSD): Apple Vision Pro 기반 촉각 피드백 양팔 텔레옵 — https://github.com/Dingry/BunnyVisionPro
-- **DexCap** (US, Stanford): 휴대형 SLAM + 모캡 장갑 기반 야외 데이터 수집 — https://github.com/j96w/DexCap
+- **AgiBot-World** (CN, AgiBot / Shanghai AI Lab): 100만+ 실측 조작 궤적 및 GO-1 베이스라인: https://github.com/OpenDriveLab/AgiBot-World
+- **Open X-Embodiment** (US/Global, DeepMind & 34+ 기관): 22개 로봇 형태, 100만+ 궤적: https://github.com/google-deepmind/open_x_embodiment
+- **OpenTeleVision** (US, UCSD/MIT): 스테레오 VR 기반 덱스터러스 원격조작: https://github.com/OpenTeleVision/TeleVision
+- **Bunny-VisionPro** (US, UCSD): Apple Vision Pro 기반 촉각 피드백 양팔 텔레옵: https://github.com/Dingry/BunnyVisionPro
+- **DexCap** (US, Stanford): 휴대형 SLAM + 모캡 장갑 기반 야외 데이터 수집: https://github.com/j96w/DexCap

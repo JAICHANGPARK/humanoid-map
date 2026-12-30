@@ -24,12 +24,12 @@
 
 ## 2. 대학·연구소 공식 채널
 
-- **Google DeepMind** (`GB`): https://www.youtube.com/@googledeepmind — Gemini Robotics, MuJoCo, RT-X
-- **MIT Biomimetic Robotics Lab** (`US`): https://biomimetics.mit.edu/ — MIT Cheetah, QDD
-- **ETH Robotic Systems Lab** (`CH`): https://www.youtube.com/@leggedrobotics — ANYmal, RL 보행
-- **CMU Robotics Institute** (`US`): https://www.ri.cmu.edu/ — 세미나, LeCAR Lab
-- **IIT (Istituto Italiano di Tecnologia)** (`IT`): https://www.youtube.com/@IITalk — iCub, ergoCub, Centauro
-- **Hugging Face** (`FR`): https://www.youtube.com/@HuggingFace — LeRobot 튜토리얼, 해커톤
+- **Google DeepMind** (`GB`): https://www.youtube.com/@googledeepmind: Gemini Robotics, MuJoCo, RT-X
+- **MIT Biomimetic Robotics Lab** (`US`): https://biomimetics.mit.edu/: MIT Cheetah, QDD
+- **ETH Robotic Systems Lab** (`CH`): https://www.youtube.com/@leggedrobotics: ANYmal, RL 보행
+- **CMU Robotics Institute** (`US`): https://www.ri.cmu.edu/: 세미나, LeCAR Lab
+- **IIT (Istituto Italiano di Tecnologia)** (`IT`): https://www.youtube.com/@IITalk: iCub, ergoCub, Centauro
+- **Hugging Face** (`FR`): https://www.youtube.com/@HuggingFace: LeRobot 튜토리얼, 해커톤
 
 ## 3. 전문 미디어, 팟캐스트, 뉴스레터, 커뮤니티
 

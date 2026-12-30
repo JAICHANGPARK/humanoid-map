@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import maplibregl from 'maplibre-gl';
-import { Search, SlidersHorizontal, X } from 'lucide-react';
+import { ExternalLink, MapPin, Search, SlidersHorizontal, X } from 'lucide-react';
 import {
   LAYER_META,
   type ChoroplethMetric,
   type GeoJsonFC,
   type HumanoidDatasetBundle,
+  type InstitutionRecord,
   type LayerKey,
+  type PaperRecord,
   type SelectedEntity,
 } from '../types/data';
 import {
@@ -24,6 +26,8 @@ interface WorldMapViewProps {
   locale: string;
   selected: SelectedEntity | null;
   onSelect: (entity: SelectedEntity | null) => void;
+  focusedPaper?: PaperRecord | null;
+  onClearFocusedPaper?: () => void;
   onOpenDoc?: (filename: string) => void;
   mapMode?: 'atlas' | 'civ';
   onMapModeChange?: (mode: 'atlas' | 'civ') => void;
@@ -148,12 +152,44 @@ function firstSymbolLayerId(map: maplibregl.Map): string | undefined {
   return undefined;
 }
 
+function interpolateGreatCircle(
+  a: [number, number],
+  b: [number, number],
+  steps = 28
+): [number, number][] {
+  const toRad = (d: number) => (d * Math.PI) / 180;
+  const toDeg = (r: number) => (r * 180) / Math.PI;
+  const lat1 = toRad(a[1]);
+  const lng1 = toRad(a[0]);
+  const lat2 = toRad(b[1]);
+  const lng2 = toRad(b[0]);
+  const sinDLat = Math.sin((lat2 - lat1) / 2);
+  const sinDLng = Math.sin((lng2 - lng1) / 2);
+  const h = sinDLat * sinDLat + Math.cos(lat1) * Math.cos(lat2) * sinDLng * sinDLng;
+  const d = 2 * Math.asin(Math.min(1, Math.sqrt(h)));
+  if (d < 1e-4) return [a, b];
+  const sinD = Math.sin(d);
+  const coords: [number, number][] = [];
+  for (let i = 0; i <= steps; i++) {
+    const f = i / steps;
+    const A = Math.sin((1 - f) * d) / sinD;
+    const B = Math.sin(f * d) / sinD;
+    const x = A * Math.cos(lat1) * Math.cos(lng1) + B * Math.cos(lat2) * Math.cos(lng2);
+    const y = A * Math.cos(lat1) * Math.sin(lng1) + B * Math.cos(lat2) * Math.sin(lng2);
+    const z = A * Math.sin(lat1) + B * Math.sin(lat2);
+    coords.push([toDeg(Math.atan2(y, x)), toDeg(Math.atan2(z, Math.sqrt(x * x + y * y)))]);
+  }
+  return coords;
+}
+
 export function WorldMapView({
   data,
   theme,
   locale,
   selected,
   onSelect,
+  focusedPaper = null,
+  onClearFocusedPaper,
   onOpenDoc,
   mapMode = 'atlas',
   onMapModeChange,
@@ -183,6 +219,7 @@ export function WorldMapView({
   });
   const [regionFilter, setRegionFilter] = useState('ALL');
   const [formFactorFilter, setFormFactorFilter] = useState('ALL');
+  const [instTypeFilter, setInstTypeFilter] = useState<'ALL' | 'education' | 'company' | 'facility' | 'other'>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [isGlobe, setIsGlobe] = useState(true);
   const [isSpinning, setIsSpinning] = useState(false);
@@ -262,6 +299,14 @@ export function WorldMapView({
         if (layer === 'robot_oem' && formFactorFilter !== 'ALL') {
           if (p.form_factor !== formFactorFilter) return false;
         }
+        if (layer === 'institution' && instTypeFilter !== 'ALL') {
+          const it = String(p.type || '');
+          if (instTypeFilter === 'other') {
+            if (it === 'education' || it === 'company' || it === 'facility') return false;
+          } else if (it !== instTypeFilter) {
+            return false;
+          }
+        }
         return true;
       })
       .map((f) => {
@@ -286,7 +331,58 @@ export function WorldMapView({
         };
       });
     return { type: 'FeatureCollection', features };
-  }, [data.allLayersGeo, enabledLayers, regionFilter, formFactorFilter, countryRegionMap, countryName, locale, t]);
+  }, [data.allLayersGeo, enabledLayers, regionFilter, formFactorFilter, instTypeFilter, countryRegionMap, countryName, locale, t]);
+
+  const focusedInsts = useMemo<InstitutionRecord[]>(() => {
+    if (!focusedPaper) return [];
+    const byId = new Map(data.institutions.map((i) => [i.openalex_id, i]));
+    return focusedPaper.institution_ids
+      .map((id) => byId.get(id))
+      .filter((x): x is InstitutionRecord => Boolean(x));
+  }, [focusedPaper, data.institutions]);
+
+  const collabGeo = useMemo(() => {
+    const features: any[] = [];
+    if (focusedInsts.length >= 2) {
+      const pairs: [InstitutionRecord, InstitutionRecord][] = [];
+      if (focusedInsts.length <= 5) {
+        for (let i = 0; i < focusedInsts.length; i++) {
+          for (let j = i + 1; j < focusedInsts.length; j++) {
+            pairs.push([focusedInsts[i], focusedInsts[j]]);
+          }
+        }
+      } else {
+        for (let i = 1; i < Math.min(focusedInsts.length, 16); i++) {
+          pairs.push([focusedInsts[0], focusedInsts[i]]);
+        }
+      }
+      for (const [a, b] of pairs) {
+        features.push({
+          type: 'Feature',
+          geometry: {
+            type: 'LineString',
+            coordinates: interpolateGreatCircle([a.lng, a.lat], [b.lng, b.lat]),
+          },
+          properties: { kind: 'arc' },
+        });
+      }
+    }
+    for (const inst of focusedInsts) {
+      features.push({
+        type: 'Feature',
+        geometry: { type: 'Point', coordinates: [inst.lng, inst.lat] },
+        properties: {
+          kind: 'node',
+          openalex_id: inst.openalex_id,
+          name: inst.name,
+          org_type: inst.type,
+          city: inst.city,
+          country_code: inst.country_code,
+        },
+      });
+    }
+    return { type: 'FeatureCollection', features };
+  }, [focusedInsts]);
 
   const layerCounts = useMemo(() => {
     const counts: Record<LayerKey, number> = {
@@ -569,6 +665,79 @@ export function WorldMapView({
         },
       });
     }
+
+    // 4. Focused Paper Co-Author Collaboration Arcs & Highlighted Nodes
+    if (!map.getSource('paper-collab')) {
+      map.addSource('paper-collab', { type: 'geojson', data: collabGeo as any });
+
+      map.addLayer({
+        id: 'paper-collab-arcs',
+        type: 'line',
+        source: 'paper-collab',
+        filter: ['==', ['get', 'kind'], 'arc'],
+        paint: {
+          'line-color': currentTheme === 'dark' ? '#38BDF8' : '#1D4ED8',
+          'line-width': 2.4,
+          'line-opacity': 0.85,
+          'line-dasharray': [2, 1.5],
+        },
+      });
+
+      map.addLayer({
+        id: 'paper-collab-halo',
+        type: 'circle',
+        source: 'paper-collab',
+        filter: ['==', ['get', 'kind'], 'node'],
+        paint: {
+          'circle-color': [
+            'match',
+            ['get', 'org_type'],
+            'company', currentTheme === 'dark' ? '#FB923C' : '#C2410C',
+            currentTheme === 'dark' ? '#2DD4BF' : '#0F766E',
+          ],
+          'circle-opacity': 0.25,
+          'circle-radius': 16,
+        },
+      });
+
+      map.addLayer({
+        id: 'paper-collab-pins',
+        type: 'circle',
+        source: 'paper-collab',
+        filter: ['==', ['get', 'kind'], 'node'],
+        paint: {
+          'circle-color': [
+            'match',
+            ['get', 'org_type'],
+            'company', currentTheme === 'dark' ? '#FB923C' : '#C2410C',
+            currentTheme === 'dark' ? '#2DD4BF' : '#0F766E',
+          ],
+          'circle-radius': 8,
+          'circle-stroke-width': 2.2,
+          'circle-stroke-color': stroke,
+        },
+      });
+
+      map.addLayer({
+        id: 'paper-collab-labels',
+        type: 'symbol',
+        source: 'paper-collab',
+        filter: ['==', ['get', 'kind'], 'node'],
+        layout: {
+          'text-field': ['get', 'name'],
+          'text-size': 11,
+          'text-offset': [0, 1.35],
+          'text-anchor': 'top',
+          'text-font': ['Open Sans Semibold', 'Arial Unicode MS Regular'],
+          'text-allow-overlap': true,
+        },
+        paint: {
+          'text-color': textInk,
+          'text-halo-color': stroke,
+          'text-halo-width': 1.6,
+        },
+      });
+    }
   };
 
   // Initialize MapLibre once
@@ -642,7 +811,38 @@ export function WorldMapView({
     if (hubSrc) hubSrc.setData(cityHubGeo as any);
     const pinSrc = map.getSource('humanoid-data') as maplibregl.GeoJSONSource | undefined;
     if (pinSrc) pinSrc.setData(filteredGeo as any);
-  }, [choroplethGeo, cityHubGeo, filteredGeo, choroplethMetric, theme, mapReady, locale]);
+    const collabSrc = map.getSource('paper-collab') as maplibregl.GeoJSONSource | undefined;
+    if (collabSrc) collabSrc.setData(collabGeo as any);
+  }, [choroplethGeo, cityHubGeo, filteredGeo, collabGeo, choroplethMetric, theme, mapReady, locale]);
+
+  // Fit globe camera to focused paper's co-author institutions
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady || focusedInsts.length === 0) return;
+    setEnabledLayers((prev) => (prev.institution ? prev : { ...prev, institution: true }));
+    if (focusedInsts.length === 1) {
+      map.flyTo({ center: [focusedInsts[0].lng, focusedInsts[0].lat], zoom: 4.5, speed: 1.2, essential: true });
+      return;
+    }
+    const lngs = focusedInsts.map((i) => i.lng);
+    const lats = focusedInsts.map((i) => i.lat);
+    const spanLng = Math.max(...lngs) - Math.min(...lngs);
+    const spanLat = Math.max(...lats) - Math.min(...lats);
+    if (spanLng < 1 && spanLat < 1) {
+      map.flyTo({ center: [focusedInsts[0].lng, focusedInsts[0].lat], zoom: 5, speed: 1.2, essential: true });
+    } else if (spanLng > 180) {
+      // Trans-Pacific collaboration: zoom out cleanly centered on average
+      map.flyTo({ center: [180, (Math.min(...lats) + Math.max(...lats)) / 2], zoom: 1.45, speed: 1.1, essential: true });
+    } else {
+      map.fitBounds(
+        [
+          [Math.min(...lngs), Math.min(...lats)],
+          [Math.max(...lngs), Math.max(...lats)],
+        ],
+        { padding: { top: 140, bottom: 90, left: 70, right: 70 }, maxZoom: 5.5, duration: 900 }
+      );
+    }
+  }, [focusedInsts, mapReady]);
 
   // Attach unified hover & click handlers referencing fresh closures
   useEffect(() => {
@@ -870,7 +1070,9 @@ export function WorldMapView({
   const resetAll = () => {
     setRegionFilter('ALL');
     setFormFactorFilter('ALL');
+    setInstTypeFilter('ALL');
     setSearchQuery('');
+    onClearFocusedPaper?.();
     setChoroplethMetric('activity');
     setIsGlobe(true);
     setIsSpinning(false);
@@ -1059,6 +1261,22 @@ export function WorldMapView({
             ))}
           </select>
 
+          <label className="rail-label" htmlFor="inst-type-filter" style={{ marginTop: 4 }}>
+            {t('inst_type', 'Organization type')}
+          </label>
+          <select
+            id="inst-type-filter"
+            className="native-select"
+            value={instTypeFilter}
+            onChange={(e) => setInstTypeFilter(e.target.value as 'ALL' | 'education' | 'company' | 'facility' | 'other')}
+          >
+            <option value="ALL">{t('inst_all', 'All types')}</option>
+            <option value="education">{t('inst_university', 'Universities')}</option>
+            <option value="company">{t('inst_company', 'Companies')}</option>
+            <option value="facility">{t('inst_lab', 'Research labs')}</option>
+            <option value="other">{t('inst_other', 'Gov & nonprofit')}</option>
+          </select>
+
           <label className="rail-label" htmlFor="form-filter" style={{ marginTop: 4 }}>
             {t('form_factor', 'Form factor')}
           </label>
@@ -1156,6 +1374,54 @@ export function WorldMapView({
 
         <div ref={containerRef} className="map-canvas" />
 
+        {focusedPaper && focusedInsts.length > 0 && (
+          <div className="paper-collab-banner" role="region" aria-label={t('coauthor_map', 'Paper author locations')}>
+            <div className="paper-collab-head">
+              <div>
+                <div className="rail-label" style={{ marginBottom: 2 }}>
+                  {t('coauthor_map', 'Paper author locations')} ({focusedInsts.length})
+                </div>
+                <div className="paper-collab-title">
+                  <a href={focusedPaper.url} target="_blank" rel="noreferrer">
+                    {focusedPaper.title} <ExternalLink size={12} style={{ verticalAlign: 'middle' }} />
+                  </a>
+                </div>
+              </div>
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={() => onClearFocusedPaper?.()}
+                aria-label={t('close', 'Close')}
+              >
+                <X size={15} />
+              </button>
+            </div>
+            <div className="affil-chips">
+              {focusedInsts.map((inst) => (
+                <button
+                  key={inst.openalex_id}
+                  type="button"
+                  className={`affil-chip ${inst.type === 'company' ? 'company' : ''}`}
+                  onClick={() =>
+                    onSelect({
+                      layer: 'institution',
+                      id: inst.openalex_id,
+                      lat: inst.lat,
+                      lng: inst.lng,
+                      country_code: inst.country_code,
+                    })
+                  }
+                >
+                  <MapPin size={10} />
+                  <span>
+                    {inst.name} ({inst.city}, {inst.country_code})
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* View Mode Switcher: Atlas 3D Globe <-> Civilization 4X Hex Map */}
         {onMapModeChange && (
           <div className="map-mode-switch" role="group" aria-label="Map view mode">
@@ -1230,7 +1496,7 @@ export function WorldMapView({
                   </div>
                   <div className="hover-stat">
                     <strong className="num">
-                      {hover.funding > 0 ? formatUSD(hover.funding) : '—'}
+                      {hover.funding > 0 ? formatUSD(hover.funding) : '-'}
                     </strong>
                     <span>{t('tracked_funding', 'Funding')}</span>
                   </div>
@@ -1276,7 +1542,7 @@ export function WorldMapView({
               </div>
               <div className="hover-stat">
                 <strong className="num">
-                  {hover.hub.funding_usd_m > 0 ? formatUSD(hover.hub.funding_usd_m) : '—'}
+                  {hover.hub.funding_usd_m > 0 ? formatUSD(hover.hub.funding_usd_m) : '-'}
                 </strong>
                 <span>{t('tracked_funding', 'Funding')}</span>
               </div>

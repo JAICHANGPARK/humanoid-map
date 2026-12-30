@@ -1,4 +1,4 @@
-# 00. 글로벌 휴머노이드 맵 — 총괄 요약 및 아키텍처 설계
+# 00. 글로벌 휴머노이드 맵: 총괄 요약 및 아키텍처 설계
 
 > 기준일(as_of_date): `2026-12-30` | 대상: Phase 1 사전 딥리서치 · 구조화 데이터셋 · 30개 언어 i18n 기반
 
@@ -34,7 +34,7 @@ flowchart LR
   GEO --> WEB
 ```
 
-### 핵심 데이터셋 요약 (`scripts/validate_data.py` 검증 완료 — 총 5,006건)
+### 핵심 데이터셋 요약 (`scripts/validate_data.py` 검증 완료, 총 5,006건)
 
 | 파일 | 레코드 수 | 설명 |
 | :--- | ---: | :--- |
@@ -74,10 +74,10 @@ flowchart LR
 
 ## 5. 상세 리포트 목차
 
-1. [01-research-landscape-and-papers.md](file:///Users/jaichang/Documents/GitHub/humanoid-map/docs/01-research-landscape-and-papers.md) — 글로벌 연구 지형, OpenAlex/arXiv 계량분석, 논문 URL 전체 출처
-2. [02-opensource-and-repositories.md](file:///Users/jaichang/Documents/GitHub/humanoid-map/docs/02-opensource-and-repositories.md) — 오픈소스 휴머노이드 풀스택 저장소 가이드
-3. [03-global-market-size-and-robots.md](file:///Users/jaichang/Documents/GitHub/humanoid-map/docs/03-global-market-size-and-robots.md) — 글로벌 시장 규모 전망 및 지역별 로봇 카탈로그
-4. [04-global-investment-and-funding.md](file:///Users/jaichang/Documents/GitHub/humanoid-map/docs/04-global-investment-and-funding.md) — 글로벌 투자 자본 흐름, 메가 라운드, M&A/IPO
-5. [05-global-policies-and-regulations.md](file:///Users/jaichang/Documents/GitHub/humanoid-map/docs/05-global-policies-and-regulations.md) — 각국 정책, 안전/윤리 규제 및 ISO 국제표준
-6. [06-social-youtube-and-media-hub.md](file:///Users/jaichang/Documents/GitHub/humanoid-map/docs/06-social-youtube-and-media-hub.md) — YouTube, 팟캐스트, 뉴스레터, 커뮤니티, 글로벌 학회
-7. [07-robotics-taxonomy-and-glossary.md](file:///Users/jaichang/Documents/GitHub/humanoid-map/docs/07-robotics-taxonomy-and-glossary.md) — 로봇·로보틱스·휴머노이드·치타로이드 분류 체계 및 30개국어 전략
+1. [01-research-landscape-and-papers.md](file:///Users/jaichang/Documents/GitHub/humanoid-map/docs/01-research-landscape-and-papers.md): 글로벌 연구 지형, OpenAlex/arXiv 계량분석, 논문 URL 전체 출처
+2. [02-opensource-and-repositories.md](file:///Users/jaichang/Documents/GitHub/humanoid-map/docs/02-opensource-and-repositories.md): 오픈소스 휴머노이드 풀스택 저장소 가이드
+3. [03-global-market-size-and-robots.md](file:///Users/jaichang/Documents/GitHub/humanoid-map/docs/03-global-market-size-and-robots.md): 글로벌 시장 규모 전망 및 지역별 로봇 카탈로그
+4. [04-global-investment-and-funding.md](file:///Users/jaichang/Documents/GitHub/humanoid-map/docs/04-global-investment-and-funding.md): 글로벌 투자 자본 흐름, 메가 라운드, M&A/IPO
+5. [05-global-policies-and-regulations.md](file:///Users/jaichang/Documents/GitHub/humanoid-map/docs/05-global-policies-and-regulations.md): 각국 정책, 안전/윤리 규제 및 ISO 국제표준
+6. [06-social-youtube-and-media-hub.md](file:///Users/jaichang/Documents/GitHub/humanoid-map/docs/06-social-youtube-and-media-hub.md): YouTube, 팟캐스트, 뉴스레터, 커뮤니티, 글로벌 학회
+7. [07-robotics-taxonomy-and-glossary.md](file:///Users/jaichang/Documents/GitHub/humanoid-map/docs/07-robotics-taxonomy-and-glossary.md): 로봇·로보틱스·휴머노이드·치타로이드 분류 체계 및 30개국어 전략

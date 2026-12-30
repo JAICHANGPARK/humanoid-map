@@ -95,26 +95,26 @@
 
 `data/robots.json`에 수록된 중국 플랫폼 **49대**는 상용화 단계 기준 **`commercial` 23대 · `pilot` 18대 · `rd` 6대 · `historical` 2대**, 형태 기준 **이족 휴머노이드 38대 · 휠형 휴머노이드 7대 · 사족(치타로이드) 4대**로 구성됩니다.
 
-### 4.1 Tier 1 — 양산·가격 파괴 리더
+### 4.1 Tier 1: 양산·가격 파괴 리더
 | 기업 (도시) | 대표 플랫폼 | 형태 / DOF / 신장 / 가반 | 가격대 | 전략 포지셔닝 |
 | :--- | :--- | :--- | :--- | :--- |
 | **Unitree Robotics** (항저우) | `R1` · `G1` · `H2` · `H1/H1-2` · `Go2` · `B2` | 이족·사족 / 26–43 DOF / 121–180cm / 3–21kg | **\$5,900+** (`R1`), **\$16,000+** (`G1`), **\$29,900+** (`H2`) | QDD 내재화·글로벌 연구실 표준 하드웨어·저가 대량 양산 |
 | **AgiBot / 지위안** (상하이) | `A2/G1` · `Lingxi X1/X2` | 이족 / 28–49 DOF / 131–175cm / 3–5kg | 오픈소스 (`X1`) ~ 상용 | `AgiBot World` 궤적 데이터·`GO-1` 브레인·양산 확장 |
 | **UBTECH** (선전) | `Walker S1/S2` · `Walker X` | 이족 / 41–52 DOF / 172–176cm / 15kg | 엔터프라이즈 | HKEX:9880 상장, 자동차 OEM 공장 실전 배치 최선두 |
 
-### 4.2 Tier 2 — 임바디드 AI·VLA 네이티브 및 특화 스타트업
+### 4.2 Tier 2: 임바디드 AI·VLA 네이티브 및 특화 스타트업
 - **휠형·상업 서비스 실용화**: **Galbot(`G1`)**(베이징, 휠형 37 DOF, 누적 \$650M+ 급 조달), **Galaxea AI(`R1 / R1 Pro`)**, **Pudu(`D7/D9`)**.
 - **다이나믹 보행·연구·스포츠**: **RobotEra(`STAR1/L7/Q5`, `XBot-L`)**, **LimX Dynamics(`TRON 1` \$15K+, `CL-2`, `Oli`)**, **Booster Robotics(`T1/K1`)**, **EngineAI(`SA01` ~\$5.3K, `PM01` ~\$12K, `SE01/T800`)**, **Noetix(`N2 / Bumi` \$1.4K–\$5.5K)**, **MirrorMe(`Black Panther II`)**, **DEEP Robotics(`DR01/X30`)**.
 - **산업·물류·고정밀 조작**: **Fourier(`GR-1/GR-2/GR-3`, 53–55 DOF)**, **Kepler(`Forerunner K2`, 가반 30kg, \$20K–\$30K 목표)**, **Leju(`Kuavo`)**, **Dobot(`Atom`, ~\$27.5K)**, **MagicLab(`MagicBot`, 쑤저우)**, **Astribot(`S1`)**, **Spirit AI(`Moz1`)**, **PaXini(`TORA-ONE`)**, **DroidUp(`Walker M`)**.
 
-### 4.3 Tier 3 — EV/자동차·가전 OEM 크로스오버
+### 4.3 Tier 3: EV/자동차·가전 OEM 크로스오버
 자율주행 SoC·배터리·열관리·대량 프레스/조립 설비를 휴머노이드로 그대로 전용하는 세력입니다.
 - **XPeng Robotics(`IRON`)**: 76 DOF, 178cm. 자율주행 소프트웨어/칩(XNGP·Turing) 자산을 이식했고 <strong>2026년 \$900M 외부 스핀아웃(\$6.3B 밸류)</strong>으로 데이터셋 내 중국 단일 최대 민간 딜을 기록했습니다.
 - **GAC Group(`GoMate`)**: 휠-레그 가변형 산업용 휴머노이드.
 - **Chery Automobile(`Mornine / AiMOGA`)**: 글로벌 자동차 딜러십·서비스 접점 실증.
 - **Xiaomi(`CyberOne`)**: 2022년 공개 레퍼런스(`historical`), 샤오미 생태계·EV 제조력 기반 후속 연구 지속.
 
-### 4.4 Tier 4 — 국가·학계 오픈 레퍼런스 플랫폼
+### 4.4 Tier 4: 국가·학계 오픈 레퍼런스 플랫폼
 - **Tiangong / Tiangong Ultra** (베이징 X-Humanoid, 42 DOF, 163cm)
 - **Qinglong / OpenLoong** (상하이 혁신센터, 43 DOF, 185cm, **가반하중 40kg**, 오픈소스)
 - **CASIA `Q-Series`** (중국과학원 자동화연구소), **Hitbot / HIT `Ruitian`** (하얼빈공대)
@@ -187,7 +187,7 @@
 - **자본시장 IPO**: **UBTECH**(HKEX:9880, \$130M), **RoboSense**(HKEX:2498, \$126M), **Dobot**(HKEX:2432, \$97M)이 상장에 성공하며 후속 유니콘의 밸류에이션 기준점을 형성했습니다.
 
 ### 7.2 정책 로드맵과 2028 국가표준 (`data/policies.json` 9건)
-- **2023**: 공업정보화부(MIIT) *휴머노이드 로봇 혁신·발전 지도의견* — 2025년 핵심 기술 자립 및 양산, 2027년 글로벌 선도 공급망 목표 명시.
+- **2023**: 공업정보화부(MIIT) *휴머노이드 로봇 혁신·발전 지도의견*: 2025년 핵심 기술 자립 및 양산, 2027년 글로벌 선도 공급망 목표 명시.
 - **2023–2027 지방 액션플랜**: 베이징(2023–2025), 상하이(2023–2025), 저장성(2024), 안후이/허페이(2024), 선전 임바디드 AI(2025–2027).
 - **2025–2028 표준화 체계**: `SAC/TC591` 국가로봇표준화위원회를 축으로 **2028년까지 100개 이상 휴머노이드·임바디드 AI 국가표준**을 구축 중입니다. 하드웨어 모듈화·뇌형 컴퓨팅·덱스터러스 핸드 인터페이스뿐 아니라 **기계 신원 고지(machine identity disclosure)** 및 **감정 모드 오프스위치(emotion-mode off switch)** 등 안전·윤리 규제가 포함됩니다.
 - **2026 기술 수출통제**: 민감한 **다족·이족 보행 제어 하드웨어 및 핵심 임바디드 AI 기술**에 대한 표적 수출통제가 도입되며, 글로벌 공급망의 블록화 압력이 커지고 있습니다.
@@ -204,5 +204,5 @@
 ## 8. 참고 자료 및 데이터 출처
 
 - 저장소 정량 데이터: [`data/countries.json`](../data/countries.json), [`data/institutions.json`](../data/institutions.json), [`data/robots.json`](../data/robots.json), [`data/supply_chain.json`](../data/supply_chain.json), [`data/investments.json`](../data/investments.json), [`data/opensource.json`](../data/opensource.json), [`data/policies.json`](../data/policies.json)
-- 학술 데이터 출처: [OpenAlex API](https://openalex.org/) (CC0), [arXiv API](https://arxiv.org/) — 라이선스 고지: `.licenses/literature_search_openalex_LICENSE.txt`, `.licenses/literature_search_arxiv_LICENSE.txt`
+- 학술 데이터 출처: [OpenAlex API](https://openalex.org/) (CC0), [arXiv API](https://arxiv.org/): 라이선스 고지: `.licenses/literature_search_openalex_LICENSE.txt`, `.licenses/literature_search_arxiv_LICENSE.txt`
 - 주요 정책·기관 링크: [MIIT](https://www.miit.gov.cn/), [Beijing Municipal Gov.](https://www.beijing.gov.cn/), [Shanghai Municipal Gov.](https://www.shanghai.gov.cn/), [Shenzhen Municipal Gov.](https://www.sz.gov.cn/), [Zhejiang Gov.](https://www.zj.gov.cn/), [SAC/TC591](https://www.sac.gov.cn/), [X-Humanoid](https://www.x-humanoid.com/), [OpenLoong](https://github.com/loongOpen/OpenLoong-Dyn-Control), [AgiBot World](https://github.com/OpenDriveLab/AgiBot-World), [Unitree Robotics](https://www.unitree.com/), [UBTECH](https://www.ubtrobot.com/)

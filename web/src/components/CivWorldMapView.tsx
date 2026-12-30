@@ -917,7 +917,7 @@ export function CivWorldMapView({
                   <span className="civ-lb-metrics num">
                     <span className="civ-y-sci">{formatNumber(e.papers)}</span>
                     <span className="civ-y-prod">{e.robots}</span>
-                    <span className="civ-y-gold">{e.gold > 0 ? `$${(e.gold / 1000).toFixed(1)}B` : '—'}</span>
+                    <span className="civ-y-gold">{e.gold > 0 ? `$${(e.gold / 1000).toFixed(1)}B` : '-'}</span>
                   </span>
                 </button>
               ))}
@@ -955,7 +955,7 @@ export function CivWorldMapView({
               <div className="civ-tt-yields num">
                 <span className="civ-y-sci">{t('civ_science', 'Science')} {formatNumber(hoverState.city.hub.humanoid_papers)}</span>
                 <span className="civ-y-prod">{t('civ_production', 'Production')} {hoverState.city.hub.robots_count}</span>
-                <span className="civ-y-gold">{t('civ_gold', 'Gold')} {hoverState.city.hub.funding_usd_m > 0 ? formatUSD(hoverState.city.hub.funding_usd_m) : '—'}</span>
+                <span className="civ-y-gold">{t('civ_gold', 'Gold')} {hoverState.city.hub.funding_usd_m > 0 ? formatUSD(hoverState.city.hub.funding_usd_m) : '-'}</span>
                 <span className="civ-y-cult">{t('civ_culture', 'Culture')} {hoverState.city.hub.opensource_count}</span>
               </div>
             )}
@@ -963,7 +963,7 @@ export function CivWorldMapView({
               <div className="civ-tt-yields num">
                 <span className="civ-y-sci">{t('civ_science', 'Science')} {formatNumber(hoverEmp.papers)}</span>
                 <span className="civ-y-prod">{t('civ_production', 'Production')} {hoverEmp.robots}</span>
-                <span className="civ-y-gold">{t('civ_gold', 'Gold')} {hoverEmp.gold > 0 ? formatUSD(hoverEmp.gold) : '—'}</span>
+                <span className="civ-y-gold">{t('civ_gold', 'Gold')} {hoverEmp.gold > 0 ? formatUSD(hoverEmp.gold) : '-'}</span>
                 <span className="civ-y-cult">{t('civ_culture', 'Culture')} {hoverEmp.opensource}</span>
               </div>
             )}

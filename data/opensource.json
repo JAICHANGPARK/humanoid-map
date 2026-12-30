@@ -5378,7 +5378,7 @@
     "platforms": [
       "Multi-robot"
     ],
-    "summary": "X-Harness: Modular policy-harness framework for robot-use agents — evolve auditable 25 Hz policy code over VLAs, 3D tools & primitives across 8 benchmarks.",
+    "summary": "X-Harness: Modular policy-harness framework for robot-use agents: evolve auditable 25 Hz policy code over VLAs, 3D tools & primitives across 8 benchmarks.",
     "stars": 153,
     "forks": 7,
     "pushed_at": "2026-12-28",
@@ -5476,7 +5476,7 @@
     "platforms": [
       "TRON 1"
     ],
-    "summary": "Isaac Gym reinforcement learning environments for TRON1 legged robots — point-foot, sole-foot and wheel-foot locomotion training",
+    "summary": "Isaac Gym reinforcement learning environments for TRON1 legged robots: point-foot, sole-foot and wheel-foot locomotion training",
     "stars": 131,
     "forks": 38,
     "pushed_at": "2026-11-05",

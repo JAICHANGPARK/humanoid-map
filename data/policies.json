@@ -21,7 +21,7 @@
     "policy_type": "international_standard",
     "year": 2026,
     "status": "draft_cd",
-    "summary": "Dedicated safety standard closing the gap for bipeds, quadrupeds, and balancing humanoids—addressing loss-of-power collapse, impact forces, and dynamic safety zones.",
+    "summary": "Dedicated safety standard closing the gap for bipeds, quadrupeds, and balancing humanoids, addressing loss-of-power collapse, impact forces, and dynamic safety zones.",
     "source_url": "https://www.iso.org/",
     "source_name": "ISO Standards"
   },
@@ -378,7 +378,7 @@
   },
   {
     "id": "pol-iso-12100",
-    "title": "ISO 12100 Safety of Machinery — Risk Assessment",
+    "title": "ISO 12100 Safety of Machinery: Risk Assessment",
     "country_code": "CH",
     "lat": 46.2244,
     "lng": 6.1355,

@@ -5,8 +5,8 @@
 ## 1. 좌표계 및 데이터 규약
 
 - **일반 JSON (`data/*.json`)**: 명시적 숫자 필드 `lat` (`-90..90`), `lng` (`-180..180`), WGS84 기준
-- **GeoJSON (`data/geo/*.geojson`)**: RFC 7946 규격 엄수 — `geometry.coordinates`는 반드시 **`[lng, lat]`** 순서
-- **국가 코드**: ISO 3166-1 alpha-2 대문자 — 전 세계 **92개국** (`countries.json` 수록, 참조 무결성 경고 0건)
+- **GeoJSON (`data/geo/*.geojson`)**: RFC 7946 규격 엄수: `geometry.coordinates`는 반드시 **`[lng, lat]`** 순서
+- **국가 코드**: ISO 3166-1 alpha-2 대문자: 전 세계 **92개국** (`countries.json` 수록, 참조 무결성 경고 0건)
 - **출처 및 추정치 표기**: 모든 시장/투자/정책 레코드는 `source_url` 또는 `sources[]`를 포함하며, 조건부 목표액·추정 가격은 문자열/노트로 명시
 
 ## 2. 컬렉션별 필드 사전
@@ -15,7 +15,7 @@
 | :--- | :--- | :--- |
 | `countries.json` | `country_code`, `iso3`, `name_en`, `native_name`, `region`, `lat`, `lng`, `market_tier`, `policy_maturity`, `humanoid_works_2020_2026`, `locomotion_works_2020_2026`, `manipulation_works_2020_2026`, `vla_works_2020_2026`, `mapped_institutions_count`, `tracked_robots_count`, `tracked_supply_chain_count`, `tracked_funding_usd_m` | `build_research_datasets.py`가 OpenAlex 4트랙 집계와 타 컬렉션을 자동 합산 (92개국) |
 | `institutions.json` | `openalex_id`, `ror`, `name`, `country_code`, `city`, `lat`, `lng`, `type`, `humanoid_works_2020_2026`, `locomotion_works_2020_2026`, `manipulation_works_2020_2026`, `vla_works_2020_2026`, `total_works_count`, `total_cited_by_count`, `notable_labs`, `notable_researchers`, `homepage_url` | OpenAlex `institutions` API 배치 조회 결과 (500개 기관) |
-| `papers.json` | `id`, `title`, `year`, `published_date`, `citations`, `url`, `doi`, `arxiv_id`, `category`, `venue`, `authors`, `institution_ids`, `country_codes`, `source` | `source`: `curated_landmark`(31) / `openalex`(982) / `arxiv`(1,946) — 총 2,959편, compact JSON |
+| `papers.json` | `id`, `title`, `year`, `published_date`, `citations`, `url`, `doi`, `arxiv_id`, `category`, `venue`, `authors`, `institution_ids`, `country_codes`, `source` | `source`: `curated_landmark`(31) / `openalex`(982) / `arxiv`(1,946): 총 2,959편, compact JSON |
 | `trends.json` | `as_of_date`, `source`, `totals`, `yearly[]` | 2010–2026 OpenAlex 연도별 출판 집계 (4트랙: humanoid/locomotion/manipulation/vla) |
 | `robots.json` | `id`, `name`, `company`, `country_code`, `city`, `lat`, `lng`, `form_factor`, `dof`, `height_cm`, `weight_kg`, `payload_kg`, `estimated_price_usd`, `commercialization_stage`, `release_year`, `actuator_type`, `official_url` | 145종 (`commercial`, `pilot`, `rd`, `historical`) |
 | `supply_chain.json` | `id`, `company`, `country_code`, `city`, `lat`, `lng`, `category`, `tier`, `flagship_products[]`, `used_by[]`, `official_url`, `notes` | 91개 글로벌 핵심 부품/반도체/센서 공급사 |
@@ -35,9 +35,9 @@
 - `scripts/build_research_datasets.py` (전체 JSON/GeoJSON 재생성)
 
 ### OpenAlex Topic IDs
-- `T10879` — Robotic Locomotion and Control
-- `T10653` — Robot Manipulation and Learning
-- `T10709` — Social Robot Interaction and HRI
+- `T10879`: Robotic Locomotion and Control
+- `T10653`: Robot Manipulation and Learning
+- `T10709`: Social Robot Interaction and HRI
 
 ### 주요 API 쿼리
 - 국가별 집계:
@@ -53,8 +53,8 @@
   - `cat:cs.RO AND (ti:"whole-body" OR ti:"vision-language-action" OR ti:dexterous)` (latest 25)
 
 ### 약관 및 라이선스 고지
-- **OpenAlex**: https://help.openalex.org/ — 메타데이터는 CC0, 링크된 개별 논문 원문은 출판사/저자 라이선스 적용.
-- **arXiv API**: https://info.arxiv.org/help/api/index.html — 최소 3초 간격 호출 준수, 각 프리프린트의 라이선스 별도 확인 필요.
+- **OpenAlex**: https://help.openalex.org/: 메타데이터는 CC0, 링크된 개별 논문 원문은 출판사/저자 라이선스 적용.
+- **arXiv API**: https://info.arxiv.org/help/api/index.html: 최소 3초 간격 호출 준수, 각 프리프린트의 라이선스 별도 확인 필요.
 
 ## 4. 30개 지원 언어 로케일 매트릭스 (`i18n/locales.json`)
 

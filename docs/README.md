@@ -1,4 +1,4 @@
-# Global Humanoid Map — 전체 리서치 문서 인덱스 (`docs/`)
+# Global Humanoid Map: 전체 리서치 문서 인덱스 (`docs/`)
 
 > 라이브 웹 서비스 (GitHub Pages): **https://jaichangpark.github.io/humanoid-map/**  
 > GitHub 저장소: **https://github.com/JAICHANGPARK/humanoid-map**  

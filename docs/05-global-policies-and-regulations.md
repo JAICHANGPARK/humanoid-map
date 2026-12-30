@@ -2,7 +2,7 @@
 
 > 구조화 데이터: [`data/policies.json`](file:///Users/jaichang/Documents/GitHub/humanoid-map/data/policies.json) (총 26개 정책·연합·국제표준)
 
-## 1. 국제 안전 표준 (ISO/TC 299 — 제네바 본부)
+## 1. 국제 안전 표준 (ISO/TC 299, 제네바 본부)
 
 | 표준 번호 | 상태 | 핵심 내용 및 휴머노이드 의미 |
 | :--- | :---: | :--- |

@@ -58,7 +58,7 @@
     "category": "core",
     "is_standard_iso": false,
     "iso_ref": null,
-    "definition_en": "AI models grounded in physics and real-world dynamics—such as world models, simulation engines, and robot foundation models—capable of understanding and manipulating physical space.",
+    "definition_en": "AI models grounded in physics and real-world dynamics (such as world models, simulation engines, and robot foundation models) capable of understanding and manipulating physical space.",
     "definition_ko": "물리 법칙과 동역학을 이해하고 실제 공간을 조작할 수 있는 월드 모델, 시뮬레이션, 로봇 파운데이션 모델 중심의 차세대 AI 개념.",
     "related_terms": [
       "embodied_ai",
@@ -75,7 +75,7 @@
     "category": "morphology",
     "is_standard_iso": true,
     "iso_ref": "ISO 8373 / ISO 25785-1 (CD)",
-    "definition_en": "A robot whose overall form resembles the human body—typically a torso, head, two arms with hands, and either two legs or a wheeled mobile base—designed to operate in human-built environments.",
+    "definition_en": "A robot whose overall form resembles the human body (typically a torso, head, two arms with hands, and either two legs or a wheeled mobile base) designed to operate in human-built environments.",
     "definition_ko": "인간이 만든 환경과 도구를 그대로 활용하기 위해 머리·몸통·양팔(손)·두 다리(또는 휠 베이스) 등 인체 유사 형태를 갖춘 범용 로봇.",
     "related_terms": [
       "bipedal",
@@ -414,7 +414,7 @@
     "category": "control",
     "is_standard_iso": false,
     "iso_ref": null,
-    "definition_en": "Control framework that coordinates all joints of a floating-base humanoid simultaneously—balancing, locomotion, gaze, and bimanual manipulation—under contact and torque constraints.",
+    "definition_en": "Control framework that coordinates all joints of a floating-base humanoid simultaneously (balancing, locomotion, gaze, and bimanual manipulation) under contact and torque constraints.",
     "definition_ko": "균형·보행·시선·양팔 조작을 접촉 및 토크 제약 조건 하에서 휴머노이드의 모든 관절로 동시에 협응 제어하는 프레임워크.",
     "related_terms": [
       "mpc",
@@ -542,7 +542,7 @@
     "category": "ai",
     "is_standard_iso": false,
     "iso_ref": null,
-    "definition_en": "Controlling a robot in real time via VR headsets, motion-capture suits, or leader-follower arms—both for remote hazardous work and large-scale demonstration data collection.",
+    "definition_en": "Controlling a robot in real time via VR headsets, motion-capture suits, or leader-follower arms, both for remote hazardous work and large-scale demonstration data collection.",
     "definition_ko": "VR 헤드셋·모션캡처 슈트·리더-팔로워 암 등으로 로봇을 실시간 제어하는 기술. 위험 작업 수행과 모방학습 데이터 수집의 핵심 수단.",
     "related_terms": [
       "imitation_learning",
