@@ -117,6 +117,34 @@ def norm_title(t: str) -> str:
     return re.sub(r"[\W_]+", " ", t.lower()).strip()
 
 
+def extract_rss_image(item: ET.Element, base_url: str) -> str:
+    for elem in item:
+        tag = elem.tag.lower()
+        if tag.endswith("}content") or tag == "media:content":
+            u = html.unescape((elem.attrib.get("url") or "").strip())
+            t = (elem.attrib.get("type") or "").lower()
+            if u.startswith("http") and (not t or t.startswith("image/")):
+                return u.replace("http://", "https://", 1) if u.startswith("http://") else u
+        if tag.endswith("}thumbnail") or tag == "media:thumbnail":
+            u = html.unescape((elem.attrib.get("url") or "").strip())
+            if u.startswith("http"):
+                return u.replace("http://", "https://", 1) if u.startswith("http://") else u
+        if tag == "enclosure":
+            t = (elem.attrib.get("type") or "").lower()
+            u = html.unescape((elem.attrib.get("url") or "").strip())
+            if u.startswith("http") and t.startswith("image/"):
+                return u.replace("http://", "https://", 1) if u.startswith("http://") else u
+    for elem in item:
+        tag = elem.tag.lower()
+        if tag.endswith("encoded") or tag == "description":
+            txt = elem.text or ""
+            m = re.search(r'''<img[^>]+src=["'](https?://[^"']+)["']''', txt, re.IGNORECASE)
+            if m:
+                u = html.unescape(m.group(1).strip())
+                return u.replace("http://", "https://", 1) if u.startswith("http://") else u
+    return ""
+
+
 def fetch_xml(url: str) -> ET.Element | None:
     req = urllib.request.Request(
         url,
@@ -163,7 +191,7 @@ def main() -> None:
             if len(desc) > 260:
                 desc = desc[:257].rstrip() + "..."
             nid = "news-" + hashlib.sha1(link.encode("utf-8")).hexdigest()[:12]
-            records.append({
+            rec: dict[str, Any] = {
                 "id": nid,
                 "title": title,
                 "url": link,
@@ -175,7 +203,12 @@ def main() -> None:
                 "country_code": cc,
                 "summary": desc,
                 "feed_type": "direct_rss",
-            })
+            }
+            img = extract_rss_image(item, link)
+            if img:
+                rec["image_url"] = img
+                rec["image_source"] = "article"
+            records.append(rec)
             added += 1
         print(f"  [ok] {source_name:<28} +{added} articles")
         time.sleep(0.4)

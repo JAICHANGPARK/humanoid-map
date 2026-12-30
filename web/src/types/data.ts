@@ -35,6 +35,7 @@ export interface CountryRecord {
   locomotion_works_2020_2026: number;
   manipulation_works_2020_2026: number;
   vla_works_2020_2026?: number;
+  robotics_works_2020_2026?: number;
   mapped_institutions_count: number;
   tracked_robots_count: number;
   tracked_companies_count: number;
@@ -92,16 +93,30 @@ export interface TrendYearPoint {
   locomotion: number;
   manipulation: number;
   vla: number;
+  robotics?: number;
+}
+
+export interface ResearchTrackMeta {
+  label: string;
+  scope: string;
+  query: string;
+  country_window: string;
 }
 
 export interface TrendsDataset {
   as_of_date: string;
   source: string;
+  methodology?: {
+    provider: string;
+    counting_rule: string;
+    tracks: Record<string, ResearchTrackMeta>;
+  };
   totals: {
     humanoid: number;
     locomotion: number;
     manipulation: number;
     vla: number;
+    robotics?: number;
   };
   yearly: TrendYearPoint[];
 }
@@ -120,6 +135,7 @@ export interface InstitutionRecord {
   locomotion_works_2020_2026: number;
   manipulation_works_2020_2026?: number;
   vla_works_2020_2026?: number;
+  robotics_works_2020_2026?: number;
   total_works_count: number;
   total_cited_by_count: number;
   notable_labs: string[];
@@ -206,6 +222,8 @@ export interface NewsRecord {
   country_code: string;
   summary: string;
   feed_type: 'direct_rss' | 'news_aggregator' | string;
+  image_url?: string;
+  image_source?: string;
 }
 
 export interface MediaChannelRecord {

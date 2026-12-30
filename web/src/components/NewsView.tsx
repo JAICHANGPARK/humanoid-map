@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Download, ExternalLink, Search } from 'lucide-react';
 import type { NewsRecord } from '../types/data';
 import { downloadCsv, downloadJson } from '../utils/exportData';
@@ -27,12 +27,43 @@ const CAT_LABELS: Record<string, string> = {
   industry_deployment: 'Industry deployment',
 };
 
+function NewsCoverImage({
+  url,
+  alt,
+  className,
+  wrapClassName,
+}: {
+  url?: string;
+  alt: string;
+  className: string;
+  wrapClassName: string;
+}) {
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    setFailed(false);
+  }, [url]);
+  if (!url || failed) return null;
+  return (
+    <div className={wrapClassName}>
+      <img
+        src={url}
+        alt={alt}
+        className={className}
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        onError={() => setFailed(true)}
+      />
+    </div>
+  );
+}
+
 export function NewsView({ news, countryName, formatNumber, t }: NewsViewProps) {
   const [query, setQuery] = useState('');
   const [lang, setLang] = useState('ALL');
   const [cat, setCat] = useState('ALL');
   const [publisher, setPublisher] = useState('ALL');
   const [feedType, setFeedType] = useState('ALL');
+  const [onlyWithImages, setOnlyWithImages] = useState(false);
   const [limit, setLimit] = useState(40);
 
   const publishers = useMemo(
@@ -45,6 +76,11 @@ export function NewsView({ news, countryName, formatNumber, t }: NewsViewProps) 
     [news]
   );
 
+  const totalWithImages = useMemo(
+    () => news.filter((n) => Boolean(n.image_url)).length,
+    [news]
+  );
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return news.filter((n) => {
@@ -52,6 +88,7 @@ export function NewsView({ news, countryName, formatNumber, t }: NewsViewProps) 
       if (cat !== 'ALL' && n.category !== cat) return false;
       if (publisher !== 'ALL' && n.source_name !== publisher) return false;
       if (feedType !== 'ALL' && n.feed_type !== feedType) return false;
+      if (onlyWithImages && !n.image_url) return false;
       if (
         q &&
         !`${n.title} ${n.summary} ${n.source_name} ${n.source_domain} ${countryName(n.country_code)}`
@@ -62,7 +99,20 @@ export function NewsView({ news, countryName, formatNumber, t }: NewsViewProps) 
       }
       return true;
     });
-  }, [news, query, lang, cat, publisher, feedType, countryName]);
+  }, [news, query, lang, cat, publisher, feedType, onlyWithImages, countryName]);
+
+  // Showcase up to 6 recent visual stories at top (prefer direct article photos first)
+  const featured = useMemo(() => {
+    const directWithImg = filtered.filter((n) => n.image_url && n.image_source === 'article');
+    const matchedWithImg = filtered.filter((n) => n.image_url && n.image_source !== 'article');
+    return [...directWithImg, ...matchedWithImg].slice(0, 6);
+  }, [filtered]);
+
+  const featuredIds = useMemo(() => new Set(featured.map((f) => f.id)), [featured]);
+  const feedItems = useMemo(
+    () => filtered.filter((n) => !featuredIds.has(n.id)),
+    [filtered, featuredIds]
+  );
 
   return (
     <div className="page-scroll">
@@ -72,6 +122,7 @@ export function NewsView({ news, countryName, formatNumber, t }: NewsViewProps) 
             <h1 className="page-h1">{t('news_title', 'Global Humanoid News')}</h1>
             <p className="page-subtitle">
               <span className="num">{formatNumber(news.length)}</span> articles ·{' '}
+              <span className="num">{formatNumber(totalWithImages)}</span> photos ·{' '}
               <span className="num">{formatNumber(publishers.length)}</span> publishers ·{' '}
               {langs.map((l) => LANG_LABELS[l] || l).join(', ')}
             </p>
@@ -160,37 +211,99 @@ export function NewsView({ news, countryName, formatNumber, t }: NewsViewProps) 
             <option value="direct_rss">{t('direct_article', 'Direct RSS')}</option>
             <option value="news_aggregator">Google News</option>
           </select>
+
+          <label className="news-toggle-check">
+            <input
+              type="checkbox"
+              checked={onlyWithImages}
+              onChange={(e) => { setOnlyWithImages(e.target.checked); setLimit(40); }}
+            />
+            <span>{t('with_images', 'With images')}</span>
+          </label>
         </div>
 
+        {/* Featured Visual Stories (Top 6 with verified photography) */}
+        {featured.length > 0 && (
+          <section style={{ marginBottom: 32 }}>
+            <h2 className="section-heading">{t('featured_stories', 'Featured stories')}</h2>
+            <div className="news-featured-grid">
+              {featured.map((n) => (
+                <article key={n.id} className="news-featured-card">
+                  <a href={n.url} target="_blank" rel="noreferrer" className="news-featured-link">
+                    <NewsCoverImage
+                      url={n.image_url}
+                      alt={n.title}
+                      wrapClassName="news-featured-media"
+                      className="news-featured-img"
+                    />
+                  </a>
+                  <div className="news-featured-body">
+                    <div className="news-meta-row">
+                      <span className={`source-chip ${n.feed_type === 'direct_rss' ? 'direct' : ''}`}>
+                        <strong>{n.source_name}</strong>
+                      </span>
+                      <span className="dir-item-meta num">{n.published_at}</span>
+                    </div>
+                    <h3 className="news-featured-title">
+                      <a href={n.url} target="_blank" rel="noreferrer">
+                        {n.title} <ExternalLink size={12} style={{ verticalAlign: 'middle' }} />
+                      </a>
+                    </h3>
+                    {n.summary && <p className="news-featured-summary">{n.summary}</p>}
+                    <div className="dir-item-meta">
+                      {CAT_LABELS[n.category] || n.category} · {countryName(n.country_code)}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Main News Feed (with right-aligned crisp thumbnails where available) */}
         <div className="dir-grid">
-          {filtered.slice(0, limit).map((n) => (
+          {feedItems.slice(0, limit).map((n) => (
             <article key={n.id} className="dir-item">
-              <div className="news-meta-row">
-                <span className={`source-chip ${n.feed_type === 'direct_rss' ? 'direct' : ''}`}>
-                  <strong>{n.source_name}</strong>
-                  <span className="source-domain">{n.source_domain}</span>
-                </span>
-                <span className="dir-item-meta num">
-                  {n.published_at} · {LANG_LABELS[n.language] || n.language}
-                </span>
-              </div>
-              <h2 className="dir-item-title">
-                <a href={n.url} target="_blank" rel="noreferrer">
-                  {n.title} <ExternalLink size={13} style={{ verticalAlign: 'middle' }} />
-                </a>
-              </h2>
-              {n.summary && <p className="dir-item-body">{n.summary}</p>}
-              <div className="dir-item-meta">
-                {CAT_LABELS[n.category] || n.category} · {countryName(n.country_code)}
-                {n.feed_type === 'direct_rss' ? ` · ${t('direct_article', 'Direct RSS')}` : ' · via Google News'}
+              <div className="news-card-split">
+                <div className="news-card-text">
+                  <div className="news-meta-row">
+                    <span className={`source-chip ${n.feed_type === 'direct_rss' ? 'direct' : ''}`}>
+                      <strong>{n.source_name}</strong>
+                      <span className="source-domain">{n.source_domain}</span>
+                    </span>
+                    <span className="dir-item-meta num">
+                      {n.published_at} · {LANG_LABELS[n.language] || n.language}
+                    </span>
+                  </div>
+                  <h2 className="dir-item-title">
+                    <a href={n.url} target="_blank" rel="noreferrer">
+                      {n.title} <ExternalLink size={13} style={{ verticalAlign: 'middle' }} />
+                    </a>
+                  </h2>
+                  {n.summary && <p className="dir-item-body">{n.summary}</p>}
+                  <div className="dir-item-meta">
+                    {CAT_LABELS[n.category] || n.category} · {countryName(n.country_code)}
+                    {n.feed_type === 'direct_rss' ? ` · ${t('direct_article', 'Direct RSS')}` : ' · via Google News'}
+                  </div>
+                </div>
+                {n.image_url && (
+                  <a href={n.url} target="_blank" rel="noreferrer" className="news-thumb-link" aria-label={n.title}>
+                    <NewsCoverImage
+                      url={n.image_url}
+                      alt={n.title}
+                      wrapClassName="news-thumb-wrap"
+                      className="news-thumb-img"
+                    />
+                  </a>
+                )}
               </div>
             </article>
           ))}
         </div>
 
-        {filtered.length > limit && (
+        {feedItems.length > limit && (
           <div className="pagination-bar pagination-bar-flush">
-            <span>Showing {Math.min(limit, filtered.length)} of {formatNumber(filtered.length)}</span>
+            <span>Showing {Math.min(limit, feedItems.length)} of {formatNumber(feedItems.length)}</span>
             <button type="button" className="export-btn" onClick={() => setLimit((prev) => prev + 40)}>
               {t('show_more', 'Show more')} (+40)
             </button>
