@@ -7,6 +7,7 @@ interface InvestmentsPoliciesViewProps {
   investments: InvestmentRecord[];
   policies: PolicyRecord[];
   onLocatePolicy: (p: PolicyRecord) => void;
+  countryName: (cc: string, fallbackEn?: string) => string;
   formatUSD: (m: number | null) => string;
   t: (key: string, fallback?: string) => string;
 }
@@ -16,6 +17,7 @@ export function InvestmentsPoliciesView({
   investments,
   policies,
   onLocatePolicy,
+  countryName,
   formatUSD,
   t,
 }: InvestmentsPoliciesViewProps) {
@@ -51,115 +53,118 @@ export function InvestmentsPoliciesView({
       <div className="page-inner">
         <div className="page-header">
           <div>
-            <h1 className="page-title">
-              {t('layer_investments', 'Investments')} &amp; {t('layer_policies', 'Policies & Standards')}
-            </h1>
+            <h1 className="page-h1">{t('nav_capital', 'Capital')}</h1>
             <p className="page-subtitle">
-              Global mega-rounds, M&amp;A, IPOs, sovereign funds ({investments.length} tracked) alongside national
-              strategies and ISO safety standards ({policies.length} tracked).
+              {t('funding_rounds', 'Funding rounds and programs')}: <span className="num">{investments.length}</span> ·{' '}
+              {t('policies_standards', 'Policies and ISO standards')}: <span className="num">{policies.length}</span>
             </p>
           </div>
         </div>
 
-        <div className="card" style={{ marginBottom: 24 }}>
-          <h2 className="card-title">Tracked Capital by Country (USD, Publicly Disclosed Rounds &amp; Programs)</h2>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
+        <section style={{ marginBottom: 40 }}>
+          <h2 className="section-heading">{t('capital_by_country', 'Tracked capital by country')}</h2>
+          <div className="bar-list">
             {topFundedCountries.map((c) => (
               <div key={c.country_code} className="bar-row">
-                <span>
-                  <strong className="mono">{c.country_code}</strong> {c.name_en}
-                </span>
+                <span>{countryName(c.country_code, c.name_en)}</span>
                 <div className="bar-track">
                   <div
                     className="bar-fill"
                     style={{
                       width: `${(c.tracked_funding_usd_m / maxFunding) * 100}%`,
-                      background: '#f43f5e',
+                      background: '#BE123C',
                     }}
                   />
                 </div>
-                <span className="mono" style={{ textAlign: 'end', color: '#fb7185' }}>
+                <span className="num" style={{ textAlign: 'end' }}>
                   {formatUSD(c.tracked_funding_usd_m)}
                 </span>
               </div>
             ))}
           </div>
-        </div>
+        </section>
 
-        <h2 className="card-title" style={{ marginBottom: 10 }}>
-          Global Funding Rounds, M&amp;A, IPO &amp; Public Programs ({sortedInvestments.length})
-        </h2>
-        <div className="table-wrap" style={{ marginBottom: 30 }}>
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>Entity</th>
-                <th>Country</th>
-                <th>Round / Type</th>
-                <th>Amount</th>
-                <th>Valuation</th>
-                <th>Date</th>
-                <th>Investors</th>
-              </tr>
-            </thead>
-            <tbody>
-              {sortedInvestments.map((inv) => (
-                <tr key={inv.id}>
-                  <td>
-                    <a href={inv.source_url} target="_blank" rel="noreferrer">
-                      <strong>{inv.entity}</strong>
-                    </a>
-                  </td>
-                  <td className="mono">{inv.country_code}</td>
-                  <td>
-                    <span className="badge rose">{inv.round_type}</span>
-                  </td>
-                  <td className="mono">{formatUSD(inv.amount_usd_m)}</td>
-                  <td className="mono">{formatUSD(inv.valuation_usd_m)}</td>
-                  <td className="mono">{inv.date}</td>
-                  <td style={{ maxWidth: 260 }}>{inv.lead_investors.join(', ')}</td>
+        <section>
+          <h2 className="section-heading">{t('funding_rounds', 'Funding rounds and programs')}</h2>
+          <div className="table-wrap">
+            <table className="editorial-table">
+              <thead>
+                <tr>
+                  <th>{t('entity', 'Entity')}</th>
+                  <th>{t('layer_countries', 'Countries')}</th>
+                  <th>{t('round_type', 'Round')}</th>
+                  <th>{t('amount', 'Amount')}</th>
+                  <th>{t('valuation', 'Valuation')}</th>
+                  <th>{t('date', 'Date')}</th>
+                  <th>{t('lead_investors', 'Investors')}</th>
                 </tr>
+              </thead>
+              <tbody>
+                {sortedInvestments.map((inv) => (
+                  <tr key={inv.id}>
+                    <td>
+                      <a href={inv.source_url} target="_blank" rel="noreferrer">
+                        <strong>{inv.entity}</strong>
+                      </a>
+                    </td>
+                    <td>{countryName(inv.country_code)}</td>
+                    <td>{inv.round_type}</td>
+                    <td className="num">{formatUSD(inv.amount_usd_m)}</td>
+                    <td className="num">{formatUSD(inv.valuation_usd_m)}</td>
+                    <td className="num">{inv.date}</td>
+                    <td style={{ maxWidth: 260 }}>{inv.lead_investors.join(', ')}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <div className="filter-bar" style={{ justifyContent: 'space-between' }}>
+            <h2 className="section-heading" style={{ margin: 0 }}>
+              {t('policies_standards', 'Policies and ISO standards')} ({filteredPolicies.length})
+            </h2>
+            <select
+              className="native-select"
+              style={{ width: 240 }}
+              value={polType}
+              onChange={(e) => setPolType(e.target.value)}
+            >
+              <option value="ALL">{t('all', 'All')}</option>
+              {policyTypes.map((pt) => (
+                <option key={pt} value={pt}>
+                  {pt.replaceAll('_', ' ')}
+                </option>
               ))}
-            </tbody>
-          </table>
-        </div>
+            </select>
+          </div>
 
-        <div className="page-header" style={{ marginBottom: 14 }}>
-          <h2 className="card-title" style={{ fontSize: '1.25rem' }}>
-            Global Policies, Regulations &amp; ISO Standards ({filteredPolicies.length})
-          </h2>
-          <select className="dock-select" style={{ width: 240 }} value={polType} onChange={(e) => setPolType(e.target.value)}>
-            <option value="ALL">All Policy Types</option>
-            {policyTypes.map((pt) => (
-              <option key={pt} value={pt}>
-                {pt.replaceAll('_', ' ')}
-              </option>
+          <div className="dir-grid">
+            {filteredPolicies.map((p) => (
+              <article key={p.id} className="dir-item">
+                <h3 className="dir-item-title">{p.title}</h3>
+                <div className="dir-item-meta num">
+                  {countryName(p.country_code)}, {p.year} · {p.status} · {p.policy_type.replaceAll('_', ' ')}
+                </div>
+                <p className="dir-item-body">{p.summary}</p>
+                <div className="inline-links" style={{ marginTop: 4 }}>
+                  <a href={p.source_url} target="_blank" rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                    {t('source', 'Source')} <ExternalLink size={12} />
+                  </a>
+                  <button
+                    type="button"
+                    className="text-action"
+                    onClick={() => onLocatePolicy(p)}
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}
+                  >
+                    <MapPin size={13} /> {t('show_on_map', 'Show on map')}
+                  </button>
+                </div>
+              </article>
             ))}
-          </select>
-        </div>
-
-        <div className="grid-3">
-          {filteredPolicies.map((p) => (
-            <div key={p.id} className="card">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
-                <span className="badge cyan">{p.country_code} · {p.year}</span>
-                <span className="badge">{p.status}</span>
-              </div>
-              <h3 className="card-title">{p.title}</h3>
-              <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.48 }}>
-                {p.summary}
-              </p>
-              <div className="tag-row" style={{ marginTop: 'auto' }}>
-                <a className="badge" href={p.source_url} target="_blank" rel="noreferrer">
-                  Official Source <ExternalLink size={11} />
-                </a>
-                <button type="button" className="badge" style={{ cursor: 'pointer' }} onClick={() => onLocatePolicy(p)}>
-                  <MapPin size={11} /> Map
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
+          </div>
+        </section>
       </div>
     </div>
   );

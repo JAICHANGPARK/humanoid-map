@@ -147,6 +147,21 @@ def main() -> None:
             if missing:
                 errors.append(f"i18n:{section}.{key} missing locales: {missing}")
 
+    ui30_path = I18N_DIR / "ui-messages-30lang.json"
+    ui30_keys = 0
+    if not ui30_path.exists():
+        errors.append("Missing i18n/ui-messages-30lang.json")
+    else:
+        ui30 = load_json(ui30_path)
+        msgs = ui30.get("messages", {})
+        ui30_keys = len(msgs)
+        if not msgs:
+            errors.append("i18n/ui-messages-30lang.json: empty messages")
+        for key, translations in msgs.items():
+            missing = [lc for lc in locale_codes if not str(translations.get(lc, "")).strip()]
+            if missing:
+                errors.append(f"i18n:ui-messages.{key} missing locales: {missing}")
+
     # 6. Summary report
     print("=== HUMANOID-MAP DATA VALIDATION SUMMARY ===")
     for fname in core_files:
@@ -158,6 +173,7 @@ def main() -> None:
     print(f"  i18n locales                  : {len(locale_codes)} unique")
     print(f"  i18n ui_labels x 30 locales   : {len(gl30.get('ui_labels', {}))} keys")
     print(f"  i18n terms x 30 locales       : {len(gl30.get('terms', {}))} keys")
+    print(f"  i18n ui_messages x 30 locales : {ui30_keys} keys")
 
     if "global_all_layers.geojson" in geo_counts:
         all_fc = load_json(GEO_DIR / "global_all_layers.geojson")

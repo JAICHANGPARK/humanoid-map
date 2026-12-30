@@ -1,18 +1,17 @@
-import { ExternalLink, MapPin, X } from 'lucide-react';
-import {
-  LAYER_META,
-  type HumanoidDatasetBundle,
-  type SelectedEntity,
-} from '../types/data';
+import { ExternalLink, X } from 'lucide-react';
+import type { HumanoidDatasetBundle, SelectedEntity } from '../types/data';
 
 interface DetailDrawerProps {
   selected: SelectedEntity | null;
   data: HumanoidDatasetBundle;
   onClose: () => void;
   onSelect: (entity: SelectedEntity) => void;
+  t: (key: string, fallback?: string) => string;
+  countryName: (cc: string, fallbackEn?: string) => string;
+  formFactorLabel: (ff: string) => string;
+  stageLabel: (stage: string) => string;
   formatNumber: (n: number) => string;
   formatUSD: (m: number | null) => string;
-  t: (key: string, fallback?: string) => string;
 }
 
 export function DetailDrawer({
@@ -20,18 +19,25 @@ export function DetailDrawer({
   data,
   onClose,
   onSelect,
+  t,
+  countryName,
+  formFactorLabel,
+  stageLabel,
   formatNumber,
   formatUSD,
-  t,
 }: DetailDrawerProps) {
   if (!selected) return null;
-
-  const meta = LAYER_META[selected.layer];
 
   const focusCountry = (cc: string) => {
     const c = data.countries.find((x) => x.country_code === cc);
     if (c) {
-      onSelect({ layer: 'country', id: c.country_code, lat: c.lat, lng: c.lng, country_code: c.country_code });
+      onSelect({
+        layer: 'country',
+        id: c.country_code,
+        lat: c.lat,
+        lng: c.lng,
+        country_code: c.country_code,
+      });
     }
   };
 
@@ -43,79 +49,76 @@ export function DetailDrawer({
     const repos = data.opensource.filter((o) => o.country_code === c.country_code);
     const invs = data.investments.filter((x) => x.country_code === c.country_code);
     const pols = data.policies.filter((p) => p.country_code === c.country_code);
-    const media = data.media.filter((m) => m.country_code === c.country_code);
+    const localized = countryName(c.country_code, c.name_en);
 
     return (
-      <aside className="drawer" aria-label="Country dossier">
-        <div className="drawer-header">
+      <aside className="detail-sheet" aria-label={localized}>
+        <div className="sheet-header">
           <div>
-            <div className="drawer-eyebrow" style={{ color: meta.color }}>
-              <span className="dot" style={{ background: meta.color }} />
-              {t(meta.labelKey, meta.fallbackLabel)} · {c.country_code}
-            </div>
-            <h2 className="drawer-title">
-              {c.name_en} {c.native_name && c.native_name !== c.name_en ? `(${c.native_name})` : ''}
-            </h2>
-            <p className="drawer-sub">
-              {c.region} · {c.market_tier}
+            <h2 className="sheet-title">{localized}</h2>
+            <p className="sheet-meta">
+              {c.region}, {c.market_tier}
+              {c.native_name && c.native_name !== localized ? `, ${c.native_name}` : ''}
             </p>
           </div>
-          <button type="button" className="icon-btn" onClick={onClose} aria-label="Close">
+          <button type="button" className="icon-btn" onClick={onClose} aria-label={t('close', 'Close')}>
             <X size={16} />
           </button>
         </div>
 
-        <div className="drawer-body">
-          <div className="stat-grid">
-            <div className="stat-box">
-              <div className="stat-label">Humanoid Papers</div>
-              <div className="stat-value" style={{ color: '#38bdf8' }}>
-                {formatNumber(c.humanoid_works_2020_2026)}
-              </div>
-            </div>
-            <div className="stat-box">
-              <div className="stat-label">Tracked Funding</div>
-              <div className="stat-value" style={{ color: '#fb7185' }}>
-                {c.tracked_funding_usd_m > 0 ? formatUSD(c.tracked_funding_usd_m) : '—'}
-              </div>
-            </div>
-            <div className="stat-box">
-              <div className="stat-label">Locomotion Papers</div>
-              <div className="stat-value">{formatNumber(c.locomotion_works_2020_2026)}</div>
-            </div>
-            <div className="stat-box">
-              <div className="stat-label">Manipulation Papers</div>
-              <div className="stat-value">{formatNumber(c.manipulation_works_2020_2026)}</div>
-            </div>
+        <div className="summary-grid" style={{ borderInlineStart: 'none' }}>
+          <div className="summary-cell">
+            <span className="summary-num num">{formatNumber(c.humanoid_works_2020_2026)}</span>
+            <span className="summary-caption">{t('humanoid_papers', 'Humanoid papers')}</span>
           </div>
+          <div className="summary-cell">
+            <span className="summary-num num">
+              {c.tracked_funding_usd_m > 0 ? formatUSD(c.tracked_funding_usd_m) : t('undisclosed', 'Undisclosed')}
+            </span>
+            <span className="summary-caption">{t('tracked_funding', 'Tracked funding')}</span>
+          </div>
+          <div className="summary-cell">
+            <span className="summary-num num">{formatNumber(c.locomotion_works_2020_2026)}</span>
+            <span className="summary-caption">{t('locomotion_papers', 'Locomotion papers')}</span>
+          </div>
+          <div className="summary-cell">
+            <span className="summary-num num">{formatNumber(c.manipulation_works_2020_2026)}</span>
+            <span className="summary-caption">{t('manipulation_papers', 'Manipulation papers')}</span>
+          </div>
+        </div>
 
-          <div className="tag-row">
-            {c.flagship_initiatives.map((init) => (
-              <span key={init} className="badge cyan">
-                {init}
-              </span>
-            ))}
-          </div>
+        <div className="sheet-body">
+          {c.flagship_initiatives.length > 0 && (
+            <p className="sheet-prose" style={{ fontSize: 'var(--text-sm)' }}>
+              {c.flagship_initiatives.join(' · ')}
+            </p>
+          )}
 
           {robots.length > 0 && (
             <section>
-              <h3 className="drawer-section-title">Robots ({robots.length})</h3>
-              <div className="mini-list">
+              <h3 className="sheet-section-title">
+                {t('layer_robots', 'Robots')} ({formatNumber(robots.length)})
+              </h3>
+              <div className="hairline-list">
                 {robots.map((r) => (
                   <button
                     key={r.id}
                     type="button"
-                    className="mini-card clickable"
+                    className="hairline-row"
                     onClick={() =>
-                      onSelect({ layer: 'robot_oem', id: r.id, lat: r.lat, lng: r.lng, country_code: r.country_code })
+                      onSelect({
+                        layer: 'robot_oem',
+                        id: r.id,
+                        lat: r.lat,
+                        lng: r.lng,
+                        country_code: r.country_code,
+                      })
                     }
-                    style={{ textAlign: 'start' }}
                   >
                     <strong>{r.name}</strong>
-                    <div className="mini-card-meta">
-                      <span>{r.company}</span>
-                      <span>{r.form_factor.replaceAll('_', ' ')}</span>
-                    </div>
+                    <span className="hairline-row-meta">
+                      {r.company}, {formFactorLabel(r.form_factor)}
+                    </span>
                   </button>
                 ))}
               </div>
@@ -124,13 +127,15 @@ export function DetailDrawer({
 
           {insts.length > 0 && (
             <section>
-              <h3 className="drawer-section-title">Mapped Universities & Labs ({insts.length})</h3>
-              <div className="mini-list">
+              <h3 className="sheet-section-title">
+                {t('layer_institutions', 'Universities')} ({formatNumber(insts.length)})
+              </h3>
+              <div className="hairline-list">
                 {insts.slice(0, 8).map((i) => (
                   <button
                     key={i.openalex_id}
                     type="button"
-                    className="mini-card clickable"
+                    className="hairline-row"
                     onClick={() =>
                       onSelect({
                         layer: 'institution',
@@ -140,13 +145,11 @@ export function DetailDrawer({
                         country_code: i.country_code,
                       })
                     }
-                    style={{ textAlign: 'start' }}
                   >
                     <strong>{i.name}</strong>
-                    <div className="mini-card-meta">
-                      <span>{i.city}</span>
-                      <span className="mono">{formatNumber(i.humanoid_works_2020_2026)} papers</span>
-                    </div>
+                    <span className="hairline-row-meta num">
+                      {i.city} · {formatNumber(i.humanoid_works_2020_2026)} {t('papers', 'Papers')}
+                    </span>
                   </button>
                 ))}
               </div>
@@ -155,15 +158,16 @@ export function DetailDrawer({
 
           {repos.length > 0 && (
             <section>
-              <h3 className="drawer-section-title">Open Source ({repos.length})</h3>
-              <div className="mini-list">
+              <h3 className="sheet-section-title">
+                {t('layer_opensource', 'Open source')} ({formatNumber(repos.length)})
+              </h3>
+              <div className="hairline-list">
                 {repos.map((o) => (
-                  <a key={o.id} className="mini-card clickable" href={o.repo_url} target="_blank" rel="noreferrer">
+                  <a key={o.id} className="hairline-row" href={o.repo_url} target="_blank" rel="noreferrer">
                     <strong>{o.name}</strong>
-                    <div className="mini-card-meta">
-                      <span>{o.org}</span>
-                      <span>{o.license}</span>
-                    </div>
+                    <span className="hairline-row-meta">
+                      {o.org}, {o.license}
+                    </span>
                   </a>
                 ))}
               </div>
@@ -172,16 +176,16 @@ export function DetailDrawer({
 
           {invs.length > 0 && (
             <section>
-              <h3 className="drawer-section-title">Investments ({invs.length})</h3>
-              <div className="mini-list">
+              <h3 className="sheet-section-title">
+                {t('layer_investments', 'Investments')} ({formatNumber(invs.length)})
+              </h3>
+              <div className="hairline-list">
                 {invs.map((inv) => (
-                  <div key={inv.id} className="mini-card">
+                  <div key={inv.id} className="hairline-row">
                     <strong>{inv.entity}</strong>
-                    <div className="mini-card-meta">
-                      <span>{inv.round_type}</span>
-                      <span className="mono">{formatUSD(inv.amount_usd_m)}</span>
-                      <span>{inv.date}</span>
-                    </div>
+                    <span className="hairline-row-meta num">
+                      {inv.round_type} · {formatUSD(inv.amount_usd_m)} · {inv.date}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -190,39 +194,21 @@ export function DetailDrawer({
 
           {pols.length > 0 && (
             <section>
-              <h3 className="drawer-section-title">Policies & Standards ({pols.length})</h3>
-              <div className="mini-list">
+              <h3 className="sheet-section-title">
+                {t('layer_policies', 'Policies')} ({formatNumber(pols.length)})
+              </h3>
+              <div className="hairline-list">
                 {pols.map((p) => (
-                  <a key={p.id} className="mini-card clickable" href={p.source_url} target="_blank" rel="noreferrer">
+                  <a key={p.id} className="hairline-row" href={p.source_url} target="_blank" rel="noreferrer">
                     <strong>{p.title}</strong>
-                    <div className="mini-card-meta">
-                      <span>{p.year}</span>
-                      <span>{p.status}</span>
-                    </div>
+                    <span className="hairline-row-meta num">
+                      {p.year} · {p.status}
+                    </span>
                   </a>
                 ))}
               </div>
             </section>
           )}
-
-          {media.length > 0 && (
-            <section>
-              <h3 className="drawer-section-title">Media & Conferences ({media.length})</h3>
-              <div className="mini-list">
-                {media.slice(0, 6).map((m) => (
-                  <a key={m.id} className="mini-card clickable" href={m.url} target="_blank" rel="noreferrer">
-                    <strong>{m.name}</strong>
-                    <div className="mini-card-meta">
-                      <span>{m.platform}</span>
-                      <span>{m.category.replaceAll('_', ' ')}</span>
-                    </div>
-                  </a>
-                ))}
-              </div>
-            </section>
-          )}
-
-          <div className="mini-card-meta">Data as of {c.as_of_date}</div>
         </div>
       </aside>
     );
@@ -234,107 +220,84 @@ export function DetailDrawer({
     const linkedPapers = data.papers.filter((p) => p.institution_ids.includes(inst.openalex_id));
 
     return (
-      <aside className="drawer" aria-label="Institution details">
-        <div className="drawer-header">
+      <aside className="detail-sheet" aria-label={inst.name}>
+        <div className="sheet-header">
           <div>
-            <div className="drawer-eyebrow" style={{ color: meta.color }}>
-              <span className="dot" style={{ background: meta.color }} />
-              {t(meta.labelKey, meta.fallbackLabel)} · {inst.openalex_id}
-            </div>
-            <h2 className="drawer-title">{inst.name}</h2>
-            <p className="drawer-sub">
-              {inst.city}, {inst.country_code} · {inst.type}
+            <h2 className="sheet-title">{inst.name}</h2>
+            <p className="sheet-meta">
+              {inst.city}, {countryName(inst.country_code)} ({inst.openalex_id})
             </p>
           </div>
-          <button type="button" className="icon-btn" onClick={onClose} aria-label="Close">
+          <button type="button" className="icon-btn" onClick={onClose} aria-label={t('close', 'Close')}>
             <X size={16} />
           </button>
         </div>
 
-        <div className="drawer-body">
-          <div className="stat-grid">
-            <div className="stat-box">
-              <div className="stat-label">Humanoid Works (2020–26)</div>
-              <div className="stat-value" style={{ color: '#34d399' }}>
-                {formatNumber(inst.humanoid_works_2020_2026)}
-              </div>
-            </div>
-            <div className="stat-box">
-              <div className="stat-label">Locomotion Works</div>
-              <div className="stat-value">{formatNumber(inst.locomotion_works_2020_2026)}</div>
-            </div>
-            <div className="stat-box">
-              <div className="stat-label">Total Citations</div>
-              <div className="stat-value">{formatNumber(inst.total_cited_by_count)}</div>
-            </div>
-            <div className="stat-box">
-              <div className="stat-label">Coordinates</div>
-              <div className="stat-value" style={{ fontSize: '0.78rem' }}>
-                {inst.lat.toFixed(3)}, {inst.lng.toFixed(3)}
-              </div>
-            </div>
+        <div className="summary-grid" style={{ borderInlineStart: 'none' }}>
+          <div className="summary-cell">
+            <span className="summary-num num">{formatNumber(inst.humanoid_works_2020_2026)}</span>
+            <span className="summary-caption">{t('humanoid_papers', 'Humanoid papers')}</span>
           </div>
+          <div className="summary-cell">
+            <span className="summary-num num">{formatNumber(inst.locomotion_works_2020_2026)}</span>
+            <span className="summary-caption">{t('locomotion_papers', 'Locomotion papers')}</span>
+          </div>
+          <div className="summary-cell" style={{ gridColumn: '1 / -1' }}>
+            <span className="summary-num num">{formatNumber(inst.total_cited_by_count)}</span>
+            <span className="summary-caption">{t('total_citations', 'Total citations')}</span>
+          </div>
+        </div>
 
+        <div className="sheet-body">
           {inst.notable_labs.length > 0 && (
             <section>
-              <h3 className="drawer-section-title">Notable Labs</h3>
-              <div className="tag-row">
-                {inst.notable_labs.map((l) => (
-                  <span key={l} className="badge emerald">
-                    {l}
-                  </span>
-                ))}
-              </div>
+              <h3 className="sheet-section-title">{t('notable_labs', 'Notable labs')}</h3>
+              <p className="sheet-prose" style={{ fontSize: 'var(--text-sm)' }}>
+                {inst.notable_labs.join(', ')}
+              </p>
             </section>
           )}
 
           {inst.notable_researchers.length > 0 && (
             <section>
-              <h3 className="drawer-section-title">Key Researchers</h3>
-              <div className="tag-row">
-                {inst.notable_researchers.map((r) => (
-                  <span key={r} className="badge">
-                    {r}
-                  </span>
-                ))}
-              </div>
+              <h3 className="sheet-section-title">{t('key_researchers', 'Key researchers')}</h3>
+              <p className="sheet-prose" style={{ fontSize: 'var(--text-sm)' }}>
+                {inst.notable_researchers.join(', ')}
+              </p>
             </section>
           )}
 
-          <div className="tag-row">
-            <button type="button" className="btn-primary" onClick={() => focusCountry(inst.country_code)}>
-              <MapPin size={14} /> Country Dossier ({inst.country_code})
+          <div className="inline-links">
+            <button type="button" className="primary-btn" onClick={() => focusCountry(inst.country_code)}>
+              {t('country_dossier', 'Country profile')}
             </button>
             {inst.ror && (
-              <a className="badge" href={inst.ror} target="_blank" rel="noreferrer">
-                ROR <ExternalLink size={11} />
+              <a href={inst.ror} target="_blank" rel="noreferrer">
+                ROR <ExternalLink size={12} style={{ verticalAlign: 'middle' }} />
               </a>
             )}
             {inst.homepage_url && (
-              <a className="badge" href={inst.homepage_url} target="_blank" rel="noreferrer">
-                Website <ExternalLink size={11} />
+              <a href={inst.homepage_url} target="_blank" rel="noreferrer">
+                {t('official_site', 'Official site')} <ExternalLink size={12} style={{ verticalAlign: 'middle' }} />
               </a>
             )}
           </div>
 
           <section>
-            <h3 className="drawer-section-title">Linked Papers ({linkedPapers.length})</h3>
-            {linkedPapers.length === 0 ? (
-              <p className="drawer-sub">No top-50 paper sample directly linked yet.</p>
-            ) : (
-              <div className="mini-list">
-                {linkedPapers.slice(0, 12).map((p) => (
-                  <a key={p.id} className="mini-card clickable" href={p.url} target="_blank" rel="noreferrer">
-                    <strong>{p.title}</strong>
-                    <div className="mini-card-meta">
-                      <span>{p.year}</span>
-                      <span>{p.source}</span>
-                      {p.citations !== null && <span className="mono">{formatNumber(p.citations)} cit.</span>}
-                    </div>
-                  </a>
-                ))}
-              </div>
-            )}
+            <h3 className="sheet-section-title">
+              {t('linked_papers', 'Linked papers')} ({formatNumber(linkedPapers.length)})
+            </h3>
+            <div className="hairline-list">
+              {linkedPapers.slice(0, 12).map((p) => (
+                <a key={p.id} className="hairline-row" href={p.url} target="_blank" rel="noreferrer">
+                  <strong>{p.title}</strong>
+                  <span className="hairline-row-meta num">
+                    {p.year} · {p.source}
+                    {p.citations !== null ? ` · ${formatNumber(p.citations)} ${t('citations', 'Citations')}` : ''}
+                  </span>
+                </a>
+              ))}
+            </div>
           </section>
         </div>
       </aside>
@@ -345,57 +308,64 @@ export function DetailDrawer({
     const r = data.robots.find((x) => x.id === selected.id);
     if (!r) return null;
     return (
-      <aside className="drawer" aria-label="Robot details">
-        <div className="drawer-header">
+      <aside className="detail-sheet" aria-label={r.name}>
+        <div className="sheet-header">
           <div>
-            <div className="drawer-eyebrow" style={{ color: meta.color }}>
-              <span className="dot" style={{ background: meta.color }} />
-              {r.form_factor.replaceAll('_', ' ')}
-            </div>
-            <h2 className="drawer-title">{r.name}</h2>
-            <p className="drawer-sub">
-              {r.company} · {r.city}, {r.country_code}
+            <h2 className="sheet-title">{r.name}</h2>
+            <p className="sheet-meta">
+              {r.company}, {r.city}, {countryName(r.country_code)}
             </p>
           </div>
-          <button type="button" className="icon-btn" onClick={onClose} aria-label="Close">
+          <button type="button" className="icon-btn" onClick={onClose} aria-label={t('close', 'Close')}>
             <X size={16} />
           </button>
         </div>
-        <div className="drawer-body">
-          <div className="tag-row">
-            <span className="badge violet">{r.commercialization_stage}</span>
-            {r.estimated_price_usd && <span className="badge amber">Est. {r.estimated_price_usd}</span>}
+
+        <div className="summary-grid" style={{ borderInlineStart: 'none' }}>
+          <div className="summary-cell">
+            <span className="summary-num num">{r.dof ?? 'n/a'}</span>
+            <span className="summary-caption">{t('dof', 'DOF')}</span>
           </div>
-          <div className="stat-grid">
-            <div className="stat-box">
-              <div className="stat-label">DOF</div>
-              <div className="stat-value">{r.dof ?? '—'}</div>
-            </div>
-            <div className="stat-box">
-              <div className="stat-label">Height</div>
-              <div className="stat-value">{r.height_cm ? `${r.height_cm} cm` : '—'}</div>
-            </div>
-            <div className="stat-box">
-              <div className="stat-label">Weight</div>
-              <div className="stat-value">{r.weight_kg ? `${r.weight_kg} kg` : '—'}</div>
-            </div>
-            <div className="stat-box">
-              <div className="stat-label">Payload</div>
-              <div className="stat-value">{r.payload_kg ? `${r.payload_kg} kg` : '—'}</div>
-            </div>
+          <div className="summary-cell">
+            <span className="summary-num num">{r.height_cm ? `${r.height_cm} cm` : 'n/a'}</span>
+            <span className="summary-caption">{t('height', 'Height')}</span>
           </div>
-          {r.notes && <div className="callout">{r.notes}</div>}
-          <div className="tag-row">
-            <a className="btn-primary" href={r.official_url} target="_blank" rel="noreferrer">
-              Official Website <ExternalLink size={13} />
-            </a>
-            {r.video_url && r.video_url !== r.official_url && (
-              <a className="badge" href={r.video_url} target="_blank" rel="noreferrer">
-                Video / Repo <ExternalLink size={11} />
-              </a>
+          <div className="summary-cell">
+            <span className="summary-num num">{r.weight_kg ? `${r.weight_kg} kg` : 'n/a'}</span>
+            <span className="summary-caption">{t('weight', 'Weight')}</span>
+          </div>
+          <div className="summary-cell">
+            <span className="summary-num num">{r.payload_kg ? `${r.payload_kg} kg` : 'n/a'}</span>
+            <span className="summary-caption">{t('payload', 'Payload')}</span>
+          </div>
+        </div>
+
+        <div className="sheet-body">
+          <div className="hairline-list">
+            <div className="hairline-row">
+              <span className="hairline-row-meta">{t('form_factor', 'Form factor')}</span>
+              <strong>{formFactorLabel(r.form_factor)}</strong>
+            </div>
+            <div className="hairline-row">
+              <span className="hairline-row-meta">{t('stage', 'Stage')}</span>
+              <strong>{stageLabel(r.commercialization_stage)}</strong>
+            </div>
+            {r.estimated_price_usd && (
+              <div className="hairline-row">
+                <span className="hairline-row-meta">{t('price', 'Price')}</span>
+                <strong className="num">{r.estimated_price_usd}</strong>
+              </div>
             )}
-            <button type="button" className="badge" style={{ cursor: 'pointer' }} onClick={() => focusCountry(r.country_code)}>
-              Country Dossier ({r.country_code})
+          </div>
+
+          {r.notes && <p className="sheet-prose">{r.notes}</p>}
+
+          <div className="inline-links">
+            <a className="primary-btn" href={r.official_url} target="_blank" rel="noreferrer">
+              {t('official_site', 'Official site')} <ExternalLink size={13} />
+            </a>
+            <button type="button" className="text-action" onClick={() => focusCountry(r.country_code)}>
+              {t('country_dossier', 'Country profile')}
             </button>
           </div>
         </div>
@@ -407,44 +377,40 @@ export function DetailDrawer({
     const o = data.opensource.find((x) => x.id === selected.id);
     if (!o) return null;
     return (
-      <aside className="drawer" aria-label="Open source details">
-        <div className="drawer-header">
+      <aside className="detail-sheet" aria-label={o.name}>
+        <div className="sheet-header">
           <div>
-            <div className="drawer-eyebrow" style={{ color: meta.color }}>
-              <span className="dot" style={{ background: meta.color }} />
-              {o.category.replaceAll('_', ' ')}
-            </div>
-            <h2 className="drawer-title">{o.name}</h2>
-            <p className="drawer-sub">
-              {o.org} · {o.city}, {o.country_code}
+            <h2 className="sheet-title">{o.name}</h2>
+            <p className="sheet-meta">
+              {o.org}, {o.city}, {countryName(o.country_code)}
             </p>
           </div>
-          <button type="button" className="icon-btn" onClick={onClose} aria-label="Close">
+          <button type="button" className="icon-btn" onClick={onClose} aria-label={t('close', 'Close')}>
             <X size={16} />
           </button>
         </div>
-        <div className="drawer-body">
-          <div className="tag-row">
-            <span className="badge amber">{o.license}</span>
-            <span className="badge">{o.language}</span>
-          </div>
-          <div className="callout">{o.summary}</div>
-          <section>
-            <h3 className="drawer-section-title">Supported Platforms</h3>
-            <div className="tag-row">
-              {o.platforms.map((p) => (
-                <span key={p} className="badge">
-                  {p}
-                </span>
-              ))}
+        <div className="sheet-body">
+          <div className="hairline-list">
+            <div className="hairline-row">
+              <span className="hairline-row-meta">{t('license', 'License')}</span>
+              <strong>{o.license}</strong>
             </div>
-          </section>
-          <div className="tag-row">
-            <a className="btn-primary" href={o.repo_url} target="_blank" rel="noreferrer">
-              Open GitHub <ExternalLink size={13} />
+            <div className="hairline-row">
+              <span className="hairline-row-meta">{t('language', 'Language')}</span>
+              <strong>{o.language}</strong>
+            </div>
+            <div className="hairline-row">
+              <span className="hairline-row-meta">{t('supported_platforms', 'Supported platforms')}</span>
+              <strong>{o.platforms.join(', ')}</strong>
+            </div>
+          </div>
+          <p className="sheet-prose">{o.summary}</p>
+          <div className="inline-links">
+            <a className="primary-btn" href={o.repo_url} target="_blank" rel="noreferrer">
+              {t('view_on_github', 'View on GitHub')} <ExternalLink size={13} />
             </a>
-            <button type="button" className="badge" style={{ cursor: 'pointer' }} onClick={() => focusCountry(o.country_code)}>
-              Country Dossier ({o.country_code})
+            <button type="button" className="text-action" onClick={() => focusCountry(o.country_code)}>
+              {t('country_dossier', 'Country profile')}
             </button>
           </div>
         </div>
@@ -456,51 +422,39 @@ export function DetailDrawer({
     const inv = data.investments.find((x) => x.id === selected.id);
     if (!inv) return null;
     return (
-      <aside className="drawer" aria-label="Investment details">
-        <div className="drawer-header">
+      <aside className="detail-sheet" aria-label={inv.entity}>
+        <div className="sheet-header">
           <div>
-            <div className="drawer-eyebrow" style={{ color: meta.color }}>
-              <span className="dot" style={{ background: meta.color }} />
-              {inv.round_type}
-            </div>
-            <h2 className="drawer-title">{inv.entity}</h2>
-            <p className="drawer-sub">
-              {inv.city}, {inv.country_code} · {inv.date}
+            <h2 className="sheet-title">{inv.entity}</h2>
+            <p className="sheet-meta">
+              {inv.round_type}, {inv.city}, {countryName(inv.country_code)} ({inv.date})
             </p>
           </div>
-          <button type="button" className="icon-btn" onClick={onClose} aria-label="Close">
+          <button type="button" className="icon-btn" onClick={onClose} aria-label={t('close', 'Close')}>
             <X size={16} />
           </button>
         </div>
-        <div className="drawer-body">
-          <div className="stat-grid">
-            <div className="stat-box">
-              <div className="stat-label">Amount</div>
-              <div className="stat-value" style={{ color: '#fb7185' }}>
-                {formatUSD(inv.amount_usd_m)}
-              </div>
-            </div>
-            <div className="stat-box">
-              <div className="stat-label">Valuation</div>
-              <div className="stat-value">{formatUSD(inv.valuation_usd_m)}</div>
-            </div>
+        <div className="summary-grid" style={{ borderInlineStart: 'none' }}>
+          <div className="summary-cell">
+            <span className="summary-num num">{formatUSD(inv.amount_usd_m)}</span>
+            <span className="summary-caption">{t('amount', 'Amount')}</span>
           </div>
+          <div className="summary-cell">
+            <span className="summary-num num">{formatUSD(inv.valuation_usd_m)}</span>
+            <span className="summary-caption">{t('valuation', 'Valuation')}</span>
+          </div>
+        </div>
+        <div className="sheet-body">
           <section>
-            <h3 className="drawer-section-title">Lead Investors / Backers</h3>
-            <div className="tag-row">
-              {inv.lead_investors.map((i) => (
-                <span key={i} className="badge rose">
-                  {i}
-                </span>
-              ))}
-            </div>
+            <h3 className="sheet-section-title">{t('lead_investors', 'Investors')}</h3>
+            <p className="sheet-prose">{inv.lead_investors.join(', ')}</p>
           </section>
-          <div className="tag-row">
-            <a className="btn-primary" href={inv.source_url} target="_blank" rel="noreferrer">
-              Source <ExternalLink size={13} />
+          <div className="inline-links">
+            <a className="primary-btn" href={inv.source_url} target="_blank" rel="noreferrer">
+              {t('source', 'Source')} <ExternalLink size={13} />
             </a>
-            <button type="button" className="badge" style={{ cursor: 'pointer' }} onClick={() => focusCountry(inv.country_code)}>
-              Country Dossier ({inv.country_code})
+            <button type="button" className="text-action" onClick={() => focusCountry(inv.country_code)}>
+              {t('country_dossier', 'Country profile')}
             </button>
           </div>
         </div>
@@ -511,30 +465,26 @@ export function DetailDrawer({
   const pol = data.policies.find((x) => x.id === selected.id);
   if (!pol) return null;
   return (
-    <aside className="drawer" aria-label="Policy details">
-      <div className="drawer-header">
+    <aside className="detail-sheet" aria-label={pol.title}>
+      <div className="sheet-header">
         <div>
-          <div className="drawer-eyebrow" style={{ color: meta.color }}>
-            <span className="dot" style={{ background: meta.color }} />
-            {pol.policy_type.replaceAll('_', ' ')}
-          </div>
-          <h2 className="drawer-title">{pol.title}</h2>
-          <p className="drawer-sub">
-            {pol.country_code} · {pol.year} · {pol.status}
+          <h2 className="sheet-title">{pol.title}</h2>
+          <p className="sheet-meta num">
+            {countryName(pol.country_code)}, {pol.year}, {pol.status}
           </p>
         </div>
-        <button type="button" className="icon-btn" onClick={onClose} aria-label="Close">
+        <button type="button" className="icon-btn" onClick={onClose} aria-label={t('close', 'Close')}>
           <X size={16} />
         </button>
       </div>
-      <div className="drawer-body">
-        <div className="callout">{pol.summary}</div>
-        <div className="tag-row">
-          <a className="btn-primary" href={pol.source_url} target="_blank" rel="noreferrer">
-            Official Source <ExternalLink size={13} />
+      <div className="sheet-body">
+        <p className="sheet-prose">{pol.summary}</p>
+        <div className="inline-links">
+          <a className="primary-btn" href={pol.source_url} target="_blank" rel="noreferrer">
+            {t('source', 'Source')} <ExternalLink size={13} />
           </a>
-          <button type="button" className="badge" style={{ cursor: 'pointer' }} onClick={() => focusCountry(pol.country_code)}>
-            Country Dossier ({pol.country_code})
+          <button type="button" className="text-action" onClick={() => focusCountry(pol.country_code)}>
+            {t('country_dossier', 'Country profile')}
           </button>
         </div>
       </div>

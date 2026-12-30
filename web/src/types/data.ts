@@ -190,6 +190,13 @@ export interface Glossary30LangFile {
   terms: Record<string, Record<string, string>>;
 }
 
+export interface UiMessages30LangFile {
+  locale_count: number;
+  key_count: number;
+  locales: string[];
+  messages: Record<string, Record<string, string>>;
+}
+
 export interface DocManifestEntry {
   filename: string;
   title: string;
@@ -231,47 +238,42 @@ export interface HumanoidDatasetBundle {
   allLayersGeo: GeoJsonFC;
   localesFile: LocalesFile;
   glossary30: Glossary30LangFile;
+  uiMessages30: UiMessages30LangFile;
   docsManifest: DocManifestEntry[];
 }
 
 export const LAYER_META: Record<
   LayerKey,
-  { color: string; glow: string; labelKey: string; fallbackLabel: string }
+  { color: string; labelKey: string; fallbackLabel: string }
 > = {
   country: {
-    color: '#38bdf8',
-    glow: 'rgba(56, 189, 248, 0.35)',
+    color: '#1D4ED8',
     labelKey: 'layer_countries',
     fallbackLabel: 'Countries',
   },
   robot_oem: {
-    color: '#a855f7',
-    glow: 'rgba(168, 85, 247, 0.35)',
+    color: '#C2410C',
     labelKey: 'layer_robots',
-    fallbackLabel: 'Humanoid Robots',
+    fallbackLabel: 'Robots',
   },
   institution: {
-    color: '#10b981',
-    glow: 'rgba(16, 185, 129, 0.35)',
+    color: '#0F766E',
     labelKey: 'layer_institutions',
-    fallbackLabel: 'Universities & Labs',
+    fallbackLabel: 'Universities',
   },
   opensource: {
-    color: '#f59e0b',
-    glow: 'rgba(245, 158, 11, 0.35)',
+    color: '#B45309',
     labelKey: 'layer_opensource',
-    fallbackLabel: 'Open Source',
+    fallbackLabel: 'Open source',
   },
   investment: {
-    color: '#f43f5e',
-    glow: 'rgba(244, 63, 94, 0.35)',
+    color: '#BE123C',
     labelKey: 'layer_investments',
     fallbackLabel: 'Investments',
   },
   policy: {
-    color: '#6366f1',
-    glow: 'rgba(99, 102, 241, 0.35)',
+    color: '#4338CA',
     labelKey: 'layer_policies',
-    fallbackLabel: 'Policies & Standards',
+    fallbackLabel: 'Policies',
   },
 };

@@ -34,6 +34,7 @@ export function useHumanoidData() {
           allLayersGeo,
           localesFile,
           glossary30,
+          uiMessages30,
           docsManifest,
         ] = await Promise.all([
           fetchJson<HumanoidDatasetBundle['countries']>('content/data/countries.json'),
@@ -48,6 +49,7 @@ export function useHumanoidData() {
           fetchJson<HumanoidDatasetBundle['allLayersGeo']>('content/geo/global_all_layers.geojson'),
           fetchJson<HumanoidDatasetBundle['localesFile']>('content/i18n/locales.json'),
           fetchJson<HumanoidDatasetBundle['glossary30']>('content/i18n/glossary-30lang.json'),
+          fetchJson<HumanoidDatasetBundle['uiMessages30']>('content/i18n/ui-messages-30lang.json'),
           fetchJson<HumanoidDatasetBundle['docsManifest']>('content/docs/manifest.json'),
         ]);
         if (!active) return;
@@ -64,6 +66,7 @@ export function useHumanoidData() {
           allLayersGeo,
           localesFile,
           glossary30,
+          uiMessages30,
           docsManifest,
         });
         setLoading(false);

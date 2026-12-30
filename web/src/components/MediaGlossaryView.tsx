@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ExternalLink, Languages, Search } from 'lucide-react';
+import { ExternalLink, Search } from 'lucide-react';
 import type {
   Glossary30LangFile,
   GlossaryRecord,
@@ -13,6 +13,7 @@ interface MediaGlossaryViewProps {
   glossary30: Glossary30LangFile;
   locales: LocaleMeta[];
   locale: string;
+  countryName: (cc: string, fallbackEn?: string) => string;
   t: (key: string, fallback?: string) => string;
 }
 
@@ -22,6 +23,7 @@ export function MediaGlossaryView({
   glossary30,
   locales,
   locale,
+  countryName,
   t,
 }: MediaGlossaryViewProps) {
   const [mediaCat, setMediaCat] = useState('ALL');
@@ -52,154 +54,144 @@ export function MediaGlossaryView({
       <div className="page-inner">
         <div className="page-header">
           <div>
-            <h1 className="page-title">
-              {t('layer_media', 'Media & YouTube')} &amp; {t('glossary_title', 'Robotics Glossary')}
-            </h1>
+            <h1 className="page-h1">{t('nav_glossary', 'Glossary')}</h1>
             <p className="page-subtitle">
-              {media.length} global YouTube channels, podcasts, newsletters, conferences &amp; {glossary.length} core
-              robotics terms with 30-language matrix.
+              {t('terminology_matrix', '30-language terminology table')} ·{' '}
+              {t('media_conferences', 'Channels and conferences')}: <span className="num">{media.length}</span>
             </p>
           </div>
         </div>
 
-        {/* 30-Language Interactive Translation Matrix */}
-        <div className="card" style={{ marginBottom: 28 }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
-            <h2 className="card-title" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-              <Languages size={18} color="var(--accent)" />
-              30-Language Live Terminology Matrix
+        <section style={{ marginBottom: 40 }}>
+          <div className="filter-bar" style={{ justifyContent: 'space-between' }}>
+            <h2 className="section-heading" style={{ margin: 0 }}>
+              {t('terminology_matrix', '30-language terminology table')}
             </h2>
-            <select className="dock-select" style={{ width: 250 }} value={matrixTerm} onChange={(e) => setMatrixTerm(e.target.value)}>
+            <select
+              className="native-select"
+              style={{ width: 280 }}
+              value={matrixTerm}
+              onChange={(e) => setMatrixTerm(e.target.value)}
+            >
               {termKeys30.map((k) => (
                 <option key={k} value={k}>
-                  {glossary30.terms[k]?.en || k} ({k})
+                  {glossary30.terms[k]?.[locale] || glossary30.terms[k]?.en || k} ({k})
                 </option>
               ))}
             </select>
           </div>
 
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(210px, 1fr))',
-              gap: 8,
-              marginTop: 6,
-            }}
-          >
+          <div className="matrix-grid">
             {locales.map((l) => (
               <div
                 key={l.code}
-                className="mini-card"
+                className={`matrix-cell ${l.code === locale ? 'current' : ''}`}
                 dir={l.dir}
-                style={{
-                  borderColor: l.code === locale ? 'rgba(56, 189, 248, 0.55)' : undefined,
-                  background: l.code === locale ? 'rgba(56, 189, 248, 0.1)' : undefined,
-                }}
               >
-                <div className="mini-card-meta" style={{ justifyContent: 'space-between' }}>
-                  <span>
-                    <strong className="mono">{l.code}</strong> · {l.name_native}
-                  </span>
-                  {l.dir === 'rtl' && <span className="rtl-badge">RTL</span>}
-                </div>
-                <strong style={{ fontSize: '0.84rem' }}>{matrixTranslations[l.code] || '—'}</strong>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Full Glossary */}
-        <div className="page-header" style={{ marginBottom: 14 }}>
-          <h2 className="card-title" style={{ fontSize: '1.25rem' }}>
-            Robotics Taxonomy &amp; Glossary ({filteredTerms.length})
-          </h2>
-          <div className="search-box" style={{ minWidth: 250 }}>
-            <Search size={14} />
-            <input
-              type="text"
-              className="search-input"
-              placeholder="Search robot, humanoid, 치타로이드..."
-              value={termQuery}
-              onChange={(e) => setTermQuery(e.target.value)}
-            />
-          </div>
-        </div>
-
-        <div className="grid-3" style={{ marginBottom: 32 }}>
-          {filteredTerms.map((g) => (
-            <div key={g.id} className="card">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
-                <span className="badge">{g.category}</span>
-                {g.is_standard_iso ? (
-                  <span className="badge emerald">ISO: {g.iso_ref}</span>
-                ) : (
-                  <span className="badge amber">Non-ISO / Domain Term</span>
-                )}
-              </div>
-              <h3 className="card-title">
-                {g.term_en}
-                <div style={{ fontSize: '0.82rem', color: 'var(--accent)', fontWeight: 500, marginTop: 2 }}>
-                  {g.term_ko}
-                </div>
-              </h3>
-              <p style={{ margin: 0, fontSize: '0.79rem', color: 'var(--text-secondary)', lineHeight: 1.48 }}>
-                {locale === 'ko' ? g.definition_ko : g.definition_en}
-              </p>
-              {g.regional_note && (
-                <div className="callout" style={{ padding: '8px 10px', fontSize: '0.74rem' }}>
-                  {g.regional_note}
-                </div>
-              )}
-              {glossary30.terms?.[g.id] && (
-                <button
-                  type="button"
-                  className="badge cyan"
-                  style={{ cursor: 'pointer', alignSelf: 'flex-start' }}
-                  onClick={() => setMatrixTerm(g.id)}
-                >
-                  View in 30 languages
-                </button>
-              )}
-            </div>
-          ))}
-        </div>
-
-        {/* Media Hub */}
-        <div className="page-header" style={{ marginBottom: 14 }}>
-          <h2 className="card-title" style={{ fontSize: '1.25rem' }}>
-            YouTube, Podcasts, Newsletters &amp; Conferences ({filteredMedia.length})
-          </h2>
-          <div className="tab-pills">
-            <button type="button" className={`tab-pill ${mediaCat === 'ALL' ? 'active' : ''}`} onClick={() => setMediaCat('ALL')}>
-              All
-            </button>
-            {mediaCats.map((c) => (
-              <button key={c} type="button" className={`tab-pill ${mediaCat === c ? 'active' : ''}`} onClick={() => setMediaCat(c)}>
-                {c.replaceAll('_', ' ')}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="grid-3">
-          {filteredMedia.map((m) => (
-            <a key={m.id} href={m.url} target="_blank" rel="noreferrer" className="card" style={{ color: 'inherit', textDecoration: 'none' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-                <span className="badge violet">{m.platform}</span>
-                <span className="mono" style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-                  {m.country_code} · {m.language}
+                <span style={{ color: 'var(--text-muted)' }}>
+                  {l.name_native} ({l.code}){l.dir === 'rtl' ? ' · RTL' : ''}
                 </span>
+                <strong style={{ fontSize: 'var(--text-body)' }}>
+                  {matrixTranslations[l.code] || ''}
+                </strong>
               </div>
-              <h3 className="card-title" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-                <span>{m.name}</span>
-                <ExternalLink size={13} color="var(--text-muted)" />
-              </h3>
-              <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
-                {m.notes}
-              </p>
-            </a>
-          ))}
-        </div>
+            ))}
+          </div>
+        </section>
+
+        <section style={{ marginBottom: 40 }}>
+          <div className="filter-bar" style={{ justifyContent: 'space-between' }}>
+            <h2 className="section-heading" style={{ margin: 0 }}>
+              {t('glossary_title', 'Glossary')} ({filteredTerms.length})
+            </h2>
+            <div className="search-wrap" style={{ minWidth: 260 }}>
+              <Search size={15} aria-hidden="true" />
+              <input
+                type="text"
+                className="text-input"
+                placeholder={t('search_placeholder', 'Search robots, labs, countries...')}
+                value={termQuery}
+                onChange={(e) => setTermQuery(e.target.value)}
+              />
+            </div>
+          </div>
+
+          <div className="dir-grid">
+            {filteredTerms.map((g) => (
+              <article key={g.id} className="dir-item">
+                <h3 className="dir-item-title">
+                  {locale === 'ko' ? g.term_ko : g.term_en}
+                </h3>
+                <div className="dir-item-meta">
+                  {locale === 'ko' ? g.term_en : g.term_ko} · {g.category} ·{' '}
+                  {g.is_standard_iso ? `ISO: ${g.iso_ref}` : 'Domain / regional term'}
+                </div>
+                <p className="dir-item-body">
+                  {locale === 'ko' ? g.definition_ko : g.definition_en}
+                </p>
+                {g.regional_note && (
+                  <p className="dir-item-meta" style={{ lineHeight: 1.5, margin: '4px 0 0' }}>
+                    {g.regional_note}
+                  </p>
+                )}
+                {glossary30.terms?.[g.id] && (
+                  <div>
+                    <button
+                      type="button"
+                      className="text-action"
+                      onClick={() => setMatrixTerm(g.id)}
+                    >
+                      {t('view_30_langs', 'Compare 30 languages')}
+                    </button>
+                  </div>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <div className="filter-bar" style={{ justifyContent: 'space-between' }}>
+            <h2 className="section-heading" style={{ margin: 0 }}>
+              {t('media_conferences', 'Channels and conferences')} ({filteredMedia.length})
+            </h2>
+            <select
+              className="native-select"
+              style={{ width: 220 }}
+              value={mediaCat}
+              onChange={(e) => setMediaCat(e.target.value)}
+            >
+              <option value="ALL">{t('all', 'All')}</option>
+              {mediaCats.map((c) => (
+                <option key={c} value={c}>
+                  {c.replaceAll('_', ' ')}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="dir-grid">
+            {filteredMedia.map((m) => (
+              <a
+                key={m.id}
+                href={m.url}
+                target="_blank"
+                rel="noreferrer"
+                className="dir-item"
+                style={{ color: 'inherit', textDecoration: 'none' }}
+              >
+                <h3 className="dir-item-title" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                  <span>{m.name}</span>
+                  <ExternalLink size={14} color="var(--text-muted)" />
+                </h3>
+                <div className="dir-item-meta">
+                  {m.platform}, {countryName(m.country_code)}, {m.language}
+                </div>
+                <p className="dir-item-body">{m.notes}</p>
+              </a>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   );

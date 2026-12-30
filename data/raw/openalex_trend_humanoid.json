@@ -1,0 +1,130 @@
+{
+  "meta": {
+    "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+    "count": 111028,
+    "db_response_time_ms": 73,
+    "page": 1,
+    "per_page": 200,
+    "groups_count": 17,
+    "x_query": {
+      "oql": "get the count of works with (humanoid robot) in the title, abstract, or full text by year from 2010\u20132026",
+      "x_new_oql": "get the count of works with (humanoid robot) in the title, abstract, or full text by year from 2010\u20132026",
+      "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+          {
+            "column_id": "fulltext.search",
+            "value": "humanoid robot",
+            "operator": "has"
+          },
+          {
+            "column_id": "publication_year",
+            "value": 2010,
+            "operator": ">="
+          },
+          {
+            "column_id": "publication_year",
+            "value": 2026,
+            "operator": "<="
+          }
+        ],
+        "group_by": [
+          {
+            "column_id": "publication_year"
+          }
+        ]
+      },
+      "url": "/works?filter=fulltext.search:humanoid robot,publication_year:2010-2026&group_by=publication_year",
+      "order": "oldest first",
+      "order_default": true
+    },
+    "cost_usd": 0.001
+  },
+  "group_by": [
+    {
+      "key": "2026",
+      "key_display_name": "2026",
+      "count": 19869
+    },
+    {
+      "key": "2025",
+      "key_display_name": "2025",
+      "count": 12607
+    },
+    {
+      "key": "2024",
+      "key_display_name": "2024",
+      "count": 10283
+    },
+    {
+      "key": "2023",
+      "key_display_name": "2023",
+      "count": 9050
+    },
+    {
+      "key": "2022",
+      "key_display_name": "2022",
+      "count": 7509
+    },
+    {
+      "key": "2021",
+      "key_display_name": "2021",
+      "count": 7436
+    },
+    {
+      "key": "2020",
+      "key_display_name": "2020",
+      "count": 6781
+    },
+    {
+      "key": "2019",
+      "key_display_name": "2019",
+      "count": 6265
+    },
+    {
+      "key": "2018",
+      "key_display_name": "2018",
+      "count": 5558
+    },
+    {
+      "key": "2017",
+      "key_display_name": "2017",
+      "count": 4451
+    },
+    {
+      "key": "2016",
+      "key_display_name": "2016",
+      "count": 3942
+    },
+    {
+      "key": "2015",
+      "key_display_name": "2015",
+      "count": 3589
+    },
+    {
+      "key": "2014",
+      "key_display_name": "2014",
+      "count": 3233
+    },
+    {
+      "key": "2013",
+      "key_display_name": "2013",
+      "count": 3069
+    },
+    {
+      "key": "2012",
+      "key_display_name": "2012",
+      "count": 2708
+    },
+    {
+      "key": "2011",
+      "key_display_name": "2011",
+      "count": 2350
+    },
+    {
+      "key": "2010",
+      "key_display_name": "2010",
+      "count": 2328
+    }
+  ]
+}

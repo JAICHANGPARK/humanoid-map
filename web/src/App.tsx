@@ -13,14 +13,21 @@ import { ResearchDocsView } from './components/ResearchDocsView';
 
 export function App() {
   const { data, loading, error } = useHumanoidData();
-  const { locale, setLocale, isRtl, t, formatNumber, formatUSD } = useI18n(
-    data?.localesFile,
-    data?.glossary30
-  );
+  const {
+    locale,
+    setLocale,
+    isRtl,
+    t,
+    countryName,
+    formFactorLabel,
+    stageLabel,
+    formatNumber,
+    formatUSD,
+  } = useI18n(data?.localesFile, data?.glossary30, data?.uiMessages30);
 
   const [activeTab, setActiveTab] = useState<ViewTab>('map');
   const [selectedEntity, setSelectedEntity] = useState<SelectedEntity | null>(null);
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [theme, setTheme] = useState<'dark' | 'light'>('light');
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -28,22 +35,17 @@ export function App() {
 
   if (loading) {
     return (
-      <div className="center-state" style={{ height: '100vh' }}>
+      <div className="center-state" style={{ height: '100dvh' }}>
         <div className="spinner" />
-        <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem' }}>
-          Loading Global Humanoid Map...
-        </div>
-        <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-          Fetching 28 countries, 100 universities, 190 papers &amp; 30 locales
-        </div>
+        <span>Loading atlas data...</span>
       </div>
     );
   }
 
   if (error || !data) {
     return (
-      <div className="center-state" style={{ height: '100vh', padding: 24, textAlign: 'center' }}>
-        <h1 style={{ margin: 0, color: '#fb7185' }}>Failed to load datasets</h1>
+      <div className="center-state" style={{ height: '100dvh', padding: 24, textAlign: 'center' }}>
+        <h1 style={{ margin: 0 }}>Could not load data</h1>
         <p style={{ maxWidth: 520 }}>{error || 'Unknown error'}</p>
       </div>
     );
@@ -64,7 +66,7 @@ export function App() {
         isRtl={isRtl}
         onLocaleChange={setLocale}
         theme={theme}
-        onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+        onToggleTheme={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
         t={t}
       />
 
@@ -73,9 +75,13 @@ export function App() {
           <WorldMapView
             data={data}
             theme={theme}
+            locale={locale}
             selected={selectedEntity}
             onSelect={setSelectedEntity}
             t={t}
+            countryName={countryName}
+            formFactorLabel={formFactorLabel}
+            stageLabel={stageLabel}
             formatNumber={formatNumber}
             formatUSD={formatUSD}
           />
@@ -94,6 +100,9 @@ export function App() {
               })
             }
             t={t}
+            countryName={countryName}
+            formFactorLabel={formFactorLabel}
+            stageLabel={stageLabel}
           />
         )}
 
@@ -111,6 +120,7 @@ export function App() {
                 country_code: inst.country_code,
               })
             }
+            countryName={countryName}
             formatNumber={formatNumber}
             t={t}
           />
@@ -128,6 +138,7 @@ export function App() {
                 country_code: o.country_code,
               })
             }
+            countryName={countryName}
             t={t}
           />
         )}
@@ -146,6 +157,7 @@ export function App() {
                 country_code: p.country_code,
               })
             }
+            countryName={countryName}
             formatUSD={formatUSD}
             t={t}
           />
@@ -158,13 +170,17 @@ export function App() {
             glossary30={data.glossary30}
             locales={data.localesFile.locales}
             locale={locale}
+            countryName={countryName}
             t={t}
           />
         )}
 
-        {activeTab === 'docs' && <ResearchDocsView manifest={data.docsManifest} />}
+        {activeTab === 'docs' && (
+          <ResearchDocsView manifest={data.docsManifest} t={t} />
+        )}
       </main>
     </div>
   );
 }
+
 export default App;
