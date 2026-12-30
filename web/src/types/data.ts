@@ -89,6 +89,9 @@ export interface RobotRecord {
   weight_kg: number | null;
   payload_kg: number | null;
   estimated_price_usd: string | null;
+  price_usd_min?: number | null;
+  price_usd_max?: number | null;
+  price_type?: string;
   commercialization_stage: string;
   official_url: string;
   image_url?: string;
@@ -98,6 +101,13 @@ export interface RobotRecord {
   notes?: string;
   release_year?: number;
   actuator_type?: string;
+  compute_cpu?: string | null;
+  compute_gpu_soc?: string | null;
+  ai_tops?: number | null;
+  compute_family?: string;
+  battery_spec?: string | null;
+  sensors?: string[];
+  hand_dof?: string | null;
 }
 
 export interface SupplyChainRecord {
@@ -186,6 +196,8 @@ export interface PaperRecord {
   institution_ids: string[];
   country_codes: string[];
   source: 'curated_landmark' | 'openalex' | 'arxiv' | string;
+  github_urls?: string[];
+  linked_repo_ids?: string[];
 }
 
 export interface OpenSourceRecord {
@@ -206,6 +218,47 @@ export interface OpenSourceRecord {
   forks?: number;
   pushed_at?: string;
   topics?: string[];
+  paper_urls?: string[];
+  linked_paper_ids?: string[];
+  related_repo_ids?: string[];
+}
+
+export interface OssGraphNode {
+  id: string;
+  name: string;
+  org: string;
+  category: string;
+  country_code: string;
+  stars: number;
+  degree: number;
+  linked_paper_count: number;
+  repo_url: string;
+  x: number;
+  y: number;
+}
+
+export interface OssGraphEdge {
+  source: string;
+  target: string;
+  relation: 'builds_on' | 'same_ecosystem' | 'shared_paper' | 'shared_platform' | string;
+  label: string;
+  weight: number;
+}
+
+export interface OssGraphDataset {
+  as_of_date: string;
+  width: number;
+  height: number;
+  stats: {
+    total_nodes: number;
+    total_edges: number;
+    edges_by_relation: Record<string, number>;
+    repos_with_papers: number;
+    papers_with_github: number;
+    bidirectional_pairs: number;
+  };
+  nodes: OssGraphNode[];
+  edges: OssGraphEdge[];
 }
 
 export interface InvestmentRecord {
@@ -449,6 +502,7 @@ export interface HumanoidDatasetBundle {
   trends: TrendsDataset;
   timeline: TimelineDataset;
   opensource: OpenSourceRecord[];
+  ossGraph: OssGraphDataset;
   investments: InvestmentRecord[];
   policies: PolicyRecord[];
   stocks: StockRecord[];

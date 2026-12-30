@@ -739,10 +739,94 @@ export function DetailDrawer({
             {r.estimated_price_usd && (
               <div className="hairline-row">
                 <span className="hairline-row-meta">{t('price', 'Price')}</span>
-                <strong className="num">{r.estimated_price_usd}</strong>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+                  <strong className="num">{r.estimated_price_usd}</strong>
+                  {r.price_type && (
+                    <span className={`price-type-badge ${r.price_type}`}>
+                      {r.price_type === 'msrp'
+                        ? 'MSRP'
+                        : r.price_type === 'preorder'
+                          ? 'Pre-order'
+                          : r.price_type === 'target'
+                            ? 'Target'
+                            : r.price_type === 'raas'
+                              ? 'RaaS'
+                              : r.price_type === 'bom'
+                                ? 'BOM'
+                                : r.price_type === 'quote_est'
+                                  ? 'Est. / Quote'
+                                  : r.price_type === 'enterprise_undisclosed'
+                                    ? 'Enterprise'
+                                    : 'R&D'}
+                    </span>
+                  )}
+                </span>
               </div>
             )}
           </div>
+
+          {(r.compute_gpu_soc || r.compute_cpu || r.ai_tops || r.actuator_type || r.hand_dof || r.battery_spec || (r.sensors && r.sensors.length > 0)) && (
+            <section>
+              <h3 className="sheet-section-title">{t('hw_specs', 'Hardware & compute specs')}</h3>
+              <div className="hairline-list">
+                {r.compute_gpu_soc && (
+                  <div className="hairline-row">
+                    <span className="hairline-row-meta">{t('gpu_soc_label', 'GPU / AI SoC')}</span>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+                      <strong>{r.compute_gpu_soc}</strong>
+                      {typeof r.ai_tops === 'number' && r.ai_tops > 0 && (
+                        <span className="tops-badge num">
+                          {r.ai_tops.toLocaleString('en-US')} {r.compute_family === 'nvidia_thor' ? 'TFLOPS' : 'TOPS'}
+                        </span>
+                      )}
+                    </span>
+                  </div>
+                )}
+                {r.compute_cpu && (
+                  <div className="hairline-row">
+                    <span className="hairline-row-meta">{t('cpu_label', 'CPU')}</span>
+                    <strong>{r.compute_cpu}</strong>
+                  </div>
+                )}
+                {!r.compute_gpu_soc && typeof r.ai_tops === 'number' && r.ai_tops > 0 && (
+                  <div className="hairline-row">
+                    <span className="hairline-row-meta">{t('ai_compute_label', 'AI compute')}</span>
+                    <strong className="num">
+                      {r.ai_tops.toLocaleString('en-US')} {r.compute_family === 'nvidia_thor' ? 'TFLOPS' : 'TOPS'}
+                    </strong>
+                  </div>
+                )}
+                {r.actuator_type && (
+                  <div className="hairline-row">
+                    <span className="hairline-row-meta">{t('actuators_label', 'Actuators')}</span>
+                    <strong>{r.actuator_type}</strong>
+                  </div>
+                )}
+                {r.hand_dof && (
+                  <div className="hairline-row">
+                    <span className="hairline-row-meta">{t('hand_dof_label', 'Dexterous hands')}</span>
+                    <strong>{r.hand_dof}</strong>
+                  </div>
+                )}
+                {r.battery_spec && (
+                  <div className="hairline-row">
+                    <span className="hairline-row-meta">{t('battery_label', 'Battery / runtime')}</span>
+                    <strong>{r.battery_spec}</strong>
+                  </div>
+                )}
+              </div>
+              {r.sensors && r.sensors.length > 0 && (
+                <div style={{ marginTop: 10 }}>
+                  <div className="hairline-row-meta" style={{ marginBottom: 6 }}>{t('sensors_label', 'Sensors')}</div>
+                  <div className="sensor-chips">
+                    {r.sensors.map((sensor) => (
+                      <span key={sensor} className="sensor-chip">{sensor}</span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </section>
+          )}
 
           {r.notes && <p className="sheet-prose">{r.notes}</p>}
 

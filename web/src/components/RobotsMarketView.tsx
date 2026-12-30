@@ -51,6 +51,63 @@ const STAGE_COLOR: Record<string, string> = {
   historical: '#5C6778',
 };
 
+const PRICE_TYPE_META: Record<string, { label: string; color: string }> = {
+  msrp: { label: 'MSRP', color: '#0F766E' },
+  preorder: { label: 'Pre-order', color: '#1D4ED8' },
+  target: { label: 'Target', color: '#6D28D9' },
+  quote_est: { label: 'Est. / Quote', color: '#C2410C' },
+  raas: { label: 'RaaS', color: '#B45309' },
+  bom: { label: 'BOM', color: '#0284C7' },
+  enterprise_undisclosed: { label: 'Enterprise', color: '#64748B' },
+  rd_not_for_sale: { label: 'R&D', color: '#64748B' },
+};
+
+const COMPUTE_FAMILY_ORDER = [
+  'nvidia_thor',
+  'nvidia_orin',
+  'nvidia_rtx',
+  'custom_asic',
+  'x86_gpu',
+  'arm_embedded',
+  'undisclosed',
+] as const;
+
+const COMPUTE_FAMILY_META: Record<string, { label: string; color: string }> = {
+  nvidia_thor: { label: 'NVIDIA Jetson / IGX Thor', color: '#76B900' },
+  nvidia_orin: { label: 'NVIDIA Jetson Orin', color: '#0F766E' },
+  nvidia_rtx: { label: 'NVIDIA RTX / Discrete GPU', color: '#1D4ED8' },
+  custom_asic: { label: 'Custom ASIC / NPU', color: '#6D28D9' },
+  x86_gpu: { label: 'x86 / RT Linux PC', color: '#C2410C' },
+  arm_embedded: { label: 'ARM / Embedded SoC', color: '#B45309' },
+  undisclosed: { label: 'Undisclosed', color: '#64748B' },
+};
+
+function formatAiCompute(tops: number, family?: string): string {
+  const unit = family === 'nvidia_thor' ? 'TFLOPS' : 'TOPS';
+  return `${tops.toLocaleString('en-US')} ${unit}`;
+}
+
+const PRICE_COMPARE_IDS = [
+  'noetix-n2',
+  'unitree-r1',
+  'engineai-pm01',
+  'unitree-g1',
+  '1x-neo',
+  'tesla-optimus',
+  'agibot-x2',
+  'unitree-h2',
+  'kepler-forerunner',
+  'tiangong',
+  'agibot-a2',
+  'robotis-ai-worker',
+  'neura-4ne1',
+  'pollen-reachy2',
+  'rainbow-rby1',
+  'galbot-g1',
+  'fourier-gr2',
+  'ea-ameca',
+];
+
 const DONUT_PALETTE = ['#1D4ED8', '#0F766E', '#C2410C', '#6D28D9', '#B45309', '#BE123C', '#0284C7', '#5C6778'];
 
 function stageDotColor(stage: string): string {
@@ -84,7 +141,9 @@ export function RobotsMarketView({
   const [formFactor, setFormFactor] = useState('ALL');
   const [stage, setStage] = useState('ALL');
   const [countryFilter, setCountryFilter] = useState('ALL');
-  const [sortBy, setSortBy] = useState<'name' | 'dof' | 'payload' | 'year'>('name');
+  const [computeFamily, setComputeFamily] = useState('ALL');
+  const [priceTier, setPriceTier] = useState<'ALL' | 'under_15k' | '15k_50k' | '50k_100k' | 'over_100k' | 'priced_only'>('ALL');
+  const [sortBy, setSortBy] = useState<'name' | 'dof' | 'payload' | 'year' | 'price_asc' | 'price_desc' | 'tops'>('name');
   const [robotLimit, setRobotLimit] = useState(50);
 
   const [scQuery, setScQuery] = useState('');
@@ -179,15 +238,51 @@ export function RobotsMarketView({
     [robots]
   );
 
+  const priceComparison = useMemo(() => {
+    const idSet = new Set(PRICE_COMPARE_IDS);
+    return robots
+      .filter((r) => idSet.has(r.id) && typeof r.price_usd_min === 'number' && r.price_usd_min > 0)
+      .sort((a, b) => (a.price_usd_min || 0) - (b.price_usd_min || 0));
+  }, [robots]);
+
+  const computeFamilyCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const r of robots) {
+      const fam = r.compute_family || 'undisclosed';
+      counts.set(fam, (counts.get(fam) || 0) + 1);
+    }
+    return COMPUTE_FAMILY_ORDER.map((fam) => ({
+      family: fam,
+      count: counts.get(fam) || 0,
+      ...(COMPUTE_FAMILY_META[fam] || COMPUTE_FAMILY_META.undisclosed),
+    })).filter((x) => x.count > 0);
+  }, [robots]);
+
+  const topsLeaderboard = useMemo(() => {
+    return robots
+      .filter((r) => typeof r.ai_tops === 'number' && r.ai_tops > 0)
+      .sort((a, b) => (b.ai_tops || 0) - (a.ai_tops || 0) || a.name.localeCompare(b.name))
+      .slice(0, 16);
+  }, [robots]);
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     const list = robots.filter((r) => {
       if (formFactor !== 'ALL' && r.form_factor !== formFactor) return false;
       if (stage !== 'ALL' && r.commercialization_stage !== stage) return false;
       if (countryFilter !== 'ALL' && r.country_code !== countryFilter) return false;
+      if (computeFamily !== 'ALL' && (r.compute_family || 'undisclosed') !== computeFamily) return false;
+      if (priceTier !== 'ALL') {
+        const pmin = r.price_usd_min;
+        if (typeof pmin !== 'number') return false;
+        if (priceTier === 'under_15k' && pmin >= 15000) return false;
+        if (priceTier === '15k_50k' && (pmin < 15000 || pmin > 50000)) return false;
+        if (priceTier === '50k_100k' && (pmin < 50000 || pmin > 100000)) return false;
+        if (priceTier === 'over_100k' && pmin < 100000) return false;
+      }
       if (
         q &&
-        !`${r.name} ${r.company} ${r.city} ${countryName(r.country_code)} ${r.country_code} ${r.actuator_type || ''}`
+        !`${r.name} ${r.company} ${r.city} ${countryName(r.country_code)} ${r.country_code} ${r.actuator_type || ''} ${r.estimated_price_usd || ''} ${r.compute_cpu || ''} ${r.compute_gpu_soc || ''} ${r.battery_spec || ''} ${(r.sensors || []).join(' ')}`
           .toLowerCase()
           .includes(q)
       ) {
@@ -196,12 +291,23 @@ export function RobotsMarketView({
       return true;
     });
     return [...list].sort((a, b) => {
+      if (sortBy === 'tops') return (b.ai_tops ?? -1) - (a.ai_tops ?? -1) || a.name.localeCompare(b.name);
       if (sortBy === 'dof') return (b.dof ?? -1) - (a.dof ?? -1);
       if (sortBy === 'payload') return (b.payload_kg ?? -1) - (a.payload_kg ?? -1);
       if (sortBy === 'year') return (b.release_year ?? 0) - (a.release_year ?? 0);
+      if (sortBy === 'price_asc') {
+        const pa = typeof a.price_usd_min === 'number' ? a.price_usd_min : Number.POSITIVE_INFINITY;
+        const pb = typeof b.price_usd_min === 'number' ? b.price_usd_min : Number.POSITIVE_INFINITY;
+        return pa - pb || a.name.localeCompare(b.name);
+      }
+      if (sortBy === 'price_desc') {
+        const pa = typeof a.price_usd_min === 'number' ? a.price_usd_min : -1;
+        const pb = typeof b.price_usd_min === 'number' ? b.price_usd_min : -1;
+        return pb - pa || a.name.localeCompare(b.name);
+      }
       return a.name.localeCompare(b.name);
     });
-  }, [robots, query, formFactor, stage, countryFilter, sortBy, countryName]);
+  }, [robots, query, formFactor, stage, countryFilter, computeFamily, priceTier, sortBy, countryName]);
 
   const scCategories = useMemo(
     () => Array.from(new Set(supplyChain.map((s) => s.category))).sort(),
@@ -438,6 +544,119 @@ export function RobotsMarketView({
           />
         </section>
 
+        {/* Humanoid Price Comparison Chart (Log-scaled starting USD) */}
+        {priceComparison.length > 0 && (
+          <section className="chart-card" style={{ marginBottom: 28 }}>
+            <div className="chart-head" style={{ flexWrap: 'wrap', gap: 10 }}>
+              <h2 className="section-heading" style={{ margin: 0 }}>
+                {t('price_comparison', 'Robot price comparison (USD)')}
+              </h2>
+              <div className="history-cat-legend">
+                {(['msrp', 'preorder', 'target', 'quote_est'] as const).map((pt) => (
+                  <span key={pt} className="history-leg-item">
+                    <span className="series-dot" style={{ background: PRICE_TYPE_META[pt].color }} />
+                    {PRICE_TYPE_META[pt].label}
+                  </span>
+                ))}
+                <span className="history-leg-item" style={{ marginInlineStart: 6 }}>({t('log_scale', 'log scale')})</span>
+              </div>
+            </div>
+            <div className="price-compare-list">
+              {priceComparison.map((r) => {
+                const pmin = r.price_usd_min || 1000;
+                const logPct = Math.max(8, Math.min(100, ((Math.log10(pmin) - Math.log10(1000)) / (Math.log10(300000) - Math.log10(1000))) * 100));
+                const meta = PRICE_TYPE_META[r.price_type || 'quote_est'] || PRICE_TYPE_META.quote_est;
+                return (
+                  <button
+                    key={r.id}
+                    type="button"
+                    className="price-compare-row"
+                    onClick={() => onLocate(r)}
+                    title={`${r.name} (${r.company}) · ${r.estimated_price_usd}`}
+                  >
+                    <span className="price-robot-name">
+                      <strong>{r.name}</strong>
+                      <span className="price-robot-cc">{r.country_code}</span>
+                    </span>
+                    <span className="price-bar-track">
+                      <span className="price-bar-fill" style={{ width: `${logPct}%`, background: meta.color }} />
+                    </span>
+                    <span className="price-bar-val num">
+                      {pmin >= 1000 ? `$${(pmin / 1000).toFixed(pmin % 1000 === 0 ? 0 : 1)}k` : `$${pmin}`}
+                      <span className={`price-type-badge ${r.price_type || ''}`}>{meta.label}</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* Onboard Compute Architecture (CPU / GPU / AI SoC) Landscape */}
+        <section className="chart-card" style={{ marginBottom: 28 }}>
+          <div className="chart-head" style={{ flexWrap: 'wrap', gap: 10 }}>
+            <h2 className="section-heading" style={{ margin: 0 }}>
+              {t('hw_compute_landscape', 'Onboard compute (CPU / GPU / AI SoC)')}
+            </h2>
+            <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
+              {t('log_scale', 'log scale')} · {topsLeaderboard.length} TOPS/TFLOPS
+            </span>
+          </div>
+
+          <div className="compute-family-pills" role="group" aria-label={t('all_compute_families', 'All compute chips')}>
+            <button
+              type="button"
+              className={`compute-family-pill ${computeFamily === 'ALL' ? 'active' : ''}`}
+              onClick={() => { setComputeFamily('ALL'); setRobotLimit(50); }}
+            >
+              <span>{t('all_compute_families', 'All compute chips')}</span>
+              <span className="num">({robots.length})</span>
+            </button>
+            {computeFamilyCounts.map((item) => (
+              <button
+                key={item.family}
+                type="button"
+                className={`compute-family-pill ${computeFamily === item.family ? 'active' : ''}`}
+                onClick={() => { setComputeFamily((prev) => (prev === item.family ? 'ALL' : item.family)); setRobotLimit(50); }}
+              >
+                <span className="series-dot" style={{ background: item.color }} />
+                <span>{item.label}</span>
+                <span className="num">({item.count})</span>
+              </button>
+            ))}
+          </div>
+
+          {topsLeaderboard.length > 0 && (
+            <div className="price-compare-list" style={{ marginTop: 14 }}>
+              {topsLeaderboard.map((r) => {
+                const tops = r.ai_tops || 1;
+                const logPct = Math.max(10, Math.min(100, ((Math.log10(tops) - Math.log10(40)) / (Math.log10(2500) - Math.log10(40))) * 100));
+                const famMeta = COMPUTE_FAMILY_META[r.compute_family || 'undisclosed'] || COMPUTE_FAMILY_META.undisclosed;
+                return (
+                  <button
+                    key={r.id}
+                    type="button"
+                    className="price-compare-row"
+                    onClick={() => onLocate(r)}
+                    title={`${r.name} · ${r.compute_gpu_soc || r.compute_cpu || ''}`}
+                  >
+                    <span className="price-robot-name">
+                      <strong>{r.name}</strong>
+                      <span className="price-robot-cc">{r.country_code}</span>
+                    </span>
+                    <span className="price-bar-track">
+                      <span className="price-bar-fill" style={{ width: `${logPct}%`, background: famMeta.color }} />
+                    </span>
+                    <span className="price-bar-val num">
+                      {formatAiCompute(tops, r.compute_family)}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </section>
+
         {/* Humanoid Companies Directory by Country */}
         <section style={{ marginBottom: 36 }}>
           <div className="filter-bar" style={{ justifyContent: 'space-between', marginBottom: 10 }}>
@@ -667,12 +886,45 @@ export function RobotsMarketView({
 
           <select
             className="native-select"
-            style={{ width: 130 }}
+            style={{ width: 175 }}
+            value={computeFamily}
+            onChange={(e) => { setComputeFamily(e.target.value); setRobotLimit(50); }}
+            aria-label={t('gpu_soc_label', 'GPU / AI SoC')}
+          >
+            <option value="ALL">{t('all_compute_families', 'All compute chips')}</option>
+            {computeFamilyCounts.map((item) => (
+              <option key={item.family} value={item.family}>
+                {item.label} ({item.count})
+              </option>
+            ))}
+          </select>
+
+          <select
+            className="native-select"
+            style={{ width: 150 }}
+            value={priceTier}
+            onChange={(e) => { setPriceTier(e.target.value as typeof priceTier); setRobotLimit(50); }}
+            aria-label={t('price', 'Price')}
+          >
+            <option value="ALL">{t('price_all', 'All prices')}</option>
+            <option value="priced_only">{t('priced_only', 'With USD price')}</option>
+            <option value="under_15k">&lt; $15k</option>
+            <option value="15k_50k">$15k – $50k</option>
+            <option value="50k_100k">$50k – $100k</option>
+            <option value="over_100k">$100k+</option>
+          </select>
+
+          <select
+            className="native-select"
+            style={{ width: 155 }}
             value={sortBy}
-            onChange={(e) => setSortBy(e.target.value as 'name' | 'dof' | 'payload' | 'year')}
+            onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
             aria-label={t('sort_by', 'Sort by')}
           >
             <option value="name">A–Z</option>
+            <option value="tops">{t('ai_compute_label', 'AI compute')} (TOPS)</option>
+            <option value="price_asc">{t('price_low_high', 'Price: low to high')}</option>
+            <option value="price_desc">{t('price_high_low', 'Price: high to low')}</option>
             <option value="dof">{t('dof', 'DOF')}</option>
             <option value="payload">{t('payload', 'Payload')}</option>
             <option value="year">{t('year', 'Year')}</option>
@@ -693,6 +945,7 @@ export function RobotsMarketView({
                 <th>{t('dof', 'DOF')}</th>
                 <th>{t('height', 'Height')}</th>
                 <th>{t('payload', 'Payload')}</th>
+                <th>{t('gpu_soc_label', 'GPU / AI SoC')}</th>
                 <th>{t('price', 'Price')}</th>
                 <th>{t('stage', 'Stage')}</th>
                 <th>{t('location', 'Location')}</th>
@@ -737,7 +990,30 @@ export function RobotsMarketView({
                   <td className="num">{r.dof ?? 'n/a'}</td>
                   <td className="num">{r.height_cm ? `${r.height_cm} cm` : 'n/a'}</td>
                   <td className="num">{r.payload_kg ? `${r.payload_kg} kg` : 'n/a'}</td>
-                  <td className="num">{r.estimated_price_usd || t('undisclosed', 'Undisclosed')}</td>
+                  <td>
+                    {r.compute_gpu_soc || r.compute_cpu ? (
+                      <div className="hw-spec-cell">
+                        <div className="hw-spec-primary">
+                          {r.compute_gpu_soc && <strong>{r.compute_gpu_soc}</strong>}
+                          {typeof r.ai_tops === 'number' && r.ai_tops > 0 && (
+                            <span className="tops-badge num">{formatAiCompute(r.ai_tops, r.compute_family)}</span>
+                          )}
+                        </div>
+                        {r.compute_cpu && <div className="hw-spec-sub">{r.compute_cpu}</div>}
+                        {r.battery_spec && <div className="hw-spec-sub">{r.battery_spec}</div>}
+                      </div>
+                    ) : (
+                      <span style={{ color: 'var(--text-muted)' }}>{t('undisclosed', 'Undisclosed')}</span>
+                    )}
+                  </td>
+                  <td className="num">
+                    <div>{r.estimated_price_usd || t('undisclosed', 'Undisclosed')}</div>
+                    {r.price_type && PRICE_TYPE_META[r.price_type] && (
+                      <span className={`price-type-badge ${r.price_type}`} style={{ marginTop: 3 }}>
+                        {PRICE_TYPE_META[r.price_type].label}
+                      </span>
+                    )}
+                  </td>
                   <td>
                     <span className="status-dot-label">
                       <span className="series-dot" style={{ background: stageDotColor(r.commercialization_stage) }} />
