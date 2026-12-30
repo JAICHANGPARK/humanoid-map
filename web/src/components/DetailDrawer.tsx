@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react';
+import type { ReactNode, TouchEvent } from 'react';
 import { ExternalLink, X } from 'lucide-react';
 import type { HumanoidDatasetBundle, SelectedEntity } from '../types/data';
 import type { CityHubRecord } from '../utils/atlasMetrics';
@@ -23,6 +25,79 @@ interface DetailDrawerProps {
   formatUSD: (m: number | null) => string;
 }
 
+function DetailSheetShell({
+  ariaLabel,
+  selectedKey,
+  onClose,
+  children,
+}: {
+  ariaLabel: string;
+  selectedKey: string;
+  onClose: () => void;
+  children: ReactNode;
+}) {
+  const sheetRef = useRef<HTMLElement | null>(null);
+  const prevFocusRef = useRef<HTMLElement | null>(null);
+  const touchStartYRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    prevFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    return () => {
+      prevFocusRef.current?.focus({ preventScroll: true });
+    };
+  }, []);
+
+  useEffect(() => {
+    sheetRef.current?.focus({ preventScroll: true });
+  }, [selectedKey]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+
+  const handleTouchStart = (e: TouchEvent<HTMLElement>) => {
+    const target = e.target as HTMLElement | null;
+    if (target?.closest('.sheet-grab-handle, .sheet-header')) {
+      touchStartYRef.current = e.touches[0]?.clientY ?? null;
+    } else {
+      touchStartYRef.current = null;
+    }
+  };
+
+  const handleTouchEnd = (e: TouchEvent<HTMLElement>) => {
+    if (touchStartYRef.current === null) return;
+    const endY = e.changedTouches[0]?.clientY ?? touchStartYRef.current;
+    const dy = endY - touchStartYRef.current;
+    touchStartYRef.current = null;
+    if (dy > 72) onClose();
+  };
+
+  return (
+    <>
+      <div className="sheet-backdrop" aria-hidden="true" onClick={onClose} />
+      <aside
+        ref={sheetRef}
+        className="detail-sheet"
+        tabIndex={-1}
+        aria-label={ariaLabel}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      >
+        <div className="sheet-grab-handle" aria-hidden="true" />
+        {children}
+      </aside>
+    </>
+  );
+}
+
 export function DetailDrawer({
   selected,
   data,
@@ -39,6 +114,7 @@ export function DetailDrawer({
   formatUSD,
 }: DetailDrawerProps) {
   if (!selected) return null;
+  const selectedKey = `${selected.layer}:${selected.id}`;
 
   const focusCountry = (cc: string) => {
     const c = data.countries.find((x) => x.country_code === cc);
@@ -64,7 +140,7 @@ export function DetailDrawer({
     const cityDeployments = (data.deployments || []).filter((d) => hub.deployment_ids.includes(d.id));
 
     return (
-      <aside className="detail-sheet" aria-label={hub.city}>
+      <DetailSheetShell ariaLabel={hub.city} selectedKey={selectedKey} onClose={onClose}>
         <div className="sheet-header">
           <div>
             <h2 className="sheet-title">{hub.city}</h2>
@@ -261,7 +337,7 @@ export function DetailDrawer({
             </section>
           )}
         </div>
-      </aside>
+      </DetailSheetShell>
     );
   }
 
@@ -322,7 +398,7 @@ export function DetailDrawer({
     ];
 
     return (
-      <aside className="detail-sheet" aria-label={localized}>
+      <DetailSheetShell ariaLabel={localized} selectedKey={selectedKey} onClose={onClose}>
         <div className="sheet-header">
           <div>
             <div className="sheet-title-row">
@@ -772,7 +848,7 @@ export function DetailDrawer({
             </section>
           )}
         </div>
-      </aside>
+      </DetailSheetShell>
     );
   }
 
@@ -782,7 +858,7 @@ export function DetailDrawer({
     const linkedPapers = data.papers.filter((p) => p.institution_ids.includes(inst.openalex_id));
 
     return (
-      <aside className="detail-sheet" aria-label={inst.name}>
+      <DetailSheetShell ariaLabel={inst.name} selectedKey={selectedKey} onClose={onClose}>
         <div className="sheet-header">
           <div>
             <h2 className="sheet-title">{inst.name}</h2>
@@ -884,7 +960,7 @@ export function DetailDrawer({
             </div>
           </section>
         </div>
-      </aside>
+      </DetailSheetShell>
     );
   }
 
@@ -892,7 +968,7 @@ export function DetailDrawer({
     const r = data.robots.find((x) => x.id === selected.id);
     if (!r) return null;
     return (
-      <aside className="detail-sheet" aria-label={r.name}>
+      <DetailSheetShell ariaLabel={r.name} selectedKey={selectedKey} onClose={onClose}>
         <div className="sheet-header">
           <div>
             <h2 className="sheet-title">{r.name}</h2>
@@ -1042,7 +1118,7 @@ export function DetailDrawer({
             </button>
           </div>
         </div>
-      </aside>
+      </DetailSheetShell>
     );
   }
 
@@ -1050,7 +1126,7 @@ export function DetailDrawer({
     const o = data.opensource.find((x) => x.id === selected.id);
     if (!o) return null;
     return (
-      <aside className="detail-sheet" aria-label={o.name}>
+      <DetailSheetShell ariaLabel={o.name} selectedKey={selectedKey} onClose={onClose}>
         <div className="sheet-header">
           <div>
             <h2 className="sheet-title">{o.name}</h2>
@@ -1088,7 +1164,7 @@ export function DetailDrawer({
             </button>
           </div>
         </div>
-      </aside>
+      </DetailSheetShell>
     );
   }
 
@@ -1096,7 +1172,7 @@ export function DetailDrawer({
     const inv = data.investments.find((x) => x.id === selected.id);
     if (!inv) return null;
     return (
-      <aside className="detail-sheet" aria-label={inv.entity}>
+      <DetailSheetShell ariaLabel={inv.entity} selectedKey={selectedKey} onClose={onClose}>
         <div className="sheet-header">
           <div>
             <h2 className="sheet-title">{inv.entity}</h2>
@@ -1133,7 +1209,7 @@ export function DetailDrawer({
             </button>
           </div>
         </div>
-      </aside>
+      </DetailSheetShell>
     );
   }
 
@@ -1141,7 +1217,7 @@ export function DetailDrawer({
     const s = data.supplyChain.find((x) => x.id === selected.id);
     if (!s) return null;
     return (
-      <aside className="detail-sheet" aria-label={s.company}>
+      <DetailSheetShell ariaLabel={s.company} selectedKey={selectedKey} onClose={onClose}>
         <div className="sheet-header">
           <div>
             <h2 className="sheet-title">{s.company}</h2>
@@ -1179,7 +1255,7 @@ export function DetailDrawer({
             </button>
           </div>
         </div>
-      </aside>
+      </DetailSheetShell>
     );
   }
 
@@ -1199,7 +1275,7 @@ export function DetailDrawer({
       : [];
 
     return (
-      <aside className="detail-sheet" aria-label={`${s.company} (${s.ticker})`}>
+      <DetailSheetShell ariaLabel={`${s.company} (${s.ticker})`} selectedKey={selectedKey} onClose={onClose}>
         <div className="sheet-header">
           <div>
             <div className="sheet-title-row">
@@ -1326,7 +1402,7 @@ export function DetailDrawer({
             </button>
           </div>
         </div>
-      </aside>
+      </DetailSheetShell>
     );
   }
 
@@ -1342,7 +1418,7 @@ export function DetailDrawer({
           : t('deployment_status_pilot', 'Active pilot');
 
     return (
-      <aside className="detail-sheet" aria-label={`${d.customer} ${d.site_name}`}>
+      <DetailSheetShell ariaLabel={`${d.customer} ${d.site_name}`} selectedKey={selectedKey} onClose={onClose}>
         <div className="sheet-header">
           <div>
             <div className="sheet-title-row">
@@ -1418,7 +1494,7 @@ export function DetailDrawer({
             </button>
           </div>
         </div>
-      </aside>
+      </DetailSheetShell>
     );
   }
 
@@ -1431,7 +1507,7 @@ export function DetailDrawer({
     const compRobots = data.robots.filter((r) => comp.robot_ids.includes(r.id));
 
     return (
-      <aside className="detail-sheet" aria-label={comp.name}>
+      <DetailSheetShell ariaLabel={comp.name} selectedKey={selectedKey} onClose={onClose}>
         <div className="sheet-header">
           <div>
             <div className="sheet-title-row">
@@ -1540,14 +1616,14 @@ export function DetailDrawer({
             </button>
           </div>
         </div>
-      </aside>
+      </DetailSheetShell>
     );
   }
 
   const pol = data.policies.find((x) => x.id === selected.id);
   if (!pol) return null;
   return (
-    <aside className="detail-sheet" aria-label={pol.title}>
+    <DetailSheetShell ariaLabel={pol.title} selectedKey={selectedKey} onClose={onClose}>
       <div className="sheet-header">
         <div>
           <h2 className="sheet-title">{pol.title}</h2>
@@ -1571,6 +1647,6 @@ export function DetailDrawer({
           </button>
         </div>
       </div>
-    </aside>
+    </DetailSheetShell>
   );
 }

@@ -234,6 +234,7 @@ export function OpenSourceView({
               <button
                 type="button"
                 className={`seg-btn ${viewMode === 'stack' ? 'active' : ''}`}
+                aria-pressed={viewMode === 'stack'}
                 onClick={() => setViewMode('stack')}
               >
                 <Layers size={13} style={{ marginInlineEnd: 4 }} />
@@ -242,6 +243,7 @@ export function OpenSourceView({
               <button
                 type="button"
                 className={`seg-btn ${viewMode === 'graph' ? 'active' : ''}`}
+                aria-pressed={viewMode === 'graph'}
                 onClick={() => setViewMode('graph')}
               >
                 <Network size={13} style={{ marginInlineEnd: 4 }} />
@@ -250,6 +252,7 @@ export function OpenSourceView({
               <button
                 type="button"
                 className={`seg-btn ${viewMode === 'directory' ? 'active' : ''}`}
+                aria-pressed={viewMode === 'directory'}
                 onClick={() => setViewMode('directory')}
               >
                 <LayoutGrid size={13} style={{ marginInlineEnd: 4 }} />
@@ -262,6 +265,7 @@ export function OpenSourceView({
                   key={c.id}
                   type="button"
                   className={`seg-btn ${cat === c.id ? 'active' : ''}`}
+                  aria-pressed={cat === c.id}
                   onClick={() => { setCat(c.id); setLimit(48); }}
                 >
                   {t(c.key, c.fallback)}
@@ -386,6 +390,7 @@ export function OpenSourceView({
                 <button
                   type="button"
                   className={`seg-btn ${relFilter === 'ALL' ? 'active' : ''}`}
+                  aria-pressed={relFilter === 'ALL'}
                   onClick={() => setRelFilter('ALL')}
                 >
                   {t('all', 'All')} ({ossGraph.edges.length})
@@ -395,6 +400,7 @@ export function OpenSourceView({
                     key={rel}
                     type="button"
                     className={`seg-btn ${relFilter === rel ? 'active' : ''}`}
+                    aria-pressed={relFilter === rel}
                     onClick={() => setRelFilter(rel)}
                   >
                     <span className="series-dot" style={{ background: rm.color, marginInlineEnd: 5 }} />
@@ -404,12 +410,13 @@ export function OpenSourceView({
               </div>
 
               <div style={{ display: 'flex', gap: 6, alignItems: 'center', position: 'relative' }}>
-                <div className="search-wrap" style={{ width: 190 }}>
+                <div className="search-wrap oss-graph-search">
                   <Search size={14} aria-hidden="true" />
                   <input
                     type="text"
                     className="text-input"
                     placeholder="Focus repo..."
+                    aria-label="Focus repository in graph"
                     value={graphQuery}
                     onChange={(e) => setGraphQuery(e.target.value)}
                   />

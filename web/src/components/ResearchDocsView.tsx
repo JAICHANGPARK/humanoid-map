@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { marked } from 'marked';
-import { ExternalLink, Network } from 'lucide-react';
+import { ChevronDown, ChevronUp, ExternalLink, Network } from 'lucide-react';
 import type { DocManifestEntry, LocaleMeta } from '../types/data';
 
 interface ResearchDocsViewProps {
@@ -9,6 +9,7 @@ interface ResearchDocsViewProps {
   initialMode?: 'reports' | 'okf';
   locale: string;
   locales: LocaleMeta[];
+  theme?: 'dark' | 'light';
   t: (key: string, fallback?: string) => string;
 }
 
@@ -37,6 +38,7 @@ export function ResearchDocsView({
   initialMode = 'reports',
   locale,
   locales,
+  theme = 'light',
   t,
 }: ResearchDocsViewProps) {
   const [mode, setMode] = useState<'reports' | 'okf'>(initialMode);
@@ -44,6 +46,8 @@ export function ResearchDocsView({
   const [docLangOverride, setDocLangOverride] = useState<string | null>(null);
   const [markdown, setMarkdown] = useState<string>('');
   const [loading, setLoading] = useState(false);
+  const [mobileDocsOpen, setMobileDocsOpen] = useState(false);
+  const mdBodyRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setMode(initialMode);
@@ -126,6 +130,55 @@ export function ResearchDocsView({
     return raw.replace(/src="visuals\//g, `src="${BASE}content/docs/visuals/`);
   }, [markdown]);
 
+  useEffect(() => {
+    if (loading || mode !== 'reports' || !mdBodyRef.current) return;
+    const codeNodes = mdBodyRef.current.querySelectorAll<HTMLElement>('pre > code.language-mermaid');
+    if (codeNodes.length === 0) return;
+
+    let cancelled = false;
+    (async () => {
+      try {
+        const { default: mermaid } = await import('mermaid');
+        if (cancelled) return;
+        mermaid.initialize({
+          startOnLoad: false,
+          securityLevel: 'strict',
+          theme: theme === 'dark' ? 'dark' : 'default',
+          fontFamily: 'Plus Jakarta Sans, Noto Sans KR, system-ui, sans-serif',
+          flowchart: { useMaxWidth: true },
+        });
+        for (let i = 0; i < codeNodes.length; i++) {
+          if (cancelled) return;
+          const codeEl = codeNodes[i];
+          const preEl = codeEl.parentElement;
+          if (!preEl || !preEl.parentNode) continue;
+          const source = (codeEl.textContent || '').trim();
+          if (!source) continue;
+          const id = `mermaid-${Date.now()}-${i}`;
+          try {
+            const { svg, bindFunctions } = await mermaid.render(id, source);
+            if (cancelled) return;
+            const figure = document.createElement('figure');
+            figure.className = 'mermaid-figure';
+            figure.setAttribute('role', 'img');
+            figure.setAttribute('aria-label', 'Mermaid diagram');
+            figure.innerHTML = svg;
+            bindFunctions?.(figure);
+            preEl.replaceWith(figure);
+          } catch {
+            document.getElementById(`d${id}`)?.remove();
+          }
+        }
+      } catch {
+        // Leave raw code block visible if Mermaid chunk fails to load
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [html, loading, mode, theme, selectedDoc, effectiveDocLang]);
+
   const handleDocClick = (e: React.MouseEvent<HTMLDivElement>) => {
     const anchor = (e.target as HTMLElement).closest('a');
     if (!anchor) return;
@@ -164,6 +217,7 @@ export function ResearchDocsView({
           <button
             type="button"
             className={`seg-btn ${mode === 'reports' ? 'active' : ''}`}
+            aria-pressed={mode === 'reports'}
             onClick={() => setMode('reports')}
           >
             {t('docs_mode_reports', 'Research reports')} ({manifest.length})
@@ -171,6 +225,7 @@ export function ResearchDocsView({
           <button
             type="button"
             className={`seg-btn ${mode === 'okf' ? 'active' : ''}`}
+            aria-pressed={mode === 'okf'}
             onClick={() => setMode('okf')}
           >
             <Network size={13} style={{ verticalAlign: '-2px', marginInlineEnd: 5 }} aria-hidden="true" />
@@ -218,7 +273,23 @@ export function ResearchDocsView({
         </div>
       ) : (
         <div className="docs-layout">
-          <aside className="docs-sidebar" aria-label={t('research_docs', 'Research documents')}>
+          <button
+            type="button"
+            className="docs-mobile-toggle"
+            aria-expanded={mobileDocsOpen}
+            aria-controls="docs-sidebar-list"
+            onClick={() => setMobileDocsOpen((v) => !v)}
+          >
+            <span>
+              {t('research_docs', 'Research documents')} ({manifest.length})
+            </span>
+            {mobileDocsOpen ? <ChevronUp size={15} aria-hidden="true" /> : <ChevronDown size={15} aria-hidden="true" />}
+          </button>
+          <aside
+            id="docs-sidebar-list"
+            className={`docs-sidebar ${mobileDocsOpen ? 'open' : ''}`}
+            aria-label={t('research_docs', 'Research documents')}
+          >
             <div className="rail-label" style={{ padding: '6px 10px 10px' }}>
               {t('research_docs', 'Research documents')} ({manifest.length})
             </div>
@@ -229,7 +300,11 @@ export function ResearchDocsView({
                   key={doc.filename}
                   type="button"
                   className={`doc-nav-btn ${selectedDoc === doc.filename ? 'active' : ''}`}
-                  onClick={() => setSelectedDoc(doc.filename)}
+                  aria-current={selectedDoc === doc.filename ? 'true' : undefined}
+                  onClick={() => {
+                    setSelectedDoc(doc.filename);
+                    setMobileDocsOpen(false);
+                  }}
                 >
                   <div>{localizedTitle}</div>
                   <div dir="ltr" style={{ color: 'var(--text-muted)', marginTop: 2, unicodeBidi: 'isolate' }}>
@@ -284,6 +359,8 @@ export function ResearchDocsView({
               </div>
             ) : (
               <div
+                key={`${selectedDoc}:${effectiveDocLang}:${theme}`}
+                ref={mdBodyRef}
                 className="md-body"
                 dir={effectiveDocDir}
                 onClick={handleDocClick}
