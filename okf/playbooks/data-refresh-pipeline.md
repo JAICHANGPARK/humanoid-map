@@ -21,37 +21,37 @@ sources:
 
 # Steps
 
-1. **학술 논문·기관·추이 재수집** (`uv` 필요, OpenAlex + arXiv 3초 간격 준수):
-   ```bash
-   python3 scripts/refresh_papers.py
-   ```
-   (내부적으로 OpenAlex 연도별 추이, 국가/기관 집계, 500+ 기관 메타데이터 및 arXiv `cs.RO` 쿼리를 실행.)[^doc-08]
-2. **GitHub 오픈소스 라이브 메타데이터 보강** (Search API + GraphQL):
-   ```bash
-   python3 scripts/harvest_github_repos.py
-   ```
-3. **글로벌 다국어 뉴스 RSS 수집**:
-   ```bash
-   python3 scripts/harvest_news.py
-   ```
-4. **큐레이션 데이터 확장(멱등 실행)**: 필요 시:
-   ```bash
-   python3 scripts/expand_curated_datasets.py
-   ```
-5. **정본 JSON 및 RFC 7946 GeoJSON 재생성**:
-   ```bash
-   python3 scripts/build_research_datasets.py
-   ```
-6. **품질 검증 게이트 실행**: [데이터 검증 및 URL 위생 플레이북](data-validation-and-url-hygiene.md)에 따라 `python3 scripts/validate_data.py`를 통과해야 합니다.[^readme]
-7. **웹 자산 동기화 및 빌드**:
-   ```bash
-   python3 scripts/sync_web_assets.py && cd web && npm run build
-   ```
-8. **OKF 번들 검증 및 그래프 재생성**:
-   ```bash
-   python3 scripts/build_okf_viz.py --bundle okf --out okf/viz.html --name "Global Humanoid Map OKF"
-   python3 scripts/validate_okf.py okf --strict
-   ```
+## 자동 주기 수집 (GitHub Actions, Python 3.12 stdlib)
+
+별도 서버나 커스텀 시크릿 없이 GitHub Actions 스케줄로 자동 수집·검증·커밋 후 GitHub Pages 배포까지 체이닝됩니다.
+
+- **일간 자동 수집** (`.github/workflows/refresh-daily.yml`, 매일 `01:30 UTC / 10:30 KST`): RSS 뉴스(+이미지), Yahoo Finance 주가, GitHub GraphQL 스타/포크, 최신 arXiv `cs.RO` 프리프린트 수집 → `validate_data.py` 통과 시 자동 커밋·푸시
+- **주간 딥 수집** (`.github/workflows/refresh-weekly.yml`, 매주 일요일 `03:00 UTC / 12:00 KST`): 일간 항목 + OpenAlex 연도/국가/기관 집계 + IEEE/최상위 학회 논문(`harvest_ieee_and_top_venues.py`) + 연표(`timeline.json`) 재빌드
+- **자동 배포 체이닝** (`.github/workflows/deploy-pages.yml`): `workflow_run` 트리거로 데이터 갱신 워크플로 성공 직후 Pages 자동 재빌드·배포
+- 선택 시크릿: `OPENALEX_API_KEY` (설정 시 OpenAlex 일일 쿼터 상향, 미설정 시 무료 익명 버짓으로 폴백)
+
+## 로컬 수동 실행
+
+```bash
+# 일간 갱신 (뉴스, 주가, GitHub, 최신 arXiv, GeoJSON, 기술 스택, OSS 그래프, 검증)
+python3 scripts/refresh_live_data.py --mode daily
+
+# 주간 딥 갱신 (OpenAlex + IEEE 학회 + 연표 포함)
+python3 scripts/refresh_live_data.py --mode weekly
+
+# 개별 소스만 갱신
+python3 scripts/refresh_live_data.py --mode news
+python3 scripts/refresh_live_data.py --mode stocks
+python3 scripts/refresh_live_data.py --mode github
+python3 scripts/refresh_live_data.py --mode arxiv
+python3 scripts/refresh_live_data.py --mode openalex
+```
+
+**OKF 번들 검증 및 그래프 재생성** (문서·온톨로지 변경 시):
+```bash
+python3 scripts/build_okf_viz.py --bundle okf --out okf/viz.html --name "Global Humanoid Map OKF"
+python3 scripts/validate_okf.py okf --strict
+```
 
 # Related Concepts
 

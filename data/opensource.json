@@ -17,8 +17,8 @@
       "Universal"
     ],
     "summary": "Ultra-fast multi-physics generative simulation platform unifying rigid, soft, fluid, and deformable robotics simulation.",
-    "stars": 30583,
-    "forks": 2995,
+    "stars": 30587,
+    "forks": 2994,
     "pushed_at": "2026-12-29",
     "topics": [],
     "paper_urls": [],
@@ -53,8 +53,8 @@
       "Unitree G1"
     ],
     "summary": "State-of-the-art open-source library for end-to-end robot learning, LeRobotDataset format, ACT, Diffusion, SmolVLA, and pi0.",
-    "stars": 29799,
-    "forks": 6370,
+    "stars": 29801,
+    "forks": 6372,
     "pushed_at": "2026-12-30",
     "topics": [],
     "paper_urls": [
@@ -100,7 +100,7 @@
     ],
     "summary": "Productive, portable, and performant GPU programming in Python.",
     "stars": 28524,
-    "forks": 2392,
+    "forks": 2391,
     "pushed_at": "2026-10-05",
     "topics": [
       "taichi",
@@ -140,7 +140,7 @@
       "Universal MJCF"
     ],
     "summary": "Industry-standard open-source physics engine for articulated robotics, contact dynamics, and MJX GPU/TPU simulation.",
-    "stars": 19451,
+    "stars": 19456,
     "forks": 2323,
     "pushed_at": "2026-12-30",
     "topics": [
@@ -189,8 +189,8 @@
       "Multi-robot"
     ],
     "summary": "[Lumina具身智能社区] 具身智能技术指南 Embodied-AI-Guide",
-    "stars": 17348,
-    "forks": 1112,
+    "stars": 17350,
+    "forks": 1113,
     "pushed_at": "2026-11-17",
     "topics": [
       "embodied-ai",
@@ -236,7 +236,7 @@
     ],
     "summary": "Open-weight Vision-Language-Action (VLA) foundation models from Physical Intelligence using flow matching.",
     "stars": 15128,
-    "forks": 2726,
+    "forks": 2727,
     "pushed_at": "2026-08-24",
     "topics": [],
     "paper_urls": [
@@ -319,7 +319,7 @@
       "RL"
     ],
     "summary": "A standard API for single-agent reinforcement learning environments, with popular reference environments and related utilities (formerly Gym)",
-    "stars": 12966,
+    "stars": 12967,
     "forks": 1601,
     "pushed_at": "2026-12-28",
     "topics": [
@@ -363,7 +363,7 @@
       "Physical AI"
     ],
     "summary": "NVIDIA Cosmos is an open platform of world models, datasets, and tools that enables developers to build Physical AI for robots, autonomous vehicles, smart infrastructure, and more.",
-    "stars": 12744,
+    "stars": 12746,
     "forks": 1011,
     "pushed_at": "2026-12-29",
     "topics": [],
@@ -397,7 +397,7 @@
       "Robotics Viz"
     ],
     "summary": "The interface to robotics data. Rerun SDK is an open-source toolkit for robotics data, from collection to training and deployment. It includes the Rerun Viewer and Rerun DB local to inspect and query your data.",
-    "stars": 12066,
+    "stars": 12068,
     "forks": 963,
     "pushed_at": "2026-12-29",
     "topics": [
@@ -433,7 +433,7 @@
       "Multi-robot"
     ],
     "summary": "An elegant PyTorch deep reinforcement learning library.",
-    "stars": 11121,
+    "stars": 11128,
     "forks": 1400,
     "pushed_at": "2026-12-23",
     "topics": [
@@ -494,7 +494,7 @@
     ],
     "summary": "Unified GPU-accelerated robot learning framework built on Isaac Sim for massively parallel humanoid RL and imitation learning.",
     "stars": 9005,
-    "forks": 4095,
+    "forks": 4097,
     "pushed_at": "2026-12-30",
     "topics": [
       "robot-learning",
@@ -544,7 +544,7 @@
       "SO-101"
     ],
     "summary": "Standard Open Arm 100",
-    "stars": 8721,
+    "stars": 8727,
     "forks": 830,
     "pushed_at": "2026-11-20",
     "topics": [],
@@ -573,8 +573,8 @@
       "Cross-embodiment"
     ],
     "summary": "Open foundation model stack (GR00T N1+) for generalist humanoid robot reasoning, vision, and whole-body skills.",
-    "stars": 8550,
-    "forks": 1581,
+    "stars": 8551,
+    "forks": 1582,
     "pushed_at": "2026-12-08",
     "topics": [],
     "paper_urls": [
@@ -651,7 +651,7 @@
       "Cross-embodiment"
     ],
     "summary": "7B open-source Vision-Language-Action model trained on 970k real-world Open X-Embodiment robot demonstrations.",
-    "stars": 7456,
+    "stars": 7457,
     "forks": 898,
     "pushed_at": "2025-03-23",
     "topics": [],
@@ -692,7 +692,7 @@
       "Universal"
     ],
     "summary": "De facto open-source robotics middleware powering sensors, navigation, hardware interfaces, and humanoid integration.",
-    "stars": 6563,
+    "stars": 6564,
     "forks": 1011,
     "pushed_at": "2026-12-17",
     "topics": [],
@@ -730,8 +730,8 @@
       "Multi-robot"
     ],
     "summary": "An open-source, GPU-accelerated physics simulation engine built upon NVIDIA Warp, specifically targeting roboticists and simulation researchers.",
-    "stars": 6304,
-    "forks": 911,
+    "stars": 6307,
+    "forks": 913,
     "pushed_at": "2026-12-29",
     "topics": [
       "physics-simulation",
@@ -768,7 +768,7 @@
       "VLA RL"
     ],
     "summary": "RLinf: Reinforcement Learning Infrastructure for Embodied and Agentic AI",
-    "stars": 5887,
+    "stars": 5888,
     "forks": 944,
     "pushed_at": "2026-12-30",
     "topics": [
@@ -818,7 +818,7 @@
       "Bittle"
     ],
     "summary": "An open source quadruped robot pet framework for developing Boston Dynamics-style four-legged robots that are perfect for STEM, coding & robotics education, IoT robotics applications, AI-enhanced robotics application services, research, and DIY robotics kit development.",
-    "stars": 5693,
+    "stars": 5694,
     "forks": 684,
     "pushed_at": "2026-12-25",
     "topics": [
@@ -855,8 +855,8 @@
       "Mobile Robots"
     ],
     "summary": "ROS 2 Navigation Framework and System",
-    "stars": 5277,
-    "forks": 2114,
+    "stars": 5278,
+    "forks": 2115,
     "pushed_at": "2026-12-30",
     "topics": [
       "ros2",
@@ -918,7 +918,7 @@
       "Multi-robot"
     ],
     "summary": "[RSS 2023] Diffusion Policy Visuomotor Policy Learning via Action Diffusion",
-    "stars": 4796,
+    "stars": 4797,
     "forks": 872,
     "pushed_at": "2024-12-24",
     "topics": [
@@ -959,7 +959,7 @@
       "Multi-robot"
     ],
     "summary": "Google DeepMind's software stack for physics-based simulation and Reinforcement Learning environments, using MuJoCo.",
-    "stars": 4769,
+    "stars": 4770,
     "forks": 785,
     "pushed_at": "2026-12-16",
     "topics": [
@@ -1035,7 +1035,7 @@
       "Multi-robot"
     ],
     "summary": "NVIDIA Isaac Sim™ is an open-source application on NVIDIA Omniverse for developing, simulating, and testing AI-driven robots in realistic virtual environments.",
-    "stars": 4714,
+    "stars": 4715,
     "forks": 624,
     "pushed_at": "2026-12-23",
     "topics": [],
@@ -1112,7 +1112,7 @@
       "Multi-robot"
     ],
     "summary": "Model-based design and verification for robotics.",
-    "stars": 4317,
+    "stars": 4318,
     "forks": 1405,
     "pushed_at": "2026-12-30",
     "topics": [
@@ -1377,9 +1377,9 @@
       "Multi-robot"
     ],
     "summary": "A fully open-source humanoid arm for physical AI research and deployment in contact-rich environments.",
-    "stars": 3807,
+    "stars": 3809,
     "forks": 414,
-    "pushed_at": "2026-12-28",
+    "pushed_at": "2026-12-30",
     "topics": [
       "bilateral-teleoperation",
       "genesis",
@@ -1513,7 +1513,7 @@
       "Multi-robot"
     ],
     "summary": "Manipulation Skill Framework, an open source GPU parallelized robotics simulator and benchmark",
-    "stars": 3631,
+    "stars": 3632,
     "forks": 591,
     "pushed_at": "2026-08-04",
     "topics": [
@@ -1805,7 +1805,7 @@
     ],
     "summary": "[ICML 2026] RoboTwin 2.0 Offical Code Repo",
     "stars": 3154,
-    "forks": 550,
+    "forks": 551,
     "pushed_at": "2026-12-01",
     "topics": [
       "benchmark",
@@ -1861,7 +1861,8 @@
       "middleware",
       "omg",
       "robotics",
-      "ros2"
+      "ros2",
+      "rtps"
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
@@ -1891,7 +1892,7 @@
       "Multi-robot"
     ],
     "summary": "robosuite: A Modular Simulation Framework and Benchmark for Robot Learning",
-    "stars": 2773,
+    "stars": 2774,
     "forks": 837,
     "pushed_at": "2026-12-14",
     "topics": [
@@ -1931,7 +1932,7 @@
       "Manipulation"
     ],
     "summary": "Benchmarking Knowledge Transfer in Lifelong Robot Learning",
-    "stars": 2652,
+    "stars": 2654,
     "forks": 545,
     "pushed_at": "2025-03-15",
     "topics": [
@@ -2014,7 +2015,7 @@
       "Berkeley Humanoid Lite"
     ],
     "summary": "Customizable, low-cost open-source 3D-printed & QDD-actuated humanoid hardware, URDF, and RL locomotion stack.",
-    "stars": 2483,
+    "stars": 2486,
     "forks": 409,
     "pushed_at": "2026-03-10",
     "topics": [
@@ -2054,7 +2055,7 @@
       "ALOHA"
     ],
     "summary": "JAX/MJX-powered GPU-accelerated RL and zero-shot sim-to-real suite for locomotion and dexterous manipulation.",
-    "stars": 2458,
+    "stars": 2459,
     "forks": 410,
     "pushed_at": "2026-12-30",
     "topics": [],
@@ -2093,7 +2094,7 @@
       "ALOHA"
     ],
     "summary": "Open-source robotics repository (tonyzhaozh/act).",
-    "stars": 2396,
+    "stars": 2397,
     "forks": 444,
     "pushed_at": "2024-07-23",
     "topics": [],
@@ -2163,7 +2164,7 @@
     ],
     "summary": "CasADi is a symbolic framework for numeric optimization implementing automatic differentiation in forward and reverse modes on sparse matrix-valued computational graphs. It supports self-contained C-code generation and interfaces state-of-the-art codes such as SUNDIALS, IPOPT etc. It can be used fro",
     "stars": 2359,
-    "forks": 483,
+    "forks": 484,
     "pushed_at": "2026-12-30",
     "topics": [
       "optimization",
@@ -2199,9 +2200,9 @@
       "Multi-robot"
     ],
     "summary": ":robot: MoveIt for ROS 2",
-    "stars": 2191,
+    "stars": 2192,
     "forks": 880,
-    "pushed_at": "2026-12-29",
+    "pushed_at": "2026-12-30",
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
@@ -2310,7 +2311,7 @@
       "22+ Robot Embodiments"
     ],
     "summary": "Landmark cross-institutional dataset aggregating 1M+ real robot trajectories across 22 embodiments.",
-    "stars": 2141,
+    "stars": 2142,
     "forks": 134,
     "pushed_at": "2026-12-03",
     "topics": [],
@@ -2393,7 +2394,7 @@
       "Mobile Manipulators"
     ],
     "summary": "RoboCasa: Large-Scale Simulation of Everyday Tasks for Generalist Robots",
-    "stars": 1944,
+    "stars": 1945,
     "forks": 287,
     "pushed_at": "2026-12-23",
     "topics": [
@@ -2701,8 +2702,8 @@
       "Multi-robot"
     ],
     "summary": "GPU-optimized version of the MuJoCo physics simulator, designed for NVIDIA hardware.",
-    "stars": 1771,
-    "forks": 345,
+    "stars": 1773,
+    "forks": 348,
     "pushed_at": "2026-12-30",
     "topics": [
       "nvidia-warp",
@@ -2896,7 +2897,7 @@
     ],
     "summary": "Python inverse kinematics based on MuJoCo.",
     "stars": 1658,
-    "forks": 139,
+    "forks": 140,
     "pushed_at": "2026-12-24",
     "topics": [
       "inverse-kinematics",
@@ -2936,8 +2937,8 @@
       "Multi-robot"
     ],
     "summary": "Open source robotics simulator. The latest version of Gazebo.",
-    "stars": 1651,
-    "forks": 568,
+    "stars": 1652,
+    "forks": 571,
     "pushed_at": "2026-12-30",
     "topics": [
       "ignition-gazebo",
@@ -2976,7 +2977,7 @@
       "Multi-robot"
     ],
     "summary": "C++-based high-performance parallel environment execution engine (vectorized env) for general RL environments.",
-    "stars": 1590,
+    "stars": 1595,
     "forks": 149,
     "pushed_at": "2026-12-30",
     "topics": [
@@ -3092,7 +3093,7 @@
     ],
     "summary": "Simulation verification and physical deployment of robot reinforcement learning algorithms, suitable for quadruped robots, wheeled robots, and humanoid robots. \"sar\" represents \"simulation and real\"",
     "stars": 1531,
-    "forks": 206,
+    "forks": 207,
     "pushed_at": "2026-08-16",
     "topics": [],
     "paper_urls": [],
@@ -3566,7 +3567,7 @@
     "summary": "MyoSuite is a collection of environments/tasks to be solved by musculoskeletal models simulated with the MuJoCo physics engine and wrapped in the OpenAI gym API.",
     "stars": 1344,
     "forks": 197,
-    "pushed_at": "2026-12-29",
+    "pushed_at": "2026-12-30",
     "topics": [
       "machine-learning",
       "motor-control",
@@ -3677,7 +3678,7 @@
       "Multi-robot"
     ],
     "summary": "Training a humanoid robot for locomotion using Reinforcement Learning",
-    "stars": 1246,
+    "stars": 1247,
     "forks": 138,
     "pushed_at": "2026-05-03",
     "topics": [
@@ -3769,7 +3770,7 @@
       "VLA Eval"
     ],
     "summary": "Evaluating and reproducing real-world robot manipulation policies (e.g., RT-1, RT-1-X, Octo) in simulation under common setups (e.g., Google Robot, WidowX+Bridge) (CoRL 2024)",
-    "stars": 1206,
+    "stars": 1207,
     "forks": 208,
     "pushed_at": "2026-09-30",
     "topics": [
@@ -3824,7 +3825,8 @@
       "python",
       "robotics",
       "serialization",
-      "swift"
+      "swift",
+      "typescript"
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
@@ -3854,7 +3856,7 @@
       "VLA"
     ],
     "summary": "[RSS 2025] Learning to Act Anywhere with Task-centric Latent Actions",
-    "stars": 1150,
+    "stars": 1151,
     "forks": 72,
     "pushed_at": "2025-11-19",
     "topics": [
@@ -3929,7 +3931,7 @@
     "summary": "XuanCe: A Comprehensive and Unified Deep Reinforcement Learning Library",
     "stars": 1121,
     "forks": 165,
-    "pushed_at": "2026-12-29",
+    "pushed_at": "2026-12-30",
     "topics": [
       "multi-agent-reinforcement-learning",
       "reinforcement-learning",
@@ -3980,7 +3982,7 @@
     ],
     "summary": "Generic and simple controls framework for ROS 2",
     "stars": 1114,
-    "forks": 540,
+    "forks": 541,
     "pushed_at": "2026-12-30",
     "topics": [
       "ros2",
@@ -4928,7 +4930,7 @@
     ],
     "summary": "SOMA BVH to humanoid robot motion retargeting library built with Newton and NVIDIA Warp",
     "stars": 788,
-    "forks": 117,
+    "forks": 118,
     "pushed_at": "2026-10-01",
     "topics": [
       "character-animation",
@@ -4963,7 +4965,7 @@
       "Multi-robot"
     ],
     "summary": "First release for Can LLMs Debug Robots by Editing Their Weights? Code, 65-row edit, 16 experiment logs and evidence. V2 and real-robot experiments in progress.",
-    "stars": 784,
+    "stars": 787,
     "forks": 87,
     "pushed_at": "2026-11-09",
     "topics": [
@@ -5302,7 +5304,7 @@
       "Multi-robot"
     ],
     "summary": "GDM Robotics Skills for agentic robotics workflows across simulation and real robots.",
-    "stars": 656,
+    "stars": 657,
     "forks": 61,
     "pushed_at": "2026-12-18",
     "topics": [
@@ -5340,7 +5342,7 @@
       "Multi-robot"
     ],
     "summary": "Fewer Tokens, Better Action: GPT-6 Astra Robot Agents with 14% Higher Success but 65% Fewer Tokens",
-    "stars": 639,
+    "stars": 641,
     "forks": 30,
     "pushed_at": "2026-12-28",
     "topics": [
@@ -6349,7 +6351,7 @@
       "Multi-robot"
     ],
     "summary": "a minimal, beginner-friendly VLA to show how robot policies can fuse images, text, and states to generate actions",
-    "stars": 427,
+    "stars": 428,
     "forks": 59,
     "pushed_at": "2026-03-17",
     "topics": [
@@ -6485,7 +6487,7 @@
       "Unitree G1"
     ],
     "summary": "OlympicBench: Can Agents Win Olympic Events? 19 MuJoCo events for a Unitree G1 humanoid, scored against human world records.",
-    "stars": 394,
+    "stars": 395,
     "forks": 3,
     "pushed_at": "2026-12-26",
     "topics": [
@@ -6616,7 +6618,7 @@
       "Unitree G1"
     ],
     "summary": "Whole-body motion tracking for the Unitree G1 in about 3 minutes on one GPU.",
-    "stars": 378,
+    "stars": 379,
     "forks": 29,
     "pushed_at": "2026-11-03",
     "topics": [
@@ -7013,7 +7015,7 @@
       "Unitree H1"
     ],
     "summary": "Motion tracking for the Unitree G1 in JAX. Learns all 129,514 motions of BONES-SEED without a failure in 58 s on one H100 and in 35 s on four.",
-    "stars": 302,
+    "stars": 306,
     "forks": 19,
     "pushed_at": "2026-12-27",
     "topics": [],
@@ -7278,7 +7280,7 @@
       "Multi-robot"
     ],
     "summary": "Whole-trajectory SQP retargeting of human motion to humanoid robots",
-    "stars": 260,
+    "stars": 261,
     "forks": 13,
     "pushed_at": "2026-12-07",
     "topics": [],
@@ -7431,7 +7433,7 @@
       "Unitree G1"
     ],
     "summary": "Whole-body motion tracking for the Unitree G1 in under 3 minutes on average on one GPU: return 0.82 with 0/40 clips failed, held from 2.74 min (mean of 15 seeds, range 2.21-3.61, fine checkpoints), 11.87 it/s (world model + Muon + overlapped CUDA streams, mjlab)",
-    "stars": 241,
+    "stars": 242,
     "forks": 14,
     "pushed_at": "2026-12-08",
     "topics": [
@@ -7992,7 +7994,7 @@
       "Unitree G1"
     ],
     "summary": "Fast, exact simulation gradients for the Unitree G1: a differentiable GPU physics engine with JAX and PyTorch interfaces.",
-    "stars": 186,
+    "stars": 187,
     "forks": 14,
     "pushed_at": "2026-12-26",
     "topics": [
@@ -8395,7 +8397,7 @@
       "Multi-robot"
     ],
     "summary": "Every morning RoboDaily reads the new arXiv announcement (all of cs.RO, plus cs.CV / cs.LG / cs.AI papers matching embodied keywords) and Hugging Face Daily Papers. A local LLM screens about 170 candidates, reads the first pages of the top 36, and publishes a static page with the 10 best.",
-    "stars": 165,
+    "stars": 167,
     "forks": 2,
     "pushed_at": "2026-12-25",
     "topics": [
@@ -8739,7 +8741,7 @@
       "Multi-robot"
     ],
     "summary": "Forget-Me-Not: Long-horizon Visual Memory for Humanoid Control with Large-Scale Reinforcement Learning",
-    "stars": 128,
+    "stars": 129,
     "forks": 9,
     "pushed_at": "2026-12-09",
     "topics": [],
@@ -9882,7 +9884,7 @@
       "Booster T1"
     ],
     "summary": "Train and export motion-tracking policies for K1, T1 and T2 with Isaac Lab and BeyondMimic.",
-    "stars": 72,
+    "stars": 73,
     "forks": 24,
     "pushed_at": "2026-10-27",
     "topics": [
@@ -11338,12 +11340,7 @@
       "network-programming",
       "networking",
       "protocol",
-      "robotics",
-      "ros2",
-      "rust",
-      "rust-lang",
-      "storage",
-      "zenoh"
+      "robotics"
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
@@ -11373,7 +11370,7 @@
     ],
     "summary": "Official ROS 2 middleware implementation (RMW) using Eclipse Zenoh for low-latency robot discovery and WAN bridging.",
     "stars": 518,
-    "forks": 127,
+    "forks": 128,
     "pushed_at": "2026-12-23",
     "topics": [],
     "paper_urls": [],
@@ -11404,8 +11401,8 @@
       "GPU Physics"
     ],
     "summary": "Python framework for writing high-performance GPU simulation, geometry, and differentiable spatial computing kernels.",
-    "stars": 8975,
-    "forks": 886,
+    "stars": 8978,
+    "forks": 888,
     "pushed_at": "2026-12-30",
     "topics": [
       "cuda",
@@ -11494,7 +11491,7 @@
       "Sim2Real Policy Deploy"
     ],
     "summary": "Cross-platform inference engine accelerating ONNX-exported RL locomotion and VLA policies on robot CPUs, GPUs, and NPUs.",
-    "stars": 365,
+    "stars": 366,
     "forks": 237,
     "pushed_at": "2026-12-30",
     "topics": [

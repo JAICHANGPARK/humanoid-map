@@ -1,0 +1,28 @@
+{
+  "last_refresh_utc": "2026-12-30T14:58:10Z",
+  "mode": "arxiv",
+  "duration_sec": 13.73,
+  "sources": {
+    "arxiv": {
+      "status": "ok",
+      "fetched": 128,
+      "errors": 0
+    }
+  },
+  "dataset_counts": {
+    "countries": 92,
+    "companies": 94,
+    "robots": 153,
+    "supply_chain": 94,
+    "institutions": 600,
+    "papers": 3946,
+    "opensource": 315,
+    "investments": 104,
+    "policies": 72,
+    "deployments": 22,
+    "news": 564,
+    "stocks": 85,
+    "media_channels": 107,
+    "glossary": 96
+  }
+}
