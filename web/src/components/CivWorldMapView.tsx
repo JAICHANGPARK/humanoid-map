@@ -586,9 +586,11 @@ export function CivWorldMapView({
     return () => ro.disconnect();
   }, [fitCamera, draw]);
 
-  // Fly camera when selected entity changes externally
+  // Fly camera when selected entity changes externally & clear hover card
   useEffect(() => {
     if (!selected) return;
+    setHoverState(null);
+    hoveredHexIdxRef.current = -1;
     const cityMatch = world.cities.find((c) => c.id === selected.id || (selected.layer === 'city_hub' && c.city === selected.id));
     if (cityMatch) {
       panToWorld(cityMatch.cx, cityMatch.cy, Math.max(camRef.current.scale, 1.15));
@@ -689,6 +691,8 @@ export function CivWorldMapView({
     const hit = pickHex(e.clientX, e.clientY);
     if (!hit) return;
     if (hit.city) {
+      setHoverState(null);
+      hoveredHexIdxRef.current = -1;
       onSelect({
         layer: 'city_hub',
         id: hit.city.id,
@@ -700,6 +704,8 @@ export function CivWorldMapView({
     }
     if (hit.hex.countryCode && world.empireMap.has(hit.hex.countryCode)) {
       const emp = world.empireMap.get(hit.hex.countryCode)!;
+      setHoverState(null);
+      hoveredHexIdxRef.current = -1;
       onSelect({
         layer: 'country',
         id: emp.countryCode,

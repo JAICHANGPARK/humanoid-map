@@ -763,6 +763,8 @@ export function WorldMapView({
       if (pinHits.length > 0 && pinHits[0].geometry.type === 'Point') {
         const p = (pinHits[0].properties || {}) as Record<string, any>;
         const [lng, lat] = pinHits[0].geometry.coordinates;
+        clearCountryHover();
+        setHover(null);
         onSelect({
           layer: p.layer as LayerKey,
           id: featureId(p),
@@ -778,6 +780,8 @@ export function WorldMapView({
         const id = hubHits[0].properties?.id;
         const hub = cityHubs.find((h) => h.id === id);
         if (hub) {
+          clearCountryHover();
+          setHover(null);
           onSelect({
             layer: 'city_hub',
             id: hub.id,
@@ -793,6 +797,8 @@ export function WorldMapView({
       if (polyHits.length > 0) {
         const p = (polyHits[0].properties || {}) as Record<string, any>;
         if (p.has_data && p.country_code) {
+          clearCountryHover();
+          setHover(null);
           onSelect({
             layer: 'country',
             id: p.country_code,
@@ -806,11 +812,15 @@ export function WorldMapView({
 
     map.on('mousemove', handleMove);
     map.on('mouseleave', handleLeave);
+    map.on('movestart', handleLeave);
+    map.on('dragstart', handleLeave);
     map.on('click', handleClick);
 
     return () => {
       map.off('mousemove', handleMove);
       map.off('mouseleave', handleLeave);
+      map.off('movestart', handleLeave);
+      map.off('dragstart', handleLeave);
       map.off('click', handleClick);
     };
   }, [mapReady, cityHubs, onSelect, t, formatNumber, formatUSD]);
@@ -840,8 +850,9 @@ export function WorldMapView({
     return () => cancelAnimationFrame(rafId);
   }, [isGlobe, isSpinning, mapReady]);
 
-  // Fly to selected entity
+  // Fly to selected entity & clear any open hover card
   useEffect(() => {
+    if (selected) setHover(null);
     const map = mapRef.current;
     if (!map || !selected) return;
     map.flyTo({
@@ -1133,7 +1144,7 @@ export function WorldMapView({
         </div>
       </aside>
 
-      <div className="map-stage" ref={stageRef}>
+      <div className="map-stage" ref={stageRef} onMouseLeave={() => setHover(null)}>
         <button
           type="button"
           className="mobile-rail-trigger"

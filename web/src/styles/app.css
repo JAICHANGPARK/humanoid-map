@@ -725,7 +725,7 @@ select {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  z-index: 22;
+  z-index: 35;
 }
 
 .sheet-header {
