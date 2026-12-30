@@ -1112,7 +1112,7 @@ export function RobotsMarketView({
                     d.status === 'commercial_contract'
                       ? t('deployment_status_contract', 'Commercial')
                       : d.status === 'training_center'
-                        ? 'Training center'
+                        ? t('deployment_status_training', 'Training center')
                         : t('deployment_status_pilot', 'Active pilot');
                   return (
                     <tr key={d.id}>

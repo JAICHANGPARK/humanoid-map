@@ -32,6 +32,7 @@ import { CountryFlag } from './CountryFlag';
 
 interface CivWorldMapViewProps {
   data: HumanoidDatasetBundle;
+  locale: string;
   selected: SelectedEntity | null;
   onSelect: (entity: SelectedEntity | null) => void;
   onOpenDoc?: (filename: string) => void;
@@ -146,6 +147,7 @@ function resourceGlyph(kind: CivResourceKind): { symbol: string; bg: string; fg:
 
 export function CivWorldMapView({
   data,
+  locale,
   selected,
   onSelect,
   onOpenDoc,
@@ -1125,6 +1127,7 @@ export function CivWorldMapView({
       <DetailDrawer
         selected={selected}
         data={data}
+        locale={locale}
         cityHubs={cityHubs}
         onClose={() => onSelect(null)}
         onSelect={onSelect}

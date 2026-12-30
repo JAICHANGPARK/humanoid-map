@@ -7,7 +7,7 @@
 ![Strict OpenAlex title/abstract and topic trends from 2010 to 2026](visuals/02_research_surge_small_multiples.png)
 *Sources: OpenAlex API yearly publication counts (2010 to 2026) using strict `title_and_abstract.search` exact phrases and curated Topic IDs (`T10879`, `T10653`), stored in `data/trends.json` (CC0).*
 
-OpenAlex 엄격 집계(`data/raw/openalex_*_by_country.json`, 본문 단순 언급 제외) 기준, **휴머노이드(`title_and_abstract.search:"humanoid robot"`) · VLA(`title_and_abstract.search:"vision-language-action"`) · 보행(`T10879`) · 조작(`T10653`) · 일반 로보틱스(`title_and_abstract.search:robotics`)** 5개 트랙으로 분리 집계했습니다. 모든 국가·기관 집계는 다국적 공저 논문을 참여 국가/기관별로 각각 1건씩(full counting) 반영합니다.
+OpenAlex 제목·초록 기준 집계(`data/raw/openalex_*_by_country.json`, 본문 단순 언급 제외) 기준, **휴머노이드(`title_and_abstract.search:"humanoid robot"`) · VLA(`title_and_abstract.search:"vision-language-action"`) · 보행(`T10879`) · 매니퓰레이션(`T10653`) · 일반 로보틱스(`title_and_abstract.search:robotics`)** 5개 트랙으로 분리 집계했습니다. 모든 국가·기관 집계는 다국적 공저 논문을 참여 국가/기관별로 각각 1건씩(full counting) 반영합니다.
 
 | 순위 | 국가 | 코드 | 휴머노이드 (엄격) | VLA (엄격) | Locomotion (`T10879`) | Manipulation (`T10653`) | 일반 로보틱스 (벤치마크) | 매핑 기관 수 |
 | :---: | :--- | :---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -34,7 +34,7 @@ OpenAlex 엄격 집계(`data/raw/openalex_*_by_country.json`, 본문 단순 언�
 
 [`data/institutions.json`](file:///Users/jaichang/Documents/GitHub/humanoid-map/data/institutions.json) 및 [`data/geo/institutions.geojson`](file:///Users/jaichang/Documents/GitHub/humanoid-map/data/geo/institutions.geojson) 에 **ROR ID + WGS84 좌표(`lat`/`lng`)** 와 함께 저장된 상위 20개 기관입니다.
 
-| 순위 | 기관명 | 국가 / 도시 | 휴머노이드 | VLA | 보행 (`T10879`) | 조작 (`T10653`) | 일반 로보틱스 | 좌표 (`lat, lng`) | 주요 연구실 / 대표 분야 |
+| 순위 | 기관명 | 국가 / 도시 | 휴머노이드 | VLA | 보행 제어 (`T10879`) | 매니퓰레이션 (`T10653`) | 일반 로보틱스 | 좌표 (`lat, lng`) | 주요 연구실 / 대표 분야 |
 | :---: | :--- | :--- | ---: | ---: | ---: | ---: | ---: | :---: | :--- |
 | 1 | Italian Institute of Technology | IT / Genoa | 264 | 9 | 308 | 547 | 1,819 | `44.4048, 8.9444` | IIT (iCub / ergoCub / Centauro) |
 | 2 | CNRS (incl. LAAS-CNRS) | FR / Paris | 195 | 10 | 397 | 718 | 4,167 | `48.8534, 2.3488` | LAAS-CNRS (Gepetto Team) |

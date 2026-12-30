@@ -151,6 +151,7 @@ export function App() {
         {activeTab === 'map' && mapMode === 'civ' && (
           <CivWorldMapView
             data={data}
+            locale={locale}
             selected={selectedEntity}
             onSelect={setSelectedEntity}
             onOpenDoc={openDoc}

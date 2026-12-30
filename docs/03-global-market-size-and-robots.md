@@ -29,7 +29,7 @@
 ### 동아시아 (CN, KR, JP, TW)
 - **중국 (글로벌 출하량 1위 허브)**: Unitree `G1 / H1 / H1-2` (Hangzhou, Go2 참조), AgiBot `A2 / G1` (Shanghai), UBTECH `Walker S1 / S2` (Shenzhen, HKEX: 9880), Fourier `GR-1 / GR-2` (Shanghai), Galbot `G1` (Beijing, 휠드), RobotEra `STAR1 / L7 / Q5` (Beijing), LimX Dynamics `Oli / TRON 1` (Shenzhen), Booster Robotics `T1 / K1` (Beijing), EngineAI `SE01 / PM01 / T800` (Shenzhen), XPeng Robotics `IRON` (Guangzhou), Kepler `Forerunner K2` (Shanghai), 국가 혁신센터 `Qinglong (OpenLoong)` · `Tiangong (天工)`
 - **한국**: Rainbow Robotics `RB-Y1` (Daejeon, 삼성전자 35% 자회사, HUBO 계보), ROBOTIS `AI Worker / AI Sapiens` (Seoul, 올리브영 물류 파일럿), WIRobotics `ALLEX` (Yongin, CES 2026), Holiday Robotics `Friday` (Seoul), AeiRobot `Alice 4 / M1` (Ansan, 조선·건설 파일럿) *(참조 치타로이드/4족: KAIST Hound, 서강대 Cheetaroid)*
-- **일본**: Kawasaki Heavy Industries `Kaleido 8 / 9` (재난·산업), Toyota/TRI `Punyo / T-HR3` (소프트 버블 전신 조작), AIST `HRP-5P` (건설), Tokyo Robotics `Torobo` (토크 제어 연구용)
+- **일본**: Kawasaki Heavy Industries `Kaleido 8 / 9` (재난·산업), Toyota/TRI `Punyo / T-HR3` (소프트 버블 전신 매니퓰레이션), AIST `HRP-5P` (건설), Tokyo Robotics `Torobo` (토크 제어 연구용)
 - **대만**: 완성품 OEM보다는 **TSMC AI 칩, Foxconn/Delta 액추에이터·베어링·센서 공급망 핵심 기지** 역할
 
 ### 유럽 (DE, NO, GB, FR, IT, ES, CH, PL)

@@ -27,7 +27,7 @@
 | Genesis | Genesis Embodied AI (US) | Python / Taichi | 강체·연체·유체 통합 초고속 멀티피직스 엔진 | https://github.com/Genesis-Embodied-AI/genesis-world |
 | `unitree_rl_gym` | Unitree Robotics (CN) | Python | Unitree G1/H1/Go2 공식 RL 및 Sim2Sim 파이프라인 | https://github.com/unitreerobotics/unitree_rl_gym |
 | Humanoid-Gym | RobotEra (CN) | Python | Isaac Gym → MuJoCo 검증용 대표 2족 RL 프레임워크 | https://github.com/roboterax/humanoid-gym |
-| HumanoidBench | UC Berkeley (US) | Python / MuJoCo | 27개 전신 보행·조작 표준 벤치마크 | https://github.com/carlosferrazza/humanoid-bench |
+| HumanoidBench | UC Berkeley (US) | Python / MuJoCo | 27개 전신 보행·매니퓰레이션 표준 벤치마크 | https://github.com/carlosferrazza/humanoid-bench |
 
 ## 3. 전신 제어(WBC), 동역학 & 미들웨어
 
@@ -50,10 +50,10 @@
 - **Isaac-GR00T** (US, NVIDIA): 범용 휴머노이드 추론·행동 파운데이션 모델: https://github.com/NVIDIA/Isaac-GR00T
 - **Octo** (US, Berkeley/Stanford/CMU): 80만 궤적 기반 범용 트랜스포머 정책: https://github.com/octo-models/octo
 
-## 5. 대규모 데이터셋 & 원격조작(Teleoperation)
+## 5. 대규모 데이터셋 & 텔레오퍼레이션(Teleoperation)
 
-- **AgiBot-World** (CN, AgiBot / Shanghai AI Lab): 100만+ 실측 조작 궤적 및 GO-1 베이스라인: https://github.com/OpenDriveLab/AgiBot-World
+- **AgiBot-World** (CN, AgiBot / Shanghai AI Lab): 100만+ 실측 매니퓰레이션 궤적 및 GO-1 베이스라인: https://github.com/OpenDriveLab/AgiBot-World
 - **Open X-Embodiment** (US/Global, DeepMind & 34+ 기관): 22개 로봇 형태, 100만+ 궤적: https://github.com/google-deepmind/open_x_embodiment
-- **OpenTeleVision** (US, UCSD/MIT): 스테레오 VR 기반 덱스터러스 원격조작: https://github.com/OpenTeleVision/TeleVision
+- **OpenTeleVision** (US, UCSD/MIT): 스테레오 VR 기반 덱스터러스 텔레오퍼레이션: https://github.com/OpenTeleVision/TeleVision
 - **Bunny-VisionPro** (US, UCSD): Apple Vision Pro 기반 촉각 피드백 양팔 텔레옵: https://github.com/Dingry/BunnyVisionPro
 - **DexCap** (US, Stanford): 휴대형 SLAM + 모캡 장갑 기반 야외 데이터 수집: https://github.com/j96w/DexCap

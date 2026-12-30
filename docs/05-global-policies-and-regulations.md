@@ -20,7 +20,7 @@
 | **일본 (`JP`)** | Moonshot Goal 3, NEDO | 사회 문제 해결형 | 고령화 사회에서 인간과 공생·진화하는 AI 로봇 장기 R&D(2050 목표), 정밀 감속기·센서 강점 유지. |
 | **유럽연합 (`EU/BE`)** | 기계류 규정 `(EU) 2023/1230`, EU AI Act | 규제·인간중심형 | **2027년 1월 20일 전면 의무 시행**. AI 기반 안전 기능 및 사이버안전 법적 인증 의무화; AI Omnibus로 고위험 임바디드 AI 심사를 기계류 규정으로 일원화. |
 | **독일 (`DE`)** | Robotics Institute Germany (RIG) | 분산형 국가 R&D 네트워크 | BMBF €20M+ 초기 지원으로 TUM·KIT·TU Berlin·DLR·DFKI·Fraunhofer·Max Planck 14개 기관 결집. |
-| **영국 (`GB`)** | ARIA (Robot Dexterity & Locomotion) | 고위험·고보상 R&D | 촉각 정밀조작·보행 돌파 기술 및 상용화 전환 허브 집중 지원. |
+| **영국 (`GB`)** | ARIA (Robot Dexterity & Locomotion) | 고위험·고보상 R&D | 촉각 기반 정밀 매니퓰레이션·보행 돌파 기술 및 상용화 전환 허브 집중 지원. |
 | **프랑스 (`FR`)** | France 2030 / PEPR Robotics | 기술 주권형 | CNRS·Inria·CEA 중심 절전형 임바디드 AI 및 유럽 독자 휴머노이드 생태계 구축. |
 | **싱가포르 (`SG`)** | National Robotics Programme (NRP) | 테스트베드·상호운용성형 | `Open-RMF` 다중 로봇 플릿 표준 주도, 병원·물류 실증 및 MOM 작업장 안전 연계. |
 | **인도 (`IN`)** | MeitY 국가 로보틱스 전략 & IndiaAI | 제조·생태계 육성형 | 2030년 글로벌 Physical AI 허브 목표, BIS 표준·규제 샌드박스·공공조달 수요 집적. |

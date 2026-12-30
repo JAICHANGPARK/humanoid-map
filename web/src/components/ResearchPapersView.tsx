@@ -63,12 +63,12 @@ const FALLBACK_TRACK_META: Record<TrendKey, { label: string; scope: string; quer
   },
   locomotion: {
     label: 'Robotic Locomotion & Control',
-    scope: 'OpenAlex curated Topic T10879 (bipedal, quadruped & legged control)',
+    scope: 'OpenAlex Topic T10879 (bipedal, quadruped & legged control)',
     query: 'topics.id:T10879',
   },
   manipulation: {
     label: 'Robot Manipulation & Learning',
-    scope: 'OpenAlex curated Topic T10653 (grasping, hands & manipulation)',
+    scope: 'OpenAlex Topic T10653 (grasping, hands & manipulation)',
     query: 'topics.id:T10653',
   },
   robotics: {
@@ -297,7 +297,15 @@ export function ResearchPapersView({
         <div className="methodology-card">
           <div className="methodology-head">
             <span className="methodology-title">
-              {activeTrackMeta.label} · {activeTrackMeta.scope}
+              {trendKey === 'humanoid'
+                ? `${t('humanoid_papers', 'Humanoid papers')} · ${t('track_scope_humanoid', activeTrackMeta.scope)}`
+                : trendKey === 'vla'
+                  ? `${t('vla_papers', 'VLA papers')} · ${t('track_scope_vla', activeTrackMeta.scope)}`
+                  : trendKey === 'locomotion'
+                    ? `${t('locomotion_papers', 'Locomotion papers')} · ${t('track_scope_locomotion', activeTrackMeta.scope)}`
+                    : trendKey === 'manipulation'
+                      ? `${t('manipulation_papers', 'Manipulation papers')} · ${t('track_scope_manipulation', activeTrackMeta.scope)}`
+                      : `${t('robotics_papers', 'Robotics (general)')} · ${t('track_scope_robotics', activeTrackMeta.scope)}`}
             </span>
             <a
               href={verifyOpenAlexUrl}

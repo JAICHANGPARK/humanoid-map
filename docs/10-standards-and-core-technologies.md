@@ -24,7 +24,7 @@
 | 표준 번호 | 등급 | 핵심 규정 범위 | 실무적 의미 |
 | :--- | :---: | :--- | :--- |
 | **`GB/T 48316`** | 국가표준 | 시뮬레이션 테스트 플랫폼 | 실물 투입 전 가상 환경 검증 기준 표준화 |
-| **`GB/T 48317` 시리즈** | 국가표준 | 휴머노이드 일반·인지·판단·모션·조작 기술요구 (`Part 1` 등) | 완성형 휴머노이드 기능·성능의 공통 기준선 |
+| **`GB/T 48317` 시리즈** | 국가표준 | 휴머노이드 일반·인지·판단·모션·매니퓰레이션 기술요구 (`Part 1` 등) | 완성형 휴머노이드 기능·성능의 공통 기준선 |
 | **`SJ/T 12353`** | 산업표준 | 물리 훈련장(Training Site) 구축 기술규범 | 상하이 등 대규모 이기종 데이터 수집장 레이아웃 표준화 |
 | **`SJ/T 12354`** | 산업표준 | 임바디드 AI 훈련 데이터 관리 요구 | 데이터 수집·정제·라벨링·품질·보안 수명주기 규정 |
 | **`SJ/T 12355`** | 산업표준 | **지능 등급 분류 (`L0–L5`)** | L0(사전 설정 실행)부터 L5(고도 자율·자기진화)까지 4대 축(인지·판단·실행·협업) 레이더 프로파일 평가 |
@@ -42,7 +42,7 @@
 | 플랫폼 (주관 기관 / 도시) | 성격 | 핵심 공개 자산 (GitHub / AtomGit) | 특징 및 아키텍처 |
 | :--- | :--- | :--- | :--- |
 | **OpenLoong / Qinglong (青龙)**<br>(상하이 국가·지방 공동 혁신센터 / OpenAtom) | 국가 오픈 플랫폼 (AtomGit 공식) | [`OpenLoong-Hardware`](https://github.com/loongOpen/OpenLoong-Hardware), [`OpenLoong-Framework`](https://github.com/loongOpen/OpenLoong-Framework), [`OpenLoong-Dyn-Control`](https://github.com/loongOpen/OpenLoong-Dyn-Control), [`OpenLoong-Gymloong`](https://github.com/loongOpen/OpenLoong-Gymloong) | 풀사이즈 이족 도면·매뉴얼, **ROS-free 경량 C++ 프레임워크**(EtherCAT 지원), MPC/WBC(MuJoCo·Pinocchio), Isaac Gym RL |
-| **Tiangong / TienKung (天工)**<br>(베이징 혁신센터 / X-Humanoid) | 국가 오픈 플랫폼 | [`TienKung-Lab`](https://github.com/Open-X-Humanoid/TienKung-Lab), [`TienKung_URDF`](https://github.com/Open-X-Humanoid/TienKung_URDF), [`x-humanoid-training-toolchain`](https://github.com/Open-X-Humanoid/x-humanoid-training-toolchain), [`XR-1`](https://github.com/Open-X-Humanoid/XR-1), [`RoboMIND-Sim`](https://github.com/Open-X-Humanoid/RoboMIND-Sim) | 전동 휴머노이드 URDF/문서, **IsaacLab RL + MuJoCo sim-to-sim**, 크로스임바디먼트 VLA(`XR-1`), **RoboMIND** 대규모 조작 벤치마크 |
+| **Tiangong / TienKung (天工)**<br>(베이징 혁신센터 / X-Humanoid) | 국가 오픈 플랫폼 | [`TienKung-Lab`](https://github.com/Open-X-Humanoid/TienKung-Lab), [`TienKung_URDF`](https://github.com/Open-X-Humanoid/TienKung_URDF), [`x-humanoid-training-toolchain`](https://github.com/Open-X-Humanoid/x-humanoid-training-toolchain), [`XR-1`](https://github.com/Open-X-Humanoid/XR-1), [`RoboMIND-Sim`](https://github.com/Open-X-Humanoid/RoboMIND-Sim) | 전동 휴머노이드 URDF/문서, **IsaacLab RL + MuJoCo sim-to-sim**, 크로스임바디먼트 VLA(`XR-1`), **RoboMIND** 대규모 매니퓰레이션 벤치마크 |
 | **AgiBot Lingxi X1 + AimRT**<br>(상하이 지위안 / OpenDriveLab) | 민간 주도 풀스택 오픈소스 | [`agibot_x1_hardware`](https://github.com/AgibotTech/agibot_x1_hardware), [`agibot_x1_train`](https://github.com/AgibotTech/agibot_x1_train), [`agibot_x1_infer`](https://github.com/AgibotTech/agibot_x1_infer), [`AimRT`](https://github.com/AimRT/AimRT), [`AgiBot-World`](https://github.com/OpenDriveLab/AgiBot-World) | BOM·STEP·조립 SOP 전면 공개, 자체 경량 C++ 미들웨어 **`AimRT`**(ROS 2·gRPC·HTTP 호환), 대규모 궤적 데이터셋 `AgiBot World` |
 | **Unitree 오픈 SDK/RL 생태계**<br>(항저우 유니트리) | 사실상(de facto) 연구 표준 | [`unitree_sdk2`](https://github.com/unitreerobotics/unitree_sdk2), [`unitree_rl_gym`](https://github.com/unitreerobotics/unitree_rl_gym), [`unitree_rl_lab`](https://github.com/unitreerobotics/unitree_rl_lab), [`unitree_mujoco`](https://github.com/unitreerobotics/unitree_mujoco) | 저가 하드웨어(G1/H1/R1)와 CycloneDDS 기반 SDK·MuJoCo/IsaacLab 학습 파이프라인 결합으로 글로벌 연구실 사실상 표준화 |
 

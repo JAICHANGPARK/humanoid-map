@@ -10,6 +10,7 @@ import { RangeBar52W, SECTOR_COLOR, SECTOR_META, StockSparkline, formatPrice } f
 interface DetailDrawerProps {
   selected: SelectedEntity | null;
   data: HumanoidDatasetBundle;
+  locale?: string;
   cityHubs: CityHubRecord[];
   onClose: () => void;
   onSelect: (entity: SelectedEntity) => void;
@@ -25,6 +26,7 @@ interface DetailDrawerProps {
 export function DetailDrawer({
   selected,
   data,
+  locale = 'en',
   cityHubs,
   onClose,
   onSelect,
@@ -386,35 +388,35 @@ export function DetailDrawer({
               <div className="track-row">
                 <div>
                   <span className="track-name">{t('humanoid_papers', 'Humanoid papers')}</span>
-                  <span className="track-scope">&quot;humanoid robot&quot; · Title/Abs</span>
+                  <span className="track-scope">{t('track_scope_humanoid', '"humanoid robot" · Title/Abs')}</span>
                 </div>
                 <strong className="num">{formatNumber(c.humanoid_works_2020_2026)}</strong>
               </div>
               <div className="track-row">
                 <div>
                   <span className="track-name">{t('vla_papers', 'VLA papers')}</span>
-                  <span className="track-scope">&quot;vision-language-action&quot; · Title/Abs</span>
+                  <span className="track-scope">{t('track_scope_vla', '"vision-language-action" · Title/Abs')}</span>
                 </div>
                 <strong className="num">{formatNumber(c.vla_works_2020_2026 || 0)}</strong>
               </div>
               <div className="track-row">
                 <div>
                   <span className="track-name">{t('locomotion_papers', 'Locomotion papers')}</span>
-                  <span className="track-scope">Topic T10879</span>
+                  <span className="track-scope">{t('track_scope_locomotion', 'Bipedal & legged control · T10879')}</span>
                 </div>
                 <strong className="num">{formatNumber(c.locomotion_works_2020_2026)}</strong>
               </div>
               <div className="track-row">
                 <div>
                   <span className="track-name">{t('manipulation_papers', 'Manipulation papers')}</span>
-                  <span className="track-scope">Topic T10653</span>
+                  <span className="track-scope">{t('track_scope_manipulation', 'Grasping, hands & manipulation · T10653')}</span>
                 </div>
                 <strong className="num">{formatNumber(c.manipulation_works_2020_2026)}</strong>
               </div>
               <div className="track-row">
                 <div>
                   <span className="track-name">{t('robotics_papers', 'Robotics (general)')}</span>
-                  <span className="track-scope">robotics · Title/Abs benchmark</span>
+                  <span className="track-scope">{t('track_scope_robotics', 'Broad robotics benchmark · Title/Abs')}</span>
                 </div>
                 <strong className="num">{formatNumber(c.robotics_works_2020_2026 || 0)}</strong>
               </div>
@@ -741,7 +743,7 @@ export function DetailDrawer({
                   <a key={ev.id} className="hairline-row" href={ev.source_url} target="_blank" rel="noreferrer">
                     <strong>
                       <span className="num" style={{ color: 'var(--accent)', marginInlineEnd: 6 }}>{ev.year}</span>
-                      {ev.title_en}
+                      {locale === 'ko' && ev.title_ko ? ev.title_ko : ev.title_en}
                     </strong>
                     <span className="hairline-row-meta">
                       {ev.entity_name} · {ev.category}
@@ -1228,13 +1230,13 @@ export function DetailDrawer({
             <span className="summary-num num">
               {s.high_52w !== null ? formatPrice(s.high_52w, s.currency) : 'n/a'}
             </span>
-            <span className="summary-caption">52W High</span>
+            <span className="summary-caption">{t('stocks_high_52w', '52W High')}</span>
           </div>
           <div className="summary-cell">
             <span className="summary-num num">
               {s.low_52w !== null ? formatPrice(s.low_52w, s.currency) : 'n/a'}
             </span>
-            <span className="summary-caption">52W Low</span>
+            <span className="summary-caption">{t('stocks_low_52w', '52W Low')}</span>
           </div>
         </div>
 
@@ -1336,7 +1338,7 @@ export function DetailDrawer({
       d.status === 'commercial_contract'
         ? t('deployment_status_contract', 'Commercial')
         : d.status === 'training_center'
-          ? 'Training center'
+          ? t('deployment_status_training', 'Training center')
           : t('deployment_status_pilot', 'Active pilot');
 
     return (
@@ -1491,7 +1493,7 @@ export function DetailDrawer({
             </button>
           )}
 
-          <p className="sheet-prose">{comp.summary_en}</p>
+          <p className="sheet-prose">{locale === 'ko' && comp.summary_ko ? comp.summary_ko : comp.summary_en}</p>
 
           <div className="hairline-list">
             <div className="hairline-row">

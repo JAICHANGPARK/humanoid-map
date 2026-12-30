@@ -13,7 +13,7 @@
 | Agility Robotics | US | https://www.youtube.com/@AgilityRobotics | Digit 물류 현장 배포 |
 | Apptronik | US | https://www.youtube.com/@Apptronik | Apollo 산업 파일럿 |
 | 1X Technologies | NO | https://www.youtube.com/@1x-tech | NEO 가정용 휴머노이드 |
-| Sanctuary AI | CA | https://www.youtube.com/@SanctuaryAI | Phoenix 촉각 핸드 조작 |
+| Sanctuary AI | CA | https://www.youtube.com/@SanctuaryAI | Phoenix 촉각 핸드 매니퓰레이션 |
 | NEURA Robotics | DE | https://www.youtube.com/@NEURARobotics | 4NE-1 인지형 휴머노이드 |
 | Engineered Arts | GB | https://www.youtube.com/@EngineeredArtsLtd | Ameca 표정·대화형 안드로이드 |
 | UBTECH Robotics | CN | https://www.youtube.com/@UBTECHRobotics | Walker S1/S2 EV 공장 투입 |
