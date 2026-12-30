@@ -318,7 +318,10 @@ export function DetailDrawer({
               </div>
             </div>
             <p className="track-footnote">
-              OpenAlex CC0 strict Title/Abstract &amp; Topic queries (excludes passing full-text mentions). Co-authored papers are full-counted per country.
+              {t(
+                'research_methodology_note',
+                'Strict Title/Abstract and curated Topic queries exclude passing full-text mentions. Co-authored papers are full-counted per country.'
+              )}
             </p>
           </section>
 

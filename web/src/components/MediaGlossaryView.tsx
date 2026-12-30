@@ -154,11 +154,11 @@ export function MediaGlossaryView({
             {filteredTerms.slice(0, termLimit).map((g) => (
               <article key={g.id} className="dir-item">
                 <h3 className="dir-item-title">
-                  {locale === 'ko' ? g.term_ko : g.term_en}
+                  {glossary30.terms?.[g.id]?.[locale] || (locale === 'ko' ? g.term_ko : g.term_en)}
                 </h3>
                 <div className="dir-item-meta">
                   {locale === 'ko' ? g.term_en : g.term_ko} · {g.category} ·{' '}
-                  {g.is_standard_iso ? `ISO: ${g.iso_ref}` : 'Domain / regional term'}
+                  {g.is_standard_iso ? `ISO: ${g.iso_ref}` : t('domain_regional_term', 'Domain / regional term')}
                 </div>
                 <p className="dir-item-body">
                   {locale === 'ko' ? g.definition_ko : g.definition_en}

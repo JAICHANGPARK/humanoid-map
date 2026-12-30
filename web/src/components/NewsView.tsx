@@ -151,9 +151,10 @@ export function NewsView({ news, countryName, formatNumber, t }: NewsViewProps) 
         </div>
 
         <p className="note-line">
-          Aggregated from direct robotics/science publisher RSS (IEEE Spectrum, The Robot Report, MIT News, Robohub,
-          NVIDIA Blog, Robotics &amp; Automation News, ScienceDaily) and multi-language Google News RSS. Every article
-          explicitly names its publisher and source domain.
+          {t(
+            'news_source_note',
+            'Aggregated from direct robotics and science publisher RSS feeds and multi-language Google News RSS. Every article names its publisher and source domain.'
+          )}
         </p>
 
         <div className="filter-bar">

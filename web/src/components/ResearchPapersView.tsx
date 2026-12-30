@@ -301,10 +301,12 @@ export function ResearchPapersView({
           <div className="methodology-meta">
             <code className="methodology-query">{verifyFilter}</code>
             <span>
-              Strict Title/Abstract &amp; curated Topic IDs exclude passing full-text/reference mentions.
-              Multi-country co-authored works are full-counted per participating country (via{' '}
-              <a href="https://help.openalex.org/" target="_blank" rel="noreferrer">OpenAlex</a> CC0 &amp;{' '}
-              <a href="https://info.arxiv.org/help/api/index.html" target="_blank" rel="noreferrer">arXiv</a>).
+              {t(
+                'research_methodology_note',
+                'Strict Title/Abstract and curated Topic queries exclude passing full-text mentions. Co-authored papers are full-counted per country.'
+              )}{' '}
+              (<a href="https://help.openalex.org/" target="_blank" rel="noreferrer">OpenAlex</a> CC0 &amp;{' '}
+              <a href="https://info.arxiv.org/help/api/index.html" target="_blank" rel="noreferrer">arXiv</a>)
             </span>
           </div>
         </div>
@@ -429,11 +431,11 @@ export function ResearchPapersView({
                   <th>{t('layer_institutions', 'Universities')}</th>
                   <th>{t('inst_type', 'Organization type')}</th>
                   <th>{t('location', 'Location')}</th>
-                  <th className={metric === 'humanoid_works_2020_2026' ? 'active-metric-col' : ''}>Humanoid</th>
-                  <th className={metric === 'vla_works_2020_2026' ? 'active-metric-col' : ''}>VLA</th>
-                  <th className={metric === 'locomotion_works_2020_2026' ? 'active-metric-col' : ''}>Locomotion</th>
-                  <th className={metric === 'manipulation_works_2020_2026' ? 'active-metric-col' : ''}>Manip.</th>
-                  <th className={metric === 'robotics_works_2020_2026' ? 'active-metric-col' : ''}>Robotics</th>
+                  <th className={metric === 'humanoid_works_2020_2026' ? 'active-metric-col' : ''}>{t('track_humanoid', 'Humanoid')}</th>
+                  <th className={metric === 'vla_works_2020_2026' ? 'active-metric-col' : ''}>{t('track_vla', 'VLA')}</th>
+                  <th className={metric === 'locomotion_works_2020_2026' ? 'active-metric-col' : ''}>{t('track_locomotion', 'Locomotion')}</th>
+                  <th className={metric === 'manipulation_works_2020_2026' ? 'active-metric-col' : ''}>{t('track_manipulation', 'Manipulation')}</th>
+                  <th className={metric === 'robotics_works_2020_2026' ? 'active-metric-col' : ''}>{t('robotics_papers', 'Robotics')}</th>
                   <th>{t('notable_labs', 'Notable labs')}</th>
                   <th>{t('locate', 'Locate')}</th>
                 </tr>

@@ -1,23 +1,18 @@
 import { useEffect, useMemo, useState } from 'react';
 import { marked } from 'marked';
 import { ExternalLink } from 'lucide-react';
-import type { DocManifestEntry } from '../types/data';
+import type { DocManifestEntry, LocaleMeta } from '../types/data';
 
 interface ResearchDocsViewProps {
   manifest: DocManifestEntry[];
   initialDoc?: string | null;
   locale: string;
+  locales: LocaleMeta[];
   t: (key: string, fallback?: string) => string;
 }
 
 const BASE = import.meta.env.BASE_URL;
-
-const DOC_LANG_LABELS: Record<string, string> = {
-  ko: '한국어',
-  en: 'English',
-  ja: '日本語',
-  'zh-Hans': '简体中文',
-};
+const RTL_CODES = new Set(['ar', 'he', 'fa']);
 
 function resolveDocLocale(
   targetLocale: string,
@@ -35,7 +30,7 @@ function resolveDocLocale(
   return { resolved: available[0] || 'ko', isFallback: targetLocale !== (available[0] || 'ko') };
 }
 
-export function ResearchDocsView({ manifest, initialDoc, locale, t }: ResearchDocsViewProps) {
+export function ResearchDocsView({ manifest, initialDoc, locale, locales, t }: ResearchDocsViewProps) {
   const [selectedDoc, setSelectedDoc] = useState<string>(initialDoc || manifest[0]?.filename || 'README.md');
   const [docLangOverride, setDocLangOverride] = useState<string | null>(null);
   const [markdown, setMarkdown] = useState<string>('');
@@ -50,6 +45,11 @@ export function ResearchDocsView({ manifest, initialDoc, locale, t }: ResearchDo
   useEffect(() => {
     setDocLangOverride(null);
   }, [locale]);
+
+  const localeMetaByCode = useMemo(
+    () => new Map(locales.map((l) => [l.code, l])),
+    [locales]
+  );
 
   const activeEntry = useMemo(
     () => manifest.find((m) => m.filename === selectedDoc),
@@ -67,6 +67,10 @@ export function ResearchDocsView({ manifest, initialDoc, locale, t }: ResearchDo
     return resolveDocLocale(locale, availableLocales);
   }, [docLangOverride, locale, availableLocales]);
 
+  const effectiveDocDir: 'ltr' | 'rtl' =
+    localeMetaByCode.get(effectiveDocLang)?.dir ||
+    (RTL_CODES.has(effectiveDocLang) ? 'rtl' : 'ltr');
+
   const docFetchPath =
     effectiveDocLang === 'ko'
       ? `${BASE}content/docs/${selectedDoc}`
@@ -83,7 +87,6 @@ export function ResearchDocsView({ manifest, initialDoc, locale, t }: ResearchDo
     fetch(docFetchPath)
       .then((res) => {
         if (res.ok) return res.text();
-        // Secondary fallback to root Korean doc if localized edition failed to load
         return fetch(`${BASE}content/docs/${selectedDoc}`).then((fallbackRes) =>
           fallbackRes.ok ? fallbackRes.text() : `# Error\nCould not load ${selectedDoc}`
         );
@@ -170,19 +173,26 @@ export function ResearchDocsView({ manifest, initialDoc, locale, t }: ResearchDo
 
       <article className="docs-content">
         <div className="doc-lang-bar" role="group" aria-label={t('doc_language', 'Document language')}>
-          <span className="doc-lang-label">{t('doc_language', 'Document language')}</span>
-          <div className="doc-lang-buttons">
-            {availableLocales.map((loc) => (
-              <button
-                key={loc}
-                type="button"
-                className={`doc-lang-btn ${effectiveDocLang === loc ? 'active' : ''}`}
-                onClick={() => setDocLangOverride(loc)}
-              >
-                {DOC_LANG_LABELS[loc] || loc}
-              </button>
-            ))}
-          </div>
+          <label className="doc-lang-label" htmlFor="doc-lang-select">
+            {t('doc_language', 'Document language')}
+          </label>
+          <select
+            id="doc-lang-select"
+            className="native-select doc-lang-select"
+            value={effectiveDocLang}
+            onChange={(e) => setDocLangOverride(e.target.value)}
+            aria-label={t('doc_language', 'Document language')}
+          >
+            {availableLocales.map((loc) => {
+              const meta = localeMetaByCode.get(loc);
+              const label = meta ? `${meta.name_native} (${meta.code})` : loc;
+              return (
+                <option key={loc} value={loc}>
+                  {label}
+                </option>
+              );
+            })}
+          </select>
           {isFallback && (
             <span className="doc-fallback-note">
               {t('doc_edition_note', 'Showing the English edition of this document.')}
@@ -195,7 +205,12 @@ export function ResearchDocsView({ manifest, initialDoc, locale, t }: ResearchDo
             <div className="spinner" />
           </div>
         ) : (
-          <div className="md-body" onClick={handleDocClick} dangerouslySetInnerHTML={{ __html: html }} />
+          <div
+            className="md-body"
+            dir={effectiveDocDir}
+            onClick={handleDocClick}
+            dangerouslySetInnerHTML={{ __html: html }}
+          />
         )}
       </article>
     </div>

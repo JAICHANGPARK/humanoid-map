@@ -241,7 +241,13 @@ export function App() {
         )}
 
         {activeTab === 'docs' && (
-          <ResearchDocsView manifest={data.docsManifest} initialDoc={activeDoc} locale={locale} t={t} />
+          <ResearchDocsView
+            manifest={data.docsManifest}
+            initialDoc={activeDoc}
+            locale={locale}
+            locales={data.localesFile.locales}
+            t={t}
+          />
         )}
       </main>
     </div>

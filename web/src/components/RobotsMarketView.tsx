@@ -272,14 +272,14 @@ export function RobotsMarketView({
                   className={`seg-btn ${scatterMode === 'dof_payload' ? 'active' : ''}`}
                   onClick={() => setScatterMode('dof_payload')}
                 >
-                  DOF / Payload
+                  {`${t('dof', 'DOF')} / ${t('payload', 'Payload')}`}
                 </button>
                 <button
                   type="button"
                   className={`seg-btn ${scatterMode === 'height_weight' ? 'active' : ''}`}
                   onClick={() => setScatterMode('height_weight')}
                 >
-                  H / Weight
+                  {`${t('height', 'Height')} / ${t('weight', 'Weight')}`}
                 </button>
               </div>
             </div>
