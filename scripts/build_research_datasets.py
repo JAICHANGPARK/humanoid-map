@@ -320,8 +320,105 @@ def build_institutions() -> tuple[list[dict[str, Any]], set[str]]:
     return institutions, seen_ids
 
 
+def normalize_venue_and_group(raw_venue: str | None, source: str) -> tuple[str | None, str]:
+    v = (raw_venue or "").strip()
+    vl = v.lower()
+    if not v:
+        if source == "arxiv":
+            return "arXiv cs.RO", "arXiv Preprint"
+        return None, "Other Peer-Reviewed"
+    if "humanoid robots" in vl or "ieee-ras humanoids" in vl or re.search(r"\bhumanoids\b", vl):
+        return "IEEE-RAS Humanoids", "IEEE-RAS Humanoids"
+    if "international conference on robotics and automation" in vl or re.search(r"\bicra\b", vl):
+        return "IEEE ICRA", "IEEE ICRA"
+    if "intelligent robots and systems" in vl or re.search(r"\biros\b", vl):
+        return "IEEE/RSJ IROS", "IEEE/RSJ IROS"
+    if "transactions on robotics" in vl or "t-ro" in vl:
+        return "IEEE T-RO", "IEEE T-RO"
+    if "robotics and automation letters" in vl or "ra-l" in vl:
+        return "IEEE RA-L", "IEEE RA-L"
+    if "computer vision and pattern recognition" in vl or re.search(r"\bcvpr\b", vl):
+        return "IEEE/CVF CVPR", "IEEE Other"
+    if "international conference on computer vision" in vl or re.search(r"\biccv\b", vl):
+        return "IEEE/CVF ICCV", "IEEE Other"
+    if "pattern analysis and machine intelligence" in vl or "tpami" in vl:
+        return "IEEE TPAMI", "IEEE Other"
+    if "ieee access" in vl:
+        return "IEEE Access", "IEEE Other"
+    if "ieee" in vl:
+        short = re.sub(r"\s*/\s*Proceedings.*", "", v).replace("Proceedings - ", "").strip()
+        return (short[:48] if len(short) > 48 else short), "IEEE Other"
+    if "science robotics" in vl:
+        return "Science Robotics", "Science Robotics"
+    if "international journal of robotics research" in vl or re.search(r"\bijrr\b", vl):
+        return "IJRR", "IJRR"
+    if "robotics: science and systems" in vl or re.search(r"\brss\b", vl):
+        return "RSS", "RSS"
+    if "conference on robot learning" in vl or re.search(r"\bcorl\b", vl):
+        return "CoRL", "CoRL"
+    if "neural information processing systems" in vl or "neurips" in vl:
+        return "NeurIPS", "AI Top (NeurIPS/ICLR/ICML)"
+    if "learning representations" in vl or re.search(r"\biclr\b", vl):
+        return "ICLR", "AI Top (NeurIPS/ICLR/ICML)"
+    if "international conference on machine learning" in vl or re.search(r"\bicml\b", vl):
+        return "ICML", "AI Top (NeurIPS/ICLR/ICML)"
+    if "nature" in vl:
+        return v[:40], "Nature Portfolio"
+    if "arxiv" in vl or source == "arxiv":
+        return "arXiv cs.RO", "arXiv Preprint"
+    return (v[:48] if len(v) > 48 else v), "Other Peer-Reviewed"
+
+
+def infer_venue_from_arxiv_meta(comment: str, journal_ref: str) -> str | None:
+    blob = f"{journal_ref or ''} {comment or ''}"
+    if not blob.strip():
+        return None
+    patterns = [
+        (r"humanoids\s*(?:20\d{2})?|ieee-ras\s+humanoids", "IEEE-RAS Humanoids"),
+        (r"\bicra\s*(?:20\d{2})?\b", "IEEE ICRA"),
+        (r"\biros\s*(?:20\d{2})?\b", "IEEE/RSJ IROS"),
+        (r"\bra-l\b|robotics\s+and\s+automation\s+letters", "IEEE RA-L"),
+        (r"\bt-ro\b|transactions\s+on\s+robotics", "IEEE T-RO"),
+        (r"science\s+robotics", "Science Robotics"),
+        (r"\bijrr\b|international\s+journal\s+of\s+robotics\s+research", "IJRR"),
+        (r"\bcorl\s*(?:20\d{2})?\b|conference\s+on\s+robot\s+learning", "CoRL"),
+        (r"\brss\s*(?:20\d{2})?\b|robotics:\s*science\s+and\s+systems", "RSS"),
+        (r"\bcvpr\s*(?:20\d{2})?\b", "IEEE/CVF CVPR"),
+        (r"\biccv\s*(?:20\d{2})?\b", "IEEE/CVF ICCV"),
+        (r"\bneurips\s*(?:20\d{2})?\b", "NeurIPS"),
+        (r"\biclr\s*(?:20\d{2})?\b", "ICLR"),
+        (r"\bicml\s*(?:20\d{2})?\b", "ICML"),
+    ]
+    if journal_ref and journal_ref.strip():
+        for pat, label in patterns:
+            if re.search(pat, journal_ref, re.IGNORECASE):
+                return label
+    if re.search(r"accept|publish|appear|camera[\s-]*ready|final\s+version|proceedings", comment or "", re.IGNORECASE):
+        for pat, label in patterns:
+            if re.search(pat, comment or "", re.IGNORECASE):
+                return label
+    return None
+
+
+def infer_title_category(title: str, default_cat: str) -> str:
+    tl = title.lower()
+    if any(k in tl for k in ("vision-language-action", "vla", "foundation model", "rt-2", "embodied ai")):
+        return "vla_embodied_ai"
+    if any(k in tl for k in ("dexterous", "in-hand", "tactile", "grasp", "manipulation", "bimanual")):
+        return "dexterous_manipulation"
+    if any(k in tl for k in ("bipedal", "locomotion", "walking", "running", "gait", "quadruped", "mpc", "push recovery")):
+        return "bipedal_rl_locomotion"
+    if any(k in tl for k in ("teleoperat", "retarget", "whole-body")):
+        return "humanoid_wbc_teleop"
+    if "safety" in tl or "hri" in tl:
+        return "safety_hri"
+    return default_cat
+
+
 def infer_oa_category(fname: str) -> str:
     n = fname.lower()
+    if "venue_" in n:
+        return "humanoid_general"
     if "bipedal" in n or "sim2real" in n:
         return "bipedal_rl_locomotion"
     if "vla" in n or "world_model" in n:
@@ -395,11 +492,15 @@ def build_papers(known_inst_ids: set[str]) -> list[dict[str, Any]]:
 
     # 1) Curated landmarks first
     for p in CURATED_LANDMARK_PAPERS:
+        p = dict(p)
         tn = norm_title(p["title"])
         seen_titles.add(tn)
         seen_urls.add(p["url"])
         if p.get("arxiv_id"):
             seen_arxiv.add(strip_arxiv_ver(p["arxiv_id"]))
+        clean_v, v_grp = normalize_venue_and_group(p.get("venue"), "curated_landmark")
+        p["venue"] = clean_v or p.get("venue")
+        p["venue_group"] = v_grp
         papers.append(p)
 
     # 2) All OpenAlex paper harvest files
@@ -409,10 +510,12 @@ def build_papers(known_inst_ids: set[str]) -> list[dict[str, Any]]:
         and "top_institutions" not in p.name
         and "institutions_batch" not in p.name
         and "trend_" not in p.name
+        and "arxiv_enrich" not in p.name
     )
     for fpath in oa_files:
         payload = load_json(fpath)
-        category = infer_oa_category(fpath.name)
+        base_category = infer_oa_category(fpath.name)
+        is_venue_file = "venue_" in fpath.name
         for w in payload.get("results", []):
             wid = short_id(w.get("id"))
             title = re.sub(r"\s+", " ", (w.get("display_name") or "").strip())
@@ -425,7 +528,24 @@ def build_papers(known_inst_ids: set[str]) -> list[dict[str, Any]]:
             oa_url = (w.get("open_access") or {}).get("oa_url")
             loc = w.get("primary_location") or {}
             loc_url = loc.get("landing_page_url")
-            venue = ((loc.get("source") or {}).get("display_name") or "").strip() or None
+            raw_venue = ((loc.get("source") or {}).get("display_name") or "").strip() or None
+            if is_venue_file and not raw_venue:
+                if "humanoids" in fpath.name:
+                    raw_venue = "IEEE-RAS Humanoids"
+                elif "tro" in fpath.name:
+                    raw_venue = "IEEE T-RO"
+                elif "ral" in fpath.name:
+                    raw_venue = "IEEE RA-L"
+                elif "icra" in fpath.name:
+                    raw_venue = "IEEE ICRA"
+                elif "iros" in fpath.name:
+                    raw_venue = "IEEE/RSJ IROS"
+                elif "science_robotics" in fpath.name:
+                    raw_venue = "Science Robotics"
+                elif "ijrr" in fpath.name:
+                    raw_venue = "IJRR"
+            venue, venue_group = normalize_venue_and_group(raw_venue, "openalex")
+            category = infer_title_category(title, base_category) if is_venue_file else base_category
             url = doi or oa_url or loc_url or f"https://openalex.org/{wid}"
             if url in seen_urls:
                 continue
@@ -462,6 +582,7 @@ def build_papers(known_inst_ids: set[str]) -> list[dict[str, Any]]:
                 "arxiv_id": None,
                 "category": category,
                 "venue": venue,
+                "venue_group": venue_group,
                 "authors": authors,
                 "institution_ids": [i for i in inst_ids if i in known_inst_ids][:8],
                 "country_codes": country_codes[:8],
@@ -491,6 +612,8 @@ def build_papers(known_inst_ids: set[str]) -> list[dict[str, Any]]:
             mapped_insts = [i for i in enr.get("institution_ids", []) if i in known_inst_ids][:8]
             cc_list = enr.get("country_codes", [])[:8]
             cites = enr.get("citations")
+            promoted = infer_venue_from_arxiv_meta(p.get("comment") or "", p.get("journal_ref") or "")
+            venue, venue_group = normalize_venue_and_group(promoted or "arXiv cs.RO", "arxiv" if not promoted else "openalex")
             seen_titles.add(tn)
             seen_urls.add(url)
             if aid_base:
@@ -505,7 +628,8 @@ def build_papers(known_inst_ids: set[str]) -> list[dict[str, Any]]:
                 "doi": p.get("doi"),
                 "arxiv_id": aid,
                 "category": category,
-                "venue": "arXiv cs.RO",
+                "venue": venue,
+                "venue_group": venue_group,
                 "authors": (p.get("authors") or [])[:8],
                 "institution_ids": mapped_insts,
                 "country_codes": cc_list,

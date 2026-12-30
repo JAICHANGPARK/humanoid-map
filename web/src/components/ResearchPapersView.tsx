@@ -121,6 +121,7 @@ export function ResearchPapersView({
   const [instLimit, setInstLimit] = useState(50);
 
   const [sourceFilter, setSourceFilter] = useState('ALL');
+  const [venueFilter, setVenueFilter] = useState('ALL');
   const [catFilter, setCatFilter] = useState('ALL');
   const [yearFilter, setYearFilter] = useState('ALL');
   const [paperAffilType, setPaperAffilType] = useState<InstTypeFilter>('ALL');
@@ -200,10 +201,48 @@ export function ResearchPapersView({
     [papers, instById]
   );
 
+  const venueCounts = useMemo(() => {
+    const map = new Map<string, number>();
+    let ieeeTotal = 0;
+    let peerReviewed = 0;
+    for (const p of papers) {
+      const vg = p.venue_group || (p.source === 'arxiv' ? 'arXiv Preprint' : 'Other Peer-Reviewed');
+      map.set(vg, (map.get(vg) || 0) + 1);
+      if (vg.startsWith('IEEE')) ieeeTotal += 1;
+      if (vg !== 'arXiv Preprint') peerReviewed += 1;
+    }
+    const order = [
+      'IEEE-RAS Humanoids',
+      'IEEE ICRA',
+      'IEEE/RSJ IROS',
+      'IEEE RA-L',
+      'IEEE T-RO',
+      'IEEE Other',
+      'Science Robotics',
+      'IJRR',
+      'CoRL',
+      'RSS',
+      'AI Top (NeurIPS/ICLR/ICML)',
+      'Nature Portfolio',
+      'arXiv Preprint',
+      'Other Peer-Reviewed',
+    ];
+    const list = order
+      .map((name) => ({ name, count: map.get(name) || 0 }))
+      .filter((x) => x.count > 0);
+    return { list, ieeeTotal, peerReviewed };
+  }, [papers]);
+
   const filteredPapers = useMemo(() => {
     const q = paperQuery.trim().toLowerCase();
     const list = papers.filter((p) => {
+      const vg = p.venue_group || (p.source === 'arxiv' ? 'arXiv Preprint' : 'Other Peer-Reviewed');
       if (sourceFilter !== 'ALL' && p.source !== sourceFilter) return false;
+      if (venueFilter === 'IEEE_ALL' && !vg.startsWith('IEEE')) return false;
+      if (venueFilter === 'PEER_REVIEWED' && vg === 'arXiv Preprint') return false;
+      if (venueFilter !== 'ALL' && venueFilter !== 'IEEE_ALL' && venueFilter !== 'PEER_REVIEWED' && vg !== venueFilter) {
+        return false;
+      }
       if (catFilter !== 'ALL' && p.category !== catFilter) return false;
       if (yearFilter !== 'ALL' && String(p.year || '') !== yearFilter) return false;
       const mapped = p.institution_ids
@@ -217,7 +256,7 @@ export function ResearchPapersView({
       if (q) {
         const affilText = mapped.map((m) => `${m.name} ${m.city}`).join(' ');
         if (
-          !`${p.title} ${p.authors.join(' ')} ${affilText} ${p.category} ${p.venue || ''} ${p.country_codes.join(' ')}`
+          !`${p.title} ${p.authors.join(' ')} ${affilText} ${p.category} ${p.venue || ''} ${vg} ${p.country_codes.join(' ')}`
             .toLowerCase()
             .includes(q)
         ) {
@@ -237,7 +276,7 @@ export function ResearchPapersView({
       if (cb !== ca) return cb - ca;
       return (b.published_date || '').localeCompare(a.published_date || '');
     });
-  }, [papers, sourceFilter, catFilter, yearFilter, onlyAffiliated, onlyWithCode, paperAffilType, paperQuery, paperSort, instById]);
+  }, [papers, sourceFilter, venueFilter, catFilter, yearFilter, onlyAffiliated, onlyWithCode, paperAffilType, paperQuery, paperSort, instById]);
 
   return (
     <div className="page-scroll">
@@ -530,6 +569,43 @@ export function ResearchPapersView({
             </div>
           </div>
 
+          <div className="compute-family-pills" style={{ marginBottom: 10 }} role="group" aria-label={t('venue_distribution', 'Papers by conference & journal')}>
+            <button
+              type="button"
+              className={`compute-family-pill ${venueFilter === 'ALL' ? 'active' : ''}`}
+              onClick={() => { setVenueFilter('ALL'); setPaperLimit(50); }}
+            >
+              {t('all_venues', 'All venues')} <span className="num">({papers.length})</span>
+            </button>
+            <button
+              type="button"
+              className={`compute-family-pill ${venueFilter === 'IEEE_ALL' ? 'active' : ''}`}
+              onClick={() => { setVenueFilter((prev) => (prev === 'IEEE_ALL' ? 'ALL' : 'IEEE_ALL')); setPaperLimit(50); }}
+            >
+              <span className="series-dot" style={{ background: '#00629B' }} />
+              {t('all_ieee_venues', 'All IEEE venues')} <span className="num">({venueCounts.ieeeTotal})</span>
+            </button>
+            <button
+              type="button"
+              className={`compute-family-pill ${venueFilter === 'PEER_REVIEWED' ? 'active' : ''}`}
+              onClick={() => { setVenueFilter((prev) => (prev === 'PEER_REVIEWED' ? 'ALL' : 'PEER_REVIEWED')); setPaperLimit(50); }}
+            >
+              {t('peer_reviewed_only', 'Peer-reviewed only')} <span className="num">({venueCounts.peerReviewed})</span>
+            </button>
+            {venueCounts.list
+              .filter((v) => v.name !== 'Other Peer-Reviewed')
+              .map((v) => (
+                <button
+                  key={v.name}
+                  type="button"
+                  className={`compute-family-pill ${venueFilter === v.name ? 'active' : ''}`}
+                  onClick={() => { setVenueFilter((prev) => (prev === v.name ? 'ALL' : v.name)); setPaperLimit(50); }}
+                >
+                  {v.name} <span className="num">({v.count})</span>
+                </button>
+              ))}
+          </div>
+
           <div className="filter-bar">
             <div className="search-wrap" style={{ minWidth: 220, flex: '1 1 220px', maxWidth: 320 }}>
               <Search size={15} aria-hidden="true" />
@@ -541,6 +617,22 @@ export function ResearchPapersView({
                 onChange={(e) => { setPaperQuery(e.target.value); setPaperLimit(50); }}
               />
             </div>
+            <select
+              className="native-select"
+              style={{ width: 175 }}
+              value={venueFilter}
+              onChange={(e) => { setVenueFilter(e.target.value); setPaperLimit(50); }}
+              aria-label={t('all_venues', 'All venues')}
+            >
+              <option value="ALL">{t('all_venues', 'All venues')}</option>
+              <option value="IEEE_ALL">{t('all_ieee_venues', 'All IEEE venues')} ({venueCounts.ieeeTotal})</option>
+              <option value="PEER_REVIEWED">{t('peer_reviewed_only', 'Peer-reviewed only')} ({venueCounts.peerReviewed})</option>
+              {venueCounts.list.map((v) => (
+                <option key={v.name} value={v.name}>
+                  {v.name} ({v.count})
+                </option>
+              ))}
+            </select>
             <select
               className="native-select"
               style={{ width: 165 }}
@@ -643,10 +735,24 @@ export function ResearchPapersView({
                         <a href={p.url} target="_blank" rel="noreferrer">
                           <strong>{p.title}</strong> <ExternalLink size={12} style={{ verticalAlign: 'middle' }} />
                         </a>
-                        <div style={{ color: 'var(--text-muted)', marginTop: 2 }}>
-                          {p.authors.slice(0, 4).join(', ')}
-                          {p.authors.length > 4 ? ' et al.' : ''}
-                          {p.venue ? ` · ${p.venue}` : ''}
+                        <div style={{ color: 'var(--text-muted)', marginTop: 2, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6 }}>
+                          <span>
+                            {p.authors.slice(0, 4).join(', ')}
+                            {p.authors.length > 4 ? ' et al.' : ''}
+                          </span>
+                          {p.venue && (
+                            <span
+                              className={`venue-badge ${
+                                (p.venue_group || '').startsWith('IEEE')
+                                  ? 'ieee'
+                                  : (p.venue_group || '') === 'arXiv Preprint' || p.source === 'arxiv'
+                                    ? 'arxiv'
+                                    : 'journal'
+                              }`}
+                            >
+                              {p.venue}
+                            </span>
+                          )}
                         </div>
                         {(p.github_urls?.length || 0) > 0 && (
                           <div className="paper-code-row">

@@ -195,6 +195,7 @@ export interface PaperRecord {
   arxiv_id: string | null;
   category: string;
   venue?: string | null;
+  venue_group?: string;
   authors: string[];
   institution_ids: string[];
   country_codes: string[];
