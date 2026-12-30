@@ -14,8 +14,10 @@ const LANG_LABELS: Record<string, string> = {
   ALL: 'All',
   en: 'English',
   ko: '한국어',
+  zh: '中文',
   ja: '日本語',
   de: 'Deutsch',
+  fr: 'Français',
 };
 
 const CAT_META: { id: string; key: string; fallback: string }[] = [

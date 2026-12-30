@@ -25,6 +25,7 @@ sources:
 
 별도 서버나 커스텀 시크릿 없이 GitHub Actions 스케줄로 자동 수집·검증·커밋 후 GitHub Pages 배포까지 체이닝됩니다.
 
+- **6시간 주기 뉴스 수집** (`.github/workflows/refresh-news.yml`, 매일 `03:15 / 09:15 / 15:15 / 21:15 KST`): 10개 로보틱스·테크 직접 RSS + 6개 언어(`en/ko/zh/ja/de/fr`) Google News RSS를 롤링 아카이브(최대 1,200건)로 병합하고 이미지 검증 후 자동 커밋·푸시
 - **일간 자동 수집** (`.github/workflows/refresh-daily.yml`, 매일 `01:30 UTC / 10:30 KST`): RSS 뉴스(+이미지), Yahoo Finance 주가, GitHub GraphQL 스타/포크, 최신 arXiv `cs.RO` 프리프린트 수집 → `validate_data.py` 통과 시 자동 커밋·푸시
 - **주간 딥 수집** (`.github/workflows/refresh-weekly.yml`, 매주 일요일 `03:00 UTC / 12:00 KST`): 일간 항목 + OpenAlex 연도/국가/기관 집계 + IEEE/최상위 학회 논문(`harvest_ieee_and_top_venues.py`) + 연표(`timeline.json`) 재빌드
 - **자동 배포 체이닝** (`.github/workflows/deploy-pages.yml`): `workflow_run` 트리거로 데이터 갱신 워크플로 성공 직후 Pages 자동 재빌드·배포

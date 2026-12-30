@@ -1,12 +1,13 @@
 {
-  "last_refresh_utc": "2026-12-30T14:58:10Z",
-  "mode": "arxiv",
-  "duration_sec": 13.73,
+  "last_refresh_utc": "2026-12-30T15:01:06Z",
+  "mode": "news",
+  "duration_sec": 60.62,
   "sources": {
-    "arxiv": {
+    "news": {
       "status": "ok",
-      "fetched": 128,
-      "errors": 0
+      "before": 564,
+      "after": 940,
+      "images_ok": true
     }
   },
   "dataset_counts": {
@@ -20,7 +21,7 @@
     "investments": 104,
     "policies": 72,
     "deployments": 22,
-    "news": 564,
+    "news": 940,
     "stocks": 85,
     "media_channels": 107,
     "glossary": 96
