@@ -851,9 +851,9 @@ export function RadarProfileChart({
   ariaLabel = 'Capability radar chart',
 }: RadarProfileChartProps) {
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
-  const cx = 134;
-  const cy = 108;
-  const radius = 62;
+  const cx = 136;
+  const cy = 112;
+  const radius = 56;
   const count = Math.max(3, axes.length);
 
   const angleOf = (i: number) => -Math.PI / 2 + (i * 2 * Math.PI) / count;
@@ -875,7 +875,7 @@ export function RadarProfileChart({
 
   return (
     <div className="radar-wrap">
-      <svg viewBox="0 0 268 214" className="radar-svg" role="img" aria-label={ariaLabel}>
+      <svg viewBox="0 0 272 224" className="radar-svg" role="img" aria-label={ariaLabel}>
         {rings.map((ring) => {
           const pts = axes
             .map((_, i) => {
@@ -896,9 +896,10 @@ export function RadarProfileChart({
 
         {axes.map((a, i) => {
           const end = pointAt(i, 100);
-          const lbl = pointAt(i, 134);
+          const lbl = pointAt(i, 138);
           const anchor =
             Math.abs(lbl.x - cx) < 10 ? 'middle' : lbl.x > cx ? 'start' : 'end';
+          const yAdj = lbl.y < cy - 30 ? -3 : lbl.y > cy + 30 ? 8 : 3;
           return (
             <g key={a.label}>
               <line
@@ -911,7 +912,7 @@ export function RadarProfileChart({
               />
               <text
                 x={lbl.x}
-                y={lbl.y + 3}
+                y={lbl.y + yAdj}
                 textAnchor={anchor}
                 className="radar-axis-label"
               >

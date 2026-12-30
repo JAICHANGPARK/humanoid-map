@@ -4,6 +4,7 @@ import { useI18n } from './hooks/useI18n';
 import type { SelectedEntity, ViewTab } from './types/data';
 import { TopNav } from './components/TopNav';
 import { WorldMapView } from './components/WorldMapView';
+import { CivWorldMapView } from './components/CivWorldMapView';
 import { RobotsMarketView } from './components/RobotsMarketView';
 import { ResearchPapersView } from './components/ResearchPapersView';
 import { OpenSourceView } from './components/OpenSourceView';
@@ -27,6 +28,14 @@ export function App() {
   } = useI18n(data?.localesFile, data?.glossary30, data?.uiMessages30);
 
   const [activeTab, setActiveTab] = useState<ViewTab>('map');
+  const [mapMode, setMapMode] = useState<'atlas' | 'civ'>(() => {
+    try {
+      const p = new URLSearchParams(window.location.search).get('view');
+      return p === 'civ' ? 'civ' : 'atlas';
+    } catch {
+      return 'atlas';
+    }
+  });
   const [activeDoc, setActiveDoc] = useState<string | null>(null);
   const [selectedEntity, setSelectedEntity] = useState<SelectedEntity | null>(null);
   const [theme, setTheme] = useState<'dark' | 'light'>('light');
@@ -78,7 +87,7 @@ export function App() {
       />
 
       <main className="main-area">
-        {activeTab === 'map' && (
+        {activeTab === 'map' && mapMode === 'atlas' && (
           <WorldMapView
             data={data}
             theme={theme}
@@ -86,6 +95,24 @@ export function App() {
             selected={selectedEntity}
             onSelect={setSelectedEntity}
             onOpenDoc={openDoc}
+            mapMode={mapMode}
+            onMapModeChange={setMapMode}
+            t={t}
+            countryName={countryName}
+            formFactorLabel={formFactorLabel}
+            stageLabel={stageLabel}
+            formatNumber={formatNumber}
+            formatUSD={formatUSD}
+          />
+        )}
+
+        {activeTab === 'map' && mapMode === 'civ' && (
+          <CivWorldMapView
+            data={data}
+            selected={selectedEntity}
+            onSelect={setSelectedEntity}
+            onOpenDoc={openDoc}
+            onSwitchToAtlas={() => setMapMode('atlas')}
             t={t}
             countryName={countryName}
             formFactorLabel={formFactorLabel}

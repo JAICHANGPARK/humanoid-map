@@ -25,6 +25,8 @@ interface WorldMapViewProps {
   selected: SelectedEntity | null;
   onSelect: (entity: SelectedEntity | null) => void;
   onOpenDoc?: (filename: string) => void;
+  mapMode?: 'atlas' | 'civ';
+  onMapModeChange?: (mode: 'atlas' | 'civ') => void;
   t: (key: string, fallback?: string) => string;
   countryName: (cc: string, fallbackEn?: string) => string;
   formFactorLabel: (ff: string) => string;
@@ -153,6 +155,8 @@ export function WorldMapView({
   selected,
   onSelect,
   onOpenDoc,
+  mapMode = 'atlas',
+  onMapModeChange,
   t,
   countryName,
   formFactorLabel,
@@ -1140,6 +1144,28 @@ export function WorldMapView({
         </button>
 
         <div ref={containerRef} className="map-canvas" />
+
+        {/* View Mode Switcher: Atlas 3D Globe <-> Civilization 4X Hex Map */}
+        {onMapModeChange && (
+          <div className="map-mode-switch" role="group" aria-label="Map view mode">
+            <button
+              type="button"
+              className={`map-mode-btn ${mapMode === 'atlas' ? 'active' : ''}`}
+              onClick={() => onMapModeChange('atlas')}
+              aria-pressed={mapMode === 'atlas'}
+            >
+              {t('mode_atlas', 'Atlas 3D')}
+            </button>
+            <button
+              type="button"
+              className={`map-mode-btn ${mapMode === 'civ' ? 'active' : ''}`}
+              onClick={() => onMapModeChange('civ')}
+              aria-pressed={mapMode === 'civ'}
+            >
+              ★ {t('mode_civ', 'Civ Map')}
+            </button>
+          </div>
+        )}
 
         {/* Google Trends-style Choropleth Legend */}
         <div className="choropleth-legend" aria-label={t('color_by', 'Map shading')}>

@@ -8,7 +8,7 @@ import type {
 } from '../types/data';
 
 // Complete ISO 3166-1 numeric -> alpha-2 map for world-atlas countries-110m.json
-const NUMERIC_TO_ISO2: Record<string, string> = {
+export const NUMERIC_TO_ISO2: Record<string, string> = {
   '004': 'AF', '008': 'AL', '012': 'DZ', '024': 'AO', '010': 'AQ', '032': 'AR',
   '051': 'AM', '036': 'AU', '040': 'AT', '031': 'AZ', '044': 'BS', '050': 'BD',
   '112': 'BY', '056': 'BE', '084': 'BZ', '204': 'BJ', '064': 'BT', '068': 'BO',
