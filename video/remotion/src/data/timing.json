@@ -1,0 +1,328 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+2%",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "total_duration": 90.04,
+  "scenes": [
+    {
+      "id": "scene_01",
+      "title": "Global Humanoid Map",
+      "theme": "dark",
+      "start": 0.0,
+      "end": 10.102,
+      "duration": 10.102,
+      "lead_in": 0.6,
+      "tail_out": 0.55,
+      "narration_start": 0.6,
+      "narration_end": 9.552,
+      "narration_duration": 8.952,
+      "audio_file": "build/audio/scene_01.mp3",
+      "text": "Humanoid robotics is accelerating across the globe. Global Humanoid Map brings the entire ecosystem together in one open, interactive atlas.",
+      "captions": [
+        {
+          "start": 0.6,
+          "end": 3.968,
+          "text": "Humanoid robotics is accelerating across the globe."
+        },
+        {
+          "start": 4.008,
+          "end": 9.552,
+          "text": "Global Humanoid Map brings the entire ecosystem together in one open, interactive atlas."
+        }
+      ]
+    },
+    {
+      "id": "scene_02",
+      "title": "3D Globe & 7 Live Layers",
+      "theme": "dark",
+      "start": 10.102,
+      "end": 23.578,
+      "duration": 13.476,
+      "lead_in": 0.35,
+      "tail_out": 0.55,
+      "narration_start": 10.452,
+      "narration_end": 23.028,
+      "narration_duration": 12.576,
+      "audio_file": "build/audio/scene_02.mp3",
+      "text": "Explore an interactive 3D globe powered by MapLibre. Toggle seven live layers across ninety two countries and over thirteen hundred geolocated pins, from research labs to Tier One hardware suppliers.",
+      "captions": [
+        {
+          "start": 10.452,
+          "end": 14.262,
+          "text": "Explore an interactive 3D globe powered by MapLibre."
+        },
+        {
+          "start": 14.302,
+          "end": 19.395,
+          "text": "Toggle 7 live layers across 92 countries and over 1,300 geolocated pins,"
+        },
+        {
+          "start": 19.435,
+          "end": 23.028,
+          "text": "from research labs to Tier-1 hardware suppliers."
+        }
+      ]
+    },
+    {
+      "id": "scene_03",
+      "title": "Civ 4X Hex Strategy Map",
+      "theme": "dark",
+      "start": 23.578,
+      "end": 33.094,
+      "duration": 9.516,
+      "lead_in": 0.35,
+      "tail_out": 0.55,
+      "narration_start": 23.928,
+      "narration_end": 32.544,
+      "narration_duration": 8.616,
+      "audio_file": "build/audio/scene_03.mp3",
+      "text": "Switch instantly to the strategy inspired 4X hex map to compare regional science, production, capital, and policy yields at a glance.",
+      "captions": [
+        {
+          "start": 23.928,
+          "end": 27.381,
+          "text": "Switch instantly to the strategy-inspired 4X hex map"
+        },
+        {
+          "start": 27.421,
+          "end": 32.544,
+          "text": "to compare regional science, production, capital, and policy yields at a glance."
+        }
+      ]
+    },
+    {
+      "id": "scene_04",
+      "title": "Research Surge & 5-Track OpenAlex",
+      "theme": "light",
+      "start": 33.094,
+      "end": 45.634,
+      "duration": 12.54,
+      "lead_in": 0.35,
+      "tail_out": 0.55,
+      "narration_start": 33.444,
+      "narration_end": 45.084,
+      "narration_duration": 11.64,
+      "audio_file": "build/audio/scene_04.mp3",
+      "text": "Track nearly three thousand landmark and OpenAlex papers across six hundred verified institutions, showing how Vision Language Action research surged past thirty nine hundred papers in 2026.",
+      "captions": [
+        {
+          "start": 33.444,
+          "end": 39.358,
+          "text": "Track nearly 3,000 landmark and OpenAlex papers across 600 verified institutions,"
+        },
+        {
+          "start": 39.398,
+          "end": 45.084,
+          "text": "showing how Vision-Language-Action research surged past 3,900 papers in 2026."
+        }
+      ]
+    },
+    {
+      "id": "scene_05",
+      "title": "Robots Catalog & Hardware BOM",
+      "theme": "light",
+      "start": 45.634,
+      "end": 56.878,
+      "duration": 11.244,
+      "lead_in": 0.35,
+      "tail_out": 0.55,
+      "narration_start": 45.984,
+      "narration_end": 56.328,
+      "narration_duration": 10.344,
+      "audio_file": "build/audio/scene_05.mp3",
+      "text": "Inspect one hundred forty five humanoid platforms alongside ninety one supply chain leaders, breaking down the hardware bill of materials from rotary actuators to dexterous hands.",
+      "captions": [
+        {
+          "start": 45.984,
+          "end": 50.466,
+          "text": "Inspect 145 humanoid platforms alongside 91 supply chain leaders,"
+        },
+        {
+          "start": 50.506,
+          "end": 56.328,
+          "text": "breaking down the hardware bill of materials from rotary actuators to dexterous hands."
+        }
+      ]
+    },
+    {
+      "id": "scene_06",
+      "title": "Open Source, Capital & Global News",
+      "theme": "light",
+      "start": 56.878,
+      "end": 70.858,
+      "duration": 13.98,
+      "lead_in": 0.35,
+      "tail_out": 0.55,
+      "narration_start": 57.228,
+      "narration_end": 70.308,
+      "narration_duration": 13.08,
+      "audio_file": "build/audio/scene_06.mp3",
+      "text": "Cross reference two hundred eighty six live GitHub repositories, over one hundred funding rounds, sixty two ISO and national policies, and five hundred sixty four global news stories with full source transparency.",
+      "captions": [
+        {
+          "start": 57.228,
+          "end": 62.825,
+          "text": "Cross-reference 286 live GitHub repositories, over 100 funding rounds,"
+        },
+        {
+          "start": 62.865,
+          "end": 67.522,
+          "text": "62 ISO and national policies, and 564 global news stories"
+        },
+        {
+          "start": 67.562,
+          "end": 70.308,
+          "text": "with full source transparency."
+        }
+      ]
+    },
+    {
+      "id": "scene_07",
+      "title": "30 Languages, RTL & Dark Mode",
+      "theme": "split",
+      "start": 70.858,
+      "end": 81.982,
+      "duration": 11.124,
+      "lead_in": 0.35,
+      "tail_out": 0.55,
+      "narration_start": 71.208,
+      "narration_end": 81.432,
+      "narration_duration": 10.224,
+      "audio_file": "build/audio/scene_07.mp3",
+      "text": "Built for a global audience, the interface adapts seamlessly across thirty languages with full right to left support, dark mode, and an open research documentation archive.",
+      "captions": [
+        {
+          "start": 71.208,
+          "end": 76.084,
+          "text": "Built for a global audience, the interface adapts seamlessly across 30 languages"
+        },
+        {
+          "start": 76.124,
+          "end": 81.432,
+          "text": "with full right-to-left support, dark mode, and an open research documentation archive."
+        }
+      ]
+    },
+    {
+      "id": "scene_08",
+      "title": "Explore Live",
+      "theme": "dark",
+      "start": 81.982,
+      "end": 90.04,
+      "duration": 8.058,
+      "lead_in": 0.4,
+      "tail_out": 1.85,
+      "narration_start": 82.382,
+      "narration_end": 88.19,
+      "narration_duration": 5.808,
+      "audio_file": "build/audio/scene_08.mp3",
+      "text": "Explore the future of embodied AI today at Global Humanoid Map, live on GitHub Pages.",
+      "captions": [
+        {
+          "start": 82.382,
+          "end": 85.072,
+          "text": "Explore the future of embodied AI today"
+        },
+        {
+          "start": 85.112,
+          "end": 88.19,
+          "text": "at Global Humanoid Map, live on GitHub Pages."
+        }
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.6,
+      "end": 3.968,
+      "text": "Humanoid robotics is accelerating across the globe."
+    },
+    {
+      "start": 4.008,
+      "end": 9.552,
+      "text": "Global Humanoid Map brings the entire ecosystem together in one open, interactive atlas."
+    },
+    {
+      "start": 10.452,
+      "end": 14.262,
+      "text": "Explore an interactive 3D globe powered by MapLibre."
+    },
+    {
+      "start": 14.302,
+      "end": 19.395,
+      "text": "Toggle 7 live layers across 92 countries and over 1,300 geolocated pins,"
+    },
+    {
+      "start": 19.435,
+      "end": 23.028,
+      "text": "from research labs to Tier-1 hardware suppliers."
+    },
+    {
+      "start": 23.928,
+      "end": 27.381,
+      "text": "Switch instantly to the strategy-inspired 4X hex map"
+    },
+    {
+      "start": 27.421,
+      "end": 32.544,
+      "text": "to compare regional science, production, capital, and policy yields at a glance."
+    },
+    {
+      "start": 33.444,
+      "end": 39.358,
+      "text": "Track nearly 3,000 landmark and OpenAlex papers across 600 verified institutions,"
+    },
+    {
+      "start": 39.398,
+      "end": 45.084,
+      "text": "showing how Vision-Language-Action research surged past 3,900 papers in 2026."
+    },
+    {
+      "start": 45.984,
+      "end": 50.466,
+      "text": "Inspect 145 humanoid platforms alongside 91 supply chain leaders,"
+    },
+    {
+      "start": 50.506,
+      "end": 56.328,
+      "text": "breaking down the hardware bill of materials from rotary actuators to dexterous hands."
+    },
+    {
+      "start": 57.228,
+      "end": 62.825,
+      "text": "Cross-reference 286 live GitHub repositories, over 100 funding rounds,"
+    },
+    {
+      "start": 62.865,
+      "end": 67.522,
+      "text": "62 ISO and national policies, and 564 global news stories"
+    },
+    {
+      "start": 67.562,
+      "end": 70.308,
+      "text": "with full source transparency."
+    },
+    {
+      "start": 71.208,
+      "end": 76.084,
+      "text": "Built for a global audience, the interface adapts seamlessly across 30 languages"
+    },
+    {
+      "start": 76.124,
+      "end": 81.432,
+      "text": "with full right-to-left support, dark mode, and an open research documentation archive."
+    },
+    {
+      "start": 82.382,
+      "end": 85.072,
+      "text": "Explore the future of embodied AI today"
+    },
+    {
+      "start": 85.112,
+      "end": 88.19,
+      "text": "at Global Humanoid Map, live on GitHub Pages."
+    }
+  ]
+}

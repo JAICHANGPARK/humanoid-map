@@ -1,0 +1,1312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Global Humanoid Map · Intro Video Composer</title>
+<style>
+  :root {
+    --w: 1920px;
+    --h: 1080px;
+    --bg-dark: #0c1018;
+    --bg-dark-elev: #131926;
+    --bg-light: #f6f7f9;
+    --surface-light: #ffffff;
+    --border-light: #dce2eb;
+    --border-dark: rgba(148, 163, 184, 0.2);
+    --text-dark: #eef2f8;
+    --muted-dark: #94a3b8;
+    --text-light: #11161f;
+    --muted-light: #4b5565;
+
+    --c-country: #3b82f6;
+    --c-country-d: #1d4ed8;
+    --c-robot: #f97316;
+    --c-robot-d: #c2410c;
+    --c-inst: #14b8a6;
+    --c-inst-d: #0f766e;
+    --c-os: #f59e0b;
+    --c-os-d: #b45309;
+    --c-inv: #f43f5e;
+    --c-inv-d: #be123c;
+    --c-pol: #818cf8;
+    --c-pol-d: #4338ca;
+    --c-sup: #38bdf8;
+    --font: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "Apple SD Gothic Neo", sans-serif;
+    --mono: "SF Mono", "JetBrains Mono", Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: var(--bg-dark);
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+    color: var(--text-dark);
+  }
+
+  #stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: var(--bg-dark);
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    will-change: opacity, transform;
+  }
+
+  /* ===== Shared dark & light editorial backgrounds ===== */
+  .theme-dark {
+    background:
+      radial-gradient(circle at 22% 18%, rgba(59, 130, 246, 0.16), transparent 46%),
+      radial-gradient(circle at 82% 76%, rgba(20, 184, 166, 0.12), transparent 44%),
+      linear-gradient(155deg, #0a0e16 0%, #0f1624 52%, #0a0f18 100%);
+    color: var(--text-dark);
+  }
+
+  .theme-light {
+    background:
+      radial-gradient(circle at 85% 15%, rgba(29, 78, 216, 0.06), transparent 42%),
+      radial-gradient(circle at 12% 85%, rgba(194, 65, 12, 0.05), transparent 40%),
+      linear-gradient(160deg, #f8fafc 0%, #f1f4f8 100%);
+    color: var(--text-light);
+  }
+
+  .grid-overlay-dark {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse at center, black 35%, transparent 82%);
+  }
+
+  .grid-overlay-light {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(17, 22, 31, 0.038) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(17, 22, 31, 0.038) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at 50% 45%, black 35%, transparent 88%);
+  }
+
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* ===== Shared Eyebrow / Header typography ===== */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-radius: 999px;
+  }
+  .eyebrow-dark {
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(96, 165, 250, 0.30);
+  }
+  .eyebrow-light {
+    color: #1d4ed8;
+    background: rgba(29, 78, 216, 0.08);
+    border: 1px solid rgba(29, 78, 216, 0.22);
+  }
+  .eyebrow-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: currentColor;
+  }
+
+  .sec-title-dark {
+    font-size: 52px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    color: #f8fafc;
+  }
+  .sec-title-light {
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    color: #0f172a;
+  }
+  .sec-sub-dark {
+    font-size: 21px;
+    font-weight: 450;
+    line-height: 1.45;
+    color: #9fb0c8;
+  }
+  .sec-sub-light {
+    font-size: 20px;
+    font-weight: 450;
+    line-height: 1.45;
+    color: #475569;
+  }
+
+  /* ===== macOS-style Browser Frame ===== */
+  .browser-frame {
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .browser-dark {
+    background: #141a24;
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  }
+  .browser-light {
+    background: #ffffff;
+    border: 1px solid #d1d9e4;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12), 0 4px 14px rgba(15, 23, 42, 0.05);
+  }
+  .browser-bar {
+    height: 36px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    gap: 12px;
+  }
+  .browser-dark .browser-bar {
+    background: #1b2332;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  }
+  .browser-light .browser-bar {
+    background: #f1f4f8;
+    border-bottom: 1px solid #dce2eb;
+  }
+  .dots { display: flex; gap: 7px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-r { background: #ef4444; }
+  .dot-y { background: #f59e0b; }
+  .dot-g { background: #22c55e; }
+  .addr {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    padding: 3px 12px;
+    border-radius: 6px;
+    letter-spacing: 0.01em;
+  }
+  .browser-dark .addr { background: rgba(10, 14, 22, 0.55); color: #9fb0c8; }
+  .browser-light .addr { background: #ffffff; color: #475569; border: 1px solid #e2e8f0; }
+
+  .browser-body {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    background: #0d121c;
+  }
+  .browser-light .browser-body { background: #ffffff; }
+  .browser-body img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    will-change: transform;
+  }
+  .browser-dark .browser-body { background: #0e131b; }
+  .browser-light .browser-body { background: #ffffff; }
+  .browser-body img.contain-img {
+    object-fit: contain;
+    object-position: center;
+    background: #ffffff;
+  }
+
+  /* ===== Top Brand Watermark (subtle) ===== */
+  #topbar-mark {
+    position: absolute;
+    top: 28px;
+    right: 64px;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    border-radius: 999px;
+    transition: none;
+  }
+
+  /* ===== Bottom Caption Pill (strictly inside y=955..1055) ===== */
+  #caption-wrap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 30px;
+    z-index: 120;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    padding: 0 100px;
+  }
+  #caption-pill {
+    max-width: 1320px;
+    padding: 13px 28px;
+    border-radius: 14px;
+    background: rgba(9, 13, 21, 0.84);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(12px);
+    color: #f8fafc;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.32;
+    letter-spacing: -0.01em;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  /* ===== Progress Bar (y=1076..1080) ===== */
+  #progress-track {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 4px;
+    background: rgba(148, 163, 184, 0.20);
+    z-index: 130;
+  }
+  #progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #3b82f6 0%, #14b8a6 55%, #f97316 100%);
+  }
+
+  /* ===== SCENE 1: Hero ===== */
+  .s1-content {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 920px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 120px 0;
+  }
+  .s1-title {
+    margin-top: 26px;
+    font-size: 104px;
+    font-weight: 850;
+    letter-spacing: -0.04em;
+    line-height: 1.0;
+    background: linear-gradient(135deg, #ffffff 0%, #dbeafe 48%, #7dd3fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .s1-sub {
+    margin-top: 26px;
+    max-width: 960px;
+    font-size: 28px;
+    line-height: 1.42;
+    color: #b4c2d6;
+    font-weight: 450;
+  }
+  .s1-kpis {
+    margin-top: 56px;
+    display: grid;
+    grid-template-columns: repeat(4, 270px);
+    gap: 22px;
+  }
+  .kpi-pill {
+    padding: 24px 20px;
+    border-radius: 18px;
+    background: rgba(19, 27, 42, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(8px);
+  }
+  .kpi-val {
+    font-size: 50px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  .kpi-lbl {
+    margin-top: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #94a3b8;
+  }
+
+  /* ===== SCENE 2: 3D Globe & 7 Layers ===== */
+  .s2-wrap {
+    position: relative;
+    z-index: 10;
+    padding: 58px 72px 0;
+    display: grid;
+    grid-template-columns: 1250px 1fr;
+    gap: 44px;
+    align-items: start;
+  }
+  .s2-right {
+    display: flex;
+    flex-direction: column;
+    padding-top: 10px;
+  }
+  .s2-layers {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+  .layer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    border-radius: 14px;
+    background: rgba(20, 28, 43, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.20);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  }
+  .layer-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 19px;
+    font-weight: 650;
+    color: #edf2f7;
+  }
+  .layer-dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    box-shadow: 0 0 12px currentColor;
+  }
+  .layer-count {
+    font-size: 22px;
+    font-weight: 800;
+    color: #f8fafc;
+  }
+
+  /* ===== SCENE 3: Civ 4X Hex Map ===== */
+  .s3-wrap {
+    position: relative;
+    z-index: 10;
+    padding: 52px 72px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .s3-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+  }
+  .s3-yields {
+    display: flex;
+    gap: 14px;
+  }
+  .yield-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border-radius: 12px;
+    background: rgba(20, 28, 43, 0.86);
+    border: 1px solid rgba(148, 163, 184, 0.26);
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  /* ===== SCENE 4: Research Surge & OpenAlex ===== */
+  .s4-wrap {
+    position: relative;
+    z-index: 10;
+    padding: 46px 72px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .s4-grid {
+    display: grid;
+    grid-template-columns: 960px 1fr;
+    gap: 28px;
+    align-items: stretch;
+    height: 690px;
+  }
+  .s4-right {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .chart-card {
+    flex: 1;
+    background: #ffffff;
+    border: 1px solid #d1d9e4;
+    border-radius: 16px;
+    overflow: hidden;
+    padding: 18px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.10);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .chart-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .stat-row-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .stat-card-light {
+    background: #ffffff;
+    border: 1px solid #dce2eb;
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+  }
+  .stat-card-val {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+  .stat-card-lbl {
+    margin-top: 6px;
+    font-size: 13.5px;
+    font-weight: 650;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* ===== SCENE 5: Robots & Hardware BOM ===== */
+  .s5-grid {
+    display: grid;
+    grid-template-columns: 790px 1fr;
+    gap: 28px;
+    height: 690px;
+  }
+  .s5-left {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* ===== SCENE 6: Ecosystem 3-Card Showcase ===== */
+  .s6-wrap {
+    position: relative;
+    z-index: 10;
+    padding: 58px 72px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 38px;
+  }
+  .s6-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+  .eco-col {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    will-change: transform, opacity;
+  }
+  .eco-frame {
+    height: 376px;
+  }
+  .eco-meta {
+    background: #ffffff;
+    border: 1px solid #dce2eb;
+    border-radius: 16px;
+    padding: 24px 26px;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+  }
+  .eco-kicker {
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .eco-num {
+    margin-top: 6px;
+    font-size: 34px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.025em;
+  }
+  .eco-desc {
+    margin-top: 8px;
+    font-size: 17px;
+    line-height: 1.4;
+    color: #475569;
+    font-weight: 500;
+  }
+  .eco-tags {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .eco-chip {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #e2e8f0;
+  }
+
+  /* ===== SCENE 7: 30 Languages, RTL & Dark Mode ===== */
+  .s7-bg {
+    background: linear-gradient(125deg, #0b1019 0%, #101725 48%, #f1f4f8 48.2%, #f8fafc 100%);
+  }
+  .s7-wrap {
+    position: relative;
+    z-index: 10;
+    padding: 52px 72px 0;
+    height: 920px;
+    display: flex;
+    flex-direction: column;
+  }
+  .s7-stage {
+    position: relative;
+    flex: 1;
+    margin-top: 18px;
+  }
+  .s7-card {
+    position: absolute;
+    width: 820px;
+    height: 510px;
+    will-change: transform, opacity;
+  }
+  .s7-tag {
+    display: inline-block;
+    position: absolute;
+    bottom: -22px;
+    left: 20px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  }
+  .s7-pills {
+    position: absolute;
+    right: 0;
+    top: 8px;
+    display: flex;
+    gap: 12px;
+  }
+  .s7-pill {
+    padding: 10px 18px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid #d1d9e4;
+    color: #0f172a;
+    font-size: 16px;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+  }
+
+  /* ===== SCENE 8: Outro / CTA ===== */
+  .s8-wrap {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 940px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 120px;
+  }
+  .url-pill {
+    margin-top: 38px;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 42px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #1d4ed8 0%, #0f766e 100%);
+    color: #ffffff;
+    font-family: var(--mono);
+    font-size: 29px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    box-shadow: 0 22px 60px rgba(29, 78, 216, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.18) inset;
+  }
+  .repo-pill {
+    margin-top: 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 26px;
+    border-radius: 999px;
+    background: rgba(19, 27, 42, 0.80);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    color: #cbd5e1;
+    font-family: var(--mono);
+    font-size: 19px;
+    font-weight: 600;
+  }
+  .outro-tags {
+    margin-top: 40px;
+    display: flex;
+    gap: 20px;
+    font-size: 17px;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7dd3fc;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- Orbital ambient canvas used by Scene 1 and Scene 8 -->
+  <canvas id="bg-orbits" width="1920" height="1080" style="position:absolute;inset:0;z-index:2;pointer-events:none;"></canvas>
+
+  <!-- Subtle top-right watermark -->
+  <div id="topbar-mark">
+    <span style="width:9px;height:9px;border-radius:50%;background:#3b82f6;display:inline-block;"></span>
+    <span>HUMANOID MAP</span>
+  </div>
+
+  <!-- SCENE 1: Hero / Title -->
+  <section id="scene_01" class="scene theme-dark">
+    <div class="grid-overlay-dark"></div>
+    <div class="s1-content">
+      <div class="eyebrow eyebrow-dark s1-el" data-delay="0.10">
+        <span class="eyebrow-dot"></span>
+        <span>OPEN RESEARCH ATLAS · 2026</span>
+      </div>
+      <h1 class="s1-title s1-el" data-delay="0.22">Global Humanoid Map</h1>
+      <p class="s1-sub s1-el" data-delay="0.40">
+        One interactive world atlas uniting humanoid research, open source, hardware supply chains, capital flows, and policy.
+      </p>
+      <div class="s1-kpis">
+        <div class="kpi-pill s1-kpi" data-delay="0.75">
+          <div class="kpi-val num" style="color:#60a5fa;" data-target="92">0</div>
+          <div class="kpi-lbl">Countries</div>
+        </div>
+        <div class="kpi-pill s1-kpi" data-delay="0.90">
+          <div class="kpi-val num" style="color:#2dd4bf;" data-target="1377">0</div>
+          <div class="kpi-lbl">Geolocated Pins</div>
+        </div>
+        <div class="kpi-pill s1-kpi" data-delay="1.05">
+          <div class="kpi-val num" style="color:#fb923c;" data-target="5089">0</div>
+          <div class="kpi-lbl">Verified Records</div>
+        </div>
+        <div class="kpi-pill s1-kpi" data-delay="1.20">
+          <div class="kpi-val num" style="color:#a78bfa;" data-target="30">0</div>
+          <div class="kpi-lbl">Languages &amp; RTL</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 2: 3D Globe & 7 Live Layers -->
+  <section id="scene_02" class="scene theme-dark">
+    <div class="grid-overlay-dark"></div>
+    <div class="s2-wrap">
+      <div class="browser-frame browser-dark" style="height:780px;">
+        <div class="browser-bar">
+          <div class="dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></div>
+          <div class="addr">jaichangpark.github.io/humanoid-map · MapLibre 3D Globe</div>
+        </div>
+        <div class="browser-body" style="background:#0d1119;">
+          <img id="globe-seq-img" src="build/captures/globe_dark_00.png" alt="3D Globe Atlas" />
+        </div>
+      </div>
+      <div class="s2-right">
+        <div class="eyebrow eyebrow-dark" style="align-self:flex-start;">
+          <span class="eyebrow-dot"></span>
+          <span>3D Interactive Atlas</span>
+        </div>
+        <h2 class="sec-title-dark" style="margin-top:18px;">7 Live Layers.<br/>1,377 Map Pins.</h2>
+        <p class="sec-sub-dark" style="margin-top:14px;">
+          Real-time choropleth shading and city hubs across 92 nations, powered by WebGL MapLibre GL JS.
+        </p>
+        <div class="s2-layers">
+          <div class="layer-row" data-idx="0"><span class="layer-left"><span class="layer-dot" style="color:#60a5fa;background:#60a5fa;"></span>Countries</span><span class="layer-count num">92</span></div>
+          <div class="layer-row" data-idx="1"><span class="layer-left"><span class="layer-dot" style="color:#fb923c;background:#fb923c;"></span>Humanoid Robots</span><span class="layer-count num">145</span></div>
+          <div class="layer-row" data-idx="2"><span class="layer-left"><span class="layer-dot" style="color:#38bdf8;background:#38bdf8;"></span>Supply Chain</span><span class="layer-count num">91</span></div>
+          <div class="layer-row" data-idx="3"><span class="layer-left"><span class="layer-dot" style="color:#2dd4bf;background:#2dd4bf;"></span>Labs &amp; Universities</span><span class="layer-count num">600</span></div>
+          <div class="layer-row" data-idx="4"><span class="layer-left"><span class="layer-dot" style="color:#fbbf24;background:#fbbf24;"></span>Open Source Repos</span><span class="layer-count num">286</span></div>
+          <div class="layer-row" data-idx="5"><span class="layer-left"><span class="layer-dot" style="color:#fb7185;background:#fb7185;"></span>Funding Rounds</span><span class="layer-count num">101</span></div>
+          <div class="layer-row" data-idx="6"><span class="layer-left"><span class="layer-dot" style="color:#818cf8;background:#818cf8;"></span>Policies &amp; ISO</span><span class="layer-count num">62</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 3: Civ 4X Hex World Map -->
+  <section id="scene_03" class="scene theme-dark">
+    <div class="grid-overlay-dark"></div>
+    <div class="s3-wrap">
+      <div class="s3-head">
+        <div>
+          <div class="eyebrow eyebrow-dark">
+            <span class="eyebrow-dot"></span>
+            <span>Dual Map Mode</span>
+          </div>
+          <h2 class="sec-title-dark" style="margin-top:12px;">4X Strategy Hex World Map</h2>
+        </div>
+        <div class="s3-yields">
+          <div class="yield-badge" style="color:#38bdf8;border-color:rgba(56,189,248,0.35);">Science</div>
+          <div class="yield-badge" style="color:#fb923c;border-color:rgba(251,146,60,0.35);">Production</div>
+          <div class="yield-badge" style="color:#fbbf24;border-color:rgba(251,191,36,0.35);">Capital</div>
+          <div class="yield-badge" style="color:#c084fc;border-color:rgba(192,132,252,0.35);">Policy</div>
+        </div>
+      </div>
+      <div class="browser-frame browser-dark" style="height:698px;">
+        <div class="browser-bar">
+          <div class="dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></div>
+          <div class="addr">jaichangpark.github.io/humanoid-map/?view=civ</div>
+        </div>
+        <div class="browser-body">
+          <img id="s3-img" src="build/captures/civ_hex.png" alt="Civ 4X Hex Map" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 4: Research Surge & 5-Track OpenAlex -->
+  <section id="scene_04" class="scene theme-light">
+    <div class="grid-overlay-light"></div>
+    <div class="s4-wrap">
+      <div>
+        <div class="eyebrow eyebrow-light">
+          <span class="eyebrow-dot"></span>
+          <span>Strict 5-Track OpenAlex Metrics</span>
+        </div>
+        <h2 class="sec-title-light" style="margin-top:10px;">Research Velocity &amp; the 2026 VLA Surge</h2>
+        <p class="sec-sub-light" style="margin-top:6px;">Title &amp; Abstract exact queries with full ROR affiliation mapping across 600 institutions.</p>
+      </div>
+      <div class="s4-grid">
+        <div class="browser-frame browser-light">
+          <div class="browser-bar">
+            <div class="dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></div>
+            <div class="addr">Research &amp; Papers · OpenAlex + arXiv</div>
+          </div>
+          <div class="browser-body">
+            <img id="s4-app-img" src="build/captures/research_view.png" alt="Research view" />
+          </div>
+        </div>
+        <div class="s4-right">
+          <div class="chart-card">
+            <img id="s4-chart-img" src="build/captures/02_research_surge_small_multiples.png" alt="Research surge small multiples" />
+          </div>
+          <div class="stat-row-3">
+            <div class="stat-card-light">
+              <div class="stat-card-val num" style="color:#1d4ed8;">2,959</div>
+              <div class="stat-card-lbl">Indexed Papers</div>
+            </div>
+            <div class="stat-card-light">
+              <div class="stat-card-val num" style="color:#0f766e;">600</div>
+              <div class="stat-card-lbl">ROR Institutions</div>
+            </div>
+            <div class="stat-card-light">
+              <div class="stat-card-val num" style="color:#7c3aed;">3 → 3,964</div>
+              <div class="stat-card-lbl">VLA Papers (2026)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 5: Robots Catalog & Hardware BOM -->
+  <section id="scene_05" class="scene theme-light">
+    <div class="grid-overlay-light"></div>
+    <div class="s4-wrap">
+      <div>
+        <div class="eyebrow eyebrow-light" style="color:#c2410c;background:rgba(194,65,12,0.08);border-color:rgba(194,65,12,0.22);">
+          <span class="eyebrow-dot"></span>
+          <span>Hardware &amp; Supply Chain</span>
+        </div>
+        <h2 class="sec-title-light" style="margin-top:10px;">145 Humanoids &amp; Tier-1 BOM Breakdown</h2>
+        <p class="sec-sub-light" style="margin-top:6px;">Actuators, roller screws, dexterous hands, sensors, and AI compute mapped across 91 suppliers.</p>
+      </div>
+      <div class="s5-grid">
+        <div class="s5-left">
+          <div class="chart-card" style="padding:14px;">
+            <img id="s5-bom-img" src="build/captures/01_humanoid_bom_cutaway.png" alt="Humanoid BOM cutaway" />
+          </div>
+          <div class="stat-row-3">
+            <div class="stat-card-light">
+              <div class="stat-card-val num" style="color:#1d4ed8;">55%</div>
+              <div class="stat-card-lbl">Actuators &amp; Screws</div>
+            </div>
+            <div class="stat-card-light">
+              <div class="stat-card-val num" style="color:#0f766e;">18%</div>
+              <div class="stat-card-lbl">Dexterous Hands</div>
+            </div>
+            <div class="stat-card-light">
+              <div class="stat-card-val num" style="color:#c2410c;">17%</div>
+              <div class="stat-card-lbl">Compute &amp; Battery</div>
+            </div>
+          </div>
+        </div>
+        <div class="browser-frame browser-light">
+          <div class="browser-bar">
+            <div class="dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></div>
+            <div class="addr">Robots Catalog · 145 Platforms · 91 Suppliers</div>
+          </div>
+          <div class="browser-body">
+            <img id="s5-app-img" src="build/captures/robots_view.png" alt="Robots view" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 6: Open Source, Capital, Policies & News -->
+  <section id="scene_06" class="scene theme-light">
+    <div class="grid-overlay-light"></div>
+    <div class="s6-wrap">
+      <div>
+        <div class="eyebrow eyebrow-light" style="color:#0f766e;background:rgba(15,118,110,0.08);border-color:rgba(15,118,110,0.22);">
+          <span class="eyebrow-dot"></span>
+          <span>Full Ecosystem Coverage</span>
+        </div>
+        <h2 class="sec-title-light" style="margin-top:10px;">Open Source, Capital, Policy &amp; Global News</h2>
+      </div>
+      <div class="s6-cards">
+        <div class="eco-col" id="eco-0">
+          <div class="browser-frame browser-light eco-frame">
+            <div class="browser-bar">
+              <div class="dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></div>
+              <div class="addr">Open Source · GitHub API</div>
+            </div>
+            <div class="browser-body">
+              <img src="build/captures/opensource_view.png" alt="Open Source view" />
+            </div>
+          </div>
+          <div class="eco-meta">
+            <div class="eco-kicker" style="color:#b45309;">GitHub Verified</div>
+            <div class="eco-num num">286 Repositories</div>
+            <div class="eco-desc">Live stars &amp; forks across simulation, whole-body control, VLA models, and datasets.</div>
+            <div class="eco-tags">
+              <span class="eco-chip">Simulation</span>
+              <span class="eco-chip">WBC &amp; RL</span>
+              <span class="eco-chip">VLA / AI</span>
+            </div>
+          </div>
+        </div>
+        <div class="eco-col" id="eco-1">
+          <div class="browser-frame browser-light eco-frame">
+            <div class="browser-bar">
+              <div class="dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></div>
+              <div class="addr">Capital &amp; Policy Tracker</div>
+            </div>
+            <div class="browser-body">
+              <img src="build/captures/capital_view.png" alt="Capital view" />
+            </div>
+          </div>
+          <div class="eco-meta">
+            <div class="eco-kicker" style="color:#be123c;">Funding &amp; Standards</div>
+            <div class="eco-num num">101 Deals · 62 Policies</div>
+            <div class="eco-desc">Global VC rounds, M&amp;A, IPOs, national roadmaps, and ISO safety regulations.</div>
+            <div class="eco-tags">
+              <span class="eco-chip">VC &amp; IPO</span>
+              <span class="eco-chip">ISO 10218</span>
+              <span class="eco-chip">2021-2026</span>
+            </div>
+          </div>
+        </div>
+        <div class="eco-col" id="eco-2">
+          <div class="browser-frame browser-light eco-frame">
+            <div class="browser-bar">
+              <div class="dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></div>
+              <div class="addr">Global News · RSS Verified</div>
+            </div>
+            <div class="browser-body">
+              <img src="build/captures/news_view.png" alt="News view" />
+            </div>
+          </div>
+          <div class="eco-meta">
+            <div class="eco-kicker" style="color:#1d4ed8;">Source Transparent</div>
+            <div class="eco-num num">564 Stories · 195 Outlets</div>
+            <div class="eco-desc">Multi-lingual RSS feed with verified thumbnails, domain badges, and URL audits.</div>
+            <div class="eco-tags">
+              <span class="eco-chip">EN / KO / JA / DE</span>
+              <span class="eco-chip">Audited URLs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 7: 30 Languages, RTL & Dark Mode -->
+  <section id="scene_07" class="scene s7-bg">
+    <div class="s7-wrap">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+        <div>
+          <div class="eyebrow eyebrow-dark">
+            <span class="eyebrow-dot"></span>
+            <span>Global First · i18n</span>
+          </div>
+          <h2 class="sec-title-dark" style="margin-top:12px;">30 Languages, RTL &amp; Dual Themes</h2>
+        </div>
+        <div class="s7-pills" style="position:static;margin-bottom:8px;">
+          <div class="s7-pill num">3,630 UI Strings</div>
+          <div class="s7-pill">AR / HE / FA RTL</div>
+          <div class="s7-pill">OKF v0.3 Bundle</div>
+        </div>
+      </div>
+      <div class="s7-stage">
+        <div class="s7-card" id="lang-card-ko" style="left:8px;top:36px;width:780px;height:498px;z-index:1;">
+          <div class="browser-frame browser-dark" style="width:100%;height:100%;">
+            <div class="browser-bar">
+              <div class="dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></div>
+              <div class="addr">한국어 (ko) · Dark Mode</div>
+            </div>
+            <div class="browser-body">
+              <img src="build/captures/locale_ko_dark.png" alt="Korean dark mode" />
+            </div>
+          </div>
+          <span class="s7-tag" style="background:#0f172a;color:#93c5fd;border:1px solid rgba(96,165,250,0.4);">Korean · Dark Theme</span>
+        </div>
+
+        <div class="s7-card" id="lang-card-ar" style="left:498px;top:148px;width:780px;height:498px;z-index:2;">
+          <div class="browser-frame browser-light" style="width:100%;height:100%;">
+            <div class="browser-bar">
+              <div class="dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></div>
+              <div class="addr">العربية (ar) · RTL Layout</div>
+            </div>
+            <div class="browser-body">
+              <img src="build/captures/locale_ar_rtl.png" alt="Arabic RTL mode" />
+            </div>
+          </div>
+          <span class="s7-tag" style="background:#1d4ed8;color:#ffffff;">Arabic · Full RTL</span>
+        </div>
+
+        <div class="s7-card" id="lang-card-en" style="left:988px;top:36px;width:780px;height:498px;z-index:3;">
+          <div class="browser-frame browser-light" style="width:100%;height:100%;">
+            <div class="browser-bar">
+              <div class="dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></div>
+              <div class="addr">English (en) · Light Mode</div>
+            </div>
+            <div class="browser-body">
+              <img src="build/captures/atlas_light.png" alt="English light mode" />
+            </div>
+          </div>
+          <span class="s7-tag" style="background:#0f766e;color:#ffffff;">English · Architectural Paper</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENE 8: Outro / CTA -->
+  <section id="scene_08" class="scene theme-dark">
+    <div class="grid-overlay-dark"></div>
+    <div class="s8-wrap">
+      <div class="eyebrow eyebrow-dark">
+        <span class="eyebrow-dot"></span>
+        <span>OPEN SOURCE · LIVE NOW</span>
+      </div>
+      <h2 class="s1-title" style="font-size:96px;margin-top:26px;">Global Humanoid Map</h2>
+      <p class="s1-sub" style="margin-top:20px;max-width:780px;">
+        Explore the global ecosystem of embodied AI, updated transparently with verified data.
+      </p>
+      <div class="url-pill">jaichangpark.github.io/humanoid-map</div>
+      <div class="repo-pill">github.com/JAICHANGPARK/humanoid-map</div>
+      <div class="outro-tags">
+        <span>Open Data</span>
+        <span>·</span>
+        <span>5,089 Records</span>
+        <span>·</span>
+        <span>30 Languages</span>
+        <span>·</span>
+        <span>Explore Live</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Global Caption Pill -->
+  <div id="caption-wrap">
+    <div id="caption-pill"></div>
+  </div>
+
+  <!-- Thin bottom progress bar -->
+  <div id="progress-track">
+    <div id="progress-fill"></div>
+  </div>
+
+</div>
+
+<script>
+(function() {
+  let TIMING = null;
+  const GLOBE_COUNT = 36;
+  const globeImages = [];
+
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function easeOutCubic(t) { return 1 - Math.pow(1 - clamp(t, 0, 1), 3); }
+  function easeOutExpo(t) {
+    const x = clamp(t, 0, 1);
+    return x === 1 ? 1 : 1 - Math.pow(2, -10 * x);
+  }
+  function easeInOutQuad(t) {
+    const x = clamp(t, 0, 1);
+    return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+  }
+
+  // Preload rotating globe frames so swapping src never flickers
+  function preloadGlobe() {
+    for (let i = 0; i < GLOBE_COUNT; i++) {
+      const idx = String(i).padStart(2, '0');
+      const img = new Image();
+      img.src = `build/captures/globe_dark_${idx}.png`;
+      globeImages.push(img);
+    }
+  }
+  preloadGlobe();
+
+  // Draw deterministic animated orbital rings for dark hero/outro scenes
+  const orbitCanvas = document.getElementById('bg-orbits');
+  const octx = orbitCanvas.getContext('2d');
+  function drawOrbits(t, strength) {
+    octx.clearRect(0, 0, 1920, 1080);
+    if (strength <= 0.01) return;
+    octx.save();
+    octx.globalAlpha = strength;
+    const cx = 960, cy = 470;
+    const rings = [
+      { rx: 560, ry: 210, rot: -0.18 + t * 0.03, color: 'rgba(96, 165, 250, 0.28)', nodes: 3 },
+      { rx: 710, ry: 290, rot: 0.24 - t * 0.022, color: 'rgba(45, 212, 191, 0.22)', nodes: 4 },
+      { rx: 840, ry: 370, rot: -0.08 + t * 0.015, color: 'rgba(251, 146, 60, 0.16)', nodes: 2 },
+    ];
+    for (const r of rings) {
+      octx.save();
+      octx.translate(cx, cy);
+      octx.rotate(r.rot);
+      octx.beginPath();
+      octx.ellipse(0, 0, r.rx, r.ry, 0, 0, Math.PI * 2);
+      octx.strokeStyle = r.color;
+      octx.lineWidth = 1.6;
+      octx.stroke();
+
+      for (let n = 0; n < r.nodes; n++) {
+        const ang = t * (0.28 + n * 0.05) + (n * Math.PI * 2) / r.nodes;
+        const x = Math.cos(ang) * r.rx;
+        const y = Math.sin(ang) * r.ry;
+        const g = octx.createRadialGradient(x, y, 0, x, y, 22);
+        g.addColorStop(0, 'rgba(147, 197, 253, 0.95)');
+        g.addColorStop(0.35, 'rgba(59, 130, 246, 0.35)');
+        g.addColorStop(1, 'rgba(59, 130, 246, 0)');
+        octx.fillStyle = g;
+        octx.beginPath();
+        octx.arc(x, y, 22, 0, Math.PI * 2);
+        octx.fill();
+      }
+      octx.restore();
+    }
+    octx.restore();
+  }
+
+  function fmtInt(n) {
+    return Math.round(n).toLocaleString('en-US');
+  }
+
+  window.initTimeline = function(timingData) {
+    TIMING = timingData;
+    window.renderAt(0);
+    return true;
+  };
+
+  window.renderAt = function(tSec) {
+    if (!TIMING) return;
+    const total = TIMING.total_duration;
+    const t = clamp(tSec, 0, total);
+    const fade = 0.45;
+
+    // Progress bar
+    document.getElementById('progress-fill').style.width = `${(t / total) * 100}%`;
+
+    // Track active scene for watermark theming and orbit canvas strength
+    let activeScene = TIMING.scenes[0];
+    let orbitStrength = 0;
+
+    for (const sc of TIMING.scenes) {
+      const el = document.getElementById(sc.id);
+      if (!el) continue;
+
+      const isFirst = sc.id === 'scene_01';
+      const isLast = sc.id === 'scene_08';
+      let alpha = 0;
+      if (t >= sc.start - fade && t <= sc.end + fade) {
+        const enter = isFirst ? 1 : easeOutCubic((t - (sc.start - fade * 0.5)) / fade);
+        const exit = isLast ? 1 : 1 - easeOutCubic((t - (sc.end - fade * 0.5)) / fade);
+        alpha = clamp(Math.min(enter, exit), 0, 1);
+      }
+
+      el.style.opacity = alpha.toFixed(4);
+      el.style.zIndex = alpha > 0.01 ? (t >= sc.start && t < sc.end ? '20' : '15') : '1';
+
+      if (t >= sc.start && t < sc.end) {
+        activeScene = sc;
+      }
+
+      if (alpha > 0.005) {
+        const lt = clamp(t - sc.start, 0, sc.duration);
+        const p = clamp(lt / Math.max(sc.duration, 0.1), 0, 1);
+
+        if (sc.id === 'scene_01') {
+          orbitStrength = Math.max(orbitStrength, alpha * 0.92);
+          el.querySelectorAll('.s1-el').forEach((node) => {
+            const d = parseFloat(node.dataset.delay || '0');
+            const ep = easeOutCubic((lt - d) / 0.65);
+            node.style.opacity = ep.toFixed(3);
+            node.style.transform = `translateY(${((1 - ep) * 28).toFixed(1)}px)`;
+          });
+          el.querySelectorAll('.s1-kpi').forEach((node) => {
+            const d = parseFloat(node.dataset.delay || '0');
+            const ep = easeOutCubic((lt - d) / 0.55);
+            node.style.opacity = ep.toFixed(3);
+            node.style.transform = `translateY(${((1 - ep) * 24).toFixed(1)}px) scale(${(0.95 + ep * 0.05).toFixed(3)})`;
+            const valEl = node.querySelector('.kpi-val');
+            const target = parseInt(valEl.dataset.target || '0', 10);
+            const cp = easeOutExpo((lt - d) / 1.35);
+            valEl.textContent = fmtInt(target * cp);
+          });
+        } else if (sc.id === 'scene_02') {
+          const globeEl = document.getElementById('globe-seq-img');
+          // Smoothly play through the 36 real 3D globe frames across scene duration
+          const frameIdx = clamp(Math.floor(p * GLOBE_COUNT), 0, GLOBE_COUNT - 1);
+          const wanted = `build/captures/globe_dark_${String(frameIdx).padStart(2, '0')}.png`;
+          if (globeEl.getAttribute('src') !== wanted) {
+            globeEl.setAttribute('src', wanted);
+          }
+          // Gentle zoom-in polish without clipping edges
+          const scale = 1.0 + easeInOutQuad(p) * 0.02;
+          globeEl.style.transform = `scale(${scale.toFixed(4)})`;
+
+          el.querySelectorAll('.layer-row').forEach((row) => {
+            const idx = parseInt(row.dataset.idx || '0', 10);
+            const ep = easeOutCubic((lt - (0.35 + idx * 0.24)) / 0.48);
+            row.style.opacity = ep.toFixed(3);
+            row.style.transform = `translateX(${((1 - ep) * 38).toFixed(1)}px)`;
+          });
+        } else if (sc.id === 'scene_03') {
+          const img = document.getElementById('s3-img');
+          const scVal = 1.0 + easeInOutQuad(p) * 0.028;
+          const panX = (0.5 - easeInOutQuad(p)) * 10;
+          img.style.transform = `scale(${scVal.toFixed(4)}) translateX(${panX.toFixed(1)}px)`;
+        } else if (sc.id === 'scene_04') {
+          const a = document.getElementById('s4-app-img');
+          const c = document.getElementById('s4-chart-img');
+          a.style.transform = `scale(${(1.0 + p * 0.015).toFixed(4)})`;
+          const cp = easeOutCubic((lt - 0.15) / 0.8);
+          c.style.transform = `scale(${(0.97 + cp * 0.03 + p * 0.015).toFixed(4)})`;
+        } else if (sc.id === 'scene_05') {
+          const b = document.getElementById('s5-bom-img');
+          const a = document.getElementById('s5-app-img');
+          b.style.transform = `scale(${(1.0 + easeInOutQuad(p) * 0.025).toFixed(4)})`;
+          a.style.transform = `scale(${(1.0 + p * 0.015).toFixed(4)})`;
+        } else if (sc.id === 'scene_06') {
+          // Stagger 3 ecosystem cards and subtly elevate whichever is active in narration
+          const activeIdx = p < 0.36 ? 0 : (p < 0.68 ? 1 : 2);
+          [0, 1, 2].forEach((i) => {
+            const card = document.getElementById(`eco-${i}`);
+            const ep = easeOutCubic((lt - i * 0.22) / 0.55);
+            const focusLift = i === activeIdx ? -12 : 4;
+            const focusScale = i === activeIdx ? 1.022 : 0.985;
+            card.style.opacity = ep.toFixed(3);
+            card.style.transform = `translateY(${(((1 - ep) * 40) + focusLift * ep).toFixed(1)}px) scale(${focusScale.toFixed(4)})`;
+          });
+        } else if (sc.id === 'scene_07') {
+          const kCard = document.getElementById('lang-card-ko');
+          const aCard = document.getElementById('lang-card-ar');
+          const eCard = document.getElementById('lang-card-en');
+          const e1 = easeOutCubic((lt - 0.05) / 0.60);
+          const e2 = easeOutCubic((lt - 0.28) / 0.60);
+          const e3 = easeOutCubic((lt - 0.50) / 0.60);
+          kCard.style.opacity = e1.toFixed(3);
+          kCard.style.transform = `translateY(${((1 - e1) * 38 - p * 12).toFixed(1)}px) scale(${(0.95 + e1 * 0.05).toFixed(3)})`;
+          aCard.style.opacity = e2.toFixed(3);
+          aCard.style.transform = `translateY(${((1 - e2) * 46 - p * 20).toFixed(1)}px) scale(${(0.95 + e2 * 0.05).toFixed(3)})`;
+          eCard.style.opacity = e3.toFixed(3);
+          eCard.style.transform = `translateY(${((1 - e3) * 36 + p * 8).toFixed(1)}px) scale(${(0.95 + e3 * 0.05).toFixed(3)})`;
+        } else if (sc.id === 'scene_08') {
+          orbitStrength = Math.max(orbitStrength, alpha * 0.95);
+          const wrap = el.querySelector('.s8-wrap');
+          const ep = easeOutCubic(lt / 0.65);
+          wrap.style.opacity = ep.toFixed(3);
+          wrap.style.transform = `scale(${(0.96 + ep * 0.04).toFixed(4)})`;
+        }
+      }
+    }
+
+    drawOrbits(t, orbitStrength);
+
+    // Watermark adapts subtly to light/dark scenes (hidden on Hero, Outro & pill-header scenes)
+    const wm = document.getElementById('topbar-mark');
+    if (activeScene.id === 'scene_01' || activeScene.id === 'scene_08' || activeScene.id === 'scene_07') {
+      wm.style.opacity = '0';
+    } else if (activeScene.theme === 'light' || activeScene.theme === 'split') {
+      wm.style.opacity = '0.9';
+      wm.style.color = '#0f172a';
+      wm.style.background = 'rgba(255,255,255,0.82)';
+      wm.style.border = '1px solid #d1d9e4';
+    } else {
+      wm.style.opacity = '0.9';
+      wm.style.color = '#e2e8f0';
+      wm.style.background = 'rgba(15,23,42,0.72)';
+      wm.style.border = '1px solid rgba(148,163,184,0.25)';
+    }
+
+    // Caption cue lookup
+    const capPill = document.getElementById('caption-pill');
+    let activeCap = null;
+    for (const c of TIMING.captions) {
+      if (t >= c.start && t <= c.end) {
+        activeCap = c;
+        break;
+      }
+    }
+    if (activeCap) {
+      capPill.textContent = activeCap.text;
+      const cin = easeOutCubic((t - activeCap.start) / 0.16);
+      const cout = easeOutCubic((activeCap.end - t) / 0.14);
+      const ca = clamp(Math.min(cin, cout), 0, 1);
+      capPill.style.opacity = ca.toFixed(3);
+      capPill.style.transform = `translateY(${((1 - ca) * 6).toFixed(1)}px)`;
+    } else {
+      capPill.style.opacity = '0';
+      capPill.style.transform = 'translateY(6px)';
+    }
+  };
+})();
+</script>
+</body>
+</html>

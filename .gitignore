@@ -4,6 +4,11 @@ web/node_modules/
 web/dist/
 web/public/content/
 
+# Video generated build artifacts & renders
+video/build/
+video/out/
+video/remotion/public/
+
 # Python
 __pycache__/
 *.pyc

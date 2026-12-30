@@ -1,0 +1,48 @@
+{
+  "fps": 30,
+  "total_duration": 44.0,
+  "durationInFrames": 1320,
+  "bpm": 124,
+  "captions": [
+    {
+      "start": 0.45,
+      "end": 2.914,
+      "text": "The humanoid era is accelerating."
+    },
+    {
+      "start": 4.85,
+      "end": 8.634,
+      "text": "92 nations. 1,413 live nodes."
+    },
+    {
+      "start": 10.75,
+      "end": 14.894,
+      "text": "152 humanoids. 91 Tier-1 suppliers."
+    },
+    {
+      "start": 16.05,
+      "end": 19.522,
+      "text": "In 2026, Vision-Language-Action exploded."
+    },
+    {
+      "start": 21.95,
+      "end": 25.926,
+      "text": "Every actuator. Every hand. Every hardware spec."
+    },
+    {
+      "start": 27.05,
+      "end": 32.226,
+      "text": "50 years of history. Open-source graphs. 85 robotics stocks."
+    },
+    {
+      "start": 33.15,
+      "end": 37.246,
+      "text": "Interactive roadmap. Full research docs in 30 languages."
+    },
+    {
+      "start": 39.0,
+      "end": 41.032,
+      "text": "Global Humanoid Map."
+    }
+  ]
+}
