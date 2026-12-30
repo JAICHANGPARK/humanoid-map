@@ -71,6 +71,9 @@ const LENS_RAMP: Record<Exclude<CivLens, 'terrain'>, string[]> = {
   culture: ['#2a1e38', '#5b3a8c', '#8b5cc4', '#c084f5', '#ecd5ff'],
 };
 
+const MIN_SCALE = 0.32;
+const MAX_SCALE = 5.0;
+
 const DISTRICT_COLOR = {
   campus: '#38bdf8',
   industrial: '#f59e0b',
@@ -195,7 +198,7 @@ export function CivWorldMapView({
     if (!el) return;
     const cw = el.clientWidth || 1000;
     const ch = el.clientHeight || 600;
-    const sc = targetScale ? Math.max(0.32, Math.min(3.2, targetScale)) : camRef.current.scale;
+    const sc = targetScale ? Math.max(MIN_SCALE, Math.min(MAX_SCALE, targetScale)) : camRef.current.scale;
     camRef.current.scale = sc;
     camRef.current.x = cw / 2 - wx * sc;
     camRef.current.y = ch / 2 - wy * sc;
@@ -223,7 +226,7 @@ export function CivWorldMapView({
       } else {
         ctx.fillStyle = sampleRamp(LENS_RAMP[lens], hx.lens[lens]);
       }
-      ctx.fillRect(hx.cx * sx - 1.2, hx.cy * sy - 1.2, 2.8, 2.8);
+      ctx.fillRect(hx.cx * sx - 0.9, hx.cy * sy - 0.9, 1.9, 1.9);
     }
     minimapBgRef.current = off;
   }, [world, lens]);
@@ -263,6 +266,7 @@ export function CivWorldMapView({
     ctx.scale(scale, scale);
 
     const r = world.hexRadius;
+    const rf = r / 16;
     const viewMinX = -camX / scale - r * 2;
     const viewMaxX = (cw - camX) / scale + r * 2;
     const viewMinY = -camY / scale - r * 2;
@@ -315,9 +319,9 @@ export function CivWorldMapView({
       if (lens === 'terrain' && hx.mountain && !hx.cityId && scale > 0.55) {
         ctx.fillStyle = 'rgba(235, 228, 210, 0.42)';
         ctx.beginPath();
-        ctx.moveTo(hx.cx, hx.cy - 6);
-        ctx.lineTo(hx.cx - 6, hx.cy + 4);
-        ctx.lineTo(hx.cx + 6, hx.cy + 4);
+        ctx.moveTo(hx.cx, hx.cy - 6 * rf);
+        ctx.lineTo(hx.cx - 6 * rf, hx.cy + 4 * rf);
+        ctx.lineTo(hx.cx + 6 * rf, hx.cy + 4 * rf);
         ctx.closePath();
         ctx.fill();
       }
@@ -325,7 +329,7 @@ export function CivWorldMapView({
 
     // 3. Civ Territory Borders (double stroke: dark shadow + empire color)
     ctx.lineCap = 'round';
-    ctx.lineWidth = 2.8 / Math.max(0.75, Math.min(1.5, scale));
+    ctx.lineWidth = 2.2 / Math.max(0.75, Math.min(2.2, scale));
     ctx.strokeStyle = 'rgba(6, 12, 20, 0.65)';
     ctx.beginPath();
     for (const b of world.borders) {
@@ -348,7 +352,7 @@ export function CivWorldMapView({
       }
       list.push(b);
     }
-    ctx.lineWidth = 1.6 / Math.max(0.75, Math.min(1.4, scale));
+    ctx.lineWidth = 1.3 / Math.max(0.75, Math.min(2.0, scale));
     for (const [color, segs] of borderByColor) {
       ctx.strokeStyle = color;
       ctx.beginPath();
@@ -383,17 +387,17 @@ export function CivWorldMapView({
         if (hx.cx < viewMinX || hx.cx > viewMaxX || hx.cy < viewMinY || hx.cy > viewMaxY) continue;
         const g = resourceGlyph(hx.resource);
         ctx.beginPath();
-        ctx.arc(hx.cx, hx.cy, 6.2, 0, Math.PI * 2);
+        ctx.arc(hx.cx, hx.cy, Math.max(3.6, 6.2 * rf), 0, Math.PI * 2);
         ctx.fillStyle = g.bg;
         ctx.fill();
         ctx.strokeStyle = 'rgba(0,0,0,0.65)';
-        ctx.lineWidth = 1;
+        ctx.lineWidth = Math.max(0.6, rf);
         ctx.stroke();
         ctx.fillStyle = g.fg;
-        ctx.font = 'bold 7.5px sans-serif';
+        ctx.font = `bold ${Math.max(4.8, 7.5 * rf).toFixed(1)}px sans-serif`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(g.symbol, hx.cx, hx.cy + 0.5);
+        ctx.fillText(g.symbol, hx.cx, hx.cy + 0.5 * rf);
       }
     }
 
@@ -406,7 +410,7 @@ export function CivWorldMapView({
       for (let i = 1; i < 6; i++) ctx.lineTo(hc[i][0], hc[i][1]);
       ctx.closePath();
       ctx.strokeStyle = '#ecd08e';
-      ctx.lineWidth = 2.6 / Math.max(0.7, scale);
+      ctx.lineWidth = 2.2 / Math.max(0.7, Math.min(2.2, scale));
       ctx.stroke();
     }
 
@@ -415,7 +419,7 @@ export function CivWorldMapView({
       for (const city of world.cities) {
         const hx = world.hexes[city.row * world.cols + city.col];
         if (!hx) continue;
-        const yY = city.cy + 14;
+        const yY = city.cy + 14 * rf;
         const items = (
           [
             [hx.yields.science, '#38bdf8'],
@@ -424,21 +428,22 @@ export function CivWorldMapView({
             [hx.yields.culture, '#c084fc'],
           ] as [number, string][]
         ).filter(([v]) => v > 0);
-        const totalW = items.length * 11;
+        const step = 11 * rf;
+        const totalW = items.length * step;
         items.forEach(([v, col], idx) => {
-          const px = city.cx - totalW / 2 + idx * 11 + 5;
+          const px = city.cx - totalW / 2 + idx * step + step / 2;
           ctx.beginPath();
-          ctx.arc(px, yY, 4.4, 0, Math.PI * 2);
+          ctx.arc(px, yY, 4.4 * rf, 0, Math.PI * 2);
           ctx.fillStyle = 'rgba(10, 18, 28, 0.88)';
           ctx.fill();
           ctx.strokeStyle = col;
-          ctx.lineWidth = 1;
+          ctx.lineWidth = Math.max(0.6, rf);
           ctx.stroke();
           ctx.fillStyle = col;
-          ctx.font = 'bold 5.5px sans-serif';
+          ctx.font = `bold ${Math.max(4, 5.5 * rf).toFixed(1)}px sans-serif`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(String(v), px, yY + 0.4);
+          ctx.fillText(String(v), px, yY + 0.4 * rf);
         });
       }
     }
@@ -725,7 +730,7 @@ export function CivWorldMapView({
     const sy = e.clientY - rect.top;
     const oldScale = camRef.current.scale;
     const factor = e.deltaY < 0 ? 1.15 : 0.87;
-    const newScale = Math.max(0.32, Math.min(3.2, oldScale * factor));
+    const newScale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, oldScale * factor));
     const wx = (sx - camRef.current.x) / oldScale;
     const wy = (sy - camRef.current.y) / oldScale;
     camRef.current.scale = newScale;
@@ -1043,7 +1048,7 @@ export function CivWorldMapView({
                 const el = stageRef.current;
                 if (!el) return;
                 const sc = camRef.current.scale;
-                const ns = Math.min(3.2, sc * 1.25);
+                const ns = Math.min(MAX_SCALE, sc * 1.25);
                 const wx = (el.clientWidth / 2 - camRef.current.x) / sc;
                 const wy = (el.clientHeight / 2 - camRef.current.y) / sc;
                 panToWorld(wx, wy, ns);
@@ -1059,7 +1064,7 @@ export function CivWorldMapView({
                 const el = stageRef.current;
                 if (!el) return;
                 const sc = camRef.current.scale;
-                const ns = Math.max(0.32, sc * 0.8);
+                const ns = Math.max(MIN_SCALE, sc * 0.8);
                 const wx = (el.clientWidth / 2 - camRef.current.x) / sc;
                 const wy = (el.clientHeight / 2 - camRef.current.y) / sc;
                 panToWorld(wx, wy, ns);

@@ -143,14 +143,16 @@ export interface CivWorld {
   };
 }
 
-export const COLS = 104;
-export const ROWS = 50;
-export const HEX_R = 16;
+export const COLS = 192;
+export const ROWS = 92;
+export const HEX_R = 9;
 const LON_MIN = -172;
 const LON_MAX = 178;
 const LAT_MIN = -54;
 const LAT_MAX = 72;
 const SQRT3 = Math.sqrt(3);
+const HEX_DLAT = (LAT_MAX - LAT_MIN) / (ROWS - 1);
+const HEX_DLNG = (LON_MAX - LON_MIN) / (COLS - 0.5);
 
 // Distinct authentic Civ banner palettes for leading robotics nations
 const NATION_PALETTES: Record<string, [string, string]> = {
@@ -356,16 +358,52 @@ function hexDist(c1: number, r1: number, c2: number, r2: number): number {
   return (Math.abs(x1 - x2) + Math.abs(y1 - y2) + Math.abs(z1 - z2)) / 2;
 }
 
-const WORLD_W = HEX_R * 2 + COLS * SQRT3 * HEX_R + SQRT3 * HEX_R * 0.5;
+const WORLD_W = HEX_R * 2 + (COLS - 0.5) * SQRT3 * HEX_R;
 const WORLD_H = HEX_R * 2 + (ROWS - 1) * 1.5 * HEX_R;
 
+function hexToLatLng(col: number, row: number): { lat: number; lng: number } {
+  return {
+    lat: LAT_MAX - row * HEX_DLAT,
+    lng: LON_MIN + (col + (row % 2 === 1 ? 0.5 : 0)) * HEX_DLNG,
+  };
+}
+
 function latLngToColRow(lat: number, lng: number): { col: number; row: number } {
-  const tY = (LAT_MAX - Math.max(LAT_MIN, Math.min(LAT_MAX, lat))) / (LAT_MAX - LAT_MIN);
-  const row = Math.max(0, Math.min(ROWS - 1, Math.round(tY * (ROWS - 1))));
-  const tX = (Math.max(LON_MIN, Math.min(LON_MAX, lng)) - LON_MIN) / (LON_MAX - LON_MIN);
-  const col = Math.max(0, Math.min(COLS - 1, Math.round(tX * (COLS - 1))));
+  const clampedLat = Math.max(LAT_MIN, Math.min(LAT_MAX, lat));
+  const clampedLng = Math.max(LON_MIN, Math.min(LON_MAX, lng));
+  const row = Math.max(0, Math.min(ROWS - 1, Math.round((LAT_MAX - clampedLat) / HEX_DLAT)));
+  const col = Math.max(
+    0,
+    Math.min(COLS - 1, Math.round((clampedLng - LON_MIN) / HEX_DLNG - (row % 2 === 1 ? 0.5 : 0)))
+  );
   return { col, row };
 }
+
+function geoDistDeg(lat1: number, lng1: number, lat2: number, lng2: number): number {
+  const cos = Math.cos(((lat1 + lat2) * 0.5 * Math.PI) / 180);
+  return Math.hypot(lat1 - lat2, (lng1 - lng2) * cos);
+}
+
+const SUB_HEX_OFFSETS: [number, number][] = [
+  [0.28, 0],
+  [-0.28, 0],
+  [0.14, 0.25],
+  [-0.14, 0.25],
+  [0.14, -0.25],
+  [-0.14, -0.25],
+];
+
+const SEED_SAMPLE_OFFSETS: [number, number][] = [
+  [0, 0],
+  [0.35, 0],
+  [-0.35, 0],
+  [0, 0.35],
+  [0, -0.35],
+  [0.25, 0.25],
+  [-0.25, -0.25],
+  [0.25, -0.25],
+  [-0.25, 0.25],
+];
 
 const WONDERS: { cityMatch: string; cc: string; name: string }[] = [
   { cityMatch: 'beijing', cc: 'CN', name: 'X-Humanoid Tiangong' },
@@ -437,18 +475,35 @@ export function buildCivWorld(
   const log100 = (v: number, m: number) =>
     v > 0 && m > 0 ? Math.min(100, Math.round((Math.log10(1 + v) / Math.log10(1 + m)) * 100)) : 0;
 
-  // Build hex grid
+  // Build hex grid with odd-row offset and 7-point sub-hex land sampling
   const hexes: CivHex[] = new Array(COLS * ROWS);
+  const countryHexCount = new Map<string, number>();
   for (let row = 0; row < ROWS; row++) {
-    const lat = LAT_MAX - (row / (ROWS - 1)) * (LAT_MAX - LAT_MIN);
     for (let col = 0; col < COLS; col++) {
-      const lng = LON_MIN + (col / (COLS - 1)) * (LON_MAX - LON_MIN);
+      const { lat, lng } = hexToLatLng(col, row);
       const { cx, cy } = hexCenter(col, row);
-      const cc = lookupCountryAt(lng, lat, polys);
+      let cc = lookupCountryAt(lng, lat, polys);
+      if (!cc) {
+        const hits = new Map<string, number>();
+        let bestCc: string | null = null;
+        let bestHits = 0;
+        for (const [ox, oy] of SUB_HEX_OFFSETS) {
+          const c2 = lookupCountryAt(lng + ox * HEX_DLNG, lat + oy * HEX_DLAT, polys);
+          if (!c2) continue;
+          const n = (hits.get(c2) || 0) + 1;
+          hits.set(c2, n);
+          if (n > bestHits) {
+            bestHits = n;
+            bestCc = c2;
+          }
+        }
+        if (bestHits >= 2) cc = bestCc;
+      }
       const h = hash2d(col * 0.9, row * 1.1);
       const isLand = Boolean(cc);
       const biome: CivBiome = isLand ? pickBiome(lat, lng, h) : 'ocean';
       const emp = cc ? empireMap.get(cc) : undefined;
+      if (cc) countryHexCount.set(cc, (countryHexCount.get(cc) || 0) + 1);
       hexes[row * COLS + col] = {
         index: row * COLS + col,
         col,
@@ -477,6 +532,83 @@ export function buildCivWorld(
     }
   }
 
+  // Build CityHubRecord list early so 0-hex country seeding can anchor on leading hubs
+  const allHubs = buildCityHubs(data);
+  const leadHubByCC = new Map<string, CityHubRecord>();
+  for (const hub of allHubs) {
+    if (!leadHubByCC.has(hub.country_code)) {
+      leadHubByCC.set(hub.country_code, hub);
+    }
+  }
+
+  // Seed 0-hex tracked nations (e.g., SG, HK, IL, SI, LU) BEFORE coastal ocean marking
+  for (const emp of empires) {
+    if ((countryHexCount.get(emp.countryCode) || 0) > 0) continue;
+    const leadHub = leadHubByCC.get(emp.countryCode);
+    if (!leadHub && emp.activity < 5) continue;
+    const tLat = leadHub ? leadHub.lat : emp.country.lat;
+    const tLng = leadHub ? leadHub.lng : emp.country.lng;
+    if (!Number.isFinite(tLat) || !Number.isFinite(tLng)) continue;
+
+    let chosen: CivHex | null = null;
+    // Pass 1: nearest hex whose polygon touches emp.countryCode without erasing another country's last hex
+    let bestPolyD = Infinity;
+    for (const hx of hexes) {
+      const d = geoDistDeg(tLat, tLng, hx.lat, hx.lng);
+      if (d > 2.5 || d >= bestPolyD) continue;
+      if (hx.countryCode && (countryHexCount.get(hx.countryCode) || 0) <= 1) continue;
+      for (const [ox, oy] of SEED_SAMPLE_OFFSETS) {
+        if (lookupCountryAt(hx.lng + ox * HEX_DLNG, hx.lat + oy * HEX_DLAT, polys) === emp.countryCode) {
+          bestPolyD = d;
+          chosen = hx;
+          break;
+        }
+      }
+    }
+
+    // Pass 2: tiny city-states omitted from 110m atlas (e.g. SG/HK)
+    if (!chosen) {
+      let bestWater: CivHex | null = null;
+      let bestWaterD = Infinity;
+      let bestAny: CivHex | null = null;
+      let bestAnyD = Infinity;
+      for (const hx of hexes) {
+        const d = geoDistDeg(tLat, tLng, hx.lat, hx.lng);
+        if (!hx.isLand && d < bestWaterD) {
+          bestWaterD = d;
+          bestWater = hx;
+        }
+        if (d < bestAnyD && (!hx.countryCode || (countryHexCount.get(hx.countryCode) || 0) > 1)) {
+          bestAnyD = d;
+          bestAny = hx;
+        }
+      }
+      chosen = bestWater && bestWaterD <= 1.25 ? bestWater : bestAny;
+    }
+
+    if (chosen) {
+      if (chosen.countryCode) {
+        countryHexCount.set(
+          chosen.countryCode,
+          Math.max(0, (countryHexCount.get(chosen.countryCode) || 1) - 1)
+        );
+      }
+      chosen.isLand = true;
+      chosen.countryCode = emp.countryCode;
+      chosen.biome = pickBiome(chosen.lat, chosen.lng, hash2d(chosen.col * 0.9, chosen.row * 1.1));
+      chosen.hill = false;
+      chosen.mountain = false;
+      chosen.lens = {
+        activity: emp.activity,
+        science: log100(emp.science, maxSci),
+        production: log100(emp.production, maxProd),
+        gold: log100(emp.gold, maxGold),
+        culture: log100(emp.culture, maxCult),
+      };
+      countryHexCount.set(emp.countryCode, 1);
+    }
+  }
+
   // Mark coastal ocean hexes
   for (let row = 0; row < ROWS; row++) {
     const dirs = row % 2 === 1 ? ODD_ROW_DIRS : EVEN_ROW_DIRS;
@@ -496,28 +628,26 @@ export function buildCivWorld(
     }
   }
 
-  // Build Cities from real CityHubRecord list
-  const allHubs = buildCityHubs(data);
-  const selectedHubs: CityHubRecord[] = [];
-  const usedHubIds = new Set<string>();
-  const countryHasCity = new Set<string>();
-
-  // First ensure every top-20 empire gets its leading city
-  const top20 = new Set(empires.slice(0, 22).map((e) => e.countryCode));
-  for (const hub of allHubs) {
-    if (top20.has(hub.country_code) && !countryHasCity.has(hub.country_code)) {
-      selectedHubs.push(hub);
-      usedHubIds.add(hub.id);
-      countryHasCity.add(hub.country_code);
+  // Build Cities with strict same-country, distance-sorted, metro-deduplicated placement
+  const orderedHubs: { hub: CityHubRecord; mustPlace: boolean }[] = [];
+  const seenHubIds = new Set<string>();
+  const top22 = new Set(empires.slice(0, 22).map((e) => e.countryCode));
+  for (const cc of top22) {
+    const lead = leadHubByCC.get(cc);
+    if (lead && !seenHubIds.has(lead.id)) {
+      orderedHubs.push({ hub: lead, mustPlace: true });
+      seenHubIds.add(lead.id);
     }
   }
-  // Then fill up to ~56 highest-scoring cities globally
   for (const hub of allHubs) {
-    if (selectedHubs.length >= 56) break;
-    if (usedHubIds.has(hub.id)) continue;
-    selectedHubs.push(hub);
-    usedHubIds.add(hub.id);
+    if (seenHubIds.has(hub.id)) continue;
+    orderedHubs.push({ hub, mustPlace: false });
+    seenHubIds.add(hub.id);
   }
+  orderedHubs.sort((a, b) => {
+    if (b.hub.score !== a.hub.score) return b.hub.score - a.hub.score;
+    return Number(b.mustPlace) - Number(a.mustPlace);
+  });
 
   // Precompute city supply chain counts
   const supplyByCity = new Map<string, number>();
@@ -530,51 +660,59 @@ export function buildCivWorld(
   const cities: CivCity[] = [];
   const cityByHex = new Map<number, CivCity>();
   const bestByCountry = new Map<string, CivCity>();
+  const placedByCC = new Map<string, CivCity[]>();
 
-  // Sort highest score first so top cities claim exact hexes
-  selectedHubs.sort((a, b) => b.score - a.score);
+  const MAX_CITIES = 56;
+  const SAME_COUNTRY_MIN_DEG = 0.78;
+  const MAX_DISPLACE_DEG = 1.25;
 
-  for (const hub of selectedHubs) {
+  for (const { hub, mustPlace } of orderedHubs) {
+    if (!mustPlace && cities.length >= MAX_CITIES) continue;
+
+    // Skip sub-hex metro satellites of an already-placed higher-scoring city in the same country
+    const sameCC = placedByCC.get(hub.country_code) || [];
+    if (
+      !mustPlace &&
+      sameCC.some((p) => geoDistDeg(hub.lat, hub.lng, p.lat, p.lng) < SAME_COUNTRY_MIN_DEG)
+    ) {
+      continue;
+    }
+
     const base = latLngToColRow(hub.lat, hub.lng);
-    let bestIdx = -1;
-    // Spiral search up to radius 4 favoring same country land hexes
-    outer: for (let rad = 0; rad <= 4; rad++) {
-      for (let dr = -rad; dr <= rad; dr++) {
-        for (let dc = -rad; dc <= rad; dc++) {
-          const nc = base.col + dc;
-          const nr = base.row + dr;
-          if (nc < 0 || nc >= COLS || nr < 0 || nr >= ROWS) continue;
-          const idx = nr * COLS + nc;
-          if (occupied.has(idx)) continue;
-          const hx = hexes[idx];
-          if (hx.isLand && hx.countryCode === hub.country_code) {
-            bestIdx = idx;
-            break outer;
-          }
+    const cands: { hx: CivHex; d: number }[] = [];
+    for (let dr = -3; dr <= 3; dr++) {
+      for (let dc = -3; dc <= 3; dc++) {
+        const nc = base.col + dc;
+        const nr = base.row + dr;
+        if (nc < 0 || nc >= COLS || nr < 0 || nr >= ROWS) continue;
+        const idx = nr * COLS + nc;
+        if (occupied.has(idx)) continue;
+        const hx = hexes[idx];
+        if (!hx.isLand || hx.countryCode !== hub.country_code) continue;
+        cands.push({ hx, d: geoDistDeg(hub.lat, hub.lng, hx.lat, hx.lng) });
+      }
+    }
+    cands.sort((a, b) => a.d - b.d);
+
+    const limit = mustPlace ? 4.0 : MAX_DISPLACE_DEG;
+    let chosenHex: CivHex | null = cands.find((c) => c.d <= limit)?.hx ?? null;
+
+    // Fallback for mustPlace capitals only: closest unoccupied hex of the SAME country anywhere
+    if (!chosenHex && mustPlace) {
+      let bestD = Infinity;
+      for (const hx of hexes) {
+        if (!hx.isLand || hx.countryCode !== hub.country_code || occupied.has(hx.index)) continue;
+        const d = geoDistDeg(hub.lat, hub.lng, hx.lat, hx.lng);
+        if (d < bestD) {
+          bestD = d;
+          chosenHex = hx;
         }
       }
     }
-    if (bestIdx === -1) {
-      // Fallback: nearest unoccupied land hex or exact hex for tiny city-states (SG/HK)
-      outer2: for (let rad = 0; rad <= 2; rad++) {
-        for (let dr = -rad; dr <= rad; dr++) {
-          for (let dc = -rad; dc <= rad; dc++) {
-            const nc = base.col + dc;
-            const nr = base.row + dr;
-            if (nc < 0 || nc >= COLS || nr < 0 || nr >= ROWS) continue;
-            const idx = nr * COLS + nc;
-            if (occupied.has(idx)) continue;
-            if (hexes[idx].isLand || rad === 0) {
-              if (rad === 0 && !hexes[idx].isLand) continue;
-              bestIdx = idx;
-              break outer2;
-            }
-          }
-        }
-      }
-    }
-    if (bestIdx === -1) continue;
-    const hx = hexes[bestIdx];
+
+    if (!chosenHex) continue;
+    const hx = chosenHex;
+    const bestIdx = hx.index;
     occupied.add(bestIdx);
     hx.cityId = hub.id;
     hx.mountain = false; // Cities don't sit on impassable peaks
@@ -620,6 +758,8 @@ export function buildCivWorld(
     };
     cities.push(cityObj);
     cityByHex.set(bestIdx, cityObj);
+    sameCC.push(cityObj);
+    placedByCC.set(hub.country_code, sameCC);
     if (isCap) bestByCountry.set(hub.country_code, cityObj);
 
     // Assign local tile yields & elevate nearby lens glow
