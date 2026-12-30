@@ -218,6 +218,11 @@ export function WorldMapView({
   const stageRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const hoveredCountryIdRef = useRef<number | string | null>(null);
+  const isPointerDownRef = useRef(false);
+  const lastUserActivityRef = useRef<number>(0);
+  const isAutoSpinFrameRef = useRef(false);
+  const selectedRef = useRef(selected);
+  const focusedPaperRef = useRef(focusedPaper);
   const [mapReady, setMapReady] = useState(false);
 
   const [choroplethMetric, setChoroplethMetric] = useState<ChoroplethMetric>('activity');
@@ -240,7 +245,22 @@ export function WorldMapView({
   const [instTypeFilter, setInstTypeFilter] = useState<'ALL' | 'education' | 'company' | 'facility' | 'other'>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [isGlobe, setIsGlobe] = useState(true);
-  const [isSpinning, setIsSpinning] = useState(false);
+  const [isSpinning, setIsSpinning] = useState<boolean>(() => {
+    try {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    } catch {
+      // ignore
+    }
+    return true;
+  });
+
+  useEffect(() => {
+    selectedRef.current = selected;
+  }, [selected]);
+
+  useEffect(() => {
+    focusedPaperRef.current = focusedPaper;
+  }, [focusedPaper]);
   const [mobileRailOpen, setMobileRailOpen] = useState(false);
   const [hover, setHover] = useState<HoverState | null>(null);
 
@@ -872,10 +892,37 @@ export function WorldMapView({
     });
     map.addControl(new maplibregl.NavigationControl({ showCompass: true }), 'bottom-right');
 
-    const stopSpinOnInteract = () => setIsSpinning(false);
-    map.on('mousedown', stopSpinOnInteract);
-    map.on('touchstart', stopSpinOnInteract);
-    map.on('wheel', stopSpinOnInteract);
+    const markActivity = () => {
+      lastUserActivityRef.current = performance.now();
+    };
+    const onPointerDown = () => {
+      isPointerDownRef.current = true;
+      lastUserActivityRef.current = performance.now();
+    };
+    const onPointerUp = () => {
+      if (!isPointerDownRef.current) return;
+      isPointerDownRef.current = false;
+      lastUserActivityRef.current = performance.now();
+    };
+    const onMoveStartActivity = () => {
+      if (!isAutoSpinFrameRef.current) {
+        lastUserActivityRef.current = performance.now();
+      }
+    };
+
+    map.on('mousedown', onPointerDown);
+    map.on('touchstart', onPointerDown);
+    map.on('wheel', markActivity);
+    map.on('mousemove', markActivity);
+    map.on('dragstart', markActivity);
+    map.on('zoomstart', markActivity);
+    map.on('pitchstart', markActivity);
+    map.on('rotatestart', markActivity);
+    map.on('click', markActivity);
+    map.on('movestart', onMoveStartActivity);
+    window.addEventListener('mouseup', onPointerUp);
+    window.addEventListener('touchend', onPointerUp);
+    window.addEventListener('touchcancel', onPointerUp);
 
     map.on('load', () => {
       applyProjectionAndSky(map, true, theme);
@@ -883,13 +930,40 @@ export function WorldMapView({
       setMapReady(true);
     });
     mapRef.current = map;
+    const stageEl = stageRef.current;
+    let rafId = 0;
+    const ro = stageEl
+      ? new ResizeObserver(() => {
+          cancelAnimationFrame(rafId);
+          rafId = requestAnimationFrame(() => map.resize());
+        })
+      : null;
+    if (stageEl && ro) ro.observe(stageEl);
     return () => {
+      cancelAnimationFrame(rafId);
+      ro?.disconnect();
+      window.removeEventListener('mouseup', onPointerUp);
+      window.removeEventListener('touchend', onPointerUp);
+      window.removeEventListener('touchcancel', onPointerUp);
       map.remove();
       mapRef.current = null;
       setMapReady(false);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Close mobile filter rail on Escape
+  useEffect(() => {
+    if (!mobileRailOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setMobileRailOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileRailOpen]);
 
   // Theme switch rebuilds style & reattaches layers
   const prevThemeRef = useRef(theme);
@@ -1157,16 +1231,20 @@ export function WorldMapView({
       }
     };
 
+    const handleMoveStartLeave = () => {
+      if (!isAutoSpinFrameRef.current) handleLeave();
+    };
+
     map.on('mousemove', handleMove);
     map.on('mouseleave', handleLeave);
-    map.on('movestart', handleLeave);
+    map.on('movestart', handleMoveStartLeave);
     map.on('dragstart', handleLeave);
     map.on('click', handleClick);
 
     return () => {
       map.off('mousemove', handleMove);
       map.off('mouseleave', handleLeave);
-      map.off('movestart', handleLeave);
+      map.off('movestart', handleMoveStartLeave);
       map.off('dragstart', handleLeave);
       map.off('click', handleClick);
     };
@@ -1179,20 +1257,69 @@ export function WorldMapView({
     applyProjectionAndSky(map, isGlobe, theme);
   }, [isGlobe, theme, mapReady]);
 
-  // Gentle auto-spin when enabled on 3D globe (honors prefers-reduced-motion)
+  // Natural real-Earth idle rotation (West -> East) on 3D globe (honors prefers-reduced-motion)
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapReady || !isGlobe || !isSpinning) return;
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+
+    const IDLE_RESUME_MS = 3200;
+    const BASE_DEG_PER_SEC = 2.2;
+    const EASE_IN_SEC = 1.6;
+    const ZOOM_FULL_SPEED = 2.5;
+    const ZOOM_STOP = 4.5;
+
     let rafId = 0;
     let last = performance.now();
+    let currentSpeed = 0;
+
     const tick = (now: number) => {
-      const dt = (now - last) / 1000;
+      const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
       last = now;
-      const c = map.getCenter();
-      map.setCenter([c.lng + dt * 5.0, c.lat]);
+
+      if (document.hidden) {
+        rafId = requestAnimationFrame(tick);
+        return;
+      }
+
+      const idleEnough =
+        lastUserActivityRef.current === 0 || now - lastUserActivityRef.current >= IDLE_RESUME_MS;
+      const eligible =
+        !isPointerDownRef.current &&
+        !selectedRef.current &&
+        !focusedPaperRef.current &&
+        idleEnough &&
+        (!map.isMoving() || isAutoSpinFrameRef.current);
+
+      const zoomFactor = Math.max(
+        0,
+        Math.min(1, (ZOOM_STOP - map.getZoom()) / (ZOOM_STOP - ZOOM_FULL_SPEED))
+      );
+
+      if (eligible && zoomFactor > 0) {
+        const targetSpeed = BASE_DEG_PER_SEC * zoomFactor;
+        const step = (BASE_DEG_PER_SEC / EASE_IN_SEC) * dt;
+        currentSpeed = Math.min(targetSpeed, currentSpeed + step);
+      } else {
+        currentSpeed = 0;
+      }
+
+      if (currentSpeed > 0.005 && dt > 0) {
+        const c = map.getCenter();
+        let nextLng = c.lng - currentSpeed * dt;
+        if (nextLng < -180) nextLng += 360;
+        if (nextLng > 180) nextLng -= 360;
+        isAutoSpinFrameRef.current = true;
+        try {
+          map.setCenter([nextLng, c.lat]);
+        } finally {
+          isAutoSpinFrameRef.current = false;
+        }
+      }
+
       rafId = requestAnimationFrame(tick);
     };
+
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
   }, [isGlobe, isSpinning, mapReady]);
@@ -1235,7 +1362,14 @@ export function WorldMapView({
     onClearFocusedPaper?.();
     setChoroplethMetric('activity');
     setIsGlobe(true);
-    setIsSpinning(false);
+    let reduced = false;
+    try {
+      reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    } catch {
+      // ignore
+    }
+    lastUserActivityRef.current = 0;
+    setIsSpinning(!reduced);
     setEnabledLayers({
       country: false,
       city_hub: true,
@@ -1279,8 +1413,19 @@ export function WorldMapView({
               : t('layer_robots', 'Robots');
 
   return (
-    <div className="atlas-layout">
-      <aside className={`atlas-rail ${mobileRailOpen ? 'open' : ''}`} aria-label={t('layers', 'Layers')}>
+    <div className="atlas-layout" data-has-sheet={selected ? 'true' : 'false'}>
+      {mobileRailOpen && (
+        <div
+          className="rail-backdrop"
+          aria-hidden="true"
+          onClick={() => setMobileRailOpen(false)}
+        />
+      )}
+      <aside
+        id="atlas-filter-rail"
+        className={`atlas-rail ${mobileRailOpen ? 'open' : ''}`}
+        aria-label={t('layers', 'Layers')}
+      >
         <div className="rail-section">
           {mobileRailOpen && (
             <div className="rail-controls-row">
@@ -1302,6 +1447,7 @@ export function WorldMapView({
               type="text"
               className="text-input"
               placeholder={t('search_placeholder', 'Search robots, labs, countries...')}
+              aria-label={t('search_placeholder', 'Search robots, labs, countries...')}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
@@ -1497,6 +1643,7 @@ export function WorldMapView({
               <button
                 type="button"
                 className={`seg-btn ${isGlobe ? 'active' : ''}`}
+                aria-pressed={isGlobe}
                 onClick={() => setIsGlobe(true)}
               >
                 {t('map_3d', '3D globe')}
@@ -1504,6 +1651,7 @@ export function WorldMapView({
               <button
                 type="button"
                 className={`seg-btn ${!isGlobe ? 'active' : ''}`}
+                aria-pressed={!isGlobe}
                 onClick={() => {
                   setIsGlobe(false);
                   setIsSpinning(false);
@@ -1517,7 +1665,14 @@ export function WorldMapView({
                 <button
                   type="button"
                   className="text-action"
-                  onClick={() => setIsSpinning((s) => !s)}
+                  aria-pressed={isSpinning}
+                  onClick={() =>
+                    setIsSpinning((s) => {
+                      const next = !s;
+                      if (next) lastUserActivityRef.current = 0;
+                      return next;
+                    })
+                  }
                   style={{ fontWeight: isSpinning ? 700 : 500 }}
                 >
                   {isSpinning ? '⏸ ' : '↻ '}
@@ -1567,6 +1722,8 @@ export function WorldMapView({
         <button
           type="button"
           className="mobile-rail-trigger"
+          aria-expanded={mobileRailOpen}
+          aria-controls="atlas-filter-rail"
           onClick={() => setMobileRailOpen(true)}
         >
           <SlidersHorizontal size={15} />
