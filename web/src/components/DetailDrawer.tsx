@@ -466,7 +466,14 @@ export function DetailDrawer({
           <div>
             <h2 className="sheet-title">{inst.name}</h2>
             <p className="sheet-meta">
-              {inst.city}, {countryName(inst.country_code)} ({inst.openalex_id})
+              {inst.type === 'education'
+                ? t('inst_university', 'University')
+                : inst.type === 'company'
+                  ? t('inst_company', 'Company')
+                  : inst.type === 'facility'
+                    ? t('inst_lab', 'Research lab')
+                    : t('inst_other', 'Gov & nonprofit')}{' '}
+              · {inst.city}, {countryName(inst.country_code)} ({inst.openalex_id})
             </p>
           </div>
           <button type="button" className="icon-btn" onClick={onClose} aria-label={t('close', 'Close')}>

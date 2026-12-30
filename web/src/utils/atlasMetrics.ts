@@ -301,6 +301,13 @@ function normalizeCity(raw: string): string {
     .trim();
 }
 
+function normalizeCityKey(city: string): string {
+  return city
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
+
 export function buildCityHubs(data: HumanoidDatasetBundle): CityHubRecord[] {
   const buckets = new Map<
     string,
@@ -322,7 +329,17 @@ export function buildCityHubs(data: HumanoidDatasetBundle): CityHubRecord[] {
   const touch = (cityRaw: string, cc: string, lat: number, lng: number) => {
     const city = normalizeCity(cityRaw);
     if (!city || !cc || !Number.isFinite(lat) || !Number.isFinite(lng)) return null;
-    const key = `${cc}::${city.toLowerCase()}`;
+    const baseKey = `${cc}::${normalizeCityKey(city)}`;
+    let key = baseKey;
+    let suffix = 2;
+    while (buckets.has(key)) {
+      const cand = buckets.get(key)!;
+      const meanLat = cand.lats.reduce((s, v) => s + v, 0) / cand.lats.length;
+      const meanLng = cand.lngs.reduce((s, v) => s + v, 0) / cand.lngs.length;
+      // Prevent distant same-named cities (e.g., Newark DE vs Newark NJ) from averaging together
+      if (Math.hypot(lat - meanLat, lng - meanLng) <= 0.45) break;
+      key = `${baseKey}#${suffix++}`;
+    }
     let b = buckets.get(key);
     if (!b) {
       b = {

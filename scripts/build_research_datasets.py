@@ -309,11 +309,48 @@ def infer_arxiv_category(fname: str) -> str:
     return "humanoid_arxiv_recent"
 
 
+def load_arxiv_enrichment() -> dict[str, dict[str, Any]]:
+    enrich_map: dict[str, dict[str, Any]] = {}
+    for ep in sorted(RAW_DIR.glob("openalex_arxiv_enrich_batch*.json")):
+        try:
+            payload = load_json(ep)
+        except Exception:
+            continue
+        for w in payload.get("results", []):
+            doi = (w.get("doi") or "").lower()
+            m = re.search(r"arxiv\.(\d{4}\.\d{4,5})", doi)
+            if not m:
+                continue
+            aid_base = m.group(1)
+            inst_ids: list[str] = []
+            country_codes: list[str] = []
+            for auth in w.get("authorships", []):
+                for inst in auth.get("institutions", []):
+                    iid = short_id(inst.get("id"))
+                    if iid and iid not in inst_ids:
+                        inst_ids.append(iid)
+                    cc = (inst.get("country_code") or "").upper()
+                    if len(cc) == 2 and cc not in country_codes:
+                        country_codes.append(cc)
+                for cc_raw in auth.get("countries", []):
+                    cc = (cc_raw or "").upper()
+                    if len(cc) == 2 and cc not in country_codes:
+                        country_codes.append(cc)
+            cites = w.get("cited_by_count")
+            enrich_map[aid_base] = {
+                "institution_ids": inst_ids,
+                "country_codes": country_codes,
+                "citations": int(cites) if isinstance(cites, int) else None,
+            }
+    return enrich_map
+
+
 def build_papers(known_inst_ids: set[str]) -> list[dict[str, Any]]:
     papers: list[dict[str, Any]] = []
     seen_urls: set[str] = set()
     seen_titles: set[str] = set()
     seen_arxiv: set[str] = set()
+    arxiv_enrich = load_arxiv_enrichment()
 
     # 1) Curated landmarks first
     for p in CURATED_LANDMARK_PAPERS:
@@ -409,6 +446,10 @@ def build_papers(known_inst_ids: set[str]) -> list[dict[str, Any]]:
                 continue
             pub = p.get("published") or ""
             year = int(pub[:4]) if len(pub) >= 4 and pub[:4].isdigit() else None
+            enr = arxiv_enrich.get(aid_base, {})
+            mapped_insts = [i for i in enr.get("institution_ids", []) if i in known_inst_ids][:8]
+            cc_list = enr.get("country_codes", [])[:8]
+            cites = enr.get("citations")
             seen_titles.add(tn)
             seen_urls.add(url)
             if aid_base:
@@ -418,15 +459,15 @@ def build_papers(known_inst_ids: set[str]) -> list[dict[str, Any]]:
                 "title": title,
                 "year": year,
                 "published_date": pub[:10] if len(pub) >= 10 else pub,
-                "citations": None,
+                "citations": cites if (isinstance(cites, int) and cites > 0) else None,
                 "url": url,
                 "doi": p.get("doi"),
                 "arxiv_id": aid,
                 "category": category,
                 "venue": "arXiv cs.RO",
                 "authors": (p.get("authors") or [])[:8],
-                "institution_ids": [],
-                "country_codes": [],
+                "institution_ids": mapped_insts,
+                "country_codes": cc_list,
                 "source": "arxiv",
             })
 

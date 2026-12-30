@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useHumanoidData } from './hooks/useHumanoidData';
 import { useI18n } from './hooks/useI18n';
-import type { SelectedEntity, ViewTab } from './types/data';
+import type { PaperRecord, SelectedEntity, ViewTab } from './types/data';
 import { TopNav } from './components/TopNav';
 import { WorldMapView } from './components/WorldMapView';
 import { CivWorldMapView } from './components/CivWorldMapView';
@@ -38,6 +38,7 @@ export function App() {
   });
   const [activeDoc, setActiveDoc] = useState<string | null>(null);
   const [selectedEntity, setSelectedEntity] = useState<SelectedEntity | null>(null);
+  const [focusedPaper, setFocusedPaper] = useState<PaperRecord | null>(null);
   const [theme, setTheme] = useState<'dark' | 'light'>('light');
 
   useEffect(() => {
@@ -94,6 +95,8 @@ export function App() {
             locale={locale}
             selected={selectedEntity}
             onSelect={setSelectedEntity}
+            focusedPaper={focusedPaper}
+            onClearFocusedPaper={() => setFocusedPaper(null)}
             onOpenDoc={openDoc}
             mapMode={mapMode}
             onMapModeChange={setMapMode}
@@ -157,15 +160,22 @@ export function App() {
             institutions={data.institutions}
             papers={data.papers}
             trends={data.trends}
-            onLocateInstitution={(inst) =>
+            onLocateInstitution={(inst) => {
+              setFocusedPaper(null);
               jumpToMap({
                 layer: 'institution',
                 id: inst.openalex_id,
                 lat: inst.lat,
                 lng: inst.lng,
                 country_code: inst.country_code,
-              })
-            }
+              });
+            }}
+            onLocatePaper={(paper) => {
+              setSelectedEntity(null);
+              setFocusedPaper(paper);
+              setMapMode('atlas');
+              setActiveTab('map');
+            }}
             countryName={countryName}
             formatNumber={formatNumber}
             t={t}
