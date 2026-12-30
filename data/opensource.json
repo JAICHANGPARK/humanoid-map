@@ -26,7 +26,13 @@
     "related_repo_ids": [
       "gh-taichi-dev-taichi",
       "mujoco"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "Genesis / Taichi",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "lerobot",
@@ -66,7 +72,16 @@
       "agibot-world",
       "mujoco-playground",
       "gh-tonyzhaozh-act"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "PyTorch",
+      "Diffusion / Flow",
+      "VLA",
+      "Hugging Face",
+      "LeRobot"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-taichi-dev-taichi",
@@ -101,7 +116,13 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "genesis-world"
-    ]
+    ],
+    "tech_stack": [
+      "C++",
+      "Genesis / Taichi",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "mujoco",
@@ -140,7 +161,17 @@
       "mujoco-playground",
       "humanoid-gym",
       "gh-agibottech-agibot-x1-infer"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "C++",
+      "C",
+      "MuJoCo",
+      "MJX / Warp",
+      "MJCF",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-tianxingchen-embodied-ai-guide",
@@ -180,7 +211,11 @@
       "lerobot",
       "gh-robotwin-platform-robotwin",
       "gh-tianxingchen-roboscholar"
-    ]
+    ],
+    "tech_stack": [
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "openpi",
@@ -215,7 +250,15 @@
     "related_repo_ids": [
       "lerobot",
       "gh-open-x-humanoid-xr-1"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "PyTorch",
+      "JAX",
+      "Diffusion / Flow",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-bulletphysics-bullet3",
@@ -252,7 +295,13 @@
       "gh-facebookresearch-habitat-sim",
       "calvin-benchmark",
       "gh-benelot-pybullet-gym"
-    ]
+    ],
+    "tech_stack": [
+      "C++",
+      "PyBullet",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-farama-foundation-gymnasium",
@@ -290,7 +339,13 @@
     "related_repo_ids": [
       "gh-thu-ml-tianshou",
       "gh-sail-sg-envpool"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "MuJoCo",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-nvidia-cosmos",
@@ -319,10 +374,12 @@
       "curated-cosmos-2025"
     ],
     "related_repo_ids": [
-      "isaac-lab",
-      "isaac-gr00t",
-      "gh-isaac-sim-isaacsim"
-    ]
+      "nvidia-tensorrt"
+    ],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-rerun-io-rerun",
@@ -353,7 +410,12 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Rust",
+      "Rerun"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-thu-ml-tianshou",
@@ -403,7 +465,14 @@
       "gh-sail-sg-envpool",
       "gh-agi-brain-xuance",
       "gh-openrl-lab-openrl"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "PyTorch",
+      "MPC / WBC",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "isaac-lab",
@@ -438,7 +507,7 @@
     ],
     "linked_paper_ids": [],
     "related_repo_ids": [
-      "gh-nvidia-cosmos",
+      "nvidia-tensorrt",
       "isaac-gr00t",
       "gh-isaac-sim-isaacsim",
       "nvlabs-gr00t-wbc",
@@ -448,7 +517,15 @@
       "gh-nvlabs-protomotions",
       "asap",
       "gh-unitreerobotics-unitree-rl-lab"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "C++",
+      "Isaac Sim / Lab",
+      "RL / Sim2Real",
+      "OpenUSD"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-therobotstudio-so-arm100",
@@ -473,7 +550,9 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [],
+    "sw_layer": "L0_open_hardware"
   },
   {
     "id": "isaac-gr00t",
@@ -506,12 +585,18 @@
     ],
     "related_repo_ids": [
       "lerobot",
-      "gh-nvidia-cosmos",
+      "nvidia-tensorrt",
       "isaac-lab",
       "gh-rlinf-rlinf",
       "gh-starvla-starvla",
       "nvlabs-gr00t-wbc"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "PyTorch",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-pixaranimationstudios-openusd",
@@ -539,7 +624,14 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-isaac-sim-isaacsim"
-    ]
+    ],
+    "tech_stack": [
+      "C++",
+      "Isaac Sim / Lab",
+      "OpenUSD",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "openvla",
@@ -575,7 +667,14 @@
       "gh-thu-ml-roboticsdiffusiontransformer",
       "gh-opendrivelab-univla",
       "gh-google-research-rlds"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "PyTorch",
+      "VLA",
+      "RLDS"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "ros2",
@@ -607,7 +706,13 @@
       "gh-foxglove-mcap",
       "gh-ros-controls-ros2-control",
       "open-rmf"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "C++",
+      "ROS 2"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-newton-physics-newton",
@@ -638,8 +743,14 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "mujoco",
+      "nvidia-warp",
       "gh-google-deepmind-mujoco-warp"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "MJX / Warp"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-rlinf-rlinf",
@@ -683,7 +794,13 @@
       "isaac-gr00t",
       "gh-starvla-starvla",
       "gh-robotwin-platform-robotwin"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "VLA",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-petoicamp-opencat-quadruped-robot",
@@ -716,7 +833,11 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "C++"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-ros-navigation-navigation2",
@@ -744,7 +865,12 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "C++",
+      "ROS 2"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "open-duck-mini",
@@ -768,7 +894,13 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "MuJoCo",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L0_open_hardware"
   },
   {
     "id": "gh-real-stanford-diffusion-policy",
@@ -803,7 +935,13 @@
       "gh-real-stanford-universal-manipulation-interface",
       "gh-yanjieze-3d-diffusion-policy",
       "gh-sage-physicalai-internnav"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "Diffusion / Flow",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-google-deepmind-dm-control",
@@ -837,7 +975,13 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "mujoco"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "MuJoCo",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-google-deepmind-mujoco-menagerie",
@@ -867,7 +1011,13 @@
     "related_repo_ids": [
       "mujoco",
       "humanoid-bench"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "MuJoCo",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-isaac-sim-isaacsim",
@@ -892,10 +1042,16 @@
     "paper_urls": [],
     "linked_paper_ids": [],
     "related_repo_ids": [
-      "gh-nvidia-cosmos",
+      "nvidia-tensorrt",
       "isaac-lab",
       "gh-pixaranimationstudios-openusd"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "Isaac Sim / Lab",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-markfzp-mobile-aloha",
@@ -933,7 +1089,12 @@
       "gh-huangwl18-rekep",
       "gh-yanjieze-twist",
       "dexcap"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-robotlocomotion-drake",
@@ -960,7 +1121,11 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "C++"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-starvla-starvla",
@@ -1001,7 +1166,12 @@
       "isaac-gr00t",
       "gh-rlinf-rlinf",
       "gh-robotwin-platform-robotwin"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-tarrysingh-artificial-intelligence-deep-learning-machine-learning-tutorials",
@@ -1034,7 +1204,11 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L0_open_hardware"
   },
   {
     "id": "pinocchio",
@@ -1076,7 +1250,17 @@
       "gh-dexsuite-dex-retargeting",
       "gh-pink-kinematics-pink",
       "openloong-dyn-control"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "C++",
+      "MuJoCo",
+      "Pinocchio",
+      "MPC / WBC",
+      "URDF",
+      "MJCF"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-ikostrikov-pytorch-a2c-ppo-acktr-gail",
@@ -1121,7 +1305,14 @@
       "gh-thu-ml-tianshou",
       "gh-opendilab-di-engine",
       "gh-openrl-lab-openrl"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "PyTorch",
+      "RL / Sim2Real",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-facebookresearch-habitat-sim",
@@ -1163,7 +1354,12 @@
       "gh-facebookresearch-project-superdex",
       "gh-facebookresearch-rolt",
       "gh-facebookresearch-sparsh-multisensory-touch"
-    ]
+    ],
+    "tech_stack": [
+      "C++",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-enactic-openarm",
@@ -1198,7 +1394,12 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-enactic-openarm-isaac-lab"
-    ]
+    ],
+    "tech_stack": [
+      "Genesis / Taichi",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "unitree-rl-gym",
@@ -1236,7 +1437,14 @@
       "gh-unitreerobotics-unitree-mujoco",
       "gh-unitreerobotics-unitree-ros2",
       "gh-unitreerobotics-unitree-sdk2-python"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "MuJoCo",
+      "Isaac Gym",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-opendilab-di-engine",
@@ -1282,7 +1490,12 @@
       "gh-thu-ml-tianshou",
       "gh-ikostrikov-pytorch-a2c-ppo-acktr-gail",
       "gh-openrl-lab-openrl"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-mani-skill-maniskill",
@@ -1320,7 +1533,12 @@
       "octo",
       "gh-thu-ml-roboticsdiffusiontransformer",
       "bunny-visionpro"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-mit-biomimetics-cheetah-software",
@@ -1345,7 +1563,11 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "C++"
+    ],
+    "sw_layer": "L0_open_hardware"
   },
   {
     "id": "gh-google-brax",
@@ -1383,7 +1605,13 @@
       "gh-lecar-lab-dial-mpc",
       "gh-google-research-rlds",
       "gh-google-research-x-as-policies"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "JAX",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "agibot-world",
@@ -1420,7 +1648,12 @@
       "lerobot",
       "gh-robotwin-platform-robotwin",
       "gh-google-research-rlds"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "VLA"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-leggedrobotics-rsl-rl",
@@ -1457,7 +1690,11 @@
       "ocs2",
       "gh-improbable-ai-walk-these-ways",
       "gh-open-x-humanoid-tienkung-lab"
-    ]
+    ],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-leggedrobotics-legged-gym",
@@ -1497,7 +1734,13 @@
       "gh-improbable-ai-walk-these-ways",
       "gh-loco-3d-crocoddyl",
       "omnih2o"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "Isaac Gym",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-facebookresearch-habitat-lab",
@@ -1538,7 +1781,12 @@
     "related_repo_ids": [
       "gh-facebookresearch-habitat-sim",
       "gh-anjiecheng-navila"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-robotwin-platform-robotwin",
@@ -1579,7 +1827,11 @@
       "agibot-world",
       "gh-yanjieze-3d-diffusion-policy",
       "gh-isaac-sim-isaaclab-arena"
-    ]
+    ],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-eprosima-fast-dds",
@@ -1615,7 +1867,13 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "ros2"
-    ]
+    ],
+    "tech_stack": [
+      "C++",
+      "ROS 2",
+      "DDS"
+    ],
+    "sw_layer": "L2_middleware_comms"
   },
   {
     "id": "gh-arise-initiative-robosuite",
@@ -1650,7 +1908,12 @@
     "related_repo_ids": [
       "gh-robocasa-robocasa",
       "humanoid-bench"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-lifelong-robot-learning-libero",
@@ -1686,7 +1949,12 @@
     "related_repo_ids": [
       "openvla",
       "gh-robocasa-robocasa"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-nvlabs-protomotions",
@@ -1722,7 +1990,13 @@
       "isaac-lab",
       "gh-kevinzakka-mink",
       "gh-nvidia-soma-retargeter"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "RL / Sim2Real",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "berkeley-humanoid-lite",
@@ -1752,7 +2026,14 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "berkeley-humanoid-isaac"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "C++",
+      "RL / Sim2Real",
+      "URDF"
+    ],
+    "sw_layer": "L0_open_hardware"
   },
   {
     "id": "mujoco-playground",
@@ -1782,10 +2063,19 @@
     "related_repo_ids": [
       "lerobot",
       "mujoco",
+      "nvidia-warp",
       "gh-google-brax",
       "gh-leggedrobotics-rsl-rl",
       "gh-google-deepmind-mujoco-warp"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "MuJoCo",
+      "MJX / Warp",
+      "JAX",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-tonyzhaozh-act",
@@ -1818,7 +2108,11 @@
       "gh-markfzp-mobile-aloha",
       "gh-tonyzhaozh-aloha",
       "humanplus"
-    ]
+    ],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L0_open_hardware"
   },
   {
     "id": "gh-tonyzhaozh-aloha",
@@ -1846,7 +2140,11 @@
       "lerobot",
       "gh-markfzp-mobile-aloha",
       "gh-tonyzhaozh-act"
-    ]
+    ],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-casadi-casadi",
@@ -1879,7 +2177,11 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "CasADi"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-moveit-moveit2",
@@ -1905,7 +2207,12 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "ros2"
-    ]
+    ],
+    "tech_stack": [
+      "C++",
+      "ROS 2"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-openethercatsociety-soem",
@@ -1939,7 +2246,12 @@
     "related_repo_ids": [
       "gh-icube-robotics-ethercat-driver-ros2",
       "gh-loongopen-openloong-framework"
-    ]
+    ],
+    "tech_stack": [
+      "C",
+      "EtherCAT"
+    ],
+    "sw_layer": "L1_rtos_fieldbus"
   },
   {
     "id": "asap",
@@ -1975,7 +2287,12 @@
       "isaac-lab",
       "gh-zhengyiluo-phc",
       "omnih2o"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "open-x-embodiment",
@@ -2005,7 +2322,12 @@
     ],
     "related_repo_ids": [
       "gh-google-research-rlds"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "RLDS"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "humanoid-gym",
@@ -2046,7 +2368,14 @@
       "gh-leggedrobotics-legged-gym",
       "gh-agibottech-agibot-x1-train",
       "gh-open-x-humanoid-tienkung-lab"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "MuJoCo",
+      "Isaac Gym",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-robocasa-robocasa",
@@ -2081,7 +2410,11 @@
     "related_repo_ids": [
       "gh-arise-initiative-robosuite",
       "gh-lifelong-robot-learning-libero"
-    ]
+    ],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "octo",
@@ -2110,7 +2443,14 @@
       "gh-mani-skill-maniskill",
       "gh-thu-ml-roboticsdiffusiontransformer",
       "gh-simpler-env-simplerenv"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "JAX",
+      "VLA",
+      "RLDS"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-qiayuanl-legged-control",
@@ -2137,7 +2477,14 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "ocs2"
-    ]
+    ],
+    "tech_stack": [
+      "C++",
+      "OCS2",
+      "MPC / WBC",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-allenai-ai2thor",
@@ -2171,7 +2518,9 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-allenai-molmo"
-    ]
+    ],
+    "tech_stack": [],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-agibottech-agibot-x1-infer",
@@ -2206,8 +2555,17 @@
       "mujoco",
       "gh-agibottech-agibot-x1-train",
       "gh-aimrt-aimrt",
-      "gh-agibottech-agibot-x1-hardware"
-    ]
+      "gh-agibottech-agibot-x1-hardware",
+      "onnxruntime"
+    ],
+    "tech_stack": [
+      "C++",
+      "MuJoCo",
+      "ONNX",
+      "ROS 2",
+      "AimRT"
+    ],
+    "sw_layer": "L6_edge_inference"
   },
   {
     "id": "gh-stanfordvl-behavior-1k",
@@ -2236,7 +2594,11 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-thu-ml-roboticsdiffusiontransformer",
@@ -2272,7 +2634,13 @@
       "gh-markfzp-mobile-aloha",
       "gh-mani-skill-maniskill",
       "octo"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "Diffusion / Flow",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "mujoco-mpc",
@@ -2309,7 +2677,13 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "mujoco"
-    ]
+    ],
+    "tech_stack": [
+      "C++",
+      "MuJoCo",
+      "MPC / WBC"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-google-deepmind-mujoco-warp",
@@ -2343,7 +2717,14 @@
       "gh-google-brax",
       "mujoco-playground",
       "gh-unitreerobotics-unitree-rl-mjlab"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "MuJoCo",
+      "MJX / Warp",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-unitreerobotics-xr-teleoperate",
@@ -2376,7 +2757,11 @@
       "gh-unitreerobotics-unitree-sdk2-python",
       "gh-unitreerobotics-unitree-lerobot",
       "gh-unitreerobotics-unitree-sim-isaaclab"
-    ]
+    ],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-ethz-adrl-control-toolbox",
@@ -2414,7 +2799,12 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-leggedrobotics-legged-gym"
-    ]
+    ],
+    "tech_stack": [
+      "C++",
+      "MPC / WBC"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-agibottech-agibot-x1-train",
@@ -2451,7 +2841,13 @@
       "humanoid-gym",
       "gh-agibottech-agibot-x1-infer",
       "gh-agibottech-agibot-x1-hardware"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "Isaac Gym",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-real-stanford-universal-manipulation-interface",
@@ -2477,7 +2873,11 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-real-stanford-diffusion-policy"
-    ]
+    ],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-kevinzakka-mink",
@@ -2512,7 +2912,13 @@
       "pinocchio",
       "gh-nvlabs-protomotions",
       "gh-pink-kinematics-pink"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "MuJoCo",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-gazebosim-gz-sim",
@@ -2547,7 +2953,12 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-gazebosim-gazebo-classic"
-    ]
+    ],
+    "tech_stack": [
+      "C++",
+      "Gazebo"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-sail-sg-envpool",
@@ -2587,7 +2998,12 @@
       "gh-thu-ml-tianshou",
       "gh-google-brax",
       "gh-openrl-lab-openrl"
-    ]
+    ],
+    "tech_stack": [
+      "C++",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-open-dynamic-robot-initiative-open-robot-actuator-hardware",
@@ -2614,7 +3030,9 @@
       "https://arxiv.org/abs/1910.00093"
     ],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [],
+    "sw_layer": "L0_open_hardware"
   },
   {
     "id": "ocs2",
@@ -2649,7 +3067,13 @@
       "gh-leggedrobotics-rsl-rl",
       "gh-leggedrobotics-legged-gym",
       "gh-qiayuanl-legged-control"
-    ]
+    ],
+    "tech_stack": [
+      "C++",
+      "OCS2",
+      "MPC / WBC"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-fan-ziqi-rl-sar",
@@ -2677,7 +3101,12 @@
       "mujoco",
       "gh-unitreerobotics-unitree-sdk2",
       "gh-unitreerobotics-unitree-mujoco"
-    ]
+    ],
+    "tech_stack": [
+      "C++",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-robfiras-loco-mujoco",
@@ -2710,7 +3139,13 @@
     ],
     "related_repo_ids": [
       "nvlabs-gr00t-wbc"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "MuJoCo",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-unitreerobotics-unitree-sdk2",
@@ -2746,8 +3181,13 @@
       "omnih2o",
       "gh-unitreerobotics-unitree-ros2",
       "gh-unitreerobotics-unitree-lerobot",
-      "gh-teddy-liao-walk-these-ways-go2"
-    ]
+      "gh-unitreerobotics-unitree-sim-isaaclab"
+    ],
+    "tech_stack": [
+      "C++",
+      "DDS"
+    ],
+    "sw_layer": "L1_rtos_fieldbus"
   },
   {
     "id": "gh-unitreerobotics-unitree-rl-lab",
@@ -2776,7 +3216,13 @@
       "isaac-lab",
       "unitree-rl-gym",
       "gh-unitreerobotics-unitree-mujoco"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "Isaac Sim / Lab",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-improbable-ai-walk-these-ways",
@@ -2813,9 +3259,13 @@
     ],
     "related_repo_ids": [
       "gh-leggedrobotics-rsl-rl",
-      "gh-leggedrobotics-legged-gym",
-      "gh-teddy-liao-walk-these-ways-go2"
-    ]
+      "gh-leggedrobotics-legged-gym"
+    ],
+    "tech_stack": [
+      "Python",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-yanjieze-3d-diffusion-policy",
@@ -2851,7 +3301,13 @@
     "related_repo_ids": [
       "gh-real-stanford-diffusion-policy",
       "gh-robotwin-platform-robotwin"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "Diffusion / Flow",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-aimrt-aimrt",
@@ -2883,7 +3339,13 @@
     "related_repo_ids": [
       "ros2",
       "gh-agibottech-agibot-x1-infer"
-    ]
+    ],
+    "tech_stack": [
+      "C++",
+      "ROS 2",
+      "AimRT"
+    ],
+    "sw_layer": "L2_middleware_comms"
   },
   {
     "id": "gh-eclipse-cyclonedds-cyclonedds",
@@ -2916,7 +3378,13 @@
       "gh-unitreerobotics-unitree-sdk2",
       "gh-unitreerobotics-unitree-ros2",
       "gh-unitreerobotics-unitree-sdk2-python"
-    ]
+    ],
+    "tech_stack": [
+      "C",
+      "ROS 2",
+      "DDS"
+    ],
+    "sw_layer": "L2_middleware_comms"
   },
   {
     "id": "gh-unitreerobotics-unitree-mujoco",
@@ -2951,7 +3419,11 @@
       "gh-unitreerobotics-unitree-rl-lab",
       "gh-unitreerobotics-unitree-ros2",
       "gh-unitreerobotics-unitree-sdk2-python"
-    ]
+    ],
+    "tech_stack": [
+      "C++"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-loco-3d-crocoddyl",
@@ -2993,7 +3465,13 @@
     "related_repo_ids": [
       "pinocchio",
       "gh-leggedrobotics-legged-gym"
-    ]
+    ],
+    "tech_stack": [
+      "C++",
+      "Crocoddyl",
+      "MPC / WBC"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-dexsuite-dex-retargeting",
@@ -3024,7 +3502,11 @@
     "related_repo_ids": [
       "pinocchio",
       "gh-chengxuxin-expressive-humanoid"
-    ]
+    ],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-gazebosim-gazebo-classic",
@@ -3059,7 +3541,12 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-gazebosim-gz-sim"
-    ]
+    ],
+    "tech_stack": [
+      "C++",
+      "Gazebo"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-myohub-myosuite",
@@ -3090,7 +3577,13 @@
       "https://arxiv.org/abs/2205.13600"
     ],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "MuJoCo",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "opentelevision",
@@ -3120,7 +3613,11 @@
     "related_repo_ids": [
       "gh-unitreerobotics-xr-teleoperate",
       "omnih2o"
-    ]
+    ],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-zhengyiluo-phc",
@@ -3156,7 +3653,13 @@
       "asap",
       "gh-lecar-lab-dial-mpc",
       "gh-lecar-lab-bfm-zero"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "Isaac Gym",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-rohanpsingh-learninghumanoidwalking",
@@ -3195,7 +3698,13 @@
       "arxiv-2207.12644",
       "arxiv-2303.03724"
     ],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "MuJoCo",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-sage-physicalai-internnav",
@@ -3239,7 +3748,12 @@
       "gh-opendrivelab-univla",
       "gh-sage-physicalai-internvla-m1",
       "gh-opendrivelab-egohumanoid"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-simpler-env-simplerenv",
@@ -3275,7 +3789,13 @@
     "related_repo_ids": [
       "octo",
       "gh-opendrivelab-univla"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "VLA",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-foxglove-mcap",
@@ -3312,7 +3832,13 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "ros2"
-    ]
+    ],
+    "tech_stack": [
+      "Rust",
+      "ROS 2",
+      "MCAP / Foxglove"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-opendrivelab-univla",
@@ -3348,7 +3874,12 @@
       "gh-sage-physicalai-internnav",
       "gh-simpler-env-simplerenv",
       "calvin-benchmark"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "poppy-humanoid",
@@ -3376,7 +3907,11 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L0_open_hardware"
   },
   {
     "id": "gh-agi-brain-xuance",
@@ -3421,7 +3956,14 @@
     "related_repo_ids": [
       "gh-thu-ml-tianshou",
       "gh-openrl-lab-openrl"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "MuJoCo",
+      "PyTorch",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-ros-controls-ros2-control",
@@ -3457,7 +3999,12 @@
     "related_repo_ids": [
       "ros2",
       "gh-icube-robotics-ethercat-driver-ros2"
-    ]
+    ],
+    "tech_stack": [
+      "C++",
+      "ROS 2"
+    ],
+    "sw_layer": "L1_rtos_fieldbus"
   },
   {
     "id": "gh-toni-sm-skrl",
@@ -3492,7 +4039,17 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-skylark0924-rofunc"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "MuJoCo",
+      "MJX / Warp",
+      "Isaac Sim / Lab",
+      "PyTorch",
+      "JAX",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-abizovnuralem-go2-omniverse",
@@ -3533,7 +4090,14 @@
       "gh-zhefan-xu-isaac-go2-ros2",
       "gh-jizhang-cmu-autonomy-stack-go2",
       "gh-zeonsunlightyu-locomotionwithnp3o"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "Isaac Sim / Lab",
+      "Isaac Gym",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-abizovnuralem-go2-ros2-sdk",
@@ -3567,7 +4131,12 @@
       "gh-abizovnuralem-go2-omniverse",
       "gh-legion1581-unitree-webrtc-connect",
       "gh-tfoldi-go2-webrtc"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "ROS 2"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-agibottech-agibot-x1-hardware",
@@ -3598,7 +4167,9 @@
     "related_repo_ids": [
       "gh-agibottech-agibot-x1-infer",
       "gh-agibottech-agibot-x1-train"
-    ]
+    ],
+    "tech_stack": [],
+    "sw_layer": "L0_open_hardware"
   },
   {
     "id": "omnih2o",
@@ -3629,7 +4200,12 @@
       "gh-unitreerobotics-unitree-sdk2",
       "opentelevision",
       "gh-nvlabs-hover"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-lecar-lab-dial-mpc",
@@ -3668,7 +4244,13 @@
       "gh-google-brax",
       "gh-zhengyiluo-phc",
       "gh-unitreerobotics-unitree-sdk2-python"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "Diffusion / Flow",
+      "MPC / WBC"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-huangwl18-rekep",
@@ -3694,7 +4276,12 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-markfzp-mobile-aloha"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-deepglint-fast-lio-localization-humanoid",
@@ -3718,7 +4305,11 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "C++"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-litchicheng-mujoco-learning",
@@ -3742,7 +4333,13 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "MuJoCo",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-allenai-molmo",
@@ -3770,7 +4367,12 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-allenai-ai2thor"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-facebookresearch-project-superdex",
@@ -3796,7 +4398,12 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-facebookresearch-habitat-sim"
-    ]
+    ],
+    "tech_stack": [
+      "C++",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-open-x-humanoid-tienkung-lab",
@@ -3834,13 +4441,21 @@
     "related_repo_ids": [
       "mujoco",
       "isaac-lab",
+      "nvidia-warp",
       "gh-leggedrobotics-rsl-rl",
       "humanoid-gym",
       "gh-open-x-humanoid-xr-1",
       "gh-open-x-humanoid-x-humanoid-training-toolchain",
       "gh-open-x-humanoid-tienkung-urdf",
       "gh-open-x-humanoid-robomind-sim"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "MuJoCo",
+      "Isaac Sim / Lab",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-unitreerobotics-unitree-ros2",
@@ -3870,7 +4485,11 @@
       "gh-unitreerobotics-unitree-sdk2",
       "gh-eclipse-cyclonedds-cyclonedds",
       "gh-unitreerobotics-unitree-mujoco"
-    ]
+    ],
+    "tech_stack": [
+      "C++"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-pink-kinematics-pink",
@@ -3904,7 +4523,13 @@
     "related_repo_ids": [
       "pinocchio",
       "gh-kevinzakka-mink"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "Pinocchio",
+      "URDF"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-benelot-pybullet-gym",
@@ -3934,7 +4559,14 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-bulletphysics-bullet3"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "MuJoCo",
+      "PyBullet",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-unitreerobotics-unitree-sdk2-python",
@@ -3968,7 +4600,12 @@
       "gh-unitreerobotics-unitree-lerobot",
       "gh-nvlabs-hover",
       "gh-unitreerobotics-unitree-sim-isaaclab"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "DDS"
+    ],
+    "sw_layer": "L1_rtos_fieldbus"
   },
   {
     "id": "gh-zeroth-robotics-zeroth-bot",
@@ -3997,7 +4634,11 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-lecar-lab-bfm-zero",
@@ -4030,7 +4671,13 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-zhengyiluo-phc"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "RL / Sim2Real",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-openrl-lab-openrl",
@@ -4078,7 +4725,13 @@
       "gh-opendilab-di-engine",
       "gh-sail-sg-envpool",
       "gh-agi-brain-xuance"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "PyTorch",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "humanplus",
@@ -4111,7 +4764,12 @@
       "gh-leggedrobotics-rsl-rl",
       "gh-leggedrobotics-legged-gym",
       "gh-tonyzhaozh-act"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-yanjieze-twist",
@@ -4142,7 +4800,11 @@
     "related_repo_ids": [
       "gh-markfzp-mobile-aloha",
       "gh-unitreerobotics-unitree-sdk2-python"
-    ]
+    ],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "toddlerbot",
@@ -4169,7 +4831,13 @@
       "https://arxiv.org/abs/2601.03607"
     ],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "JAX",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L0_open_hardware"
   },
   {
     "id": "humanoid-bench",
@@ -4199,7 +4867,13 @@
     "related_repo_ids": [
       "gh-google-deepmind-mujoco-menagerie",
       "gh-arise-initiative-robosuite"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "MuJoCo",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-unitreerobotics-unitree-lerobot",
@@ -4230,7 +4904,14 @@
       "gh-unitreerobotics-unitree-sdk2",
       "gh-unitreerobotics-unitree-sdk2-python",
       "gh-unitreerobotics-unitree-sim-isaaclab"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "Hugging Face",
+      "LeRobot",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-nvidia-soma-retargeter",
@@ -4261,7 +4942,12 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-nvlabs-protomotions"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "MJX / Warp"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-jushengzhang-robot-weight-debugging",
@@ -4292,7 +4978,12 @@
       "https://arxiv.org/abs/2611.09376"
     ],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-unitreerobotics-unitree-rl-mjlab",
@@ -4320,7 +5011,13 @@
       "isaac-lab",
       "mujocolab-mjlab",
       "gh-google-deepmind-mujoco-warp"
-    ]
+    ],
+    "tech_stack": [
+      "C++",
+      "MuJoCo",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-nvlabs-hover",
@@ -4353,7 +5050,12 @@
       "gh-leggedrobotics-rsl-rl",
       "omnih2o",
       "gh-unitreerobotics-unitree-sdk2-python"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-anjiecheng-navila",
@@ -4381,7 +5083,12 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-facebookresearch-habitat-lab"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-skylark0924-rofunc",
@@ -4421,7 +5128,13 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-toni-sm-skrl"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "Isaac Gym",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-isaac-sim-isaaclab-arena",
@@ -4456,7 +5169,13 @@
       "gh-isaac-sim-sim-to-real-so-101-workshop",
       "gh-isaac-sim-isaaclabtutorial",
       "gh-isaac-sim-isaaclabevaltasks"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "Isaac Sim / Lab",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-pauldanielml-mujoco-rl-ur5",
@@ -4487,7 +5206,13 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "MuJoCo",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-robotis-git-open-manipulator",
@@ -4522,7 +5247,12 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "dynamixel-sdk"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "Gazebo"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-jeongeun980906-lerobot-mujoco-tutorial",
@@ -4548,7 +5278,15 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "lerobot"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "MuJoCo",
+      "Hugging Face",
+      "LeRobot",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-google-deepmind-robotics-antigravity-plugin",
@@ -4580,7 +5318,13 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "mujoco"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "MuJoCo",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-dagroup-pku-pyrua-lean",
@@ -4612,19 +5356,17 @@
       "recursive-self-improvement"
     ],
     "paper_urls": [
-      "https://arxiv.org/abs/2610.01939",
-      "https://arxiv.org/abs/2611.05320",
-      "https://arxiv.org/abs/2611.05320v1",
-      "https://arxiv.org/abs/2611.06768",
-      "https://arxiv.org/abs/2611.08318",
-      "https://arxiv.org/abs/2611.33144",
-      "https://arxiv.org/abs/2612.17172"
+      "https://arxiv.org/abs/2611.05320v1"
     ],
     "linked_paper_ids": [
-      "arxiv-2611.05320",
-      "arxiv-2611.33144"
+      "arxiv-2611.05320"
     ],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-teddy-liao-walk-these-ways-go2",
@@ -4656,10 +5398,13 @@
     "paper_urls": [],
     "linked_paper_ids": [],
     "related_repo_ids": [
-      "gh-unitreerobotics-unitree-sdk2",
-      "gh-improbable-ai-walk-these-ways",
       "gh-abizovnuralem-go2-omniverse"
-    ]
+    ],
+    "tech_stack": [
+      "C++",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "dynamixel-sdk",
@@ -4698,7 +5443,13 @@
     "related_repo_ids": [
       "lerobot",
       "gh-robotis-git-open-manipulator"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "C++",
+      "C"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-zhefan-xu-isaac-go2-ros2",
@@ -4732,7 +5483,14 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-abizovnuralem-go2-omniverse"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "Isaac Sim / Lab",
+      "ROS 2",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-denisyarats-pytorch-sac",
@@ -4765,7 +5523,14 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "MuJoCo",
+      "PyTorch",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-legubiao-quadruped-ros2-control",
@@ -4798,7 +5563,15 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "C++",
+      "Gazebo",
+      "ROS 2",
+      "OCS2",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L1_rtos_fieldbus"
   },
   {
     "id": "gh-unitreerobotics-unitree-sim-isaaclab",
@@ -4828,7 +5601,13 @@
       "gh-unitreerobotics-unitree-sdk2",
       "gh-unitreerobotics-unitree-sdk2-python",
       "gh-unitreerobotics-unitree-lerobot"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "Isaac Sim / Lab",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-jizhang-cmu-autonomy-stack-go2",
@@ -4854,7 +5633,11 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-abizovnuralem-go2-omniverse"
-    ]
+    ],
+    "tech_stack": [
+      "C++"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-telehuman-textop",
@@ -4878,7 +5661,11 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-zeonsunlightyu-locomotionwithnp3o",
@@ -4904,7 +5691,13 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-abizovnuralem-go2-omniverse"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "Isaac Gym",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-iit-dlslab-quadruped-pympc",
@@ -4939,7 +5732,15 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-iit-dlslab-dwmpc"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "MuJoCo",
+      "JAX",
+      "ROS 2",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-unitreerobotics-point-lio-unilidar",
@@ -4963,7 +5764,11 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "C++"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-microsoft-vitra",
@@ -4989,7 +5794,12 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-microsoft-cogact"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-hku-mars-liv-handhold-2",
@@ -5021,7 +5831,11 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "C++"
+    ],
+    "sw_layer": "L0_open_hardware"
   },
   {
     "id": "gh-chengxuxin-expressive-humanoid",
@@ -5056,7 +5870,13 @@
     ],
     "related_repo_ids": [
       "gh-dexsuite-dex-retargeting"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "MPC / WBC",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-google-research-rlds",
@@ -5095,7 +5915,14 @@
       "gh-google-brax",
       "agibot-world",
       "open-x-embodiment"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "JAX",
+      "RL / Sim2Real",
+      "RLDS"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-arpitg1304-robotics-agent-skills",
@@ -5128,7 +5955,18 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "MuJoCo",
+      "Isaac Sim / Lab",
+      "Hugging Face",
+      "ROS 2",
+      "RL / Sim2Real",
+      "LeRobot",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "open-rmf",
@@ -5155,7 +5993,13 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "ros2"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "C++",
+      "ROS 2"
+    ],
+    "sw_layer": "L2_middleware_comms"
   },
   {
     "id": "gh-mavproxyuser-yushutechunitreego1",
@@ -5179,7 +6023,9 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-linden713-humanoid-amp",
@@ -5203,7 +6049,13 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "Isaac Sim / Lab",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-roboninecom-so-arm102",
@@ -5236,7 +6088,14 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "Hugging Face",
+      "RL / Sim2Real",
+      "LeRobot"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-nvlabs-gr00t-visualsim2real",
@@ -5262,7 +6121,13 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "nvlabs-gr00t-wbc"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "VLA",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-legion1581-unitree-webrtc-connect",
@@ -5297,7 +6162,11 @@
     "related_repo_ids": [
       "gh-abizovnuralem-go2-ros2-sdk",
       "gh-legion1581-unitree-firmware-tools"
-    ]
+    ],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-vivekchand-clawmetry",
@@ -5330,7 +6199,11 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L0_open_hardware"
   },
   {
     "id": "gh-zitongbai-legged-lab",
@@ -5354,7 +6227,13 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "Isaac Sim / Lab",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-sage-physicalai-internvla-m1",
@@ -5384,7 +6263,12 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-sage-physicalai-internnav"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-microsoft-cogact",
@@ -5412,7 +6296,12 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-microsoft-vitra"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "dexcap",
@@ -5439,7 +6328,12 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-markfzp-mobile-aloha"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "C++"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-keivalya-mini-vla",
@@ -5469,7 +6363,14 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "Diffusion / Flow",
+      "VLA",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "kbot",
@@ -5493,7 +6394,12 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "Rust"
+    ],
+    "sw_layer": "L0_open_hardware"
   },
   {
     "id": "gh-botbotrobotics-botbrain",
@@ -5526,7 +6432,11 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "ROS 2"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "openloong-dyn-control",
@@ -5553,7 +6463,13 @@
     "related_repo_ids": [
       "mujoco",
       "pinocchio"
-    ]
+    ],
+    "tech_stack": [
+      "C++",
+      "MuJoCo",
+      "MPC / WBC"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-agentexams-olympicbench",
@@ -5586,7 +6502,12 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "MuJoCo"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-plenprojectcompany-plen2",
@@ -5616,7 +6537,9 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [],
+    "sw_layer": "L0_open_hardware"
   },
   {
     "id": "gh-unitreerobotics-unitree-robotskills",
@@ -5640,7 +6563,11 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-shihao1895-memoryvla",
@@ -5668,7 +6595,12 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-fuyichen0725-blinkmimic",
@@ -5705,7 +6637,14 @@
     "linked_paper_ids": [
       "arxiv-2611.16422"
     ],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "MuJoCo",
+      "MJX / Warp",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "bunny-visionpro",
@@ -5731,7 +6670,11 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-mani-skill-maniskill"
-    ]
+    ],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-icube-robotics-ethercat-driver-ros2",
@@ -5769,7 +6712,13 @@
     "related_repo_ids": [
       "gh-openethercatsociety-soem",
       "gh-ros-controls-ros2-control"
-    ]
+    ],
+    "tech_stack": [
+      "C++",
+      "ROS 2",
+      "EtherCAT"
+    ],
+    "sw_layer": "L1_rtos_fieldbus"
   },
   {
     "id": "gh-noietch-eva-client",
@@ -5802,7 +6751,12 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "VLA"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-zengweishuai-scalebfm",
@@ -5826,7 +6780,12 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-ihmcrobotics-ihmc-open-robotics-software",
@@ -5858,7 +6817,11 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "MPC / WBC"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-muammerbay-isaac-so-arm101",
@@ -5891,7 +6854,13 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "Isaac Sim / Lab",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-boosterrobotics-booster-gym",
@@ -5925,7 +6894,15 @@
     "related_repo_ids": [
       "gh-boosterrobotics-booster-robotics-sdk",
       "gh-boosterrobotics-booster-train"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "MuJoCo",
+      "Isaac Sim / Lab",
+      "Isaac Gym",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-droid-dataset-droid-policy-learning",
@@ -5949,7 +6926,11 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-architjain19-unitree-go2-ros2",
@@ -5980,7 +6961,13 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "C++",
+      "Gazebo",
+      "ROS 2"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-npclei-kungfuathletebot",
@@ -6004,7 +6991,12 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-nico-bohlinger-xmimic",
@@ -6029,7 +7021,12 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "JAX"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "berkeley-humanoid-isaac",
@@ -6055,7 +7052,13 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "berkeley-humanoid-lite"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "Isaac Sim / Lab",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-rail-berkeley-bridge-data-v2",
@@ -6079,7 +7082,11 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L0_open_hardware"
   },
   {
     "id": "gh-hucebot-g1pilot",
@@ -6111,7 +7118,12 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "ROS 2"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-embodied-dobot-dobot-nexus",
@@ -6140,7 +7152,14 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "PyTorch",
+      "VLA",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-zengxiong111-foundation-of-embodied-ai",
@@ -6164,7 +7183,16 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "MuJoCo",
+      "Isaac Sim / Lab",
+      "Diffusion / Flow",
+      "VLA",
+      "ROS 2",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-stephane-caron-lipm-walking-controller",
@@ -6195,7 +7223,11 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "C++"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-opendrivelab-egohumanoid",
@@ -6226,7 +7258,11 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-sage-physicalai-internnav"
-    ]
+    ],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-qiayuanl-roto",
@@ -6250,7 +7286,11 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-mekion-the-bimo-project",
@@ -6274,7 +7314,13 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "Isaac Sim / Lab",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-mujocolab-g1-spinkick-example",
@@ -6304,7 +7350,14 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "MuJoCo",
+      "MJX / Warp",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-alexhuge1-alexbot",
@@ -6328,7 +7381,11 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "C"
+    ],
+    "sw_layer": "L0_open_hardware"
   },
   {
     "id": "gh-gbionics-bipedal-locomotion-framework",
@@ -6354,7 +7411,11 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-gbionics-walking-controllers"
-    ]
+    ],
+    "tech_stack": [
+      "C++"
+    ],
+    "sw_layer": "L0_open_hardware"
   },
   {
     "id": "gh-huy-quang-dao-instanttrack",
@@ -6383,7 +7444,11 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-runpeidong-humanup",
@@ -6407,7 +7472,11 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L0_open_hardware"
   },
   {
     "id": "gh-flagopen-robocoin",
@@ -6434,7 +7503,11 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-tengyu-liu-gendexgrasp",
@@ -6458,7 +7531,11 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L0_open_hardware"
   },
   {
     "id": "gh-tianxingchen-roboscholar",
@@ -6488,7 +7565,11 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-tianxingchen-embodied-ai-guide"
-    ]
+    ],
+    "tech_stack": [
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-legion1581-unitree-firmware-tools",
@@ -6514,7 +7595,11 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-legion1581-unitree-webrtc-connect"
-    ]
+    ],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-jrl-umi3218-mc-rtc",
@@ -6542,7 +7627,12 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "C++",
+      "PREEMPT_RT"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-openmoss-from-w1",
@@ -6577,7 +7667,12 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-openmoss-roboomni"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "MPC / WBC"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-h-naderi-unitree-go2-slam-nav2",
@@ -6601,7 +7696,11 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-jrapudg-rtwholebodymppi",
@@ -6629,7 +7728,12 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "MPC / WBC"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-jdgalviss-jetbot-ros2",
@@ -6660,7 +7764,12 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "ROS 2"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-tfoldi-go2-webrtc",
@@ -6691,7 +7800,11 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-abizovnuralem-go2-ros2-sdk"
-    ]
+    ],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-isaac-sim-isaac-launchable",
@@ -6717,7 +7830,12 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-isaac-sim-isaaclab-arena"
-    ]
+    ],
+    "tech_stack": [
+      "Isaac Sim / Lab",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-rigbetellabs-tortoisebot",
@@ -6750,7 +7868,11 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "ROS 2"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-improbable-ai-learning-compliance",
@@ -6774,7 +7896,12 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "MPC / WBC"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-renforce-dynamics-multimodalwbc",
@@ -6804,7 +7931,14 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "Isaac Sim / Lab",
+      "MPC / WBC",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-jerome-graves-yertle",
@@ -6837,7 +7971,12 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "ROS 2"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-sailab-ai-nablaengine",
@@ -6870,7 +8009,15 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "MuJoCo",
+      "PyTorch",
+      "JAX",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-andy-zhuo-02-go2-ros2-toolbox",
@@ -6894,7 +8041,11 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "C++"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-khaledgabr77-unitree-go2-ros2",
@@ -6922,7 +8073,12 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "C++",
+      "ROS 2"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-ustcwhy-bitvla",
@@ -6953,7 +8109,12 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-gepetto-constraints-as-terminations",
@@ -6982,7 +8143,14 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "Isaac Sim / Lab",
+      "Isaac Gym",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-dh-ng-tacex",
@@ -7006,7 +8174,13 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "Isaac Sim / Lab",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-jiachengliu3-openwbc",
@@ -7030,7 +8204,12 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "C++",
+      "VLA"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-open-x-humanoid-xr-1",
@@ -7068,7 +8247,13 @@
       "openpi",
       "gh-open-x-humanoid-tienkung-lab",
       "gh-open-x-humanoid-tienkung-urdf"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "Diffusion / Flow",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-ayproject-xiao-robot-lab",
@@ -7101,7 +8286,11 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-zhaozijie2022-locowheeledlegged",
@@ -7125,7 +8314,13 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "Isaac Sim / Lab",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-fftai-teleoperation",
@@ -7154,7 +8349,11 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-dragolone-robot-charging-station-miniprogram",
@@ -7178,7 +8377,9 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-qzhou711-robodaily",
@@ -7207,7 +8408,13 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "Hugging Face",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-gbionics-walking-controllers",
@@ -7233,7 +8440,11 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-gbionics-bipedal-locomotion-framework"
-    ]
+    ],
+    "tech_stack": [
+      "C++"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-robotology-whole-body-controllers",
@@ -7266,7 +8477,12 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Gazebo",
+      "MPC / WBC"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-google-research-x-as-policies",
@@ -7301,7 +8517,12 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-google-brax"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "VLA"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-dipflip-telegrip",
@@ -7330,7 +8551,11 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-mayankm96-isaac-spinning-up",
@@ -7354,7 +8579,13 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "Isaac Sim / Lab",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-loongopen-openloong-hardware",
@@ -7382,7 +8613,9 @@
     "related_repo_ids": [
       "gh-loongopen-openloong-gymloong",
       "gh-loongopen-openloong-framework"
-    ]
+    ],
+    "tech_stack": [],
+    "sw_layer": "L0_open_hardware"
   },
   {
     "id": "gh-sharpa-robotics-sharpa-rl-lab",
@@ -7408,7 +8641,13 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-sharpa-robotics-sharpa-tacmap"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "Isaac Sim / Lab",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-limxdynamics-tron1-rl-isaacgym",
@@ -7441,7 +8680,13 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "Isaac Gym",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-markusgrotz-peract-bimanual",
@@ -7473,7 +8718,12 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-amazon-far-forget-me-not",
@@ -7497,7 +8747,12 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-openmoss-roboomni",
@@ -7529,7 +8784,12 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-openmoss-from-w1"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-unitreerobotics-kinect-teleoperate",
@@ -7554,7 +8814,11 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "C"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-abmorobotics-rlroverlab",
@@ -7578,7 +8842,13 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "Isaac Sim / Lab",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-arclab-mit-beavr-bot",
@@ -7602,7 +8872,11 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-enactic-openarm-isaac-lab",
@@ -7628,7 +8902,13 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-enactic-openarm"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "Isaac Sim / Lab",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "icub-main",
@@ -7659,7 +8939,11 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "C++"
+    ],
+    "sw_layer": "L0_open_hardware"
   },
   {
     "id": "gh-boosterrobotics-booster-robotics-sdk",
@@ -7693,7 +8977,12 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-boosterrobotics-booster-gym"
-    ]
+    ],
+    "tech_stack": [
+      "C++",
+      "DDS"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-mrzuang-grit-teleop-deploy",
@@ -7717,7 +9006,11 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-liuyisen-bin-transformer-sru-lys",
@@ -7741,7 +9034,15 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "MuJoCo",
+      "Isaac Sim / Lab",
+      "ROS 2",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-trzy-robot-arm",
@@ -7773,7 +9074,13 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "PyTorch",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-douglaslafortune7668-virtual-card-usdt-world-models-embodied-ai-sim-vcc",
@@ -7797,7 +9104,12 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Isaac Sim / Lab",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-luccachiang-robots-pretrain-robots",
@@ -7826,7 +9138,12 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-umich-bipedlab-cassie-alip-mpc",
@@ -7850,7 +9167,11 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "C"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-anybotics-anymal-b-simple-description",
@@ -7876,7 +9197,9 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-leggedrobotics-legged-gym"
-    ]
+    ],
+    "tech_stack": [],
+    "sw_layer": "L0_open_hardware"
   },
   {
     "id": "gh-purdue-tracelab-pace-icra2026",
@@ -7906,7 +9229,13 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "MPC / WBC",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-isaac-sim-sim-to-real-so-101-workshop",
@@ -7932,7 +9261,14 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-isaac-sim-isaaclab-arena"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "Isaac Sim / Lab",
+      "VLA",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-iit-dlslab-dwmpc",
@@ -7964,7 +9300,14 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-iit-dlslab-quadruped-pympc"
-    ]
+    ],
+    "tech_stack": [
+      "C",
+      "MuJoCo",
+      "MPC / WBC",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-william-wang618-roboticattack",
@@ -7988,7 +9331,12 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-loongopen-openloong-gymloong",
@@ -8016,7 +9364,12 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-loongopen-openloong-hardware"
-    ]
+    ],
+    "tech_stack": [
+      "Isaac Gym",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-roverrobotics-roverrobotics-ros2",
@@ -8049,7 +9402,12 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "C++",
+      "ROS 2"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-facebookresearch-rolt",
@@ -8081,7 +9439,12 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-facebookresearch-habitat-sim"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-murobotics-ai-handumi-sw",
@@ -8111,7 +9474,12 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-isaac-sim-isaaclabtutorial",
@@ -8137,7 +9505,13 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-isaac-sim-isaaclab-arena"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "Isaac Sim / Lab",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-aryia-behroziuan-references",
@@ -8161,7 +9535,9 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-isaac-sim-isaaclabevaltasks",
@@ -8187,7 +9563,13 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-isaac-sim-isaaclab-arena"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "Isaac Sim / Lab",
+      "VLA"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-open-x-humanoid-x-humanoid-training-toolchain",
@@ -8222,7 +9604,13 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-open-x-humanoid-tienkung-lab"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "Hugging Face",
+      "LeRobot"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-phantomcybernetics-phntm-bridge-client",
@@ -8246,7 +9634,12 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "C++",
+      "ROS 2"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-isaaczh-himloco-lab",
@@ -8275,7 +9668,13 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "Isaac Sim / Lab",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-beingbeyond-bumblebee",
@@ -8299,7 +9698,11 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "MPC / WBC"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-kuriharamio-rc2026-sim",
@@ -8323,7 +9726,13 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "Isaac Sim / Lab",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-engineai-robotics-engineai-rl-lab",
@@ -8347,7 +9756,13 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "Isaac Sim / Lab",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-3587jjh-huro",
@@ -8378,7 +9793,12 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "VLA"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-x-square-robot-xrzero-g0",
@@ -8402,7 +9822,12 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-pal-robotics-tiago-robot",
@@ -8437,7 +9862,11 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-pal-robotics-talos-robot"
-    ]
+    ],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L0_open_hardware"
   },
   {
     "id": "gh-boosterrobotics-booster-train",
@@ -8470,7 +9899,13 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-boosterrobotics-booster-gym"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "Isaac Sim / Lab",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-servodevelop-star-arm-102",
@@ -8503,7 +9938,14 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "Hugging Face",
+      "ROS 2",
+      "LeRobot"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-royzry98-mole-vla-pytorch",
@@ -8531,7 +9973,13 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "PyTorch",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-chrisyrniu-isaaclab-decoupled-wbc",
@@ -8555,7 +10003,14 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "Isaac Sim / Lab",
+      "MPC / WBC",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-hooraydaydayup-skydive2robot",
@@ -8579,7 +10034,11 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-bigai-ai-pp-tac",
@@ -8603,7 +10062,11 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L0_open_hardware"
   },
   {
     "id": "gh-liorbenhorin-lerobot-so101-teleop",
@@ -8627,7 +10090,14 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "Isaac Sim / Lab",
+      "Hugging Face",
+      "LeRobot"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-kyegomez-hlt",
@@ -8660,7 +10130,13 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "Hugging Face",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-zhourui9813-dextelegym",
@@ -8684,7 +10160,12 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "Isaac Gym"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-open-x-humanoid-tienkung-urdf",
@@ -8713,7 +10194,12 @@
     "related_repo_ids": [
       "gh-open-x-humanoid-tienkung-lab",
       "gh-open-x-humanoid-xr-1"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "URDF"
+    ],
+    "sw_layer": "L0_open_hardware"
   },
   {
     "id": "gh-changhongheya-embodied-ai-simulator-notes",
@@ -8742,7 +10228,14 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "MuJoCo",
+      "Isaac Sim / Lab",
+      "Gazebo",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-mingrui-yu-retargeting",
@@ -8766,7 +10259,11 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-felipemohr-isaaclab-quadruped-tasks",
@@ -8790,7 +10287,13 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "Isaac Sim / Lab",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-iotdesignshop-dexhand-mechanical-build",
@@ -8814,7 +10317,9 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [],
+    "sw_layer": "L0_open_hardware"
   },
   {
     "id": "gh-leggedrobotics-radiance-field-ros",
@@ -8846,7 +10351,11 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-leggedrobotics-rsl-rl"
-    ]
+    ],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-sharpa-robotics-sharpa-tacmap",
@@ -8872,7 +10381,13 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-sharpa-robotics-sharpa-rl-lab"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "Isaac Sim / Lab",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-sysu-roboticslab-rapid-hand",
@@ -8896,7 +10411,11 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L0_open_hardware"
   },
   {
     "id": "gh-evronix-quadruped-sim2sim",
@@ -8927,7 +10446,15 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "Isaac Gym",
+      "Gazebo",
+      "ROS 2",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-facebookresearch-sparsh-multisensory-touch",
@@ -8953,7 +10480,11 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-facebookresearch-habitat-sim"
-    ]
+    ],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L0_open_hardware"
   },
   {
     "id": "gh-scheiklp-movement-primitive-diffusion",
@@ -8983,7 +10514,14 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "Diffusion / Flow",
+      "RL / Sim2Real",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-tsinghua-rll-visual-tactile-dataset",
@@ -9007,7 +10545,9 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-openrobokit-graspkit",
@@ -9039,7 +10579,12 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-telekinesis-ai-telekinesis-rlbotics",
@@ -9072,7 +10617,14 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "Isaac Sim / Lab",
+      "PyTorch",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-j3soon-ros2-essentials",
@@ -9105,7 +10657,14 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "C++",
+      "Isaac Sim / Lab",
+      "ROS 2",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-huajian-zeng-flowhoi",
@@ -9133,7 +10692,11 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L0_open_hardware"
   },
   {
     "id": "gh-anashoussaini-dexsuite",
@@ -9164,7 +10727,12 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-nvlabs-alpamayo2-edge-robotics",
@@ -9199,7 +10767,12 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "nvlabs-gr00t-wbc"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-srl-ethz-rwr-system",
@@ -9223,7 +10796,11 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "gh-darshmenon-quadruped-robotics-stack",
@@ -9256,7 +10833,15 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "C++",
+      "MuJoCo",
+      "Gazebo",
+      "ROS 2",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-algvr-maple",
@@ -9280,7 +10865,12 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "VLA"
+    ],
+    "sw_layer": "L5_dl_vla"
   },
   {
     "id": "gh-loongopen-openloong-framework",
@@ -9309,7 +10899,11 @@
     "related_repo_ids": [
       "gh-openethercatsociety-soem",
       "gh-loongopen-openloong-hardware"
-    ]
+    ],
+    "tech_stack": [
+      "EtherCAT"
+    ],
+    "sw_layer": "L1_rtos_fieldbus"
   },
   {
     "id": "gh-poftwaresatent-stanford-wbc",
@@ -9333,7 +10927,12 @@
     "topics": [],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "C++",
+      "MPC / WBC"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-kbhujbal-probabilistic-slam-quadruped-robot",
@@ -9366,7 +10965,13 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "C++",
+      "Gazebo",
+      "ROS 2"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "gh-pal-robotics-talos-robot",
@@ -9401,7 +11006,12 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-pal-robotics-tiago-robot"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "MPC / WBC"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "gh-open-x-humanoid-robomind-sim",
@@ -9429,7 +11039,11 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-open-x-humanoid-tienkung-lab"
-    ]
+    ],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "reachy2-sdk",
@@ -9449,7 +11063,13 @@
     "summary": "Open-source expressive mobile dual-arm humanoid SDK integrated into the Hugging Face / LeRobot ecosystem.",
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python",
+      "Hugging Face",
+      "LeRobot"
+    ],
+    "sw_layer": "L0_open_hardware"
   },
   {
     "id": "inmoov",
@@ -9469,7 +11089,11 @@
     "summary": "Pioneer life-size 3D-printable open-source humanoid widely adopted in education and maker communities.",
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": []
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L0_open_hardware"
   },
   {
     "id": "nvlabs-mimicgen",
@@ -9499,7 +11123,12 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "nvlabs-gr00t-wbc"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "nvlabs-dexmimicgen",
@@ -9526,7 +11155,11 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "nvlabs-gr00t-wbc"
-    ]
+    ],
+    "tech_stack": [
+      "Python"
+    ],
+    "sw_layer": "L7_data_viz_assets"
   },
   {
     "id": "mujocolab-mjlab",
@@ -9566,7 +11199,15 @@
       "gh-leggedrobotics-rsl-rl",
       "gh-google-deepmind-mujoco-warp",
       "gh-unitreerobotics-unitree-rl-mjlab"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "MuJoCo",
+      "MJX / Warp",
+      "Isaac Sim / Lab",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
   },
   {
     "id": "nvlabs-gr00t-wbc",
@@ -9605,7 +11246,13 @@
       "omnih2o",
       "nvlabs-mimicgen",
       "gh-nvlabs-gr00t-visualsim2real"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "VLA",
+      "MPC / WBC"
+    ],
+    "sw_layer": "L3_kinematics_wbc"
   },
   {
     "id": "calvin-benchmark",
@@ -9653,6 +11300,228 @@
     "related_repo_ids": [
       "gh-bulletphysics-bullet3",
       "gh-opendrivelab-univla"
-    ]
+    ],
+    "tech_stack": [
+      "Python",
+      "PyTorch"
+    ],
+    "sw_layer": "L7_data_viz_assets"
+  },
+  {
+    "id": "eclipse-zenoh",
+    "name": "Eclipse Zenoh",
+    "repo_url": "https://github.com/eclipse-zenoh/zenoh",
+    "category": "wbc_control",
+    "license": "Custom / See repo",
+    "org": "Eclipse Foundation / ZettaScale",
+    "country_code": "FR",
+    "city": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522,
+    "language": "Rust",
+    "platforms": [
+      "ROS 2",
+      "Edge-to-Cloud",
+      "Universal"
+    ],
+    "summary": "Zero-overhead pub/sub/query protocol in Rust for robotics, edge-to-cloud telemetry, and ROS 2 networking.",
+    "stars": 3456,
+    "forks": 452,
+    "pushed_at": "2026-12-30",
+    "topics": [
+      "distributed-computing",
+      "distributed-storage",
+      "distributed-systems",
+      "edge-computing",
+      "embedded",
+      "geo-distributed-storages",
+      "iot",
+      "messaging",
+      "network-programming",
+      "networking",
+      "protocol",
+      "robotics",
+      "ros2",
+      "rust",
+      "rust-lang",
+      "storage",
+      "zenoh"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [],
+    "tech_stack": [
+      "Rust",
+      "ROS 2",
+      "Zenoh"
+    ],
+    "sw_layer": "L2_middleware_comms"
+  },
+  {
+    "id": "ros2-rmw-zenoh",
+    "name": "rmw_zenoh",
+    "repo_url": "https://github.com/ros2/rmw_zenoh",
+    "category": "wbc_control",
+    "license": "Apache-2.0",
+    "org": "Open Robotics / ROS 2",
+    "country_code": "US",
+    "city": "Mountain View, CA",
+    "lat": 37.3861,
+    "lng": -122.0839,
+    "language": "C++",
+    "platforms": [
+      "ROS 2",
+      "Universal"
+    ],
+    "summary": "Official ROS 2 middleware implementation (RMW) using Eclipse Zenoh for low-latency robot discovery and WAN bridging.",
+    "stars": 518,
+    "forks": 127,
+    "pushed_at": "2026-12-23",
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [],
+    "tech_stack": [
+      "C++",
+      "ROS 2",
+      "Zenoh"
+    ],
+    "sw_layer": "L2_middleware_comms"
+  },
+  {
+    "id": "nvidia-warp",
+    "name": "NVIDIA Warp",
+    "repo_url": "https://github.com/NVIDIA/warp",
+    "category": "simulation_rl",
+    "license": "Apache-2.0",
+    "org": "NVIDIA",
+    "country_code": "US",
+    "city": "Santa Clara, CA",
+    "lat": 37.3708,
+    "lng": -121.9665,
+    "language": "Python",
+    "platforms": [
+      "MuJoCo-Warp",
+      "Isaac Lab",
+      "GPU Physics"
+    ],
+    "summary": "Python framework for writing high-performance GPU simulation, geometry, and differentiable spatial computing kernels.",
+    "stars": 8975,
+    "forks": 886,
+    "pushed_at": "2026-12-30",
+    "topics": [
+      "cuda",
+      "differentiable-programming",
+      "gpu",
+      "gpu-acceleration",
+      "nvidia",
+      "nvidia-warp",
+      "python"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "nvidia-tensorrt",
+      "gh-newton-physics-newton",
+      "mujoco-playground",
+      "gh-open-x-humanoid-tienkung-lab"
+    ],
+    "tech_stack": [
+      "Python",
+      "MuJoCo",
+      "MJX / Warp",
+      "Isaac Sim / Lab",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L4_physics_sim"
+  },
+  {
+    "id": "nvidia-tensorrt",
+    "name": "NVIDIA TensorRT",
+    "repo_url": "https://github.com/NVIDIA/TensorRT",
+    "category": "vla_models",
+    "license": "Apache-2.0",
+    "org": "NVIDIA",
+    "country_code": "US",
+    "city": "Santa Clara, CA",
+    "lat": 37.3708,
+    "lng": -121.9665,
+    "language": "C++",
+    "platforms": [
+      "Jetson Thor",
+      "Jetson Orin",
+      "Edge GPU"
+    ],
+    "summary": "High-performance deep learning inference optimizer and runtime for low-latency onboard robot perception and VLA policies.",
+    "stars": 13562,
+    "forks": 2450,
+    "pushed_at": "2026-12-28",
+    "topics": [
+      "deep-learning",
+      "gpu-acceleration",
+      "inference",
+      "nvidia",
+      "tensorrt"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-nvidia-cosmos",
+      "isaac-lab",
+      "nvidia-warp",
+      "isaac-gr00t",
+      "gh-isaac-sim-isaacsim"
+    ],
+    "tech_stack": [
+      "C++",
+      "TensorRT",
+      "VLA"
+    ],
+    "sw_layer": "L6_edge_inference"
+  },
+  {
+    "id": "onnxruntime",
+    "name": "ONNX Runtime",
+    "repo_url": "https://github.com/microsoft/onnxruntime",
+    "category": "vla_models",
+    "license": "MIT",
+    "org": "Microsoft",
+    "country_code": "US",
+    "city": "Redmond, WA",
+    "lat": 47.674,
+    "lng": -122.1215,
+    "language": "C++",
+    "platforms": [
+      "Edge CPU/GPU",
+      "Sim2Real Policy Deploy"
+    ],
+    "summary": "Cross-platform inference engine accelerating ONNX-exported RL locomotion and VLA policies on robot CPUs, GPUs, and NPUs.",
+    "stars": 365,
+    "forks": 237,
+    "pushed_at": "2026-12-30",
+    "topics": [
+      "ai-framework",
+      "deep-learning",
+      "hardware-acceleration",
+      "machine-learning",
+      "neural-networks",
+      "onnx",
+      "pytorch",
+      "scikit-learn",
+      "tensorflow"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-agibottech-agibot-x1-infer"
+    ],
+    "tech_stack": [
+      "C++",
+      "PyTorch",
+      "ONNX",
+      "VLA",
+      "RL / Sim2Real"
+    ],
+    "sw_layer": "L6_edge_inference"
   }
 ]

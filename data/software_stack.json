@@ -1,0 +1,435 @@
+{
+  "as_of_date": "2026-12-30",
+  "total_repos": 315,
+  "tech_counts": [
+    {
+      "tag": "Python",
+      "count": 223,
+      "total_stars": 379660
+    },
+    {
+      "tag": "RL / Sim2Real",
+      "count": 129,
+      "total_stars": 278305
+    },
+    {
+      "tag": "C++",
+      "count": 62,
+      "total_stars": 167707
+    },
+    {
+      "tag": "VLA",
+      "count": 58,
+      "total_stars": 143138
+    },
+    {
+      "tag": "Isaac Sim / Lab",
+      "count": 45,
+      "total_stars": 46213
+    },
+    {
+      "tag": "MuJoCo",
+      "count": 42,
+      "total_stars": 95715
+    },
+    {
+      "tag": "ROS 2",
+      "count": 34,
+      "total_stars": 34709
+    },
+    {
+      "tag": "MPC / WBC",
+      "count": 23,
+      "total_stars": 31022
+    },
+    {
+      "tag": "PyTorch",
+      "count": 17,
+      "total_stars": 81731
+    },
+    {
+      "tag": "Isaac Gym",
+      "count": 14,
+      "total_stars": 15328
+    },
+    {
+      "tag": "Hugging Face",
+      "count": 11,
+      "total_stars": 32666
+    },
+    {
+      "tag": "Diffusion / Flow",
+      "count": 10,
+      "total_stars": 54999
+    },
+    {
+      "tag": "MJX / Warp",
+      "count": 10,
+      "total_stars": 45087
+    },
+    {
+      "tag": "JAX",
+      "count": 10,
+      "total_stars": 26225
+    },
+    {
+      "tag": "Gazebo",
+      "count": 10,
+      "total_stars": 4926
+    },
+    {
+      "tag": "LeRobot",
+      "count": 9,
+      "total_stars": 32435
+    },
+    {
+      "tag": "C",
+      "count": 8,
+      "total_stars": 24209
+    },
+    {
+      "tag": "DDS",
+      "count": 5,
+      "total_stars": 6870
+    },
+    {
+      "tag": "Rust",
+      "count": 4,
+      "total_stars": 17134
+    },
+    {
+      "tag": "RLDS",
+      "count": 4,
+      "total_stars": 11974
+    },
+    {
+      "tag": "URDF",
+      "count": 4,
+      "total_stars": 7402
+    },
+    {
+      "tag": "Genesis / Taichi",
+      "count": 3,
+      "total_stars": 62914
+    },
+    {
+      "tag": "EtherCAT",
+      "count": 3,
+      "total_stars": 2566
+    },
+    {
+      "tag": "OCS2",
+      "count": 3,
+      "total_stars": 4011
+    },
+    {
+      "tag": "MJCF",
+      "count": 2,
+      "total_stars": 23415
+    },
+    {
+      "tag": "PyBullet",
+      "count": 2,
+      "total_stars": 15921
+    },
+    {
+      "tag": "OpenUSD",
+      "count": 2,
+      "total_stars": 16852
+    },
+    {
+      "tag": "Pinocchio",
+      "count": 2,
+      "total_stars": 4856
+    },
+    {
+      "tag": "ONNX",
+      "count": 2,
+      "total_stars": 2209
+    },
+    {
+      "tag": "AimRT",
+      "count": 2,
+      "total_stars": 3277
+    },
+    {
+      "tag": "Zenoh",
+      "count": 2,
+      "total_stars": 3974
+    },
+    {
+      "tag": "Rerun",
+      "count": 1,
+      "total_stars": 12066
+    },
+    {
+      "tag": "CasADi",
+      "count": 1,
+      "total_stars": 2359
+    },
+    {
+      "tag": "Crocoddyl",
+      "count": 1,
+      "total_stars": 1352
+    },
+    {
+      "tag": "MCAP / Foxglove",
+      "count": 1,
+      "total_stars": 1195
+    },
+    {
+      "tag": "PREEMPT_RT",
+      "count": 1,
+      "total_stars": 202
+    },
+    {
+      "tag": "TensorRT",
+      "count": 1,
+      "total_stars": 13562
+    }
+  ],
+  "layers": [
+    {
+      "id": "L0_open_hardware",
+      "code": "L0",
+      "name_en": "Open Hardware & CAD",
+      "name_ko": "오픈 하드웨어 · CAD/BOM",
+      "purpose_en": "Open-source bipedal blueprints, STEP/URDF geometry, dexterous hand mechanics, and actuator PCBs.",
+      "purpose_ko": "오픈소스 이족 보행 도면, STEP/URDF 기구 모델, 덱스터러스 핸드 및 액추에이터 PCB 설계.",
+      "core_technologies": [
+        "URDF",
+        "MJCF",
+        "OpenUSD",
+        "CAN-FD",
+        "EtherCAT"
+      ],
+      "key_standards": [
+        "SJ/T 12356",
+        "SJ/T 12357",
+        "ISO 10218:2025"
+      ],
+      "representative_repo_ids": [
+        "berkeley-humanoid-lite",
+        "gh-therobotstudio-so-arm100",
+        "open-duck-mini",
+        "gh-tarrysingh-artificial-intelligence-deep-learning-machine-learning-tutorials",
+        "gh-mit-biomimetics-cheetah-software",
+        "gh-tonyzhaozh-act"
+      ],
+      "repo_count": 31,
+      "total_stars": 34383
+    },
+    {
+      "id": "L1_rtos_fieldbus",
+      "code": "L1",
+      "name_en": "Real-Time OS & Fieldbus",
+      "name_ko": "실시간 OS · 필드버스 드라이버",
+      "purpose_en": "Deterministic 1 kHz+ motor loops linking central compute to distributed joint actuators and sensors.",
+      "purpose_ko": "중앙 제어기와 분산 관절 액추에이터·센서를 1 kHz+ 결정론적 주기로 연결하는 저수준 계층.",
+      "core_technologies": [
+        "EtherCAT",
+        "CAN-FD",
+        "PREEMPT_RT",
+        "C++",
+        "C"
+      ],
+      "key_standards": [
+        "IEC 61158",
+        "ISO 11898-1",
+        "ros2_control"
+      ],
+      "representative_repo_ids": [
+        "gh-openethercatsociety-soem",
+        "gh-unitreerobotics-unitree-sdk2",
+        "gh-ros-controls-ros2-control",
+        "gh-unitreerobotics-unitree-sdk2-python",
+        "gh-legubiao-quadruped-ros2-control",
+        "gh-icube-robotics-ethercat-driver-ros2"
+      ],
+      "repo_count": 7,
+      "total_stars": 6656
+    },
+    {
+      "id": "L2_middleware_comms",
+      "code": "L2",
+      "name_en": "Middleware & Communications",
+      "name_ko": "통신 미들웨어 · 플릿 연동",
+      "purpose_en": "Pub/sub IPC, edge-to-cloud WAN telemetry, and multi-robot fleet interoperability across heterogeneous bots.",
+      "purpose_ko": "로봇 내부 프로세스 간 통신(IPC), 엣지-클라우드 텔레메트리 및 이기종 멀티로봇 플릿 연동.",
+      "core_technologies": [
+        "ROS 2",
+        "DDS",
+        "Zenoh",
+        "AimRT",
+        "Rust",
+        "C++"
+      ],
+      "key_standards": [
+        "OMG DDS",
+        "Open-RMF / TR 93",
+        "IEC 62443"
+      ],
+      "representative_repo_ids": [
+        "eclipse-zenoh",
+        "ros2-rmw-zenoh",
+        "open-rmf",
+        "gh-eprosima-fast-dds",
+        "gh-aimrt-aimrt",
+        "gh-eclipse-cyclonedds-cyclonedds"
+      ],
+      "repo_count": 6,
+      "total_stars": 10252
+    },
+    {
+      "id": "L3_kinematics_wbc",
+      "code": "L3",
+      "name_en": "Dynamics, MPC & Whole-Body Control",
+      "name_ko": "동역학 · MPC · 전신 제어(WBC)",
+      "purpose_en": "Rigid-body dynamics, trajectory optimization, balance control, and contact-aware whole-body controllers.",
+      "purpose_ko": "강체 동역학 계산, 궤적 최적화(DDP/MPC), 균형 유지 및 접촉 기반 전신 제어기(WBC).",
+      "core_technologies": [
+        "Pinocchio",
+        "Crocoddyl",
+        "CasADi",
+        "OCS2",
+        "MPC / WBC",
+        "C++"
+      ],
+      "key_standards": [
+        "ISO/CD 25785-1",
+        "URDF",
+        "MJCF"
+      ],
+      "representative_repo_ids": [
+        "pinocchio",
+        "ocs2",
+        "nvlabs-gr00t-wbc",
+        "ros2",
+        "gh-ros-navigation-navigation2",
+        "gh-robotlocomotion-drake"
+      ],
+      "repo_count": 39,
+      "total_stars": 47789
+    },
+    {
+      "id": "L4_physics_sim",
+      "code": "L4",
+      "name_en": "GPU Physics Simulation & RL",
+      "name_ko": "GPU 물리 시뮬레이션 · 강화학습",
+      "purpose_en": "Massively parallel contact-rich physics engines and Sim2Real RL pipelines running thousands of humanoids per GPU.",
+      "purpose_ko": "GPU당 수천 개 휴머노이드 환경을 병렬 학습시키는 물리 엔진 및 Sim2Real 강화학습 프레임워크.",
+      "core_technologies": [
+        "MuJoCo",
+        "MJX / Warp",
+        "Isaac Sim / Lab",
+        "Isaac Gym",
+        "Genesis / Taichi",
+        "RL / Sim2Real",
+        "JAX"
+      ],
+      "key_standards": [
+        "GB/T 48316",
+        "OpenUSD",
+        "MJCF"
+      ],
+      "representative_repo_ids": [
+        "mujoco",
+        "genesis-world",
+        "nvidia-warp",
+        "mujocolab-mjlab",
+        "mujoco-playground",
+        "gh-taichi-dev-taichi"
+      ],
+      "repo_count": 114,
+      "total_stars": 244639
+    },
+    {
+      "id": "L5_dl_vla",
+      "code": "L5",
+      "name_en": "Physical AI & VLA Foundation Models",
+      "name_ko": "피지컬 AI · VLA 파운데이션 모델",
+      "purpose_en": "Cross-embodiment vision-language-action policies, flow matching, diffusion policies, and imitation learning.",
+      "purpose_ko": "시각·언어 지시를 연속 행동으로 매핑하는 범용 VLA 모델, 확산·플로우 매칭 정책 및 모방학습.",
+      "core_technologies": [
+        "PyTorch",
+        "JAX",
+        "VLA",
+        "Diffusion / Flow",
+        "Hugging Face",
+        "LeRobot"
+      ],
+      "key_standards": [
+        "SJ/T 12355 L0–L5",
+        "EU AI Act"
+      ],
+      "representative_repo_ids": [
+        "lerobot",
+        "openpi",
+        "openvla",
+        "isaac-gr00t",
+        "gh-tianxingchen-embodied-ai-guide",
+        "gh-rlinf-rlinf"
+      ],
+      "repo_count": 48,
+      "total_stars": 119897
+    },
+    {
+      "id": "L6_edge_inference",
+      "code": "L6",
+      "name_en": "Edge Inference & Onboard Runtime",
+      "name_ko": "온보드 추론 · 엣지 최적화",
+      "purpose_en": "FP4/FP8/INT8 quantization and compiled policy runtimes targeting Jetson Thor, AGX Orin, and embedded NPUs.",
+      "purpose_ko": "Jetson Thor, AGX Orin 및 임베디드 NPU에서 저지연 추론을 수행하는 모델 경량화·런타임.",
+      "core_technologies": [
+        "TensorRT",
+        "ONNX",
+        "C++",
+        "CUDA",
+        "Python"
+      ],
+      "key_standards": [
+        "ONNX",
+        "CUDA",
+        "ISO 13849-1"
+      ],
+      "representative_repo_ids": [
+        "nvidia-tensorrt",
+        "onnxruntime",
+        "gh-agibottech-agibot-x1-infer"
+      ],
+      "repo_count": 3,
+      "total_stars": 15771
+    },
+    {
+      "id": "L7_data_viz_assets",
+      "code": "L7",
+      "name_en": "Datasets, Benchmarks, Logging & Viz",
+      "name_ko": "데이터셋 · 벤치마크 · 로깅/시각화",
+      "purpose_en": "Standardized trajectory containers, synthetic data engines, teleoperation tools, and 3D multimodal viewers.",
+      "purpose_ko": "표준 궤적 포맷, 합성 데이터 증강 엔진, 텔레오퍼레이션 및 3D 멀티모달 센서 시각화 도구.",
+      "core_technologies": [
+        "MCAP / Foxglove",
+        "LeRobot",
+        "RLDS",
+        "OpenUSD",
+        "Rerun",
+        "URDF"
+      ],
+      "key_standards": [
+        "SJ/T 12353",
+        "SJ/T 12354",
+        "MCAP"
+      ],
+      "representative_repo_ids": [
+        "open-x-embodiment",
+        "agibot-world",
+        "nvlabs-mimicgen",
+        "humanoid-bench",
+        "gh-nvidia-cosmos",
+        "gh-rerun-io-rerun"
+      ],
+      "repo_count": 67,
+      "total_stars": 87233
+    }
+  ]
+}

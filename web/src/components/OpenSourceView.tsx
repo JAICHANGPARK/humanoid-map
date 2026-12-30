@@ -3,6 +3,7 @@ import {
   Download,
   ExternalLink,
   FileText,
+  Layers,
   LayoutGrid,
   MapPin,
   Network,
@@ -12,7 +13,7 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
-import type { OpenSourceRecord, OssGraphDataset, PaperRecord } from '../types/data';
+import type { OpenSourceRecord, OssGraphDataset, PaperRecord, SoftwareStackDataset } from '../types/data';
 import { downloadCsv } from '../utils/exportData';
 import { DonutChart, StackedColumnChart } from './Charts';
 
@@ -35,7 +36,9 @@ const REL_META: Record<string, { color: string; dash?: string; key: string; fall
 interface OpenSourceViewProps {
   repos: OpenSourceRecord[];
   ossGraph: OssGraphDataset;
+  softwareStack: SoftwareStackDataset;
   papers: PaperRecord[];
+  locale: string;
   initialFocusRepoId?: string | null;
   onClearFocusRepo?: () => void;
   onLocate: (repo: OpenSourceRecord) => void;
@@ -56,16 +59,19 @@ const CATEGORIES = [
 export function OpenSourceView({
   repos,
   ossGraph,
+  softwareStack,
   papers,
+  locale,
   initialFocusRepoId,
   onClearFocusRepo,
   onLocate,
   countryName,
   t,
 }: OpenSourceViewProps) {
-  const [viewMode, setViewMode] = useState<'directory' | 'graph'>(initialFocusRepoId ? 'graph' : 'directory');
+  const [viewMode, setViewMode] = useState<'directory' | 'stack' | 'graph'>(initialFocusRepoId ? 'graph' : 'directory');
   const [cat, setCat] = useState('ALL');
   const [countryFilter, setCountryFilter] = useState('ALL');
+  const [techFilter, setTechFilter] = useState('ALL');
   const [sortBy, setSortBy] = useState<'stars' | 'updated' | 'name'>('stars');
   const [query, setQuery] = useState('');
   const [onlyWithPaper, setOnlyWithPaper] = useState(false);
@@ -182,10 +188,11 @@ export function OpenSourceView({
     const list = repos.filter((r) => {
       if (cat !== 'ALL' && r.category !== cat) return false;
       if (countryFilter !== 'ALL' && r.country_code !== countryFilter) return false;
+      if (techFilter !== 'ALL' && !(r.tech_stack || []).includes(techFilter)) return false;
       if (onlyWithPaper && (!r.paper_urls || r.paper_urls.length === 0)) return false;
       if (
         q &&
-        !`${r.name} ${r.org} ${r.summary} ${r.platforms.join(' ')} ${(r.topics || []).join(' ')} ${countryName(r.country_code)}`
+        !`${r.name} ${r.org} ${r.summary} ${r.platforms.join(' ')} ${(r.topics || []).join(' ')} ${(r.tech_stack || []).join(' ')} ${countryName(r.country_code)}`
           .toLowerCase()
           .includes(q)
       ) {
@@ -198,7 +205,17 @@ export function OpenSourceView({
       if (sortBy === 'name') return a.name.localeCompare(b.name);
       return (b.stars ?? 0) - (a.stars ?? 0);
     });
-  }, [repos, cat, countryFilter, onlyWithPaper, sortBy, query, countryName]);
+  }, [repos, cat, countryFilter, techFilter, onlyWithPaper, sortBy, query, countryName]);
+
+  const jumpToTech = (tag: string) => {
+    setTechFilter((prev) => (prev === tag && viewMode === 'directory' ? 'ALL' : tag));
+    setViewMode('directory');
+    setLimit(48);
+  };
+
+  const isKo = locale.startsWith('ko');
+  const topTechTags = softwareStack.tech_counts.slice(0, 18);
+  const maxTechCount = Math.max(1, topTechTags[0]?.count || 1);
 
   return (
     <div className="page-scroll">
@@ -214,6 +231,14 @@ export function OpenSourceView({
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
             <div className="segmented" role="group" aria-label="View mode">
+              <button
+                type="button"
+                className={`seg-btn ${viewMode === 'stack' ? 'active' : ''}`}
+                onClick={() => setViewMode('stack')}
+              >
+                <Layers size={13} style={{ marginInlineEnd: 4 }} />
+                {t('oss_stack_view', 'Tech stack')}
+              </button>
               <button
                 type="button"
                 className={`seg-btn ${viewMode === 'graph' ? 'active' : ''}`}
@@ -245,6 +270,113 @@ export function OpenSourceView({
             </div>
           </div>
         </div>
+
+        {/* 8-Layer Humanoid Software & Open-Source Tech Stack View */}
+        {viewMode === 'stack' && (
+          <section className="sw-stack-section" style={{ marginBottom: 28 }}>
+            <div className="chart-card" style={{ marginBottom: 20 }}>
+              <div className="chart-head" style={{ flexWrap: 'wrap', gap: 10 }}>
+                <h2 className="section-heading" style={{ margin: 0 }}>
+                  {t('oss_stack_layers_title', '8-layer robotics software architecture (Hardware to Physical AI)')}
+                </h2>
+                <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
+                  <span className="num">{softwareStack.total_repos}</span> repos ·{' '}
+                  <span className="num">{softwareStack.tech_counts.length}</span> technologies
+                </span>
+              </div>
+              <div className="sw-stack-grid">
+                {softwareStack.layers.map((layer) => (
+                  <article key={layer.id} className="sw-layer-card">
+                    <div className="sw-layer-head">
+                      <span className="sw-layer-code">{layer.code}</span>
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <h3 className="sw-layer-title">{isKo ? layer.name_ko : layer.name_en}</h3>
+                        <div className="sw-layer-meta num">
+                          {layer.repo_count} repos · {layer.total_stars.toLocaleString()} ★
+                        </div>
+                      </div>
+                    </div>
+                    <p className="sw-layer-purpose">{isKo ? layer.purpose_ko : layer.purpose_en}</p>
+                    <div className="tech-stack-chips">
+                      {layer.core_technologies.map((tech) => (
+                        <button
+                          key={tech}
+                          type="button"
+                          className={`tech-chip-btn ${techFilter === tech ? 'active' : ''}`}
+                          onClick={() => jumpToTech(tech)}
+                        >
+                          {tech}
+                        </button>
+                      ))}
+                    </div>
+                    <div className="sw-std-tags">
+                      {layer.key_standards.map((std) => (
+                        <span key={std} className="sw-std-tag">{std}</span>
+                      ))}
+                    </div>
+                    <div className="sw-rep-repos">
+                      {layer.representative_repo_ids.map((rid) => {
+                        const r = repoById.get(rid);
+                        if (!r) return null;
+                        return (
+                          <button
+                            key={rid}
+                            type="button"
+                            className="oss-neighbor-chip"
+                            onClick={() => {
+                              if (graphNodeById.has(r.id)) {
+                                setSelectedNodeId(r.id);
+                                setViewMode('graph');
+                              } else {
+                                window.open(r.repo_url, '_blank', 'noreferrer');
+                              }
+                            }}
+                          >
+                            {r.name}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            <div className="chart-card">
+              <div className="chart-head" style={{ flexWrap: 'wrap', gap: 10 }}>
+                <h2 className="section-heading" style={{ margin: 0 }}>
+                  {t('oss_tech_stack_title', 'Humanoid software & open-source tech stack')}
+                </h2>
+                <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
+                  Top {topTechTags.length} technologies by adoption
+                </span>
+              </div>
+              <div className="price-compare-list">
+                {topTechTags.map((item) => {
+                  const pct = Math.max(6, Math.round((item.count / maxTechCount) * 100));
+                  return (
+                    <button
+                      key={item.tag}
+                      type="button"
+                      className="price-compare-row"
+                      onClick={() => jumpToTech(item.tag)}
+                    >
+                      <span className="price-robot-name">
+                        <strong>{item.tag}</strong>
+                      </span>
+                      <span className="price-bar-track">
+                        <span className="price-bar-fill" style={{ width: `${pct}%`, background: 'var(--accent)' }} />
+                      </span>
+                      <span className="price-bar-val num">
+                        {item.count} repos
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Interactive Open-Source Relationship Graph */}
         {viewMode === 'graph' && (
@@ -412,6 +544,20 @@ export function OpenSourceView({
                       {selectedRepo.org} · {countryName(selectedRepo.country_code)} · {selectedRepo.license}
                     </div>
                     <p className="oss-inspector-body">{selectedRepo.summary}</p>
+                    {(selectedRepo.tech_stack?.length || 0) > 0 && (
+                      <div className="tech-stack-chips" style={{ marginBottom: 10 }}>
+                        {(selectedRepo.tech_stack || []).map((tech) => (
+                          <button
+                            key={tech}
+                            type="button"
+                            className="tech-chip-btn"
+                            onClick={() => jumpToTech(tech)}
+                          >
+                            {tech}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                     <div className="inline-links">
                       <a href={selectedRepo.repo_url} target="_blank" rel="noreferrer" className="text-action" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                         {t('view_on_github', 'View on GitHub')} <ExternalLink size={12} />
@@ -554,6 +700,26 @@ export function OpenSourceView({
           </section>
         </div>
 
+        <div className="compute-family-pills" style={{ marginBottom: 12 }}>
+          <button
+            type="button"
+            className={`compute-family-pill ${techFilter === 'ALL' ? 'active' : ''}`}
+            onClick={() => { setTechFilter('ALL'); setLimit(48); }}
+          >
+            {t('all_tech_tags', 'All tech tags')} <span className="num">({repos.length})</span>
+          </button>
+          {softwareStack.tech_counts.slice(0, 14).map((item) => (
+            <button
+              key={item.tag}
+              type="button"
+              className={`compute-family-pill ${techFilter === item.tag ? 'active' : ''}`}
+              onClick={() => { setTechFilter((prev) => (prev === item.tag ? 'ALL' : item.tag)); setLimit(48); }}
+            >
+              {item.tag} <span className="num">({item.count})</span>
+            </button>
+          ))}
+        </div>
+
         <div className="filter-bar" style={{ justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', flex: '1 1 auto' }}>
             <div className="search-wrap" style={{ minWidth: 240, maxWidth: 340, flex: '1 1 240px' }}>
@@ -575,6 +741,20 @@ export function OpenSourceView({
               <option value="ALL">{t('all_countries', 'All countries')}</option>
               {countries.map((cc) => (
                 <option key={cc} value={cc}>{countryName(cc)}</option>
+              ))}
+            </select>
+            <select
+              className="native-select"
+              style={{ width: 165 }}
+              value={techFilter}
+              onChange={(e) => { setTechFilter(e.target.value); setLimit(48); }}
+              aria-label={t('tech_stack_label', 'Tech stack')}
+            >
+              <option value="ALL">{t('all_tech_tags', 'All tech tags')}</option>
+              {softwareStack.tech_counts.map((item) => (
+                <option key={item.tag} value={item.tag}>
+                  {item.tag} ({item.count})
+                </option>
               ))}
             </select>
             <select
@@ -623,6 +803,20 @@ export function OpenSourceView({
                 {o.pushed_at ? ` · ${o.pushed_at}` : ''}
               </div>
               <p className="dir-item-body">{o.summary}</p>
+              {(o.tech_stack?.length || 0) > 0 && (
+                <div className="tech-stack-chips" style={{ marginBottom: 6 }}>
+                  {(o.tech_stack || []).map((tech) => (
+                    <button
+                      key={tech}
+                      type="button"
+                      className={`tech-chip-btn ${techFilter === tech ? 'active' : ''}`}
+                      onClick={() => { setTechFilter((prev) => (prev === tech ? 'ALL' : tech)); setLimit(48); }}
+                    >
+                      {tech}
+                    </button>
+                  ))}
+                </div>
+              )}
               <div className="dir-item-meta">
                 {t('supported_platforms', 'Supported platforms')}: {o.platforms.join(', ')}
                 {typeof o.forks === 'number' && o.forks > 0 ? ` · ${o.forks.toLocaleString()} forks` : ''}

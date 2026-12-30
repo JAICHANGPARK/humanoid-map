@@ -224,6 +224,35 @@ export interface OpenSourceRecord {
   paper_urls?: string[];
   linked_paper_ids?: string[];
   related_repo_ids?: string[];
+  tech_stack?: string[];
+  sw_layer?: string;
+}
+
+export interface SoftwareStackLayer {
+  id: string;
+  code: string;
+  name_en: string;
+  name_ko: string;
+  purpose_en: string;
+  purpose_ko: string;
+  core_technologies: string[];
+  key_standards: string[];
+  representative_repo_ids: string[];
+  repo_count: number;
+  total_stars: number;
+}
+
+export interface TechTagCount {
+  tag: string;
+  count: number;
+  total_stars: number;
+}
+
+export interface SoftwareStackDataset {
+  as_of_date: string;
+  total_repos: number;
+  tech_counts: TechTagCount[];
+  layers: SoftwareStackLayer[];
 }
 
 export interface OssGraphNode {
@@ -526,6 +555,7 @@ export interface HumanoidDatasetBundle {
   timeline: TimelineDataset;
   opensource: OpenSourceRecord[];
   ossGraph: OssGraphDataset;
+  softwareStack: SoftwareStackDataset;
   investments: InvestmentRecord[];
   policies: PolicyRecord[];
   deployments: DeploymentRecord[];

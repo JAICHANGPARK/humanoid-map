@@ -254,7 +254,9 @@ export function App() {
           <OpenSourceView
             repos={data.opensource}
             ossGraph={data.ossGraph}
+            softwareStack={data.softwareStack}
             papers={data.papers}
+            locale={locale}
             initialFocusRepoId={focusedRepoId}
             onClearFocusRepo={() => setFocusedRepoId(null)}
             onLocate={(o) =>

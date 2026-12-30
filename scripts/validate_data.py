@@ -172,6 +172,29 @@ def main() -> None:
                 if s not in node_ids or t not in node_ids:
                     errors.append(f"oss_graph: dangling edge ({s} -> {t})")
 
+    # 1e. Software tech stack validation
+    sw_stack_path = DATA_DIR / "software_stack.json"
+    sw_layers_count = 0
+    sw_tags_count = 0
+    if not sw_stack_path.exists():
+        errors.append("Missing required data file: data/software_stack.json")
+    else:
+        ss = load_json(sw_stack_path)
+        slayers = ss.get("layers") if isinstance(ss, dict) else None
+        stags = ss.get("tech_counts") if isinstance(ss, dict) else None
+        if not isinstance(slayers, list) or len(slayers) < 7:
+            errors.append("data/software_stack.json: expected 'layers' list with >= 7 entries")
+        if not isinstance(stags, list) or len(stags) < 10:
+            errors.append("data/software_stack.json: expected 'tech_counts' list with >= 10 entries")
+        if isinstance(slayers, list) and isinstance(stags, list):
+            sw_layers_count = len(slayers)
+            sw_tags_count = len(stags)
+            oss_ids = {o.get("id") for o in loaded.get("opensource.json", [])}
+            for ly in slayers:
+                for rid in ly.get("representative_repo_ids", []):
+                    if rid not in oss_ids:
+                        errors.append(f"software_stack:{ly.get('id')}: missing rep repo id '{rid}'")
+
     # 2. Country codes & coordinates
     country_codes: set[str] = set()
     centroids: dict[str, tuple[float, float]] = {}
@@ -353,6 +376,7 @@ def main() -> None:
     print(f"  data/trends.json              : {trends_years:>5} years")
     print(f"  data/timeline.json            : {timeline_events:>5} events ({timeline_snaps} years)")
     print(f"  data/oss_graph.json           : {oss_graph_nodes:>5} nodes, {oss_graph_edges} edges")
+    print(f"  data/software_stack.json      : {sw_layers_count:>5} layers, {sw_tags_count} tech tags")
     print(f"  TOTAL STRUCTURED RECORDS      : {total_records:>5}")
     print(f"  papers by source              : {dict(paper_sources)}")
     print(f"  papers linked to mapped insts : {linked_papers}")
