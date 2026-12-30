@@ -113,7 +113,7 @@ export function buildArcPoints(
   lng1: number,
   lat2: number,
   lng2: number,
-  segments = 32
+  segments = 48
 ): [number, number, number][] {
   const a = latLngToVec3(lat1, lng1);
   const b = latLngToVec3(lat2, lng2);
@@ -397,7 +397,7 @@ export function buildGlobeArcs(
       title: `${d.robot_name} -> ${d.customer}`,
       subtitle: d.site_name,
       color: FLOW_COLORS.deployment,
-      points: buildArcPoints(fromLat, fromLng, d.lat, d.lng, 34),
+      points: buildArcPoints(fromLat, fromLng, d.lat, d.lng, 48),
       phaseOffset: hashPhase(d.id),
       speed: 0.14 + (depCount % 4) * 0.018,
       targetEntity: {
@@ -448,7 +448,7 @@ export function buildGlobeArcs(
           title: p.title.length > 52 ? `${p.title.slice(0, 50)}...` : p.title,
           subtitle: `${a.country_code} <-> ${b.country_code}${p.year ? ` (${p.year})` : ''}`,
           color: FLOW_COLORS.research,
-          points: buildArcPoints(a.lat, a.lng, b.lat, b.lng, 36),
+          points: buildArcPoints(a.lat, a.lng, b.lat, b.lng, 48),
           phaseOffset: hashPhase(p.id),
           speed: 0.12 + (resCount % 5) * 0.014,
           targetEntity: {
@@ -563,7 +563,7 @@ export function buildGlobeArcs(
         title: `${s.company} -> ${m.name}`,
         subtitle: `${s.category.replaceAll('_', ' ')} (${s.tier})`,
         color: FLOW_COLORS.supply,
-        points: buildArcPoints(s.lat, s.lng, m.lat, m.lng, 32),
+        points: buildArcPoints(s.lat, s.lng, m.lat, m.lng, 48),
         phaseOffset: hashPhase(pairKey),
         speed: 0.11 + (supIdx % 4) * 0.015,
         targetEntity: {
@@ -616,7 +616,7 @@ export function buildGlobeArcs(
       title: `${a.name} -> ${b.name}`,
       subtitle: `${e.relation.replaceAll('_', ' ')} · ${a.country_code} <-> ${b.country_code}`,
       color: FLOW_COLORS.opensource,
-      points: buildArcPoints(a.lat, a.lng, b.lat, b.lng, 32),
+      points: buildArcPoints(a.lat, a.lng, b.lat, b.lng, 48),
       phaseOffset: hashPhase(`${a.id}-${b.id}`),
       speed: 0.13 + (ossIdx % 3) * 0.018,
       targetEntity: {

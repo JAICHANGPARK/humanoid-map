@@ -108,6 +108,30 @@ function hexToRgba(hex: string, alpha: number): string {
   return `rgba(${r},${g},${b},${alpha})`;
 }
 
+interface ScreenArcPt {
+  x: number;
+  y: number;
+  z: number;
+  vis: boolean;
+}
+
+function sampleArcScreen(screenPts: ScreenArcPt[], t: number): ScreenArcPt {
+  const maxIdx = screenPts.length - 1;
+  const clamped = Math.max(0, Math.min(1, t));
+  const f = clamped * maxIdx;
+  const i0 = Math.floor(f);
+  const i1 = Math.min(maxIdx, i0 + 1);
+  const u = f - i0;
+  const a = screenPts[i0];
+  const b = screenPts[i1];
+  return {
+    x: a.x + (b.x - a.x) * u,
+    y: a.y + (b.y - a.y) * u,
+    z: a.z + (b.z - a.z) * u,
+    vis: u < 0.5 ? a.vis : b.vis,
+  };
+}
+
 export function LiveGlobeView({
   data,
   locale,
@@ -465,8 +489,12 @@ export function LiveGlobeView({
         ctx.stroke();
       }
 
-      // 7. Front-hemisphere Fibonacci land dots colored by activity
+      // 7. Front-hemisphere Fibonacci land dots batched into 5 fill calls for 60/120fps
       const frontDots: { cc: string; sx: number; sy: number; z: number }[] = [];
+      const dotBuckets: [number, number, number][][] = [[], [], [], [], []];
+      const zoomSqrt = Math.min(1.25, Math.sqrt(cam.zoom));
+      const focusR = 2.25 * Math.min(1.3, cam.zoom);
+
       for (let i = 0; i < dots.length; i++) {
         const d = dots[i];
         const [rx, ry, rz] = rotateVec(d.x, d.y, d.z, cosY, sinY, cosP, sinP);
@@ -474,32 +502,44 @@ export function LiveGlobeView({
         const sx = cx + rx * R;
         const sy = cy - ry * R;
         const isFocus = d.countryCode === hoverCC || d.countryCode === selectedCC;
-        const fade = 0.35 + 0.65 * Math.max(0, rz);
-        const dotR = isFocus
-          ? 2.25 * Math.min(1.3, cam.zoom)
-          : (1.25 + (d.activity / 100) * 1.15) * Math.min(1.25, Math.sqrt(cam.zoom));
 
         if (isFocus) {
-          ctx.fillStyle = `rgba(186, 230, 253, ${(0.95 * fade).toFixed(3)})`;
+          dotBuckets[4].push([sx, sy, focusR]);
         } else if (d.activity >= 70) {
-          ctx.fillStyle = `rgba(96, 195, 255, ${(0.92 * fade).toFixed(3)})`;
+          dotBuckets[3].push([sx, sy, (1.25 + (d.activity / 100) * 1.15) * zoomSqrt]);
         } else if (d.activity >= 40) {
-          ctx.fillStyle = `rgba(79, 148, 255, ${(0.78 * fade).toFixed(3)})`;
+          dotBuckets[2].push([sx, sy, (1.25 + (d.activity / 100) * 1.15) * zoomSqrt]);
         } else if (d.activity > 0) {
-          ctx.fillStyle = `rgba(65, 112, 206, ${(0.58 * fade).toFixed(3)})`;
+          dotBuckets[1].push([sx, sy, (1.25 + (d.activity / 100) * 1.15) * zoomSqrt]);
         } else {
-          ctx.fillStyle = `rgba(74, 102, 158, ${(0.34 * fade).toFixed(3)})`;
+          dotBuckets[0].push([sx, sy, 1.25 * zoomSqrt]);
         }
-
-        ctx.beginPath();
-        ctx.arc(sx, sy, dotR, 0, Math.PI * 2);
-        ctx.fill();
 
         if (rz > 0.08 && d.activity > 0) {
           frontDots.push({ cc: d.countryCode, sx, sy, z: rz });
         }
       }
       projectedDotsRef.current = frontDots;
+
+      const bucketColors = [
+        'rgba(74, 102, 158, 0.34)',
+        'rgba(65, 112, 206, 0.56)',
+        'rgba(79, 148, 255, 0.76)',
+        'rgba(96, 195, 255, 0.92)',
+        'rgba(186, 230, 253, 0.98)',
+      ];
+      for (let b = 0; b < 5; b++) {
+        const list = dotBuckets[b];
+        if (list.length === 0) continue;
+        ctx.fillStyle = bucketColors[b];
+        ctx.beginPath();
+        for (let k = 0; k < list.length; k++) {
+          const [sx, sy, r] = list[k];
+          ctx.moveTo(sx + r, sy);
+          ctx.arc(sx, sy, r, 0, Math.PI * 2);
+        }
+        ctx.fill();
+      }
 
       // Subtle inner atmosphere rim highlight
       const rim = ctx.createRadialGradient(cx, cy, R * 0.78, cx, cy, R);
@@ -559,62 +599,79 @@ export function LiveGlobeView({
         }
         ctx.stroke();
 
-        // Travelling glowing light pulse along arc
-        const headT = (timeSec * arc.speed + arc.phaseOffset) % 1.25; // >1 gives brief landing ripple window
-        if (headT <= 1.0) {
-          const tailLen = 0.28;
-          const startIdx = Math.max(0, Math.floor((headT - tailLen) * (n - 1)));
-          const endIdx = Math.min(n - 1, Math.ceil(headT * (n - 1)));
-          if (endIdx > startIdx) {
-            const p0 = screenPts[startIdx];
-            const p1 = screenPts[endIdx];
-            if (p0.vis || p1.vis) {
-              const grad = ctx.createLinearGradient(p0.x, p0.y, p1.x, p1.y);
-              grad.addColorStop(0, hexToRgba(arc.color, 0));
-              grad.addColorStop(0.7, hexToRgba(arc.color, 0.85));
-              grad.addColorStop(1, '#FFFFFF');
-              ctx.strokeStyle = grad;
-              ctx.lineWidth = 2.4;
-              ctx.beginPath();
-              let s2 = false;
-              for (let k = startIdx; k <= endIdx; k++) {
-                const sp = screenPts[k];
-                if (!sp.vis) {
-                  s2 = false;
-                  continue;
-                }
-                if (!s2) {
-                  ctx.moveTo(sp.x, sp.y);
-                  s2 = true;
-                } else {
-                  ctx.lineTo(sp.x, sp.y);
-                }
-              }
-              ctx.stroke();
+        // Continuous sub-pixel travelling light beam (zero vertex snapping)
+        const tailLen = 0.28;
+        const rawT = (timeSec * arc.speed + arc.phaseOffset) % 1.45;
+        if (rawT <= 1.0 + tailLen) {
+          const headT = Math.min(1.0, rawT);
+          const tailT = Math.max(0.0, rawT - tailLen);
+          const tailPt = sampleArcScreen(screenPts, tailT);
+          const headPt = sampleArcScreen(screenPts, headT);
+          const maxIdx = n - 1;
+          const firstInner = Math.floor(tailT * maxIdx) + 1;
+          const lastInner = Math.ceil(headT * maxIdx) - 1;
 
-              // Bright comet tip spark
-              const tip = screenPts[endIdx];
-              if (tip.vis) {
-                ctx.fillStyle = hexToRgba(arc.color, 0.4);
-                ctx.beginPath();
-                ctx.arc(tip.x, tip.y, 4.5, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.fillStyle = '#FFFFFF';
-                ctx.beginPath();
-                ctx.arc(tip.x, tip.y, 1.9, 0, Math.PI * 2);
-                ctx.fill();
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+
+          if (Math.hypot(headPt.x - tailPt.x, headPt.y - tailPt.y) > 0.5 && (tailPt.vis || headPt.vis)) {
+            const grad = ctx.createLinearGradient(tailPt.x, tailPt.y, headPt.x, headPt.y);
+            grad.addColorStop(0, hexToRgba(arc.color, 0));
+            grad.addColorStop(0.65, hexToRgba(arc.color, 0.72));
+            grad.addColorStop(1, '#FFFFFF');
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            let s2 = false;
+            if (tailPt.vis) {
+              ctx.moveTo(tailPt.x, tailPt.y);
+              s2 = true;
+            }
+            for (let k = firstInner; k <= lastInner; k++) {
+              const sp = screenPts[k];
+              if (!sp.vis) {
+                s2 = false;
+                continue;
+              }
+              if (!s2) {
+                ctx.moveTo(sp.x, sp.y);
+                s2 = true;
+              } else {
+                ctx.lineTo(sp.x, sp.y);
               }
             }
+            if (headPt.vis) {
+              if (!s2) ctx.moveTo(headPt.x, headPt.y);
+              else ctx.lineTo(headPt.x, headPt.y);
+            }
+            ctx.stroke();
           }
-        } else {
-          // Expanding landing ripple ring at destination
-          const rip = (headT - 1.0) / 0.25;
+
+          // Smooth sub-pixel comet tip spark (fades gently as it lands)
+          if (rawT <= 1.02 && headPt.vis) {
+            const tipAlpha = rawT > 0.9 ? Math.max(0, 1 - (rawT - 0.9) / 0.12) : 1;
+            ctx.fillStyle = hexToRgba(arc.color, 0.36 * tipAlpha);
+            ctx.beginPath();
+            ctx.arc(headPt.x, headPt.y, 4.8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = `rgba(255,255,255,${tipAlpha.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(headPt.x, headPt.y, 1.9, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.restore();
+        }
+
+        // Overlapping expanding landing ripple ring as the beam glides into destination
+        if (rawT >= 0.98 && rawT <= 1.38) {
+          const rip = (rawT - 0.98) / 0.4;
           const dest = screenPts[n - 1];
           if (dest.vis && dest.z > 0.05) {
             ctx.strokeStyle = hexToRgba(arc.color, (1 - rip) * 0.85);
             ctx.lineWidth = 1.6;
             ctx.beginPath();
-            ctx.arc(dest.x, dest.y, 3 + rip * 16, 0, Math.PI * 2);
+            ctx.arc(dest.x, dest.y, 2.5 + rip * 16, 0, Math.PI * 2);
             ctx.stroke();
           }
         }
