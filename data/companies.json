@@ -1,0 +1,3395 @@
+[
+  {
+    "id": "comp-pi",
+    "name": "Physical Intelligence (π)",
+    "native_name": null,
+    "country_code": "US",
+    "city": "San Francisco",
+    "lat": 37.7749,
+    "lng": -122.4194,
+    "founded_year": 2024,
+    "company_type": "physical_ai",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "commercial",
+    "flagship_robots": [
+      "π0 / π0.5 Fleet"
+    ],
+    "robot_ids": [
+      "bedrock-otto"
+    ],
+    "tracked_funding_usd_m": 2500.0,
+    "latest_valuation_usd_m": 20600.0,
+    "commercial_partners": [
+      "OpenAI",
+      "Sequoia",
+      "Thrive",
+      "Bezos"
+    ],
+    "target_sectors": [
+      "physical_ai",
+      "foundation_model"
+    ],
+    "core_technology": "π0 / π0.5 Vision-Language-Action flow-matching generalist robot foundation models",
+    "summary_en": "Frontier robotics AI lab training cross-embodiment VLA foundation models (π0/π0.5) powering diverse arms and mobile humanoids.",
+    "summary_ko": "π0/π0.5 플로우 매칭 VLA 파운데이션 모델을 개발하는 미국 대표 피지컬 AI 선도 연구 기업.",
+    "official_url": "https://www.pi.website/",
+    "opensource_repos_count": 1
+  },
+  {
+    "id": "comp-skild",
+    "name": "Skild AI",
+    "native_name": null,
+    "country_code": "US",
+    "city": "Pittsburgh",
+    "lat": 40.4406,
+    "lng": -79.9959,
+    "founded_year": 2023,
+    "company_type": "physical_ai",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "pilot",
+    "flagship_robots": [
+      "Skild Brain S1"
+    ],
+    "robot_ids": [],
+    "tracked_funding_usd_m": 2200.0,
+    "latest_valuation_usd_m": 14000.0,
+    "commercial_partners": [
+      "SoftBank",
+      "NVIDIA",
+      "Amazon",
+      "Lightspeed"
+    ],
+    "target_sectors": [
+      "physical_ai",
+      "foundation_model"
+    ],
+    "core_technology": "Omni-bodied robot brain (S1) generalized across bipeds, quadrupeds & arms",
+    "summary_en": "CMU-rooted AI unicorn developing a universal hardware-agnostic robot brain trained via large-scale simulation and video.",
+    "summary_ko": "CMU 교수진이 창업한 범용 로봇 두뇌(S1) 개발 유니콘으로 이족·사족·로봇팔 공통 제어 모델을 구축.",
+    "official_url": "https://www.skild.ai/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-hyundai",
+    "name": "Hyundai Motor Group",
+    "native_name": "현대자동차그룹",
+    "country_code": "KR",
+    "city": "Seoul",
+    "lat": 37.4639,
+    "lng": 127.0429,
+    "founded_year": 1967,
+    "company_type": "automotive_oem",
+    "listing_status": "public",
+    "ticker": "KRX:005380",
+    "stage": "pilot",
+    "flagship_robots": [
+      "Electric Atlas (Deployment)"
+    ],
+    "robot_ids": [],
+    "tracked_funding_usd_m": 2100.0,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Boston Dynamics",
+      "NVIDIA",
+      "K-Humanoid Alliance"
+    ],
+    "target_sectors": [
+      "automotive",
+      "manufacturing",
+      "logistics"
+    ],
+    "core_technology": "Parent of Boston Dynamics, Robotics LAB, global Atlas factory deployment CapEx",
+    "summary_en": "Global automaker leading multi-billion-dollar Electric Atlas manufacturing integration and physical AI factories.",
+    "summary_ko": "보스턴 다이내믹스 모그룹으로 대규모 Atlas 양산·공장 투입 CapEx와 로보틱스랩을 주도.",
+    "official_url": "https://www.hyundai.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-figure-ai",
+    "name": "Figure AI",
+    "native_name": null,
+    "country_code": "US",
+    "city": "San Jose",
+    "lat": 37.3382,
+    "lng": -121.8863,
+    "founded_year": 2022,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "pilot",
+    "flagship_robots": [
+      "Figure 02",
+      "Figure 03"
+    ],
+    "robot_ids": [
+      "figure-03",
+      "figure-02",
+      "figure-01"
+    ],
+    "tracked_funding_usd_m": 1745.0,
+    "latest_valuation_usd_m": 39000.0,
+    "commercial_partners": [
+      "BMW",
+      "OpenAI",
+      "NVIDIA",
+      "Microsoft",
+      "Bezos Expeditions"
+    ],
+    "target_sectors": [
+      "automotive",
+      "manufacturing",
+      "home"
+    ],
+    "core_technology": "Helix end-to-end VLA + BotQ high-volume humanoid manufacturing line",
+    "summary_en": "General-purpose humanoid developer pairing full-scale electric bipeds with its proprietary Helix VLA control model and BMW factory pilots.",
+    "summary_ko": "독자 Helix VLA 제어 모델과 BotQ 양산 라인을 결합해 BMW 공장 파일럿을 전개 중인 미국 대표 범용 휴머노이드 기업.",
+    "official_url": "https://www.figure.ai/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-neura",
+    "name": "NEURA Robotics",
+    "native_name": null,
+    "country_code": "DE",
+    "city": "Metzingen",
+    "lat": 48.5378,
+    "lng": 9.2869,
+    "founded_year": 2019,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "pilot",
+    "flagship_robots": [
+      "4NE-1",
+      "MiPA",
+      "MAiRA"
+    ],
+    "robot_ids": [
+      "neura-4ne1"
+    ],
+    "tracked_funding_usd_m": 1523.0,
+    "latest_valuation_usd_m": 7000.0,
+    "commercial_partners": [
+      "AWS",
+      "Studio F.A. Porsche",
+      "Schaeffler"
+    ],
+    "target_sectors": [
+      "automotive",
+      "manufacturing",
+      "home"
+    ],
+    "core_technology": "Cognitive force-feedback robotics, Neuraverse cloud, Porsche-styled 4NE-1",
+    "summary_en": "Europe's highest-funded humanoid champion developing cognitive 4NE-1 humanoids and MAiRA cobots for automotive and industrial partners.",
+    "summary_ko": "유럽 최대 투자 유치 휴머노이드 기업으로 인지형 4NE-1과 Neuraverse 플랫폼을 개발 중.",
+    "official_url": "https://neura-robotics.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-apptronik",
+    "name": "Apptronik",
+    "native_name": null,
+    "country_code": "US",
+    "city": "Austin",
+    "lat": 30.2672,
+    "lng": -97.7431,
+    "founded_year": 2016,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "pilot",
+    "flagship_robots": [
+      "Apollo"
+    ],
+    "robot_ids": [
+      "apptronik-apollo"
+    ],
+    "tracked_funding_usd_m": 935.0,
+    "latest_valuation_usd_m": 5500.0,
+    "commercial_partners": [
+      "Mercedes-Benz",
+      "Google DeepMind",
+      "Jabil",
+      "GXO"
+    ],
+    "target_sectors": [
+      "automotive",
+      "manufacturing",
+      "logistics"
+    ],
+    "core_technology": "Modular electric Apollo humanoid + Google DeepMind Gemini Robotics",
+    "summary_en": "UT Austin HCRL spinout deploying Apollo humanoids in Mercedes-Benz and Jabil plants with DeepMind AI integration.",
+    "summary_ko": "UT Austin 스핀오프로 Mercedes-Benz·Jabil 공장 파일럿 및 Google DeepMind 협업을 전개하는 오스틴 기업.",
+    "official_url": "https://apptronik.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-mentee",
+    "name": "Mentee Robotics",
+    "native_name": null,
+    "country_code": "IL",
+    "city": "Tel Aviv",
+    "lat": 32.0853,
+    "lng": 34.7818,
+    "founded_year": 2022,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "pilot",
+    "flagship_robots": [
+      "MenteeBot"
+    ],
+    "robot_ids": [
+      "mentee-menteebot"
+    ],
+    "tracked_funding_usd_m": 917.0,
+    "latest_valuation_usd_m": 900.0,
+    "commercial_partners": [
+      "Mobileye",
+      "Intel"
+    ],
+    "target_sectors": [
+      "home",
+      "logistics",
+      "manufacturing"
+    ],
+    "core_technology": "Sim-to-real vision-only neural learning humanoid acquired by Mobileye",
+    "summary_en": "Israeli humanoid developer (acquired by Mobileye in 2026) focusing on natural-language, sim-to-real household and warehouse bots.",
+    "summary_ko": "2026년 Mobileye가 인수한 이스라엘 휴머노이드 기업으로 비전 기반 Sim-to-Real 학습을 특화.",
+    "official_url": "https://www.mobileye.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-xpeng",
+    "name": "XPeng Robotics",
+    "native_name": "小鹏机器人",
+    "country_code": "CN",
+    "city": "Guangzhou",
+    "lat": 23.1291,
+    "lng": 113.2644,
+    "founded_year": 2020,
+    "company_type": "automotive_oem",
+    "listing_status": "public",
+    "ticker": "NYSE:XPEV",
+    "stage": "pilot",
+    "flagship_robots": [
+      "XPeng IRON"
+    ],
+    "robot_ids": [
+      "xpeng-iron"
+    ],
+    "tracked_funding_usd_m": 900.0,
+    "latest_valuation_usd_m": 6300.0,
+    "commercial_partners": [
+      "XPeng Motors"
+    ],
+    "target_sectors": [
+      "automotive",
+      "manufacturing",
+      "retail"
+    ],
+    "core_technology": "EV autonomous driving Turing AI chips & vision stack transferred to IRON humanoid",
+    "summary_en": "EV maker XPeng repurposing its autonomous-driving AI compute, vision stack, and automotive factories for the IRON humanoid.",
+    "summary_ko": "자율주행 Turing AI 칩과 비전 스택, 전기차 생산 공장을 휴머노이드 IRON에 직결하는 자동차 OEM.",
+    "official_url": "https://www.xpeng.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-boston-dynamics",
+    "name": "Boston Dynamics",
+    "native_name": null,
+    "country_code": "US",
+    "city": "Waltham",
+    "lat": 42.3912,
+    "lng": -71.2587,
+    "founded_year": 1992,
+    "company_type": "industrial_oem",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "pilot",
+    "flagship_robots": [
+      "Electric Atlas",
+      "Spot",
+      "Stretch"
+    ],
+    "robot_ids": [
+      "bd-atlas-electric",
+      "bd-spot",
+      "bd-atlas-hydraulic"
+    ],
+    "tracked_funding_usd_m": 880.0,
+    "latest_valuation_usd_m": 1100.0,
+    "commercial_partners": [
+      "Hyundai Motor Group",
+      "Google DeepMind",
+      "Toyota Research"
+    ],
+    "target_sectors": [
+      "automotive",
+      "logistics",
+      "inspection"
+    ],
+    "core_technology": "360° high-torque electric joints (Electric Atlas), decades of dynamic WBC leadership",
+    "summary_en": "Hyundai Motor Group subsidiary transitioning from hydraulic Atlas to fully electric Atlas humanoids for automotive assembly.",
+    "summary_ko": "현대차그룹 자회사로 유압 Atlas에서 전동식 Electric Atlas로 전환해 자동차 공장 투입을 추진 중.",
+    "official_url": "https://bostondynamics.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-galbot",
+    "name": "Galbot (Galaxy General Robot)",
+    "native_name": "银河通用机器人",
+    "country_code": "CN",
+    "city": "Beijing",
+    "lat": 39.983,
+    "lng": 116.316,
+    "founded_year": 2023,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "pilot",
+    "flagship_robots": [
+      "Galbot G1"
+    ],
+    "robot_ids": [
+      "galbot-g1"
+    ],
+    "tracked_funding_usd_m": 746.0,
+    "latest_valuation_usd_m": 3000.0,
+    "commercial_partners": [
+      "Meituan",
+      "CATL",
+      "Peking University"
+    ],
+    "target_sectors": [
+      "retail",
+      "pharmacy",
+      "logistics"
+    ],
+    "core_technology": "Wheeled foldable dual-arm humanoid, embodied grasping VLA (Peking Univ./BIGAI)",
+    "summary_en": "Embodied AI unicorn deploying wheeled dual-arm Galbot G1 robots in unmanned pharmacies, retail, and factory logistics.",
+    "summary_ko": "베이징대/BIGAI 연구진이 창업한 휠드 휴머노이드 유니콘으로 무인 약국·리테일·물류 실증을 주도.",
+    "official_url": "https://www.galbot.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-agility",
+    "name": "Agility Robotics",
+    "native_name": null,
+    "country_code": "US",
+    "city": "Tangent",
+    "lat": 44.5418,
+    "lng": -123.1059,
+    "founded_year": 2015,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "commercial",
+    "flagship_robots": [
+      "Digit"
+    ],
+    "robot_ids": [
+      "agility-digit",
+      "oregon-digit-v3",
+      "agility-cassie"
+    ],
+    "tracked_funding_usd_m": 550.0,
+    "latest_valuation_usd_m": 1750.0,
+    "commercial_partners": [
+      "GXO Logistics",
+      "Amazon",
+      "Schaeffler"
+    ],
+    "target_sectors": [
+      "logistics",
+      "warehousing",
+      "manufacturing"
+    ],
+    "core_technology": "Commercial RaaS fleet (Digit), RoboFab mass manufacturing, Arc cloud fleet manager",
+    "summary_en": "One of the most commercially mature humanoid OEMs operating continuous Digit tote-handling fleets with GXO Logistics and Amazon.",
+    "summary_ko": "GXO 물류창고 등에서 Digit 로봇을 RaaS로 상업 운용 중인 미국 대표 산업용 휴머노이드 기업.",
+    "official_url": "https://agilityrobotics.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-limx",
+    "name": "LimX Dynamics",
+    "native_name": "逐际动力",
+    "country_code": "CN",
+    "city": "Shenzhen",
+    "lat": 22.5431,
+    "lng": 114.0579,
+    "founded_year": 2022,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "commercial",
+    "flagship_robots": [
+      "TRON 1",
+      "CL-2",
+      "Oli"
+    ],
+    "robot_ids": [
+      "limx-oli",
+      "limx-tron1",
+      "limx-cl2"
+    ],
+    "tracked_funding_usd_m": 428.0,
+    "latest_valuation_usd_m": 2100.0,
+    "commercial_partners": [
+      "Alibaba",
+      "Lenovo Capital",
+      "China Merchants"
+    ],
+    "target_sectors": [
+      "research",
+      "industrial",
+      "logistics"
+    ],
+    "core_technology": "Multi-modal point/wheel/sole locomotion (TRON 1), full-size Oli/CL-2",
+    "summary_en": "Shenzhen legged robotics leader known for dynamic blind-terrain walking, modular TRON 1 research robots, and Oli humanoids.",
+    "summary_ko": "험지 동적 보행 제어와 모듈형 TRON 1, 풀사이즈 Oli/CL-2 휴머노이드를 개발하는 선전 강자.",
+    "official_url": "https://www.limxdynamics.com/",
+    "opensource_repos_count": 1
+  },
+  {
+    "id": "comp-robotera",
+    "name": "RobotEra (Xingdong Era)",
+    "native_name": "星动纪元",
+    "country_code": "CN",
+    "city": "Beijing",
+    "lat": 39.999,
+    "lng": 116.326,
+    "founded_year": 2023,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "commercial",
+    "flagship_robots": [
+      "STAR1",
+      "L7",
+      "Q5"
+    ],
+    "robot_ids": [
+      "robotera-l7",
+      "robotera-xbot-l"
+    ],
+    "tracked_funding_usd_m": 340.0,
+    "latest_valuation_usd_m": 1400.0,
+    "commercial_partners": [
+      "Tsinghua IIIS",
+      "Lenovo",
+      "Haier"
+    ],
+    "target_sectors": [
+      "manufacturing",
+      "logistics",
+      "research"
+    ],
+    "core_technology": "High-speed electric biped (STAR1), Humanoid-Gym RL, dexterous hand XHand",
+    "summary_en": "Tsinghua IIIS spinout delivering high-speed STAR1/L7/Q5 humanoids and the popular open-source Humanoid-Gym RL framework.",
+    "summary_ko": "칭화대 IIIS 스핀오프 기업으로 고속 이족 휴머노이드(STAR1/L7/Q5)와 오픈소스 Humanoid-Gym을 공개.",
+    "official_url": "https://www.robotera.com/",
+    "opensource_repos_count": 1
+  },
+  {
+    "id": "comp-agibot",
+    "name": "AgiBot (Zhiyuan Robotics)",
+    "native_name": "智元机器人",
+    "country_code": "CN",
+    "city": "Shanghai",
+    "lat": 31.2044,
+    "lng": 121.592,
+    "founded_year": 2023,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "commercial",
+    "flagship_robots": [
+      "AgiBot A2 / G1",
+      "Lingxi X1",
+      "Lingxi X2"
+    ],
+    "robot_ids": [
+      "agibot-a2",
+      "agibot-x1",
+      "agibot-x2"
+    ],
+    "tracked_funding_usd_m": 283.0,
+    "latest_valuation_usd_m": 2000.0,
+    "commercial_partners": [
+      "Shanghai AI Lab",
+      "OpenDriveLab",
+      "BYD"
+    ],
+    "target_sectors": [
+      "manufacturing",
+      "logistics",
+      "research"
+    ],
+    "core_technology": "PowerFlow actuators, AimRT middleware, AgiBot World & GO-1 VLA",
+    "summary_en": "Shanghai humanoid powerhouse building mass-produced A2/G1 units, open-source Lingxi X1 hardware, AimRT middleware, and the AgiBot World corpus.",
+    "summary_ko": "상하이 기반 양산형 휴머노이드 선두 기업으로 A2/G1, 오픈소스 링시 X1, 자체 미들웨어 AimRT 및 AgiBot World 데이터셋을 공개.",
+    "official_url": "https://www.agibot.com/",
+    "opensource_repos_count": 5
+  },
+  {
+    "id": "comp-unitree",
+    "name": "Unitree Robotics",
+    "native_name": "宇树科技",
+    "country_code": "CN",
+    "city": "Hangzhou",
+    "lat": 30.2741,
+    "lng": 120.1551,
+    "founded_year": 2016,
+    "company_type": "startup",
+    "listing_status": "pre_ipo",
+    "ticker": null,
+    "stage": "commercial",
+    "flagship_robots": [
+      "R1",
+      "G1",
+      "H1 / H1-2",
+      "H2",
+      "Go2",
+      "B2"
+    ],
+    "robot_ids": [
+      "unitree-g1",
+      "unitree-h1",
+      "unitree-go2",
+      "unitree-r1",
+      "unitree-b2",
+      "unitree-h2"
+    ],
+    "tracked_funding_usd_m": 236.0,
+    "latest_valuation_usd_m": 1400.0,
+    "commercial_partners": [
+      "Global Research Labs",
+      "Alibaba Cloud",
+      "NVIDIA"
+    ],
+    "target_sectors": [
+      "research",
+      "industrial",
+      "consumer"
+    ],
+    "core_technology": "Low-cost QDD actuators, RL sim-to-real locomotion, CycloneDDS SDK2",
+    "summary_en": "Global shipment leader in affordable electric bipedal humanoids (R1/G1/H1/H2) and quadrupeds, anchored by in-house QDD actuators.",
+    "summary_ko": "자체 QDD 액추에이터를 바탕으로 초저가 전동 휴머노이드(R1/G1/H1/H2)와 사족보행 로봇을 대량 양산하는 글로벌 출하량 선두 기업.",
+    "official_url": "https://www.unitree.com/",
+    "opensource_repos_count": 13
+  },
+  {
+    "id": "comp-engineai",
+    "name": "EngineAI",
+    "native_name": "众擎机器人",
+    "country_code": "CN",
+    "city": "Shenzhen",
+    "lat": 22.5431,
+    "lng": 114.0579,
+    "founded_year": 2023,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "commercial",
+    "flagship_robots": [
+      "SE01",
+      "PM01",
+      "SA01"
+    ],
+    "robot_ids": [
+      "engineai-se01",
+      "engineai-pm01",
+      "engineai-sa01"
+    ],
+    "tracked_funding_usd_m": 228.0,
+    "latest_valuation_usd_m": 1450.0,
+    "commercial_partners": [
+      "Stone Venture",
+      "SenseTime"
+    ],
+    "target_sectors": [
+      "research",
+      "service",
+      "manufacturing"
+    ],
+    "core_technology": "Straight-knee natural gait RL, low-cost PM01, full-size SE01/T800",
+    "summary_en": "Fast-moving Shenzhen OEM delivering natural human-like straight-knee gait on SE01 and sub-$15k PM01 developer units.",
+    "summary_ko": "무릎 폄 자연 보행 기술과 저가형 PM01, 풀사이즈 SE01/T800으로 주목받는 선전 휴머노이드 스타트업.",
+    "official_url": "https://www.engineai.com.cn/",
+    "opensource_repos_count": 1
+  },
+  {
+    "id": "comp-agile-robots",
+    "name": "Agile Robots",
+    "native_name": null,
+    "country_code": "DE",
+    "city": "Munich",
+    "lat": 48.1351,
+    "lng": 11.582,
+    "founded_year": 2018,
+    "company_type": "industrial_oem",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "commercial",
+    "flagship_robots": [
+      "Diana 7",
+      "Agile ONE"
+    ],
+    "robot_ids": [
+      "agile-one"
+    ],
+    "tracked_funding_usd_m": 220.0,
+    "latest_valuation_usd_m": 1000.0,
+    "commercial_partners": [
+      "Foxconn",
+      "BMW",
+      "DLR"
+    ],
+    "target_sectors": [
+      "manufacturing",
+      "automotive",
+      "healthcare"
+    ],
+    "core_technology": "DLR torque-control heritage, Diana/Agile ONE industrial AI systems",
+    "summary_en": "German-Chinese DLR spinout unicorn deploying force-sensitive arms and industrial embodied AI across electronics and automotive lines.",
+    "summary_ko": "DLR 토크 제어 기술 기반의 유럽 유니콘으로 전자·자동차 공장에 AI 협동·휴머노이드 시스템을 공급.",
+    "official_url": "https://www.agile-robots.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-leju",
+    "name": "Leju Robotics",
+    "native_name": "乐聚机器人",
+    "country_code": "CN",
+    "city": "Shenzhen",
+    "lat": 22.5431,
+    "lng": 114.0579,
+    "founded_year": 2016,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "pilot",
+    "flagship_robots": [
+      "Kuavo (夸父)"
+    ],
+    "robot_ids": [
+      "leju-kuavo"
+    ],
+    "tracked_funding_usd_m": 200.0,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Huawei Cloud",
+      "FAW",
+      "Nio"
+    ],
+    "target_sectors": [
+      "automotive",
+      "manufacturing",
+      "education"
+    ],
+    "core_technology": "Kuavo full-size HarmonyOS-compatible humanoid, factory & logistics pilots",
+    "summary_en": "Shenzhen pioneer partnering with Huawei HarmonyOS and Chinese EV/electronics factories to deploy Kuavo humanoids.",
+    "summary_ko": "화웨이 HarmonyOS 생태계와 연계해 Kuavo(콰푸) 휴머노이드를 공장·물류 현장에 투입 중인 선전 기업.",
+    "official_url": "https://www.lejurobot.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-rainbow",
+    "name": "Rainbow Robotics",
+    "native_name": "레인보우로보틱스",
+    "country_code": "KR",
+    "city": "Daejeon",
+    "lat": 36.3504,
+    "lng": 127.3845,
+    "founded_year": 2011,
+    "company_type": "public_oem",
+    "listing_status": "public",
+    "ticker": "KRX:277810",
+    "stage": "commercial",
+    "flagship_robots": [
+      "RB-Y1",
+      "HUBO 2"
+    ],
+    "robot_ids": [
+      "rainbow-rby1",
+      "rainbow-drc-hubo"
+    ],
+    "tracked_funding_usd_m": 182.0,
+    "latest_valuation_usd_m": 5800.0,
+    "commercial_partners": [
+      "Samsung Electronics",
+      "KAIST",
+      "K-Humanoid Alliance"
+    ],
+    "target_sectors": [
+      "manufacturing",
+      "semiconductor",
+      "research"
+    ],
+    "core_technology": "KAIST HUBO lineage, proprietary actuators, RB-Y1 mobile dual-arm humanoid",
+    "summary_en": "Samsung Electronics subsidiary (35%+ stake, KRX:277810) scaling RB-Y1/RB-Y2 humanoids for AI labs and semiconductor/electronics factories.",
+    "summary_ko": "삼성전자 자회사(KRX:277810)이자 KAIST HUBO 계보 기업으로 연구·제조용 모바일 양팔 휴머노이드 RB-Y1을 상용 공급.",
+    "official_url": "https://www.rainbow-robotics.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-fourier",
+    "name": "Fourier Intelligence",
+    "native_name": "傅利叶智能",
+    "country_code": "CN",
+    "city": "Shanghai",
+    "lat": 31.2044,
+    "lng": 121.592,
+    "founded_year": 2015,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "commercial",
+    "flagship_robots": [
+      "GR-1",
+      "GR-2",
+      "GR-3"
+    ],
+    "robot_ids": [
+      "fourier-gr2",
+      "fourier-gr3"
+    ],
+    "tracked_funding_usd_m": 172.0,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "SoftBank Vision Fund",
+      "Aramco Prosperity7"
+    ],
+    "target_sectors": [
+      "healthcare",
+      "industrial",
+      "research"
+    ],
+    "core_technology": "FSA integrated actuators, rehab-derived force control, GR-1/GR-2/GR-3",
+    "summary_en": "Transitioned from rehabilitation robotics to general-purpose GR-series humanoids with proprietary FSA actuators and open teleop tools.",
+    "summary_ko": "재활로봇 Force Control 경험을 기반으로 독자 FSA 액추에이터를 탑재한 GR-1/2/3 범용 휴머노이드를 양산.",
+    "official_url": "https://www.fftai.com/",
+    "opensource_repos_count": 1
+  },
+  {
+    "id": "comp-telexistence",
+    "name": "Telexistence",
+    "native_name": null,
+    "country_code": "JP",
+    "city": "Tokyo",
+    "lat": 35.6762,
+    "lng": 139.6503,
+    "founded_year": 2017,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "commercial",
+    "flagship_robots": [
+      "TX SCARA",
+      "GHOST"
+    ],
+    "robot_ids": [
+      "telexistence-ghost"
+    ],
+    "tracked_funding_usd_m": 170.0,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "FamilyMart",
+      "Lawson",
+      "SoftBank",
+      "Foxconn"
+    ],
+    "target_sectors": [
+      "retail",
+      "logistics"
+    ],
+    "core_technology": "Retail AI stocking robots (TX SCARA / GHOST) deployed at scale in convenience stores",
+    "summary_en": "Tokyo AI robotics company operating hundreds of convenience-store robots (FamilyMart/Lawson) backed by SoftBank and Foxconn.",
+    "summary_ko": "편의점 재고 진열 로봇을 대규모 상용 운용 중인 도쿄 AI 로보틱스 기업(SoftBank·Foxconn 투자).",
+    "official_url": "https://tx-inc.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-booster",
+    "name": "Booster Robotics",
+    "native_name": "加速进化",
+    "country_code": "CN",
+    "city": "Beijing",
+    "lat": 39.999,
+    "lng": 116.326,
+    "founded_year": 2023,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "commercial",
+    "flagship_robots": [
+      "Booster T1",
+      "Booster K1"
+    ],
+    "robot_ids": [
+      "booster-t1"
+    ],
+    "tracked_funding_usd_m": 150.0,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "RoboCup Teams",
+      "Tsinghua University"
+    ],
+    "target_sectors": [
+      "research",
+      "education",
+      "entertainment"
+    ],
+    "core_technology": "RoboCup-proven rugged bipeds (T1/K1), open developer SDK",
+    "summary_en": "Tsinghua-rooted developer platform supplying durable, kick-resistant T1/K1 humanoids for RoboCup and university labs.",
+    "summary_ko": "칭화대 출신진이 설립한 로보컵·연구 특화 내구성 휴머노이드(T1/K1) 전문 기업.",
+    "official_url": "https://www.boosterobotics.com/",
+    "opensource_repos_count": 3
+  },
+  {
+    "id": "comp-dexterity",
+    "name": "Dexterity",
+    "native_name": null,
+    "country_code": "US",
+    "city": "Redwood City",
+    "lat": 37.4852,
+    "lng": -122.2364,
+    "founded_year": 2017,
+    "company_type": "industrial_oem",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "commercial",
+    "flagship_robots": [
+      "Mech"
+    ],
+    "robot_ids": [
+      "dexterity-mech"
+    ],
+    "tracked_funding_usd_m": 145.0,
+    "latest_valuation_usd_m": 1650.0,
+    "commercial_partners": [
+      "FedEx",
+      "GXO",
+      "UPS"
+    ],
+    "target_sectors": [
+      "logistics",
+      "warehousing"
+    ],
+    "core_technology": "Multi-arm physical AI truck-unloading superhumanoids (Mech)",
+    "summary_en": "Logistics robotics unicorn deploying Mech dual-arm superhumanoids for parcel unloading and palletizing.",
+    "summary_ko": "물류 트럭 하역·팔레타이징용 양팔 슈퍼휴머노이드(Mech)를 상용 배치 중인 유니콘.",
+    "official_url": "https://www.dexterity.ai/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-addverb",
+    "name": "Addverb Technologies",
+    "native_name": null,
+    "country_code": "IN",
+    "city": "Noida",
+    "lat": 28.5355,
+    "lng": 77.391,
+    "founded_year": 2016,
+    "company_type": "industrial_oem",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "rd",
+    "flagship_robots": [
+      "Elixis / Humanoid R&D"
+    ],
+    "robot_ids": [
+      "addverb-humanoid"
+    ],
+    "tracked_funding_usd_m": 132.0,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Reliance Industries"
+    ],
+    "target_sectors": [
+      "logistics",
+      "warehousing",
+      "retail"
+    ],
+    "core_technology": "Reliance-backed AMR/ASRS leader expanding into industrial humanoids",
+    "summary_en": "India's largest warehouse automation firm deploying Reliance-backed humanoid R&D for logistics and retail.",
+    "summary_ko": "릴라이언스(Reliance)가 투자한 인도 최대 물류로봇 기업으로 산업용 휴머노이드로 확장 중.",
+    "official_url": "https://addverb.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-ubtech",
+    "name": "UBTECH Robotics",
+    "native_name": "优必选",
+    "country_code": "CN",
+    "city": "Shenzhen",
+    "lat": 22.5431,
+    "lng": 114.0579,
+    "founded_year": 2012,
+    "company_type": "public_oem",
+    "listing_status": "public",
+    "ticker": "HKEX:9880",
+    "stage": "pilot",
+    "flagship_robots": [
+      "Walker S1",
+      "Walker S2",
+      "Walker X"
+    ],
+    "robot_ids": [
+      "ubtech-walker-s1",
+      "ubtech-walker-s2",
+      "ubtech-walker-x"
+    ],
+    "tracked_funding_usd_m": 130.0,
+    "latest_valuation_usd_m": 4800.0,
+    "commercial_partners": [
+      "BYD",
+      "NIO",
+      "Zeekr",
+      "Geely",
+      "Audi-FAW",
+      "Foxconn"
+    ],
+    "target_sectors": [
+      "automotive",
+      "manufacturing",
+      "service"
+    ],
+    "core_technology": "Industrial full-size Walker S series, autonomous battery swap, fleet software",
+    "summary_en": "First publicly listed humanoid OEM (HKEX:9880), deploying Walker S1/S2 fleets across automotive assembly lines in China.",
+    "summary_ko": "세계 최초 상장 휴머노이드 기업(HKEX:9880)으로 Walker S1/S2를 중국 주요 자동차 제조 라인에 투입 중.",
+    "official_url": "https://www.ubtrobot.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-dyna",
+    "name": "Dyna Robotics",
+    "native_name": null,
+    "country_code": "US",
+    "city": "Redwood City",
+    "lat": 37.4852,
+    "lng": -122.2364,
+    "founded_year": 2024,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "commercial",
+    "flagship_robots": [
+      "DYNA 2.1"
+    ],
+    "robot_ids": [
+      "dyna-robotics-dyna21"
+    ],
+    "tracked_funding_usd_m": 120.0,
+    "latest_valuation_usd_m": 600.0,
+    "commercial_partners": [
+      "NVIDIA",
+      "Amazon",
+      "Samsung Next"
+    ],
+    "target_sectors": [
+      "service",
+      "logistics",
+      "manufacturing"
+    ],
+    "core_technology": "High-ROI commercial physical agents (DYNA 2.1) for laundry & factories",
+    "summary_en": "Commercial embodied AI startup deploying semi-humanoid task agents backed by NVIDIA, Amazon, and Samsung Next.",
+    "summary_ko": "세탁·공장 등 고ROI 상업 작업에 특화된 반휴머노이드 에이전트(DYNA 2.1) 배포 기업.",
+    "official_url": "https://www.dynarobotics.com/",
+    "opensource_repos_count": 3
+  },
+  {
+    "id": "comp-anybotics",
+    "name": "ANYbotics",
+    "native_name": null,
+    "country_code": "CH",
+    "city": "Zurich",
+    "lat": 47.3769,
+    "lng": 8.5417,
+    "founded_year": 2016,
+    "company_type": "industrial_oem",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "commercial",
+    "flagship_robots": [
+      "ANYmal",
+      "ANYmal X"
+    ],
+    "robot_ids": [
+      "anybotics-anymal",
+      "eth-anymal-d"
+    ],
+    "tracked_funding_usd_m": 110.0,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Shell",
+      "BP",
+      "Siemens Energy",
+      "BASF"
+    ],
+    "target_sectors": [
+      "energy",
+      "inspection",
+      "mining"
+    ],
+    "core_technology": "ETH Zurich RSL spinout, ATEX-certified industrial quadruped (ANYmal)",
+    "summary_en": "Commercial benchmark for autonomous legged industrial inspection in oil & gas, mining, and chemical plants.",
+    "summary_ko": "ETH Zurich RSL 스핀오프로 에너지·플랜트 자율 점검용 방폭 사족로봇 ANYmal을 상용화.",
+    "official_url": "https://www.anybotics.com/",
+    "opensource_repos_count": 1
+  },
+  {
+    "id": "comp-holiday",
+    "name": "Holiday Robotics",
+    "native_name": "홀리데이로보틱스",
+    "country_code": "KR",
+    "city": "Seoul",
+    "lat": 37.5665,
+    "lng": 126.978,
+    "founded_year": 2024,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "rd",
+    "flagship_robots": [
+      "Friday"
+    ],
+    "robot_ids": [
+      "holiday-friday"
+    ],
+    "tracked_funding_usd_m": 103.0,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Korean Manufacturing OEMs"
+    ],
+    "target_sectors": [
+      "automotive",
+      "manufacturing"
+    ],
+    "core_technology": "Autonomous manufacturing humanoid (Friday) with high-dexterity hands",
+    "summary_en": "Seoul humanoid startup backed by top Korean VCs developing autonomous dexterous workers for automotive and electronics plants.",
+    "summary_ko": "자동차·전자 공장 자동화를 목표로 고정밀 핸드 기반 자율 휴머노이드(Friday)를 개발 중인 서울 스타트업.",
+    "official_url": "https://www.holidayrobotics.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-1x",
+    "name": "1X Technologies",
+    "native_name": null,
+    "country_code": "NO",
+    "city": "Moss",
+    "lat": 59.434,
+    "lng": 10.6577,
+    "founded_year": 2014,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "pilot",
+    "flagship_robots": [
+      "NEO",
+      "EVE"
+    ],
+    "robot_ids": [
+      "1x-neo",
+      "1x-eve",
+      "1x-neo-gamma"
+    ],
+    "tracked_funding_usd_m": 100.0,
+    "latest_valuation_usd_m": 500.0,
+    "commercial_partners": [
+      "OpenAI",
+      "EQT Ventures",
+      "ADT"
+    ],
+    "target_sectors": [
+      "home",
+      "service",
+      "security"
+    ],
+    "core_technology": "Soft tendon-driven compliant actuators, home-safe NEO humanoid, OpenAI-backed",
+    "summary_en": "Norwegian-US humanoid pioneer building soft, quiet tendon-driven EVE and NEO home humanoids prioritizing intrinsic physical safety.",
+    "summary_ko": "OpenAI가 투자한 노르웨이-미국 휴머노이드 기업으로 가정용 안전성을 극대화한 NEO를 양산 준비 중.",
+    "official_url": "https://www.1x.tech/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-stardust",
+    "name": "Stardust Intelligence (Astribot)",
+    "native_name": "星尘智能",
+    "country_code": "CN",
+    "city": "Shenzhen",
+    "lat": 22.5431,
+    "lng": 114.0579,
+    "founded_year": 2022,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "pilot",
+    "flagship_robots": [
+      "Astribot S1"
+    ],
+    "robot_ids": [],
+    "tracked_funding_usd_m": 100.0,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Alibaba",
+      "Ant Group"
+    ],
+    "target_sectors": [
+      "service",
+      "research",
+      "home"
+    ],
+    "core_technology": "Ultra-fast agile upper-body cable/tendon actuation (Astribot S1)",
+    "summary_en": "Shenzhen startup renowned for high-speed, smooth human-like bimanual dexterity with Astribot S1.",
+    "summary_ko": "초고속·고정밀 상체 조작 능력을 보여주는 Astribot S1 개발사(선전).",
+    "official_url": "https://www.astribot.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-dobot",
+    "name": "Dobot Robotics",
+    "native_name": "越疆科技",
+    "country_code": "CN",
+    "city": "Shenzhen",
+    "lat": 22.5431,
+    "lng": 114.0579,
+    "founded_year": 2015,
+    "company_type": "public_oem",
+    "listing_status": "public",
+    "ticker": "HKEX:2432",
+    "stage": "pilot",
+    "flagship_robots": [
+      "Dobot Atom"
+    ],
+    "robot_ids": [
+      "dobot-atom"
+    ],
+    "tracked_funding_usd_m": 97.0,
+    "latest_valuation_usd_m": 1000.0,
+    "commercial_partners": [
+      "Electronics Manufacturing"
+    ],
+    "target_sectors": [
+      "manufacturing",
+      "service",
+      "education"
+    ],
+    "core_technology": "Cobot supply chain & precision arms extended to Atom full-size humanoid",
+    "summary_en": "Publicly listed cobot manufacturer (HKEX:2432) launching the Atom full-size dexterous humanoid at aggressive pricing.",
+    "summary_ko": "상장 협동로봇 기업(HKEX:2432)으로 정밀 암 제조 역량을 확장해 풀사이즈 휴머노이드 Atom을 출시.",
+    "official_url": "https://www.dobot-robots.com/",
+    "opensource_repos_count": 1
+  },
+  {
+    "id": "comp-wandercraft",
+    "name": "Wandercraft",
+    "native_name": null,
+    "country_code": "FR",
+    "city": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522,
+    "founded_year": 2012,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "commercial",
+    "flagship_robots": [
+      "Atalante X",
+      "Calvin 40"
+    ],
+    "robot_ids": [
+      "wandercraft-calvin40"
+    ],
+    "tracked_funding_usd_m": 75.0,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Rehab Clinics",
+      "Renault"
+    ],
+    "target_sectors": [
+      "healthcare",
+      "manufacturing"
+    ],
+    "core_technology": "Self-balancing clinical exoskeletons (Atalante) expanding into industrial humanoids",
+    "summary_en": "French leader in self-balancing bipedal exoskeletons leveraging clinical safety certifications toward industrial humanoids.",
+    "summary_ko": "자가균형 이족 외골격(Atalante) 상용화·인증 역량을 바탕으로 산업용 휴머노이드로 확장 중인 파리 기업.",
+    "official_url": "https://www.wandercraft.eu/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-spirit-ai",
+    "name": "Spirit AI",
+    "native_name": "千寻智能",
+    "country_code": "CN",
+    "city": "Hangzhou",
+    "lat": 30.2741,
+    "lng": 120.1551,
+    "founded_year": 2024,
+    "company_type": "physical_ai",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "rd",
+    "flagship_robots": [
+      "Moz1"
+    ],
+    "robot_ids": [
+      "spirit-ai-moz1"
+    ],
+    "tracked_funding_usd_m": 73.0,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Tsinghua University",
+      "Aramco Prosperity7"
+    ],
+    "target_sectors": [
+      "manufacturing",
+      "service",
+      "research"
+    ],
+    "core_technology": "Embodied foundation models for deformable & contact-rich manipulation",
+    "summary_en": "Embodied AI startup building generalist manipulation models and dual-arm humanoid systems.",
+    "summary_ko": "유연체·접촉 중심 조작을 위한 임바디드 파운데이션 모델과 휴머노이드 시스템을 개발하는 항저우 스타트업.",
+    "official_url": "https://www.spirit-ai.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-sanctuary",
+    "name": "Sanctuary AI",
+    "native_name": null,
+    "country_code": "CA",
+    "city": "Vancouver",
+    "lat": 49.2827,
+    "lng": -123.1207,
+    "founded_year": 2018,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "pilot",
+    "flagship_robots": [
+      "Phoenix"
+    ],
+    "robot_ids": [
+      "sanctuary-phoenix",
+      "sanctuary-phoenix-gen8"
+    ],
+    "tracked_funding_usd_m": 58.5,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Magna International",
+      "Accenture",
+      "BDC",
+      "Workday"
+    ],
+    "target_sectors": [
+      "automotive",
+      "retail",
+      "manufacturing"
+    ],
+    "core_technology": "Carbon cognitive AI + hydraulic high-dexterity tactile hands (Phoenix)",
+    "summary_en": "Canada's flagship humanoid company focusing on general-purpose Carbon AI intelligence and human-like tactile manipulation.",
+    "summary_ko": "범용 인지 AI(Carbon)와 고감각 유압 로봇손(Phoenix)에 집중하는 캐나다 대표 휴머노이드 기업.",
+    "official_url": "https://www.sanctuary.ai/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-humanoid-uk",
+    "name": "Humanoid (HMND)",
+    "native_name": null,
+    "country_code": "GB",
+    "city": "London",
+    "lat": 51.5074,
+    "lng": -0.1278,
+    "founded_year": 2024,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "pilot",
+    "flagship_robots": [
+      "HMND 01"
+    ],
+    "robot_ids": [],
+    "tracked_funding_usd_m": 50.0,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Siemens",
+      "Schaeffler"
+    ],
+    "target_sectors": [
+      "manufacturing",
+      "logistics",
+      "retail"
+    ],
+    "core_technology": "Modular wheeled/bipedal industrial HMND 01 platform for factories & logistics",
+    "summary_en": "Fast-rising UK humanoid OEM delivering practical modular upper-body and wheeled/bipedal industrial configurations.",
+    "summary_ko": "영국 런던 기반 산업용 휴머노이드 기업으로 공장·물류 즉시 투입용 모듈형 HMND 01을 개발.",
+    "official_url": "https://thehumanoid.ai/",
+    "opensource_repos_count": 6
+  },
+  {
+    "id": "comp-gitai",
+    "name": "GITAI",
+    "native_name": null,
+    "country_code": "US",
+    "city": "Torrance",
+    "lat": 33.8358,
+    "lng": -118.3406,
+    "founded_year": 2016,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "pilot",
+    "flagship_robots": [
+      "S2",
+      "R1"
+    ],
+    "robot_ids": [
+      "gitai-s2"
+    ],
+    "tracked_funding_usd_m": 45.0,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "DARPA",
+      "NASA",
+      "ISS"
+    ],
+    "target_sectors": [
+      "space",
+      "defense"
+    ],
+    "core_technology": "Radiation-hardened autonomous space humanoid/inchworm manipulators",
+    "summary_en": "Space robotics company (relocated HQ to US) building autonomous robots for lunar infrastructure and orbital maintenance.",
+    "summary_ko": "우주 궤도 정비 및 달 표면 인프라 구축용 자율 로봇을 개발하는 미국(일본계) 우주 로보틱스 기업.",
+    "official_url": "https://gitai.tech/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-noetix",
+    "name": "Noetix Robotics",
+    "native_name": "松延动力",
+    "country_code": "CN",
+    "city": "Beijing",
+    "lat": 39.9042,
+    "lng": 116.4074,
+    "founded_year": 2023,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "commercial",
+    "flagship_robots": [
+      "N2",
+      "Hobbs"
+    ],
+    "robot_ids": [
+      "noetix-n2"
+    ],
+    "tracked_funding_usd_m": 42.0,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Beijing Half-Marathon",
+      "Tsinghua"
+    ],
+    "target_sectors": [
+      "research",
+      "education",
+      "service"
+    ],
+    "core_technology": "High-speed marathon running bipeds (N2), expressive bionic faces",
+    "summary_en": "Beijing startup building agile N2 bipedal runners and affordable consumer/research humanoids.",
+    "summary_ko": "하프마라톤 완주로 주목받은 고속 이족 보행 휴머노이드(N2)와 표정 로봇을 개발하는 베이징 스타트업.",
+    "official_url": "https://www.noetixrobotics.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-galaxea",
+    "name": "Galaxea AI",
+    "native_name": "星海图",
+    "country_code": "CN",
+    "city": "Beijing",
+    "lat": 39.983,
+    "lng": 116.316,
+    "founded_year": 2023,
+    "company_type": "physical_ai",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "commercial",
+    "flagship_robots": [
+      "R1",
+      "R1 Pro"
+    ],
+    "robot_ids": [
+      "galaxea-r1"
+    ],
+    "tracked_funding_usd_m": 40.0,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Tsinghua University",
+      "Ant Group"
+    ],
+    "target_sectors": [
+      "research",
+      "logistics",
+      "manufacturing"
+    ],
+    "core_technology": "Mobile dual-arm R1 hardware paired with end-to-end embodied AI models",
+    "summary_en": "Beijing embodied AI startup pairing low-cost mobile dual-arm R1 platforms with teleoperation data pipelines.",
+    "summary_ko": "모바일 양팔 로봇 R1 하드웨어와 엔드투엔드 임바디드 AI 모델을 결합한 베이징 스타트업.",
+    "official_url": "https://galaxea-ai.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-sunday",
+    "name": "Sunday Robotics",
+    "native_name": null,
+    "country_code": "US",
+    "city": "Mountain View",
+    "lat": 37.3861,
+    "lng": -122.0839,
+    "founded_year": 2024,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "rd",
+    "flagship_robots": [
+      "Memo"
+    ],
+    "robot_ids": [
+      "sunday-memo"
+    ],
+    "tracked_funding_usd_m": 35.0,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Benchmark",
+      "Coatue"
+    ],
+    "target_sectors": [
+      "home",
+      "consumer"
+    ],
+    "core_technology": "ALOHA-lineage domestic wheeled robot (Memo) trained with Skill Capture Gloves",
+    "summary_en": "Founded by Stanford ALOHA/Diffusion Policy alumni to deploy safe household chore robots trained on real domestic routines.",
+    "summary_ko": "스탠퍼드 ALOHA 출신진이 설립한 가정용 가사 휴머노이드(Memo) 스타트업.",
+    "official_url": "https://www.sunday.ai/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-deep-robotics",
+    "name": "DEEP Robotics",
+    "native_name": "云深处科技",
+    "country_code": "CN",
+    "city": "Hangzhou",
+    "lat": 30.2741,
+    "lng": 120.1551,
+    "founded_year": 2017,
+    "company_type": "industrial_oem",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "commercial",
+    "flagship_robots": [
+      "Jueying X30",
+      "Lynx M20"
+    ],
+    "robot_ids": [
+      "deep-robotics-dr01",
+      "deep-robotics-x30"
+    ],
+    "tracked_funding_usd_m": 30.0,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "State Grid",
+      "SGCC",
+      "Singapore Power"
+    ],
+    "target_sectors": [
+      "energy",
+      "inspection",
+      "rescue"
+    ],
+    "core_technology": "All-weather industrial quadrupeds (X30/M20) & legged control expanding to humanoids",
+    "summary_en": "Hangzhou 'Six Little Dragons' legged robotics leader serving power-grid inspection and hazardous industrial environments.",
+    "summary_ko": "항저우 육소룡 중 하나로 전력망 점검·위험 현장 특화 사족보행(X30/M20) 및 보행 원천기술을 보유.",
+    "official_url": "https://www.deeprobotics.cn/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-oversonic",
+    "name": "Oversonic Robotics",
+    "native_name": null,
+    "country_code": "IT",
+    "city": "Besana in Brianza",
+    "lat": 45.6997,
+    "lng": 9.2869,
+    "founded_year": 2020,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "commercial",
+    "flagship_robots": [
+      "RoBee"
+    ],
+    "robot_ids": [
+      "oversonic-rotiro"
+    ],
+    "tracked_funding_usd_m": 30.0,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Italian Manufacturing & Hospitals"
+    ],
+    "target_sectors": [
+      "manufacturing",
+      "healthcare",
+      "service"
+    ],
+    "core_technology": "CE-certified cognitive industrial humanoid (RoBee) built for EU factory safety",
+    "summary_en": "Italian cognitive humanoid maker targeting automotive, manufacturing, and healthcare under strict EU machinery compliance.",
+    "summary_ko": "유럽 기계류 안전 기준에 맞춘 인지형 산업용 휴머노이드 RoBee를 상용화한 이탈리아 기업.",
+    "official_url": "https://www.oversonicrobotics.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-persona-ai",
+    "name": "Persona AI",
+    "native_name": null,
+    "country_code": "US",
+    "city": "Houston",
+    "lat": 29.7604,
+    "lng": -95.3698,
+    "founded_year": 2024,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "rd",
+    "flagship_robots": [
+      "Persona Heavy Humanoid"
+    ],
+    "robot_ids": [
+      "persona-ai-industrial"
+    ],
+    "tracked_funding_usd_m": 27.0,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Heavy Industry & Maritime"
+    ],
+    "target_sectors": [
+      "shipbuilding",
+      "steel",
+      "energy"
+    ],
+    "core_technology": "Rugged heavy-industry humanoid built for shipyards, welding & steelwork",
+    "summary_en": "Industrial humanoid startup led by NASA/Houston robotics veterans targeting dirty, dull, and dangerous heavy-fabrication tasks.",
+    "summary_ko": "조선소·제철소·용접 등 중공업 극한 환경을 겨냥해 설립된 미국 산업용 휴머노이드 스타트업.",
+    "official_url": "https://www.personarobotics.ai/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-magiclab",
+    "name": "MagicLab",
+    "native_name": "魔法原子",
+    "country_code": "CN",
+    "city": "Suzhou",
+    "lat": 31.2989,
+    "lng": 120.5853,
+    "founded_year": 2024,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "pilot",
+    "flagship_robots": [
+      "MagicBot"
+    ],
+    "robot_ids": [
+      "magiclab-magicbot",
+      "dreame-humanoid"
+    ],
+    "tracked_funding_usd_m": 21.0,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Dreame Technology"
+    ],
+    "target_sectors": [
+      "manufacturing",
+      "service",
+      "retail"
+    ],
+    "core_technology": "Dreame-incubated electric actuators & MagicBot industrial humanoid",
+    "summary_en": "Suzhou/Dreame-affiliated startup deploying MagicBot humanoids in appliance manufacturing and service scenarios.",
+    "summary_ko": "드리미(Dreame)와 연계된 쑤저우 기반 스타트업으로 MagicBot을 가전·제조 라인에 실증 투입 중.",
+    "official_url": "https://www.magiclab.top/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-enchanted",
+    "name": "Enchanted Tools",
+    "native_name": null,
+    "country_code": "FR",
+    "city": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522,
+    "founded_year": 2021,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "pilot",
+    "flagship_robots": [
+      "Mirokaï",
+      "Miroki"
+    ],
+    "robot_ids": [
+      "enchanted-mirokai"
+    ],
+    "tracked_funding_usd_m": 16.0,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Paris Hospitals",
+      "SoftBank"
+    ],
+    "target_sectors": [
+      "healthcare",
+      "hospitality",
+      "service"
+    ],
+    "core_technology": "Stylized rolling-globe service humanoids (Mirokaï/Miroki) for hospitals",
+    "summary_en": "Paris company combining animation-inspired design with rolling-globe navigation for human-centric care and public spaces.",
+    "summary_ko": "병원·서비스 공간용 친화적 디자인의 볼 베이스 휴머노이드 Mirokaï를 개발하는 파리 스타트업.",
+    "official_url": "https://enchanted.tools/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-paxini",
+    "name": "PaXini Tech",
+    "native_name": "帕西尼感知科技",
+    "country_code": "CN",
+    "city": "Shenzhen",
+    "lat": 22.5431,
+    "lng": 114.0579,
+    "founded_year": 2021,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "commercial",
+    "flagship_robots": [
+      "TORA-ONE",
+      "DexH13"
+    ],
+    "robot_ids": [
+      "paxini-tora-one"
+    ],
+    "tracked_funding_usd_m": 15.0,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "BYD",
+      "Automotive OEMs"
+    ],
+    "target_sectors": [
+      "manufacturing",
+      "components",
+      "research"
+    ],
+    "core_technology": "Hall-effect 6D tactile array sensors + DexH13 dexterous hands & TORA humanoid",
+    "summary_en": "Tactile sensing specialist supplying multi-dimensional fingertip sensors alongside its TORA humanoid platform.",
+    "summary_ko": "다차원 촉각 센서와 덱스터러스 핸드(DexH13), TORA 휴머노이드를 동시 공급하는 선전 기업.",
+    "official_url": "https://www.paxini.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-foundation",
+    "name": "Foundation Robotics",
+    "native_name": null,
+    "country_code": "US",
+    "city": "San Francisco",
+    "lat": 37.7749,
+    "lng": -122.4194,
+    "founded_year": 2024,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "rd",
+    "flagship_robots": [
+      "Phantom MK1"
+    ],
+    "robot_ids": [
+      "foundation-phantom-mk1"
+    ],
+    "tracked_funding_usd_m": 11.0,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Industrial & Defense"
+    ],
+    "target_sectors": [
+      "manufacturing",
+      "logistics",
+      "defense"
+    ],
+    "core_technology": "Rugged titanium-frame industrial & dual-use humanoid (Phantom MK1)",
+    "summary_en": "San Francisco company building heavy-duty humanoids explicitly serving manufacturing, logistics, and national security.",
+    "summary_ko": "제조·물류·방산 듀얼유즈 환경을 겨냥한 고내구성 티타늄 프레임 휴머노이드(Phantom) 개발사.",
+    "official_url": "https://foundation.bot/",
+    "opensource_repos_count": 5
+  },
+  {
+    "id": "comp-wirobotics",
+    "name": "WIRobotics",
+    "native_name": "위로보틱스",
+    "country_code": "KR",
+    "city": "Yongin",
+    "lat": 37.2411,
+    "lng": 127.1776,
+    "founded_year": 2021,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "pilot",
+    "flagship_robots": [
+      "ALLEX"
+    ],
+    "robot_ids": [
+      "wirobotics-allex"
+    ],
+    "tracked_funding_usd_m": 10.0,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "K-Humanoid Alliance"
+    ],
+    "target_sectors": [
+      "manufacturing",
+      "healthcare",
+      "service"
+    ],
+    "core_technology": "Compliant lightweight actuators, wearable heritage, ALLEX general-purpose humanoid",
+    "summary_en": "Wearable robotics leader expanding into compliant, safe full-size industrial humanoids (ALLEX series).",
+    "summary_ko": "웨어러블 로봇 기술력을 기반으로 인간 친화형 고순응 휴머노이드 ALLEX 시리즈를 공개한 국내 기업.",
+    "official_url": "https://www.wirobotics.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-reflex",
+    "name": "Reflex Robotics",
+    "native_name": null,
+    "country_code": "US",
+    "city": "Brooklyn",
+    "lat": 40.6782,
+    "lng": -73.9442,
+    "founded_year": 2022,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "pilot",
+    "flagship_robots": [
+      "Reflex One"
+    ],
+    "robot_ids": [
+      "reflex-robot"
+    ],
+    "tracked_funding_usd_m": 7.0,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Retail & 3PL Warehouses"
+    ],
+    "target_sectors": [
+      "logistics",
+      "retail"
+    ],
+    "core_technology": "Low-cost wheeled torso manipulator + human-in-the-loop teleoperation",
+    "summary_en": "MIT alumni startup skipping bipedal complexity with wheeled upper-body robots for retail and warehouse logistics.",
+    "summary_ko": "이족보행 대신 휠드 상체 로봇과 원격조작+AI 결합 모델로 단가를 낮춘 MIT 출신 스타트업.",
+    "official_url": "https://www.reflexrobotics.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-aeirobot",
+    "name": "AeiRobot",
+    "native_name": "에이로봇",
+    "country_code": "KR",
+    "city": "Ansan",
+    "lat": 37.2974,
+    "lng": 126.8343,
+    "founded_year": 2018,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "pilot",
+    "flagship_robots": [
+      "Alice 4",
+      "Alice M1"
+    ],
+    "robot_ids": [
+      "aeirobot-alice",
+      "aeirobot-alice-m1"
+    ],
+    "tracked_funding_usd_m": 4.0,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Hanyang University",
+      "Korean Shipyards",
+      "K-Humanoid Alliance"
+    ],
+    "target_sectors": [
+      "shipbuilding",
+      "construction",
+      "service"
+    ],
+    "core_technology": "Hanyang Univ. ERICA lineage, ALICE series for shipbuilding & construction",
+    "summary_en": "Practical Korean industrial humanoid developer deploying ALICE 4 / M1 platforms in shipyards and hazardous sites.",
+    "summary_ko": "한양대 ERICA 기반의 실용 산업용 휴머노이드 기업으로 조선·건설 현장용 ALICE 4/M1을 실증 중.",
+    "official_url": "https://www.aeirobot.co.kr/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-kscale",
+    "name": "K-Scale Labs",
+    "native_name": null,
+    "country_code": "US",
+    "city": "Palo Alto",
+    "lat": 37.4419,
+    "lng": -122.143,
+    "founded_year": 2024,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "rd",
+    "flagship_robots": [
+      "K-Bot"
+    ],
+    "robot_ids": [
+      "kscale-kbot"
+    ],
+    "tracked_funding_usd_m": 4.0,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Open-Source Community"
+    ],
+    "target_sectors": [
+      "research",
+      "education",
+      "developer"
+    ],
+    "core_technology": "Open-source sub-$15k developer humanoid (K-Bot) & sim-to-real toolchain",
+    "summary_en": "Open-source humanoid initiative focused on accessible developer hardware and reproducible RL deployment tooling.",
+    "summary_ko": "오픈소스 저가 개발자용 휴머노이드(K-Bot)와 재현 가능한 RL 배포 툴체인을 구축한 팀.",
+    "official_url": "https://github.com/kscalelabs",
+    "opensource_repos_count": 1
+  },
+  {
+    "id": "comp-pal",
+    "name": "PAL Robotics",
+    "native_name": null,
+    "country_code": "ES",
+    "city": "Barcelona",
+    "lat": 41.3874,
+    "lng": 2.1686,
+    "founded_year": 2004,
+    "company_type": "industrial_oem",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "commercial",
+    "flagship_robots": [
+      "TALOS",
+      "Kangaroo",
+      "TIAGo"
+    ],
+    "robot_ids": [
+      "pal-talos",
+      "pal-tiago-pro"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "EU Horizon Programs",
+      "CNRS",
+      "TUM"
+    ],
+    "target_sectors": [
+      "research",
+      "healthcare",
+      "logistics"
+    ],
+    "core_technology": "EU flagship research humanoids (TALOS, Kangaroo, REEM-C, TIAGo)",
+    "summary_en": "Veteran Barcelona robotics OEM supplying standard ROS 2 humanoid and mobile manipulator platforms across EU labs.",
+    "summary_ko": "유럽 ROS 2 연구 표준 플랫폼(TALOS, Kangaroo, TIAGo)을 장기 공급하는 바르셀로나 기업.",
+    "official_url": "https://pal-robotics.com/",
+    "opensource_repos_count": 2
+  },
+  {
+    "id": "comp-nvidia-gear",
+    "name": "NVIDIA Robotics (GEAR / GR00T)",
+    "native_name": null,
+    "country_code": "US",
+    "city": "Santa Clara",
+    "lat": 37.3541,
+    "lng": -121.9552,
+    "founded_year": 1993,
+    "company_type": "public_oem",
+    "listing_status": "public",
+    "ticker": "NASDAQ:NVDA",
+    "stage": "commercial",
+    "flagship_robots": [
+      "Project GR00T N1",
+      "Isaac Lab"
+    ],
+    "robot_ids": [],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Figure",
+      "Apptronik",
+      "Boston Dynamics",
+      "Unitree",
+      "NEURA",
+      "1X"
+    ],
+    "target_sectors": [
+      "platform",
+      "semiconductor",
+      "physical_ai"
+    ],
+    "core_technology": "Jetson Thor, Isaac Sim/Lab, Cosmos world model, GR00T N1 open humanoid VLA",
+    "summary_en": "Full-stack platform provider supplying compute, simulation, world models, and open foundation models to nearly all global humanoid OEMs.",
+    "summary_ko": "Jetson Thor·Isaac Sim/Lab·Cosmos·GR00T N1을 공급하며 글로벌 휴머노이드 생태계 표준을 주도하는 플랫폼 기업.",
+    "official_url": "https://developer.nvidia.com/isaac",
+    "opensource_repos_count": 15
+  },
+  {
+    "id": "comp-deepmind",
+    "name": "Google DeepMind Robotics",
+    "native_name": null,
+    "country_code": "US",
+    "city": "Mountain View",
+    "lat": 37.422,
+    "lng": -122.0841,
+    "founded_year": 2010,
+    "company_type": "public_oem",
+    "listing_status": "public",
+    "ticker": "NASDAQ:GOOGL",
+    "stage": "rd",
+    "flagship_robots": [
+      "Gemini Robotics",
+      "ALOHA 2"
+    ],
+    "robot_ids": [
+      "google-aloha-mobile"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Apptronik",
+      "Boston Dynamics",
+      "Stanford"
+    ],
+    "target_sectors": [
+      "physical_ai",
+      "research"
+    ],
+    "core_technology": "Gemini Robotics, RT-2, Open X-Embodiment, MuJoCo physics engine",
+    "summary_en": "Leading AI lab powering multimodal robot reasoning, open MuJoCo simulation, and cross-embodiment VLA benchmarks.",
+    "summary_ko": "Gemini Robotics·RT-2·MuJoCo 물리엔진·Open X-Embodiment를 이끄는 글로벌 AI 로보틱스 허브.",
+    "official_url": "https://deepmind.google/discover/blog/",
+    "opensource_repos_count": 11
+  },
+  {
+    "id": "comp-x-humanoid",
+    "name": "X-Humanoid (Beijing Center)",
+    "native_name": "北京人形机器人创新中心",
+    "country_code": "CN",
+    "city": "Beijing",
+    "lat": 39.795,
+    "lng": 116.506,
+    "founded_year": 2023,
+    "company_type": "national_center",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "commercial",
+    "flagship_robots": [
+      "Tiangong (天工)",
+      "Tiangong Ultra"
+    ],
+    "robot_ids": [
+      "tiangong",
+      "x-humanoid-tiangong-ultra"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Xiaomi",
+      "UBTECH",
+      "Jingcheng Machinery",
+      "Peking Univ."
+    ],
+    "target_sectors": [
+      "standards",
+      "research",
+      "manufacturing"
+    ],
+    "core_technology": "Open-source Tiangong/TienKung electric humanoid, XR-1 VLA, RoboMIND benchmark",
+    "summary_en": "National/local co-built Beijing Humanoid Robot Innovation Center publishing open-source Tiangong hardware, RL labs, and RoboMIND.",
+    "summary_ko": "베이징 국가·지방 공동 휴머노이드 혁신센터로 오픈소스 톈궁(Tiangong), IsaacLab RL, RoboMIND 벤치마크를 공개.",
+    "official_url": "https://github.com/Open-X-Humanoid/TienKung-Lab",
+    "opensource_repos_count": 5
+  },
+  {
+    "id": "comp-robotis",
+    "name": "ROBOTIS",
+    "native_name": "로보티즈",
+    "country_code": "KR",
+    "city": "Seoul",
+    "lat": 37.5665,
+    "lng": 126.978,
+    "founded_year": 1999,
+    "company_type": "public_oem",
+    "listing_status": "public",
+    "ticker": "KRX:108490",
+    "stage": "pilot",
+    "flagship_robots": [
+      "AI Worker",
+      "AI Sapiens"
+    ],
+    "robot_ids": [
+      "robotis-ai-worker",
+      "robotis-darwin-op",
+      "robotis-thormang3"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "CJ Olive Young",
+      "OpenAI",
+      "NVIDIA",
+      "Virginia Tech"
+    ],
+    "target_sectors": [
+      "logistics",
+      "retail",
+      "components"
+    ],
+    "core_technology": "DYNAMIXEL smart actuators, Physical AI dual-arm AI Worker",
+    "summary_en": "Global actuator supplier (KRX:108490) expanding into commercial Physical AI humanoids (AI Worker) for logistics and retail.",
+    "summary_ko": "글로벌 표준 액추에이터(다이나믹셀) 강자(KRX:108490)로 물류·유통용 휴머노이드 AI Worker를 실증 중.",
+    "official_url": "https://www.robotis.com/",
+    "opensource_repos_count": 2
+  },
+  {
+    "id": "comp-aldebaran",
+    "name": "Aldebaran / SoftBank Robotics",
+    "native_name": null,
+    "country_code": "FR",
+    "city": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522,
+    "founded_year": 2005,
+    "company_type": "industrial_oem",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "historical",
+    "flagship_robots": [
+      "NAO",
+      "Pepper"
+    ],
+    "robot_ids": [],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "SoftBank",
+      "Universities Worldwide"
+    ],
+    "target_sectors": [
+      "education",
+      "service",
+      "research"
+    ],
+    "core_technology": "Iconic HRI platforms (NAO, Pepper) widely used in global education & research",
+    "summary_en": "Historic French-Japanese creator of NAO and Pepper, shaping global social robotics curricula and HRI benchmarks.",
+    "summary_ko": "글로벌 교육·HRI 연구의 아이콘인 NAO·Pepper를 탄생시킨 대표 소셜 로봇 기업.",
+    "official_url": "https://www.softbankrobotics.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-clone",
+    "name": "Clone Robotics",
+    "native_name": null,
+    "country_code": "PL",
+    "city": "Wroclaw",
+    "lat": 51.1079,
+    "lng": 17.0385,
+    "founded_year": 2021,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "rd",
+    "flagship_robots": [
+      "Clone Alpha",
+      "Protoclone"
+    ],
+    "robot_ids": [
+      "clone-alpha"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Biomimetic R&D"
+    ],
+    "target_sectors": [
+      "research",
+      "home",
+      "medical"
+    ],
+    "core_technology": "Hydraulic/pneumatic artificial-muscle musculoskeletal androids (Clone Alpha)",
+    "summary_en": "Polish-US biomimetic robotics startup constructing anatomically accurate musculoskeletal androids and artificial muscle hands.",
+    "summary_ko": "인체 해부학 기반 인공근육·골격형 안드로이드(Clone Alpha)를 개발하는 폴란드·미국 스타트업.",
+    "official_url": "https://clonerobotics.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-engineered-arts",
+    "name": "Engineered Arts",
+    "native_name": null,
+    "country_code": "GB",
+    "city": "Falmouth",
+    "lat": 50.1526,
+    "lng": -5.0663,
+    "founded_year": 2004,
+    "company_type": "industrial_oem",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "commercial",
+    "flagship_robots": [
+      "Ameca",
+      "Mesmer"
+    ],
+    "robot_ids": [
+      "ea-ameca"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Global Museums",
+      "AI Research Labs"
+    ],
+    "target_sectors": [
+      "entertainment",
+      "service",
+      "hri"
+    ],
+    "core_technology": "Ultra-expressive facial animatronics & social HRI android (Ameca)",
+    "summary_en": "UK pioneer behind Ameca, the world's benchmark expressive humanoid for public exhibitions, museums, and HRI research.",
+    "summary_ko": "세계 최고 수준의 표정 표현력을 갖춘 소셜 안드로이드 Ameca를 상용 판매하는 영국 기업.",
+    "official_url": "https://engineeredarts.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-honda",
+    "name": "Honda Motor Co.",
+    "native_name": "本田技研工業",
+    "country_code": "JP",
+    "city": "Tokyo",
+    "lat": 35.6762,
+    "lng": 139.6503,
+    "founded_year": 1948,
+    "company_type": "automotive_oem",
+    "listing_status": "public",
+    "ticker": "TYO:7267",
+    "stage": "historical",
+    "flagship_robots": [
+      "ASIMO",
+      "Honda Avatar Robot"
+    ],
+    "robot_ids": [
+      "honda-asimo"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Honda R&D"
+    ],
+    "target_sectors": [
+      "research",
+      "space",
+      "service"
+    ],
+    "core_technology": "Pioneering ZMP bipedal walking heritage (ASIMO) & remote avatar robot",
+    "summary_en": "Legendary creator of ASIMO (2000–2022) continuing research in teleoperated multi-fingered Avatar robots.",
+    "summary_ko": "ZMP 이족보행의 역사적 개척자(ASIMO)로 현재 원격 아바타 로봇 연구를 이어가는 완성차 기업.",
+    "official_url": "https://global.honda/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-kawada",
+    "name": "Kawada Robotics",
+    "native_name": "カワダロボティクス",
+    "country_code": "JP",
+    "city": "Tokyo",
+    "lat": 35.7186,
+    "lng": 139.7547,
+    "founded_year": 2013,
+    "company_type": "industrial_oem",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "commercial",
+    "flagship_robots": [
+      "NEXTAGE",
+      "HRP-5P"
+    ],
+    "robot_ids": [
+      "aist-hrp4",
+      "kawada-nextage"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "AIST",
+      "Japanese Manufacturing"
+    ],
+    "target_sectors": [
+      "manufacturing",
+      "pharma",
+      "research"
+    ],
+    "core_technology": "NEXTAGE dual-arm industrial humanoid deployed across electronics/pharma factories",
+    "summary_en": "Pioneer of factory-safe upper-body NEXTAGE humanoids and AIST HRP co-development.",
+    "summary_ko": "공장 안전 표준을 충족하는 양팔 상체형 휴머노이드 NEXTAGE 및 HRP 공동 개발사.",
+    "official_url": "https://www.kawadarobot.co.jp/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-mirrorme",
+    "name": "MirrorMe",
+    "native_name": "镜识科技",
+    "country_code": "CN",
+    "city": "Hangzhou",
+    "lat": 30.2741,
+    "lng": 120.1551,
+    "founded_year": 2024,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "rd",
+    "flagship_robots": [
+      "Apollo",
+      "Black Panther II"
+    ],
+    "robot_ids": [
+      "mirrorme-blackpanther"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Zhejiang University"
+    ],
+    "target_sectors": [
+      "research",
+      "inspection",
+      "entertainment"
+    ],
+    "core_technology": "Ultra-high-speed legged dynamics spun out from Zhejiang University",
+    "summary_en": "Hangzhou robotics startup focusing on high-speed dynamic bipedal and quadruped locomotion (Black Panther II lineage).",
+    "summary_ko": "저장대학교 연구진이 설립한 고속 동적 보행 특화 휴머노이드·사족보행 스타트업.",
+    "official_url": "https://www.zju.edu.cn/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-pudu",
+    "name": "Pudu Robotics",
+    "native_name": "普渡机器人",
+    "country_code": "CN",
+    "city": "Shenzhen",
+    "lat": 22.5431,
+    "lng": 114.0579,
+    "founded_year": 2016,
+    "company_type": "industrial_oem",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "pilot",
+    "flagship_robots": [
+      "Pudu D7",
+      "Pudu D9"
+    ],
+    "robot_ids": [
+      "pudu-d9",
+      "pudu-d7"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Global Hospitality & Retail"
+    ],
+    "target_sectors": [
+      "service",
+      "logistics",
+      "retail"
+    ],
+    "core_technology": "Global commercial service fleet experience extended to D7/D9 humanoids",
+    "summary_en": "Major commercial delivery-robot vendor expanding into semi-humanoid D7 and full bipedal D9 platforms for retail and hospitality.",
+    "summary_ko": "상업용 서빙·배송 로봇 글로벌 유통망을 기반으로 반휴머노이드 D7 및 이족 D9로 확장 중인 선전 기업.",
+    "official_url": "https://www.pudurobotics.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-qss",
+    "name": "QSS AI & Robots",
+    "native_name": null,
+    "country_code": "SA",
+    "city": "Riyadh",
+    "lat": 24.7136,
+    "lng": 46.6753,
+    "founded_year": 2021,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "commercial",
+    "flagship_robots": [
+      "Sara",
+      "Muhammad"
+    ],
+    "robot_ids": [
+      "qss-sara-muhammad"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "LEAP",
+      "Saudi Vision 2030"
+    ],
+    "target_sectors": [
+      "service",
+      "entertainment",
+      "smart_city"
+    ],
+    "core_technology": "Bilingual Arabic/English expressive humanoids (Sara & Muhammad)",
+    "summary_en": "Saudi Arabia's flagship social humanoid maker deploying Arabic-native reception and exhibition androids.",
+    "summary_ko": "아랍어·영어 양방향 대화가 가능한 사우디 대표 소셜 안드로이드(Sara·Muhammad) 개발사.",
+    "official_url": "https://www.qss.sa/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-rt-corp",
+    "name": "RT Corporation",
+    "native_name": "アールティ",
+    "country_code": "JP",
+    "city": "Tokyo",
+    "lat": 35.7022,
+    "lng": 139.7745,
+    "founded_year": 2005,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "commercial",
+    "flagship_robots": [
+      "Sciurus17",
+      "Foodly"
+    ],
+    "robot_ids": [
+      "rt-sciurus17"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Food Factories",
+      "Universities"
+    ],
+    "target_sectors": [
+      "food_tech",
+      "research",
+      "education"
+    ],
+    "core_technology": "Compact ROS-native humanoids (Sciurus17, Foodly) & AI educational platforms",
+    "summary_en": "Akihabara robotics maker building accessible upper-body and food-factory automation humanoids.",
+    "summary_ko": "ROS 기반 연구용·식품공장용 컴팩트 양팔 로봇을 공급하는 일본 전문 기업.",
+    "official_url": "https://rt-net.jp/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-sony",
+    "name": "Sony Group",
+    "native_name": "ソニーグループ",
+    "country_code": "JP",
+    "city": "Tokyo",
+    "lat": 35.6285,
+    "lng": 139.7401,
+    "founded_year": 1946,
+    "company_type": "public_oem",
+    "listing_status": "public",
+    "ticker": "TYO:6758",
+    "stage": "rd",
+    "flagship_robots": [
+      "QRIO (Historical)",
+      "aibo"
+    ],
+    "robot_ids": [],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Sony AI"
+    ],
+    "target_sectors": [
+      "entertainment",
+      "sensors",
+      "research"
+    ],
+    "core_technology": "Actuator, CMOS image sensor & historic QRIO/SDR-4X bipedal entertainment R&D",
+    "summary_en": "Global electronics leader known for pioneering QRIO and continuing AI robotics and sensor supply chain innovation.",
+    "summary_ko": "QRIO의 선구적 이족보행 기술을 축적하고 글로벌 로봇 비전 센서를 공급하는 일본 대표 기업.",
+    "official_url": "https://www.sony.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-tesla",
+    "name": "Tesla",
+    "native_name": null,
+    "country_code": "US",
+    "city": "Austin",
+    "lat": 30.2223,
+    "lng": -97.6171,
+    "founded_year": 2003,
+    "company_type": "automotive_oem",
+    "listing_status": "public",
+    "ticker": "NASDAQ:TSLA",
+    "stage": "pilot",
+    "flagship_robots": [
+      "Optimus Gen 2",
+      "Optimus Gen 3"
+    ],
+    "robot_ids": [
+      "tesla-optimus"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Tesla Gigafactories"
+    ],
+    "target_sectors": [
+      "automotive",
+      "manufacturing",
+      "home"
+    ],
+    "core_technology": "Custom FSD vision-only neural nets, custom linear/rotary actuators, Optimus Gen 2/3",
+    "summary_en": "Leveraging automotive manufacturing scale, FSD vision AI, and custom actuators to build Optimus humanoids inside Tesla factories.",
+    "summary_ko": "FSD 비전 AI와 자체 액추에이터·전기차 양산 역량을 결합해 공장 내 Optimus 투입을 확대 중인 기업.",
+    "official_url": "https://www.tesla.com/AI",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-tokyo-robotics",
+    "name": "Tokyo Robotics",
+    "native_name": "東京ロボティクス",
+    "country_code": "JP",
+    "city": "Tokyo",
+    "lat": 35.709,
+    "lng": 139.7195,
+    "founded_year": 2015,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "commercial",
+    "flagship_robots": [
+      "Torobo",
+      "Torobo Arm"
+    ],
+    "robot_ids": [
+      "tokyo-robotics-torobo"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Waseda University",
+      "Japanese AI Labs"
+    ],
+    "target_sectors": [
+      "research",
+      "manufacturing"
+    ],
+    "core_technology": "Torque-controlled research dual-arm & humanoid platforms (Torobo)",
+    "summary_en": "Waseda Univ. spinout supplying high-backdrivability torque-controlled Torobo platforms to AI labs.",
+    "summary_ko": "와세다대 스핀오프로 토크 제어 기반 연구용 휴머노이드·양팔 로봇 Torobo를 공급.",
+    "official_url": "https://robotics.tokyo/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-toyota",
+    "name": "Toyota / TRI",
+    "native_name": "トヨタ自動車 / TRI",
+    "country_code": "JP",
+    "city": "Toyota",
+    "lat": 35.0824,
+    "lng": 137.1563,
+    "founded_year": 1937,
+    "company_type": "automotive_oem",
+    "listing_status": "public",
+    "ticker": "TYO:7203",
+    "stage": "rd",
+    "flagship_robots": [
+      "Punyo",
+      "T-HR3"
+    ],
+    "robot_ids": [
+      "toyota-punyo"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Boston Dynamics",
+      "Stanford"
+    ],
+    "target_sectors": [
+      "home",
+      "research",
+      "physical_ai"
+    ],
+    "core_technology": "Soft-bubble whole-body manipulation (Punyo), Diffusion Policy, teleop T-HR3",
+    "summary_en": "Toyota and Toyota Research Institute pioneering large behavior models, soft-contact Punyo humanoids, and dexterous T-HR3.",
+    "summary_ko": "Diffusion Policy·LBM 및 소프트 촉각 전신 조작(Punyo, T-HR3)을 선도하는 토요타·TRI 그룹.",
+    "official_url": "https://www.tri.global/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-xiaomi",
+    "name": "Xiaomi Robotics",
+    "native_name": "小米机器人",
+    "country_code": "CN",
+    "city": "Beijing",
+    "lat": 40.008,
+    "lng": 116.329,
+    "founded_year": 2021,
+    "company_type": "public_oem",
+    "listing_status": "public",
+    "ticker": "HKEX:1810",
+    "stage": "rd",
+    "flagship_robots": [
+      "CyberOne",
+      "CyberDog 2"
+    ],
+    "robot_ids": [
+      "xiaomi-cyberone"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Xiaomi EV Factory"
+    ],
+    "target_sectors": [
+      "manufacturing",
+      "consumer",
+      "research"
+    ],
+    "core_technology": "Smart-home & EV AI ecosystem, CyberOne humanoid & CyberDog quadruped",
+    "summary_en": "Consumer electronics and EV giant developing CyberOne humanoid and CyberDog series tied to its Human x Car x Home ecosystem.",
+    "summary_ko": "스마트폰·가전·전기차 생태계와 연계한 CyberOne 휴머노이드 및 CyberDog 연구를 진행하는 글로벌 빅테크.",
+    "official_url": "https://www.mi.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-openloong",
+    "name": "Shanghai Humanoid Innovation Center (OpenLoong)",
+    "native_name": "国家地方共建人形机器人创新中心",
+    "country_code": "CN",
+    "city": "Shanghai",
+    "lat": 31.2044,
+    "lng": 121.592,
+    "founded_year": 2023,
+    "company_type": "national_center",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "commercial",
+    "flagship_robots": [
+      "Qinglong (OpenLoong)"
+    ],
+    "robot_ids": [
+      "openloong-qinglong"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "OpenAtom Foundation",
+      "AgiBot",
+      "Fourier"
+    ],
+    "target_sectors": [
+      "standards",
+      "research",
+      "training_data"
+    ],
+    "core_technology": "OpenAtom OpenLoong/Qinglong open-source CAD, ROS-free C++ framework, 5,000 m² training site",
+    "summary_en": "National/local co-built Shanghai center incubating the OpenLoong (Qinglong) open humanoid platform and large-scale heterogeneous training site.",
+    "summary_ko": "상하이 국가·지방 공동 혁신센터로 오픈아톰 OpenLoong(칭룽) 플랫폼과 5,000m² 국가 이기종 훈련장을 운영.",
+    "official_url": "https://github.com/loongOpen/OpenLoong-Hardware",
+    "opensource_repos_count": 3
+  },
+  {
+    "id": "comp-pollen",
+    "name": "Pollen Robotics (Hugging Face)",
+    "native_name": null,
+    "country_code": "FR",
+    "city": "Bordeaux",
+    "lat": 44.8378,
+    "lng": -0.5792,
+    "founded_year": 2016,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "commercial",
+    "flagship_robots": [
+      "Reachy 2"
+    ],
+    "robot_ids": [
+      "pollen-reachy2"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Hugging Face",
+      "Open-Source Community"
+    ],
+    "target_sectors": [
+      "research",
+      "education",
+      "open_source"
+    ],
+    "core_technology": "Open-source expressive dual-arm Reachy 2 integrated with Hugging Face LeRobot",
+    "summary_en": "Acquired by Hugging Face to anchor open-source embodied AI hardware alongside the LeRobot PyTorch ecosystem.",
+    "summary_ko": "Hugging Face에 인수되어 LeRobot 오픈소스 생태계의 대표 하드웨어(Reachy 2)를 담당하는 프랑스 기업.",
+    "official_url": "https://www.pollen-robotics.com/",
+    "opensource_repos_count": 2
+  },
+  {
+    "id": "comp-boardwalk",
+    "name": "Boardwalk Robotics",
+    "native_name": null,
+    "country_code": "US",
+    "city": "Pensacola",
+    "lat": 30.4213,
+    "lng": -87.2169,
+    "founded_year": 2023,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "rd",
+    "flagship_robots": [
+      "Alex"
+    ],
+    "robot_ids": [
+      "boardwalk-alex"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "IHMC"
+    ],
+    "target_sectors": [
+      "industrial",
+      "defense",
+      "research"
+    ],
+    "core_technology": "Low-cost rugged bipedal mobility spun out of IHMC",
+    "summary_en": "IHMC spinout developing affordable, durable bipedal humanoid hardware for industrial and defense environments.",
+    "summary_ko": "미국 IHMC 연구소 스핀오프로 저비용·고내구성 이족 휴머노이드 하드웨어를 개발.",
+    "official_url": "https://www.ihmc.us/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-cartwheel",
+    "name": "Cartwheel Robotics",
+    "native_name": null,
+    "country_code": "US",
+    "city": "Austin",
+    "lat": 30.2672,
+    "lng": -97.7431,
+    "founded_year": 2024,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "rd",
+    "flagship_robots": [
+      "Yogi"
+    ],
+    "robot_ids": [
+      "cartwheel-yogi"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Consumer R&D"
+    ],
+    "target_sectors": [
+      "home",
+      "service"
+    ],
+    "core_technology": "Compact approachable social & home humanoid design",
+    "summary_en": "Founded by former Boston Dynamics and Disney robotics designer building expressive, safe companion humanoids.",
+    "summary_ko": "보스턴 다이내믹스·디즈니 출신 창립자가 설계하는 친화적 소형 가정용 휴머노이드 기업.",
+    "official_url": "https://www.cartwheelrobotics.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-chery",
+    "name": "Chery Automobile (Aimoga)",
+    "native_name": "奇瑞墨甲机器人",
+    "country_code": "CN",
+    "city": "Wuhu",
+    "lat": 31.3529,
+    "lng": 118.4331,
+    "founded_year": 2023,
+    "company_type": "automotive_oem",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "pilot",
+    "flagship_robots": [
+      "Mornine"
+    ],
+    "robot_ids": [
+      "chery-mornine"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Chery Global Dealerships"
+    ],
+    "target_sectors": [
+      "automotive",
+      "retail",
+      "service"
+    ],
+    "core_technology": "Automotive showroom & factory dual-arm humanoid (Mornine)",
+    "summary_en": "Major Chinese auto exporter developing the Mornine humanoid for dealership reception and smart factory tasks.",
+    "summary_ko": "자동차 딜러십 응대와 스마트 팩토리 작업을 겨냥한 Mornine 휴머노이드를 개발 중인 중국 완성차 기업.",
+    "official_url": "https://www.cheryinternational.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-devanthro",
+    "name": "Devanthro",
+    "native_name": null,
+    "country_code": "DE",
+    "city": "Munich",
+    "lat": 48.1351,
+    "lng": 11.582,
+    "founded_year": 2017,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "commercial",
+    "flagship_robots": [
+      "Robody"
+    ],
+    "robot_ids": [
+      "devanthro-robody"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "ANA Avatar XPRIZE",
+      "Eldercare Trials"
+    ],
+    "target_sectors": [
+      "healthcare",
+      "telepresence",
+      "research"
+    ],
+    "core_technology": "Tendon-driven compliant musculoskeletal telepresence humanoid (Robody)",
+    "summary_en": "Munich robotics company creating safe, human-like tendon-driven telepresence avatars for care and AI data collection.",
+    "summary_ko": "힘줄 구동 방식의 고안전 원격 아바타 휴머노이드(Robody)를 개발하는 뮌헨 스타트업.",
+    "official_url": "https://www.devanthro.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-droidup",
+    "name": "DroidUp",
+    "native_name": "卓益得机器人",
+    "country_code": "CN",
+    "city": "Shanghai",
+    "lat": 31.2304,
+    "lng": 121.4737,
+    "founded_year": 2021,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "commercial",
+    "flagship_robots": [
+      "Xingzhe 2"
+    ],
+    "robot_ids": [
+      "droidup-walker"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Beijing Half-Marathon"
+    ],
+    "target_sectors": [
+      "service",
+      "education",
+      "research"
+    ],
+    "core_technology": "Bionic tendon-driven lightweight biped (Xingzhe 2)",
+    "summary_en": "Shanghai humanoid startup originating from University of Shanghai for Science and Technology, focusing on bionic lightweight walking.",
+    "summary_ko": "상하이이공대 출신진이 개발한 경량 텐던 구동 이족 휴머노이드(싱저 2) 기업.",
+    "official_url": "https://www.droidup.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-foxconn",
+    "name": "Foxconn (Hon Hai)",
+    "native_name": "鴻海科技集團",
+    "country_code": "TW",
+    "city": "New Taipei",
+    "lat": 24.9675,
+    "lng": 121.4326,
+    "founded_year": 1974,
+    "company_type": "public_oem",
+    "listing_status": "public",
+    "ticker": "TWSE:2317",
+    "stage": "pilot",
+    "flagship_robots": [
+      "Nurabot"
+    ],
+    "robot_ids": [
+      "foxconn-nurabot"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "NVIDIA",
+      "UBTECH",
+      "Agile Robots",
+      "Telexistence"
+    ],
+    "target_sectors": [
+      "manufacturing",
+      "healthcare",
+      "ems"
+    ],
+    "core_technology": "Global EMS manufacturing scale, NVIDIA Isaac digital twins, Nurabot assistant",
+    "summary_en": "World's largest electronics manufacturer building humanoid production lines, GB200 servers, and its Nurabot healthcare/factory robot.",
+    "summary_ko": "글로벌 최대 EMS 기업으로 휴머노이드 위탁 생산 라인과 NVIDIA Isaac 기반 Nurabot을 구축 중.",
+    "official_url": "https://www.honhai.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-gac",
+    "name": "GAC Group",
+    "native_name": "广汽集团",
+    "country_code": "CN",
+    "city": "Guangzhou",
+    "lat": 23.1291,
+    "lng": 113.2644,
+    "founded_year": 2024,
+    "company_type": "automotive_oem",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "pilot",
+    "flagship_robots": [
+      "GoMate"
+    ],
+    "robot_ids": [
+      "gac-gomate"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "GAC Manufacturing"
+    ],
+    "target_sectors": [
+      "automotive",
+      "security",
+      "logistics"
+    ],
+    "core_technology": "Variable-wheel/leg hybrid locomotion (GoMate)",
+    "summary_en": "Guangzhou automaker designing GoMate with retractable wheels and legs for industrial security and auto-line logistics.",
+    "summary_ko": "바퀴-다리 전환형 하이브리드 구조의 GoMate 휴머노이드를 개발하는 광저우 완성차 그룹.",
+    "official_url": "https://www.gac-motor.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-generative-bionics",
+    "name": "Generative Bionics",
+    "native_name": null,
+    "country_code": "IT",
+    "city": "Genoa",
+    "lat": 44.4056,
+    "lng": 8.9463,
+    "founded_year": 2024,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "pilot",
+    "flagship_robots": [
+      "GENE.01"
+    ],
+    "robot_ids": [
+      "generative-bionics-gene01"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "IIT",
+      "Eni",
+      "Gaslini Hospital"
+    ],
+    "target_sectors": [
+      "energy",
+      "healthcare",
+      "industrial"
+    ],
+    "core_technology": "IIT iCub/ergoCub industrial spinout moving GENE.01 into batch production",
+    "summary_en": "Italian spinout scaling GENE.01 humanoids with clinical trials at Gaslini Hospital and energy pilots with Eni.",
+    "summary_ko": "이탈리아 기술원(IIT) 스핀오프로 GENE.01 배치 생산 및 Eni·Gaslini 병원 실증을 진행 중.",
+    "official_url": "https://www.iit.it/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-kawasaki",
+    "name": "Kawasaki Heavy Industries",
+    "native_name": "川崎重工業",
+    "country_code": "JP",
+    "city": "Kobe",
+    "lat": 34.6901,
+    "lng": 135.1956,
+    "founded_year": 1896,
+    "company_type": "industrial_oem",
+    "listing_status": "public",
+    "ticker": "TYO:7012",
+    "stage": "rd",
+    "flagship_robots": [
+      "Kaleido 8 / 9"
+    ],
+    "robot_ids": [
+      "kawasaki-kaleido"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "University of Tokyo",
+      "AIST"
+    ],
+    "target_sectors": [
+      "rescue",
+      "industrial",
+      "healthcare"
+    ],
+    "core_technology": "Heavy-duty disaster & industrial biped (Kaleido 8/9), robust fall recovery",
+    "summary_en": "Japanese industrial robotics giant building rugged full-size Kaleido humanoids for rescue, nursing, and factory work.",
+    "summary_ko": "재난 대응·간호·산업 현장을 겨냥한 고내구성 대형 이족 휴머노이드 Kaleido 시리즈 개발사.",
+    "official_url": "https://global.kawasaki.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-kepler",
+    "name": "Kepler Exploration Robotics",
+    "native_name": "开普勒机器人",
+    "country_code": "CN",
+    "city": "Shanghai",
+    "lat": 31.2044,
+    "lng": 121.592,
+    "founded_year": 2023,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "pilot",
+    "flagship_robots": [
+      "Forerunner K2"
+    ],
+    "robot_ids": [
+      "kepler-forerunner"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Industrial OEMs"
+    ],
+    "target_sectors": [
+      "manufacturing",
+      "logistics",
+      "inspection"
+    ],
+    "core_technology": "Planetary roller-screw linear actuators, heavy-payload Forerunner K2",
+    "summary_en": "Shanghai industrial humanoid OEM designing custom planetary roller-screw drives for heavy lifting in factories and logistics.",
+    "summary_ko": "자체 유성 롤러 스크류 선형 액추에이터를 적용한 중하중 산업용 휴머노이드 Forerunner K2 개발사.",
+    "official_url": "https://www.gotokepler.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-lg",
+    "name": "LG Electronics",
+    "native_name": "LG전자",
+    "country_code": "KR",
+    "city": "Seoul",
+    "lat": 37.527,
+    "lng": 126.9277,
+    "founded_year": 1958,
+    "company_type": "public_oem",
+    "listing_status": "public",
+    "ticker": "KRX:066570",
+    "stage": "rd",
+    "flagship_robots": [
+      "CLOiD"
+    ],
+    "robot_ids": [
+      "lg-cloid"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "K-Humanoid Alliance",
+      "Bear Robotics"
+    ],
+    "target_sectors": [
+      "home",
+      "service",
+      "retail"
+    ],
+    "core_technology": "Home appliance ecosystem + CLOiD bionic home/service humanoid",
+    "summary_en": "Consumer appliance leader building CLOiD humanoid and service robots connected to ThinQ home ecosystems.",
+    "summary_ko": "ThinQ 가전 생태계와 연동되는 홈·서비스 휴머노이드 CLOiD를 개발 중인 국내 대기업.",
+    "official_url": "https://www.lg.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-micropolis",
+    "name": "Micropolis AI Robotics",
+    "native_name": null,
+    "country_code": "AE",
+    "city": "Dubai",
+    "lat": 25.2048,
+    "lng": 55.2708,
+    "founded_year": 2014,
+    "company_type": "public_oem",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "commercial",
+    "flagship_robots": [
+      "M1.5 Patrol"
+    ],
+    "robot_ids": [],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Dubai Police"
+    ],
+    "target_sectors": [
+      "security",
+      "smart_city"
+    ],
+    "core_technology": "Autonomous ground vehicles & physical AI security patrol platforms (M1.5)",
+    "summary_en": "Dubai-based physical AI robotics firm deploying autonomous patrol and municipal robots across Gulf smart cities.",
+    "summary_ko": "두바이 경찰·지자체에 자율순찰·도시관리 물리 AI 로봇을 공급하는 UAE 대표 로보틱스 기업.",
+    "official_url": "https://micropolis.ai/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-mira",
+    "name": "Mira Robotics",
+    "native_name": null,
+    "country_code": "JP",
+    "city": "Kawasaki",
+    "lat": 35.5308,
+    "lng": 139.7029,
+    "founded_year": 2018,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "pilot",
+    "flagship_robots": [
+      "ugo"
+    ],
+    "robot_ids": [
+      "mira-ugo"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Commercial Facilities"
+    ],
+    "target_sectors": [
+      "security",
+      "facility_management"
+    ],
+    "core_technology": "Cloud-teleoperated building security & service robot (ugo)",
+    "summary_en": "Developer of the ugo wheeled dual-arm hybrid avatar robot deployed for commercial facility patrol and inspection.",
+    "summary_ko": "건물 보안·시설 점검용 휠드 양팔 아바타 로봇 ugo를 상용 배치 중인 일본 스타트업.",
+    "official_url": "https://mirarobotics.io/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-muks",
+    "name": "Muks Robotics",
+    "native_name": null,
+    "country_code": "IN",
+    "city": "Pune",
+    "lat": 18.5204,
+    "lng": 73.8567,
+    "founded_year": 2021,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "rd",
+    "flagship_robots": [
+      "Spaceo M1"
+    ],
+    "robot_ids": [
+      "muks-spaceo"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Indian Industry"
+    ],
+    "target_sectors": [
+      "service",
+      "manufacturing",
+      "education"
+    ],
+    "core_technology": "Indian general-purpose AI humanoid prototypes (Spaceo M1)",
+    "summary_en": "Pune-based robotics startup developing domestically engineered general-purpose humanoid hardware.",
+    "summary_ko": "인도 푸네 기반의 범용 AI 휴머노이드(Spaceo M1) 개발 스타트업.",
+    "official_url": "https://muksrobotics.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-naver-labs",
+    "name": "Naver Labs",
+    "native_name": "네이버랩스",
+    "country_code": "KR",
+    "city": "Seongnam",
+    "lat": 37.3596,
+    "lng": 127.1054,
+    "founded_year": 2017,
+    "company_type": "public_oem",
+    "listing_status": "public",
+    "ticker": "KRX:035420",
+    "stage": "rd",
+    "flagship_robots": [
+      "Ambidex"
+    ],
+    "robot_ids": [
+      "naver-ambidex"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "KoreaTech",
+      "1784 Smart Building"
+    ],
+    "target_sectors": [
+      "service",
+      "research",
+      "cloud_robotics"
+    ],
+    "core_technology": "ARC cloud-brain robotics, digital twins, Ambidex compliant manipulator",
+    "summary_en": "Cloud-connected robotics R&D lab deploying indoor autonomous fleets and Ambidex cable-driven human-safe arms.",
+    "summary_ko": "클라우드 브레인(ARC)과 디지털 트윈 기반의 Ambidex 저관성·안전 조작 로봇 연구 거점.",
+    "official_url": "https://www.naverlabs.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-rlwrld",
+    "name": "RLWRLD",
+    "native_name": "리얼월드",
+    "country_code": "KR",
+    "city": "Seoul",
+    "lat": 37.5013,
+    "lng": 127.0396,
+    "founded_year": 2024,
+    "company_type": "physical_ai",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "pilot",
+    "flagship_robots": [
+      "RLDX Dexterity Model"
+    ],
+    "robot_ids": [],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Korean & Japanese Enterprises"
+    ],
+    "target_sectors": [
+      "physical_ai",
+      "manufacturing",
+      "logistics"
+    ],
+    "core_technology": "Hardware-agnostic dexterity foundation models (RLDX) & 4D+ factory datasets",
+    "summary_en": "Cross-border KR/JP/US Physical AI startup focusing on last-mile industrial dexterity and dexterous-hand foundation models.",
+    "summary_ko": "한국·일본·미국을 거점으로 정밀 조작 특화 피지컬 AI 파운데이션 모델(RLDX)을 구축하는 스타트업.",
+    "official_url": "https://rlwrld.ai/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-samsung",
+    "name": "Samsung Research",
+    "native_name": "삼성전자 (Samsung Research)",
+    "country_code": "KR",
+    "city": "Seoul",
+    "lat": 37.4648,
+    "lng": 127.0226,
+    "founded_year": 1969,
+    "company_type": "public_oem",
+    "listing_status": "public",
+    "ticker": "KRX:005930",
+    "stage": "rd",
+    "flagship_robots": [
+      "Samsung / Rainbow Future Fleet"
+    ],
+    "robot_ids": [
+      "samsung-ballie-next"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Rainbow Robotics",
+      "K-Humanoid Alliance"
+    ],
+    "target_sectors": [
+      "semiconductor",
+      "home",
+      "manufacturing"
+    ],
+    "core_technology": "Future Robotics Office, Rainbow Robotics parent, AI home & fab automation",
+    "summary_en": "Samsung's corporate R&D arm integrating AI, semiconductors, and Rainbow Robotics humanoids for fab and home use.",
+    "summary_ko": "미래로봇추진단 및 레인보우로보틱스 인수를 통해 반도체 팹·홈 휴머노이드 역량을 결집 중.",
+    "official_url": "https://research.samsung.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-sber",
+    "name": "Sber Robotics Center",
+    "native_name": null,
+    "country_code": "RU",
+    "city": "Moscow",
+    "lat": 55.7558,
+    "lng": 37.6173,
+    "founded_year": 2021,
+    "company_type": "public_oem",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "rd",
+    "flagship_robots": [
+      "Green"
+    ],
+    "robot_ids": [
+      "sber-humanoid"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Sber AI"
+    ],
+    "target_sectors": [
+      "research",
+      "service",
+      "logistics"
+    ],
+    "core_technology": "Corporate AI & embodied robotics lab (Green humanoid prototype)",
+    "summary_en": "Russian tech-banking group's robotics division researching AI-assisted manipulation and humanoid platforms.",
+    "summary_ko": "러시아 스베르(Sber) 그룹 산하 로보틱스 센터로 조작·휴머노이드 프로토타입을 연구.",
+    "official_url": "https://www.sberbank.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-svaya",
+    "name": "Svaya Robotics",
+    "native_name": null,
+    "country_code": "IN",
+    "city": "Hyderabad",
+    "lat": 17.385,
+    "lng": 78.4867,
+    "founded_year": 2019,
+    "company_type": "startup",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "rd",
+    "flagship_robots": [
+      "Svaya Bimanual / Quadruped"
+    ],
+    "robot_ids": [
+      "svaya-ai-humanoid"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "DRDO",
+      "IISc"
+    ],
+    "target_sectors": [
+      "defense",
+      "manufacturing",
+      "research"
+    ],
+    "core_technology": "Force-controlled cobots & bimanual humanoid/exoskeleton systems (DRDO partner)",
+    "summary_en": "Indian collaborative robotics maker expanding into whole-body force-controlled humanoids and defense quadrupeds.",
+    "summary_ko": "인도 DRDO 등과 협업하며 양팔 힘제어 휴머노이드·협동로봇을 개발하는 하이데라바드 기업.",
+    "official_url": "https://www.svayarobotics.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-techman",
+    "name": "Techman Robot",
+    "native_name": "達明機器人",
+    "country_code": "TW",
+    "city": "Taoyuan",
+    "lat": 25.0558,
+    "lng": 121.3672,
+    "founded_year": 2015,
+    "company_type": "public_oem",
+    "listing_status": "public",
+    "ticker": "TWSE:4585",
+    "stage": "pilot",
+    "flagship_robots": [
+      "TM Humanoid"
+    ],
+    "robot_ids": [
+      "techman-tm-humanoid"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "Quanta Computer",
+      "NVIDIA"
+    ],
+    "target_sectors": [
+      "electronics",
+      "manufacturing",
+      "semiconductor"
+    ],
+    "core_technology": "Quanta-backed vision-integrated cobots expanding to dual-arm TM Humanoid",
+    "summary_en": "Taiwan's leading cobot OEM leveraging built-in AI vision and Quanta EMS scale for wheeled humanoid factory automation.",
+    "summary_ko": "Quanta 계열 대만 대표 협동로봇 기업으로 내장 AI 비전 기반 휠드 휴머노이드(TM Humanoid)를 전개.",
+    "official_url": "https://www.tm-robot.com/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-tii",
+    "name": "Technology Innovation Institute (TII)",
+    "native_name": null,
+    "country_code": "AE",
+    "city": "Abu Dhabi",
+    "lat": 24.4539,
+    "lng": 54.3773,
+    "founded_year": 2020,
+    "company_type": "national_center",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "rd",
+    "flagship_robots": [
+      "TII Humanoid (ARRC)"
+    ],
+    "robot_ids": [
+      "tii-arrc-humanoid"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "NVIDIA",
+      "ATRC"
+    ],
+    "target_sectors": [
+      "research",
+      "autonomous_systems",
+      "energy"
+    ],
+    "core_technology": "ATRC autonomous robotics center + NVIDIA NVAITC Jetson Thor humanoid lab",
+    "summary_en": "Abu Dhabi's premier applied R&D institute launching the Middle East's first joint NVIDIA AI & Robotics lab.",
+    "summary_ko": "아부다비 ATRC 산하 국책 연구기관으로 중동 최초 NVIDIA 합동 AI·로보틱스 랩을 통해 휴머노이드를 연구.",
+    "official_url": "https://www.tii.ae/",
+    "opensource_repos_count": 0
+  }
+]

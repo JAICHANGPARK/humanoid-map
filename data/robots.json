@@ -19,7 +19,8 @@
     "notes": "Planetary roller screws in legs, 22-DOF cable-driven hands, FSD-derived end-to-end neural stack.",
     "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Optimus_bot_at_Tesla_showroom_-_20251118_-_01.jpg/330px-Optimus_bot_at_Tesla_showroom_-_20251118_-_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "image_source": "wikimedia",
-    "image_credit": "Wikimedia Commons (Optimus (robot))"
+    "image_credit": "Wikimedia Commons (Optimus (robot))",
+    "release_year": 2023
   },
   {
     "id": "figure-03",
@@ -41,7 +42,8 @@
     "notes": "Deployed in BMW Spartanburg pilots; runs in-house Helix VLA model.",
     "image_url": "https://images.ctfassets.net/qx5k8y1u9drj/56I3mHKEdLZdrsONwOm3sc/63b1569bb855cc334c2dda67ce40ba4a/generic-page-image.jpeg",
     "image_source": "official_og",
-    "image_credit": "Figure AI official"
+    "image_credit": "Figure AI official",
+    "release_year": 2024
   },
   {
     "id": "bd-atlas-electric",
@@ -63,7 +65,8 @@
     "notes": "All-electric successor to hydraulic Atlas with 360-degree rotating joints; scaling into Hyundai factories.",
     "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Atlas_during_testing.jpg/330px-Atlas_during_testing.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "image_source": "wikimedia",
-    "image_credit": "Wikimedia Commons (Atlas (robot))"
+    "image_credit": "Wikimedia Commons (Atlas (robot))",
+    "release_year": 2024
   },
   {
     "id": "agility-digit",
@@ -85,7 +88,8 @@
     "notes": "Deployed commercially in GXO Logistics warehouses under Robots-as-a-Service (RaaS).",
     "image_url": "https://cdn.prod.website-files.com/68d6ca150ffa11fdc25d7575/698c88da0a3bf08e257409ea_80ed2951470859371c4f50dec21751bd_digit-profile.jpg",
     "image_source": "official_og",
-    "image_credit": "Agility Robotics official"
+    "image_credit": "Agility Robotics official",
+    "release_year": 2019
   },
   {
     "id": "apptronik-apollo",
@@ -104,7 +108,8 @@
     "commercialization_stage": "pilot",
     "official_url": "https://apptronik.com/",
     "video_url": "https://www.youtube.com/@Apptronik",
-    "notes": "Mercedes-Benz, GXO Logistics, and Google DeepMind robotics partner."
+    "notes": "Mercedes-Benz, GXO Logistics, and Google DeepMind robotics partner.",
+    "release_year": 2023
   },
   {
     "id": "kscale-kbot",
@@ -123,7 +128,8 @@
     "commercialization_stage": "pilot",
     "official_url": "https://github.com/kscalelabs/kbot",
     "video_url": "https://github.com/kscalelabs/kbot",
-    "notes": "Open-source full-size developer humanoid ecosystem."
+    "notes": "Open-source full-size developer humanoid ecosystem.",
+    "release_year": 2024
   },
   {
     "id": "berkeley-humanoid-platform",
@@ -142,7 +148,8 @@
     "commercialization_stage": "rd",
     "official_url": "https://github.com/HybridRobotics/berkeley-humanoid-lite",
     "video_url": "https://github.com/HybridRobotics/berkeley-humanoid-lite",
-    "notes": "Open hardware & RL locomotion benchmark platform for academic labs."
+    "notes": "Open hardware & RL locomotion benchmark platform for academic labs.",
+    "release_year": 2024
   },
   {
     "id": "mit-cheetah",
@@ -160,7 +167,8 @@
     "estimated_price_usd": null,
     "commercialization_stage": "rd",
     "official_url": "https://biomimetics.mit.edu/",
-    "notes": "Reference icon of cheetah-inspired quadrupeds; pioneered QDD actuators and Convex MPC used in modern humanoids."
+    "notes": "Reference icon of cheetah-inspired quadrupeds; pioneered QDD actuators and Convex MPC used in modern humanoids.",
+    "release_year": 2018
   },
   {
     "id": "bd-spot",
@@ -182,7 +190,8 @@
     "notes": "Reference commercial quadruped platform deployed globally in inspection and safety.",
     "image_url": "https://bostondynamics.com/wp-content/uploads/2024/02/spot-stairs-safety-lights.jpg",
     "image_source": "official_og",
-    "image_credit": "Boston Dynamics official"
+    "image_credit": "Boston Dynamics official",
+    "release_year": 2019
   },
   {
     "id": "unitree-g1",
@@ -204,7 +213,8 @@
     "notes": "Global volume leader and de facto research/developer humanoid platform (EDU variants up to 43 DOF).",
     "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Unitree_G1.jpg/960px-Unitree_G1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "image_credit": "Wikimedia Commons (Unitree G1)",
-    "image_source": "wikimedia"
+    "image_source": "wikimedia",
+    "release_year": 2024
   },
   {
     "id": "unitree-h1",
@@ -223,7 +233,8 @@
     "commercialization_stage": "commercial",
     "official_url": "https://www.unitree.com/h1",
     "video_url": "https://www.youtube.com/@UnitreeRobotics",
-    "notes": "Full-size electric bipedal humanoid achieving 3.3 m/s running speeds."
+    "notes": "Full-size electric bipedal humanoid achieving 3.3 m/s running speeds.",
+    "release_year": 2023
   },
   {
     "id": "unitree-go2",
@@ -242,7 +253,8 @@
     "commercialization_stage": "commercial",
     "official_url": "https://www.unitree.com/go2",
     "video_url": "https://www.youtube.com/@UnitreeRobotics",
-    "notes": "Mass-produced low-cost QDD quadruped democratizing legged RL research."
+    "notes": "Mass-produced low-cost QDD quadruped democratizing legged RL research.",
+    "release_year": 2023
   },
   {
     "id": "agibot-a2",
@@ -260,7 +272,8 @@
     "estimated_price_usd": null,
     "commercialization_stage": "commercial",
     "official_url": "https://www.agibot.com/",
-    "notes": "High-volume Chinese humanoid family paired with open AgiBot-World dataset and GO-1 VLA."
+    "notes": "High-volume Chinese humanoid family paired with open AgiBot-World dataset and GO-1 VLA.",
+    "release_year": 2024
   },
   {
     "id": "ubtech-walker-s1",
@@ -279,7 +292,8 @@
     "commercialization_stage": "pilot",
     "official_url": "https://www.ubtrobot.com/",
     "video_url": "https://www.youtube.com/@UBTECHRobotics",
-    "notes": "Publicly traded (HKEX: 9880); piloted in NIO, Geely, BYD, Zeekr, and Audi-FAW plants."
+    "notes": "Publicly traded (HKEX: 9880); piloted in NIO, Geely, BYD, Zeekr, and Audi-FAW plants.",
+    "release_year": 2024
   },
   {
     "id": "fourier-gr2",
@@ -298,7 +312,8 @@
     "commercialization_stage": "commercial",
     "official_url": "https://www.fftai.com/",
     "video_url": "https://www.fftai.com/",
-    "notes": "Rehabilitation robotics leader scaling general-purpose humanoids with custom FSA actuators."
+    "notes": "Rehabilitation robotics leader scaling general-purpose humanoids with custom FSA actuators.",
+    "release_year": 2024
   },
   {
     "id": "galbot-g1",
@@ -317,7 +332,8 @@
     "commercialization_stage": "commercial",
     "official_url": "https://www.galbot.com/",
     "video_url": "https://www.galbot.com/",
-    "notes": "Wheeled dual-arm embodied AI robot deployed in pharmacies, retail, and automotive lines."
+    "notes": "Wheeled dual-arm embodied AI robot deployed in pharmacies, retail, and automotive lines.",
+    "release_year": 2024
   },
   {
     "id": "robotera-l7",
@@ -336,7 +352,8 @@
     "commercialization_stage": "pilot",
     "official_url": "https://www.robotera.com/",
     "video_url": "https://github.com/roboterax/humanoid-gym",
-    "notes": "Tsinghua IIIS spin-out; creator of Humanoid-Gym and high-speed STAR1 biped."
+    "notes": "Tsinghua IIIS spin-out; creator of Humanoid-Gym and high-speed STAR1 biped.",
+    "release_year": 2024
   },
   {
     "id": "limx-oli",
@@ -355,7 +372,8 @@
     "commercialization_stage": "pilot",
     "official_url": "https://www.limxdynamics.com/",
     "video_url": "https://www.limxdynamics.com/",
-    "notes": "Multi-modal legged robotics (point-foot/wheeled/biped TRON 1 and full-size Oli)."
+    "notes": "Multi-modal legged robotics (point-foot/wheeled/biped TRON 1 and full-size Oli).",
+    "release_year": 2024
   },
   {
     "id": "booster-t1",
@@ -377,7 +395,8 @@
     "notes": "Widely adopted RoboCup Humanoid League and developer/education platform.",
     "image_url": "https://fe-cdn.booster.tech/booster-official-website/release-0.1.33/og/booster-robotics.webp",
     "image_source": "official_og",
-    "image_credit": "Booster Robotics official"
+    "image_credit": "Booster Robotics official",
+    "release_year": 2024
   },
   {
     "id": "engineai-se01",
@@ -396,7 +415,8 @@
     "commercialization_stage": "commercial",
     "official_url": "https://www.engineai.com.cn/",
     "video_url": "https://www.engineai.com.cn/",
-    "notes": "Known for remarkably human-like straight-knee walking gait on SE01 and low-cost PM01."
+    "notes": "Known for remarkably human-like straight-knee walking gait on SE01 and low-cost PM01.",
+    "release_year": 2024
   },
   {
     "id": "xpeng-iron",
@@ -415,7 +435,8 @@
     "commercialization_stage": "pilot",
     "official_url": "https://www.xpeng.com/",
     "video_url": "https://www.xpeng.com/",
-    "notes": "Powered by XPeng Turing AI chip and 15-DOF hands; piloted on EV manufacturing lines."
+    "notes": "Powered by XPeng Turing AI chip and 15-DOF hands; piloted on EV manufacturing lines.",
+    "release_year": 2024
   },
   {
     "id": "openloong-qinglong",
@@ -434,7 +455,8 @@
     "commercialization_stage": "rd",
     "official_url": "https://github.com/loongOpen/OpenLoong-Dyn-Control",
     "video_url": "https://github.com/loongOpen/OpenLoong-Dyn-Control",
-    "notes": "Flagship Chinese national open-source full-size humanoid reference platform."
+    "notes": "Flagship Chinese national open-source full-size humanoid reference platform.",
+    "release_year": 2024
   },
   {
     "id": "tiangong",
@@ -453,7 +475,8 @@
     "commercialization_stage": "rd",
     "official_url": "https://www.worldrobotconference.com/",
     "video_url": "https://www.worldrobotconference.com/",
-    "notes": "National-level embodied AI humanoid platform demonstrating marathon and blind-stair running."
+    "notes": "National-level embodied AI humanoid platform demonstrating marathon and blind-stair running.",
+    "release_year": 2024
   },
   {
     "id": "kepler-forerunner",
@@ -472,7 +495,8 @@
     "commercialization_stage": "pilot",
     "official_url": "https://www.gotokepler.com/",
     "video_url": "https://www.gotokepler.com/",
-    "notes": "Industrial humanoid using planetary roller screws targeting logistics and manufacturing."
+    "notes": "Industrial humanoid using planetary roller screws targeting logistics and manufacturing.",
+    "release_year": 2024
   },
   {
     "id": "rainbow-rby1",
@@ -494,7 +518,8 @@
     "notes": "Dual-arm wheeled humanoid heavily adopted by AI robotics research labs globally; HUBO lineage.",
     "image_url": "https://rainbow-robotics.com/wp-content/uploads/2026/08/share_2.jpeg",
     "image_source": "official_og",
-    "image_credit": "Rainbow Robotics (Samsung subsidiary) official"
+    "image_credit": "Rainbow Robotics (Samsung subsidiary) official",
+    "release_year": 2024
   },
   {
     "id": "robotis-ai-worker",
@@ -513,7 +538,8 @@
     "commercialization_stage": "pilot",
     "official_url": "https://www.robotis.com/",
     "video_url": "https://www.youtube.com/@ROBOTIS",
-    "notes": "DYNAMIXEL-powered physical AI robot deployed in logistics packing (Olive Young pilots)."
+    "notes": "DYNAMIXEL-powered physical AI robot deployed in logistics packing (Olive Young pilots).",
+    "release_year": 2025
   },
   {
     "id": "wirobotics-allex",
@@ -532,7 +558,8 @@
     "commercialization_stage": "rd",
     "official_url": "https://www.wirobotics.com/",
     "video_url": "https://www.wirobotics.com/",
-    "notes": "High-compliance 15-DOF hand humanoid unveiled at CES 2026 with open Isaac/MuJoCo sim models."
+    "notes": "High-compliance 15-DOF hand humanoid unveiled at CES 2026 with open Isaac/MuJoCo sim models.",
+    "release_year": 2025
   },
   {
     "id": "holiday-friday",
@@ -554,7 +581,8 @@
     "notes": "Tactile, dexterous industrial humanoid backed by KRW 155B Series A.",
     "image_url": "https://holiday-robotics.com/og-image.png",
     "image_source": "official_og",
-    "image_credit": "Holiday Robotics official"
+    "image_credit": "Holiday Robotics official",
+    "release_year": 2025
   },
   {
     "id": "aeirobot-alice",
@@ -573,7 +601,8 @@
     "commercialization_stage": "pilot",
     "official_url": "https://www.arobot4all.com/",
     "video_url": "https://www.arobot4all.com/",
-    "notes": "K-Humanoid Alliance member piloting in shipbuilding and heavy construction."
+    "notes": "K-Humanoid Alliance member piloting in shipbuilding and heavy construction.",
+    "release_year": 2024
   },
   {
     "id": "kaist-hound",
@@ -592,7 +621,8 @@
     "commercialization_stage": "rd",
     "official_url": "https://arxiv.org/abs/2312.16368",
     "video_url": "https://www.youtube.com/results?search_query=KAIST+Hound+100m",
-    "notes": "Guinness World Record electric quadruped sprinter (100m sprint, 6.5 m/s treadmill)."
+    "notes": "Guinness World Record electric quadruped sprinter (100m sprint, 6.5 m/s treadmill).",
+    "release_year": 2023
   },
   {
     "id": "sogang-cheetaroid",
@@ -611,7 +641,8 @@
     "commercialization_stage": "rd",
     "official_url": "https://www.sogang.ac.kr/",
     "video_url": "https://www.youtube.com/results?search_query=%EC%B9%98%ED%83%80%EB%A1%9C%EC%9D%B4%EB%93%9C+%EC%84%9C%EA%B0%95%EB%8C%80",
-    "notes": "Korean disaster-response bio-inspired quadruped project that popularized the term 'Cheetaroid' in Korea."
+    "notes": "Korean disaster-response bio-inspired quadruped project that popularized the term 'Cheetaroid' in Korea.",
+    "release_year": 2024
   },
   {
     "id": "kawasaki-kaleido",
@@ -630,7 +661,8 @@
     "commercialization_stage": "rd",
     "official_url": "https://kawasakirobotics.com/",
     "video_url": "https://www.youtube.com/results?search_query=Kawasaki+Kaleido+9",
-    "notes": "Rugged industrial and disaster-rescue humanoid with VR teleoperation."
+    "notes": "Rugged industrial and disaster-rescue humanoid with VR teleoperation.",
+    "release_year": 2017
   },
   {
     "id": "toyota-punyo",
@@ -652,7 +684,8 @@
     "notes": "Soft bubble-padded whole-body manipulation robot researching safe contact-rich home tasks.",
     "image_url": "https://punyo.tech/images/PunyoPreview.jpg",
     "image_source": "official_og",
-    "image_credit": "Toyota Research Institute (TRI) / Toyota official"
+    "image_credit": "Toyota Research Institute (TRI) / Toyota official",
+    "release_year": 2024
   },
   {
     "id": "aist-hrp5p",
@@ -671,7 +704,8 @@
     "commercialization_stage": "rd",
     "official_url": "https://www.aist.go.jp/",
     "video_url": "https://www.youtube.com/results?search_query=AIST+HRP-5P",
-    "notes": "Heavy-duty construction humanoid (drywall installation) continuing Japan's HRP lineage."
+    "notes": "Heavy-duty construction humanoid (drywall installation) continuing Japan's HRP lineage.",
+    "release_year": 2018
   },
   {
     "id": "tokyo-robotics-torobo",
@@ -693,7 +727,8 @@
     "notes": "Waseda spin-out torque-controlled dual-arm humanoid widely used in Japanese AI research.",
     "image_url": "https://www.robotics.tokyo/og_image.png",
     "image_source": "official_og",
-    "image_credit": "Tokyo Robotics official"
+    "image_credit": "Tokyo Robotics official",
+    "release_year": 2018
   },
   {
     "id": "neura-4ne1",
@@ -712,7 +747,8 @@
     "commercialization_stage": "pilot",
     "official_url": "https://neura-robotics.com/",
     "video_url": "https://www.youtube.com/@NEURARobotics",
-    "notes": "Europe's flagship cognitive humanoid integrating force/vision/voice sensors."
+    "notes": "Europe's flagship cognitive humanoid integrating force/vision/voice sensors.",
+    "release_year": 2024
   },
   {
     "id": "1x-neo",
@@ -734,7 +770,8 @@
     "notes": "Lightweight tendon-driven soft-exterior humanoid built for safe home assistance; backed by OpenAI.",
     "image_url": "https://cdn.sanity.io/images/qka6yvsc/production/fdda789a2e7c6caa9a798dd920b8a0acb254ea9d-1200x630.jpg?fit=max&auto=format",
     "image_source": "official_og",
-    "image_credit": "1X Technologies official"
+    "image_credit": "1X Technologies official",
+    "release_year": 2024
   },
   {
     "id": "humanoid-hmnd01",
@@ -756,7 +793,8 @@
     "notes": "Modular industrial humanoid piloted with Siemens and Schaeffler using KinetIQ stack.",
     "image_url": "https://thehumanoid.ai/wp-content/uploads/2026/08/photo_2026-08-07-15.04.00.jpeg",
     "image_source": "official_og",
-    "image_credit": "Humanoid official"
+    "image_credit": "Humanoid official",
+    "release_year": 2025
   },
   {
     "id": "ea-ameca",
@@ -778,7 +816,8 @@
     "notes": "World-renowned expressive social android for HRI, museums, and multimodal LLM demos.",
     "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Ameca_Generation_1.jpg/330px-Ameca_Generation_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "image_source": "wikimedia",
-    "image_credit": "Wikimedia Commons (Ameca (robot))"
+    "image_credit": "Wikimedia Commons (Ameca (robot))",
+    "release_year": 2021
   },
   {
     "id": "sanctuary-phoenix",
@@ -797,7 +836,8 @@
     "commercialization_stage": "pilot",
     "official_url": "https://www.sanctuary.ai/",
     "video_url": "https://www.youtube.com/@SanctuaryAI",
-    "notes": "Powered by Carbon AI and ultra-dexterous hydraulic/tactile hands."
+    "notes": "Powered by Carbon AI and ultra-dexterous hydraulic/tactile hands.",
+    "release_year": 2023
   },
   {
     "id": "pal-talos",
@@ -816,7 +856,8 @@
     "commercialization_stage": "commercial",
     "official_url": "https://pal-robotics.com/",
     "video_url": "https://pal-robotics.com/",
-    "notes": "Long-standing European torque-controlled research humanoid supplier."
+    "notes": "Long-standing European torque-controlled research humanoid supplier.",
+    "release_year": 2017
   },
   {
     "id": "iit-ergocub",
@@ -838,7 +879,8 @@
     "notes": "Europe's most influential open-source cognitive humanoid lineage.",
     "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/ICub_-_Festival_Economia_2018_2.jpg/330px-ICub_-_Festival_Economia_2018_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "image_source": "wikimedia",
-    "image_credit": "Wikimedia Commons (ICub)"
+    "image_credit": "Wikimedia Commons (ICub)",
+    "release_year": 2022
   },
   {
     "id": "oversonic-rotiro",
@@ -860,7 +902,8 @@
     "notes": "European certified cognitive humanoid deployed in industrial and healthcare sites.",
     "image_url": "https://www.oversonicrobotics.com//images/share-image-robee-r-a.jpg",
     "image_source": "official_og",
-    "image_credit": "Oversonic Robotics official"
+    "image_credit": "Oversonic Robotics official",
+    "release_year": 2022
   },
   {
     "id": "enchanted-mirokai",
@@ -882,7 +925,8 @@
     "notes": "Rolling-ball-base stylized humanoid targeting hospitals, hospitality, and retail.",
     "image_url": "https://images.prismic.io/enchanted-tools/Z-pbzndAxsiBwG6C_PRESS.webp?auto=compress&rect=0%2C36%2C1920%2C1008&w=1200&h=630&fm=jpg",
     "image_source": "official_og",
-    "image_credit": "Enchanted Tools official"
+    "image_credit": "Enchanted Tools official",
+    "release_year": 2023
   },
   {
     "id": "pollen-reachy2",
@@ -904,7 +948,8 @@
     "notes": "Open-source dual-arm mobile humanoid tightly integrated with LeRobot.",
     "image_url": "https://pollen-robotics.com/assets/og/og-home.jpg",
     "image_source": "official_og",
-    "image_credit": "Pollen Robotics (Hugging Face) official"
+    "image_credit": "Pollen Robotics (Hugging Face) official",
+    "release_year": 2024
   },
   {
     "id": "anybotics-anymal",
@@ -925,7 +970,8 @@
     "notes": "European industrial quadruped inspection leader from ETH RSL research.",
     "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/ANYmal_ARCHE_2019_1.jpg/960px-ANYmal_ARCHE_2019_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "image_credit": "Wikimedia Commons (ANYmal)",
-    "image_source": "wikimedia"
+    "image_source": "wikimedia",
+    "release_year": 2016
   },
   {
     "id": "clone-alpha",
@@ -944,7 +990,8 @@
     "commercialization_stage": "rd",
     "official_url": "https://clonerobotics.com/",
     "video_url": "https://clonerobotics.com/",
-    "notes": "Biomimetic hydraulic artificial-muscle (Myofiber) musculoskeletal android."
+    "notes": "Biomimetic hydraulic artificial-muscle (Myofiber) musculoskeletal android.",
+    "release_year": 2024
   },
   {
     "id": "mentee-menteebot",
@@ -963,7 +1010,8 @@
     "commercialization_stage": "pilot",
     "official_url": "https://www.menteebot.com/",
     "video_url": "https://www.menteebot.com/",
-    "notes": "Acquired by Mobileye for $900M in 2026; targets warehouse and home assistance."
+    "notes": "Acquired by Mobileye for $900M in 2026; targets warehouse and home assistance.",
+    "release_year": 2024
   },
   {
     "id": "qss-sara-muhammad",
@@ -982,7 +1030,8 @@
     "commercialization_stage": "pilot",
     "official_url": "https://qltyss.com/",
     "video_url": "https://qltyss.com/",
-    "notes": "First Saudi-made female (Sara) and male (Muhammad) bilingual Arabic/English humanoids."
+    "notes": "First Saudi-made female (Sara) and male (Muhammad) bilingual Arabic/English humanoids.",
+    "release_year": 2023
   },
   {
     "id": "muks-spaceo",
@@ -1004,7 +1053,8 @@
     "notes": "Indian general-purpose AI service and industrial humanoid powered by FusionMax.",
     "image_url": "https://framerusercontent.com/assets/YrZeWHPJmz85NJOhj5lbIYGEY.png",
     "image_source": "official_og",
-    "image_credit": "Muks Robotics official"
+    "image_credit": "Muks Robotics official",
+    "release_year": 2024
   },
   {
     "id": "addverb-humanoid",
@@ -1026,7 +1076,8 @@
     "notes": "India's largest warehouse robotics firm (Reliance-backed) developing industrial humanoids.",
     "image_url": "https://addverb.com/wp-content/uploads/2024/12/wooster-Addverb.jpg",
     "image_source": "official_og",
-    "image_credit": "Addverb Technologies official"
+    "image_credit": "Addverb Technologies official",
+    "release_year": 2025
   },
   {
     "id": "figure-02",
@@ -2985,5 +3036,166 @@
     "notes": "Russian AI-powered bipedal humanoid prototype for retail and industrial pilots.",
     "release_year": 2025,
     "actuator_type": "Electric rotary"
+  },
+  {
+    "id": "generative-bionics-gene01",
+    "name": "GENE.01",
+    "company": "Generative Bionics",
+    "country_code": "IT",
+    "city": "Genoa",
+    "lat": 44.4056,
+    "lng": 8.9463,
+    "form_factor": "bipedal_humanoid",
+    "dof": null,
+    "height_cm": 170,
+    "weight_kg": 60,
+    "payload_kg": null,
+    "estimated_price_usd": "Undisclosed",
+    "commercialization_stage": "pilot",
+    "official_url": "https://www.iit.it/",
+    "video_url": null,
+    "notes": "2026 IIT humanoid spinout moving into batch production with Gaslini Children's Hospital and Eni energy-sector trials.",
+    "image_url": "",
+    "image_source": "",
+    "image_credit": "",
+    "release_year": 2026
+  },
+  {
+    "id": "devanthro-robody",
+    "name": "Robody",
+    "company": "Devanthro",
+    "country_code": "DE",
+    "city": "Munich",
+    "lat": 48.1351,
+    "lng": 11.582,
+    "form_factor": "wheeled_humanoid",
+    "dof": null,
+    "height_cm": 175,
+    "weight_kg": null,
+    "payload_kg": null,
+    "estimated_price_usd": "Undisclosed",
+    "commercialization_stage": "commercial",
+    "official_url": "https://www.devanthro.com/",
+    "video_url": null,
+    "notes": "Tendon-driven compliant telepresence humanoid (robody) built for safe eldercare, remote operation, and Physical AI data collection.",
+    "image_url": "",
+    "image_source": "",
+    "image_credit": "",
+    "release_year": 2024
+  },
+  {
+    "id": "dyna-robotics-dyna21",
+    "name": "DYNA 2.1",
+    "company": "Dyna Robotics",
+    "country_code": "US",
+    "city": "Redwood City",
+    "lat": 37.4852,
+    "lng": -122.2364,
+    "form_factor": "wheeled_humanoid",
+    "dof": null,
+    "height_cm": null,
+    "weight_kg": null,
+    "payload_kg": null,
+    "estimated_price_usd": "Undisclosed",
+    "commercialization_stage": "commercial",
+    "official_url": "https://www.dynarobotics.com/",
+    "video_url": null,
+    "notes": "Commercial semi-humanoid physical agent deployed in high-ROI laundry and structured factory workflows; backed by NVIDIA, Amazon, and Samsung Next.",
+    "image_url": "",
+    "image_source": "",
+    "image_credit": "",
+    "release_year": 2025
+  },
+  {
+    "id": "lg-cloid",
+    "name": "CLOiD",
+    "company": "LG Electronics",
+    "country_code": "KR",
+    "city": "Seoul",
+    "lat": 37.527,
+    "lng": 126.9277,
+    "form_factor": "wheeled_humanoid",
+    "dof": null,
+    "height_cm": null,
+    "weight_kg": null,
+    "payload_kg": null,
+    "estimated_price_usd": "Undisclosed",
+    "commercialization_stage": "rd",
+    "official_url": "https://www.lg.com/",
+    "video_url": null,
+    "notes": "LG Electronics bionic home and service humanoid platform integrating home appliances and embodied AI.",
+    "image_url": "",
+    "image_source": "",
+    "image_credit": "",
+    "release_year": 2026
+  },
+  {
+    "id": "techman-tm-humanoid",
+    "name": "TM Humanoid",
+    "company": "Techman Robot",
+    "country_code": "TW",
+    "city": "Taoyuan",
+    "lat": 25.0558,
+    "lng": 121.3672,
+    "form_factor": "wheeled_humanoid",
+    "dof": null,
+    "height_cm": null,
+    "weight_kg": null,
+    "payload_kg": null,
+    "estimated_price_usd": "Undisclosed",
+    "commercialization_stage": "pilot",
+    "official_url": "https://www.tm-robot.com/",
+    "video_url": null,
+    "notes": "Quanta-backed vision-integrated dual-arm wheeled humanoid designed for electronics assembly and smart manufacturing.",
+    "image_url": "",
+    "image_source": "",
+    "image_credit": "",
+    "release_year": 2025
+  },
+  {
+    "id": "foxconn-nurabot",
+    "name": "Nurabot",
+    "company": "Foxconn (Hon Hai)",
+    "country_code": "TW",
+    "city": "New Taipei",
+    "lat": 24.9675,
+    "lng": 121.4326,
+    "form_factor": "wheeled_humanoid",
+    "dof": null,
+    "height_cm": null,
+    "weight_kg": null,
+    "payload_kg": null,
+    "estimated_price_usd": "Undisclosed",
+    "commercialization_stage": "pilot",
+    "official_url": "https://www.honhai.com/",
+    "video_url": null,
+    "notes": "Foxconn dual-arm/assistant service robot built with NVIDIA Isaac for hospital logistics and factory support.",
+    "image_url": "",
+    "image_source": "",
+    "image_credit": "",
+    "release_year": 2025
+  },
+  {
+    "id": "tii-arrc-humanoid",
+    "name": "TII Humanoid (ARRC)",
+    "company": "Technology Innovation Institute (TII)",
+    "country_code": "AE",
+    "city": "Abu Dhabi",
+    "lat": 24.4539,
+    "lng": 54.3773,
+    "form_factor": "bipedal_humanoid",
+    "dof": null,
+    "height_cm": null,
+    "weight_kg": null,
+    "payload_kg": null,
+    "estimated_price_usd": "Undisclosed",
+    "commercialization_stage": "rd",
+    "official_url": "https://www.tii.ae/",
+    "video_url": null,
+    "notes": "Autonomous Robotics Research Center humanoid platform paired with the UAE's NVIDIA NVAITC joint lab (Jetson Thor reasoning).",
+    "image_url": "",
+    "image_source": "",
+    "image_credit": "",
+    "release_year": 2026
   }
 ]

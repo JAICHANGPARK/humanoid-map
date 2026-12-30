@@ -366,6 +366,29 @@
     "topics": []
   },
   {
+    "id": "gh-pixaranimationstudios-openusd",
+    "name": "OpenUSD",
+    "repo_url": "https://github.com/PixarAnimationStudios/OpenUSD",
+    "category": "simulation_rl",
+    "license": "Check repo LICENSE",
+    "org": "AOUSD / Pixar",
+    "country_code": "US",
+    "city": "Emeryville",
+    "lat": 37.8325,
+    "lng": -122.2839,
+    "language": "C++",
+    "platforms": [
+      "Isaac Sim",
+      "SimReady",
+      "OpenUSD"
+    ],
+    "summary": "Open Universal Scene Description standard for modular composition of robot CAD, materials, physics, and simulation scenes.",
+    "stars": 7847,
+    "forks": 1509,
+    "pushed_at": "2026-12-24",
+    "topics": []
+  },
+  {
     "id": "openvla",
     "name": "OpenVLA",
     "repo_url": "https://github.com/openvla/openvla",
@@ -1114,6 +1137,37 @@
     ]
   },
   {
+    "id": "gh-eprosima-fast-dds",
+    "name": "Fast-DDS",
+    "repo_url": "https://github.com/eProsima/Fast-DDS",
+    "category": "wbc_control",
+    "license": "Apache-2.0",
+    "org": "eProsima",
+    "country_code": "ES",
+    "city": "Madrid",
+    "lat": 40.4168,
+    "lng": -3.7038,
+    "language": "C++",
+    "platforms": [
+      "ROS 2",
+      "DDS"
+    ],
+    "summary": "C++ OMG DDS implementation serving as the default real-time publish-subscribe transport middleware in ROS 2.",
+    "stars": 2976,
+    "forks": 993,
+    "pushed_at": "2026-12-30",
+    "topics": [
+      "cpp",
+      "dds",
+      "distributed-systems",
+      "fastdds",
+      "middleware",
+      "omg",
+      "robotics",
+      "ros2"
+    ]
+  },
+  {
     "id": "gh-arise-initiative-robosuite",
     "name": "robosuite",
     "repo_url": "https://github.com/ARISE-Initiative/robosuite",
@@ -1337,6 +1391,34 @@
     "topics": []
   },
   {
+    "id": "gh-openethercatsociety-soem",
+    "name": "SOEM",
+    "repo_url": "https://github.com/OpenEtherCATsociety/SOEM",
+    "category": "wbc_control",
+    "license": "Check repo LICENSE",
+    "org": "Open EtherCAT Society",
+    "country_code": "NL",
+    "city": "Eindhoven",
+    "lat": 51.4416,
+    "lng": 5.4697,
+    "language": "C",
+    "platforms": [
+      "EtherCAT",
+      "Embedded C"
+    ],
+    "summary": "Simple Open EtherCAT Master library widely used in humanoids for deterministic 1 kHz+ real-time joint actuator bus loops.",
+    "stars": 2181,
+    "forks": 930,
+    "pushed_at": "2026-10-15",
+    "topics": [
+      "c",
+      "ethercat",
+      "industrial-automation",
+      "protocol-library",
+      "soem"
+    ]
+  },
+  {
     "id": "asap",
     "name": "ASAP",
     "repo_url": "https://github.com/LeCAR-Lab/ASAP",
@@ -1509,6 +1591,34 @@
     ]
   },
   {
+    "id": "gh-agibottech-agibot-x1-infer",
+    "name": "agibot_x1_infer",
+    "repo_url": "https://github.com/AgibotTech/agibot_x1_infer",
+    "category": "wbc_control",
+    "license": "Check repo LICENSE",
+    "org": "AgiBot (Zhiyuan Robotics)",
+    "country_code": "CN",
+    "city": "Shanghai",
+    "lat": 31.2044,
+    "lng": 121.592,
+    "language": "C++",
+    "platforms": [
+      "AgiBot Lingxi X1",
+      "AimRT",
+      "ROS 2",
+      "MuJoCo"
+    ],
+    "summary": "C++ deployment and inference stack built on AimRT, ROS 2 Humble, ONNX Runtime, and MuJoCo for Lingxi X1.",
+    "stars": 1844,
+    "forks": 540,
+    "pushed_at": "2025-04-03",
+    "topics": [
+      "inference",
+      "open-source",
+      "robotics"
+    ]
+  },
+  {
     "id": "gh-stanfordvl-behavior-1k",
     "name": "BEHAVIOR-1K",
     "repo_url": "https://github.com/StanfordVL/BEHAVIOR-1K",
@@ -1661,6 +1771,32 @@
       "trajectory-optimization",
       "lqr-controller",
       "control-systems"
+    ]
+  },
+  {
+    "id": "gh-agibottech-agibot-x1-train",
+    "name": "agibot_x1_train",
+    "repo_url": "https://github.com/AgibotTech/agibot_x1_train",
+    "category": "simulation_rl",
+    "license": "Check repo LICENSE",
+    "org": "AgiBot (Zhiyuan Robotics)",
+    "country_code": "CN",
+    "city": "Shanghai",
+    "lat": 31.2044,
+    "lng": 121.592,
+    "language": "Python",
+    "platforms": [
+      "AgiBot Lingxi X1",
+      "Isaac Gym"
+    ],
+    "summary": "RL locomotion training codebase for AgiBot Lingxi X1 exporting policies for sim-to-real deployment.",
+    "stars": 1701,
+    "forks": 508,
+    "pushed_at": "2024-10-23",
+    "topics": [
+      "open-source",
+      "reinforcement-learning",
+      "robotics"
     ]
   },
   {
@@ -1955,6 +2091,57 @@
     "topics": []
   },
   {
+    "id": "gh-aimrt-aimrt",
+    "name": "AimRT",
+    "repo_url": "https://github.com/AimRT/AimRT",
+    "category": "wbc_control",
+    "license": "Check repo LICENSE",
+    "org": "AgiBot / AimRT Community",
+    "country_code": "CN",
+    "city": "Shanghai",
+    "lat": 31.2044,
+    "lng": 121.592,
+    "language": "C++",
+    "platforms": [
+      "ROS 2",
+      "AgiBot",
+      "Generic C++"
+    ],
+    "summary": "High-performance, cloud-and-edge compatible modern C++ robotics communication middleware developed by AgiBot.",
+    "stars": 1433,
+    "forks": 213,
+    "pushed_at": "2026-09-10",
+    "topics": [
+      "cpp20",
+      "robotics"
+    ]
+  },
+  {
+    "id": "gh-eclipse-cyclonedds-cyclonedds",
+    "name": "cyclonedds",
+    "repo_url": "https://github.com/eclipse-cyclonedds/cyclonedds",
+    "category": "wbc_control",
+    "license": "Check repo LICENSE",
+    "org": "Eclipse Foundation",
+    "country_code": "BE",
+    "city": "Brussels",
+    "lat": 50.8503,
+    "lng": 4.3517,
+    "language": "C",
+    "platforms": [
+      "ROS 2",
+      "DDS",
+      "Unitree SDK2"
+    ],
+    "summary": "Lightweight OMG DDS implementation widely adopted across ROS 2 and commercial humanoid SDKs (including Unitree SDK2).",
+    "stars": 1388,
+    "forks": 501,
+    "pushed_at": "2026-12-29",
+    "topics": [
+      "dds"
+    ]
+  },
+  {
     "id": "gh-unitreerobotics-unitree-mujoco",
     "name": "unitree_mujoco",
     "repo_url": "https://github.com/unitreerobotics/unitree_mujoco",
@@ -2228,6 +2415,38 @@
     ]
   },
   {
+    "id": "gh-foxglove-mcap",
+    "name": "mcap",
+    "repo_url": "https://github.com/foxglove/mcap",
+    "category": "datasets",
+    "license": "MIT",
+    "org": "Foxglove",
+    "country_code": "US",
+    "city": "San Francisco",
+    "lat": 37.7749,
+    "lng": -122.4194,
+    "language": "Rust",
+    "platforms": [
+      "ROS 2",
+      "Generic",
+      "MCAP"
+    ],
+    "summary": "Default ROS 2 chunk-compressed, schema-embedded robotics logging container format for high-rate multimodal sensor capture.",
+    "stars": 1195,
+    "forks": 292,
+    "pushed_at": "2026-12-22",
+    "topics": [
+      "cpp",
+      "data",
+      "deserialization",
+      "golang",
+      "python",
+      "robotics",
+      "serialization",
+      "swift"
+    ]
+  },
+  {
     "id": "gh-opendrivelab-univla",
     "name": "UniVLA",
     "repo_url": "https://github.com/OpenDriveLab/UniVLA",
@@ -2426,6 +2645,31 @@
     ]
   },
   {
+    "id": "gh-agibottech-agibot-x1-hardware",
+    "name": "agibot_x1_hardware",
+    "repo_url": "https://github.com/AgibotTech/agibot_x1_hardware",
+    "category": "open_hardware",
+    "license": "Check repo LICENSE",
+    "org": "AgiBot (Zhiyuan Robotics)",
+    "country_code": "CN",
+    "city": "Shanghai",
+    "lat": 31.2044,
+    "lng": 121.592,
+    "language": "Multi",
+    "platforms": [
+      "AgiBot Lingxi X1",
+      "PowerFlow"
+    ],
+    "summary": "Open-source BOM, STEP/CAD models, and assembly SOPs for the modular AgiBot Lingxi X1 bipedal humanoid.",
+    "stars": 1097,
+    "forks": 338,
+    "pushed_at": "2025-04-18",
+    "topics": [
+      "open-source",
+      "robotics"
+    ]
+  },
+  {
     "id": "omnih2o",
     "name": "OmniH2O (human2humanoid)",
     "repo_url": "https://github.com/LeCAR-Lab/human2humanoid",
@@ -2580,6 +2824,38 @@
     "forks": 99,
     "pushed_at": "2026-12-30",
     "topics": []
+  },
+  {
+    "id": "gh-open-x-humanoid-tienkung-lab",
+    "name": "TienKung-Lab",
+    "repo_url": "https://github.com/Open-X-Humanoid/TienKung-Lab",
+    "category": "simulation_rl",
+    "license": "Check repo LICENSE",
+    "org": "Open-X-Humanoid (Beijing Center)",
+    "country_code": "CN",
+    "city": "Beijing",
+    "lat": 39.795,
+    "lng": 116.506,
+    "language": "Python",
+    "platforms": [
+      "Tiangong",
+      "TienKung",
+      "IsaacLab",
+      "MuJoCo"
+    ],
+    "summary": "Official IsaacLab RL locomotion & sim-to-sim (MuJoCo) training framework for the open-source Tiangong/TienKung humanoid.",
+    "stars": 937,
+    "forks": 121,
+    "pushed_at": "2026-10-23",
+    "topics": [
+      "embodied-ai",
+      "humanoid-robot",
+      "isaaclab",
+      "isaacsim",
+      "reinforcement-learning",
+      "sim2sim",
+      "tienkung"
+    ]
   },
   {
     "id": "gh-unitreerobotics-unitree-ros2",
@@ -3534,6 +3810,29 @@
     ]
   },
   {
+    "id": "gh-google-research-rlds",
+    "name": "rlds",
+    "repo_url": "https://github.com/google-research/rlds",
+    "category": "datasets",
+    "license": "Apache-2.0",
+    "org": "Google Research",
+    "country_code": "US",
+    "city": "Mountain View",
+    "lat": 37.422,
+    "lng": -122.0841,
+    "language": "Jupyter Notebook",
+    "platforms": [
+      "Open X-Embodiment",
+      "TensorFlow",
+      "JAX"
+    ],
+    "summary": "Reinforcement Learning Datasets (RLDS) schema powering cross-embodiment robotics corpora such as Open X-Embodiment.",
+    "stars": 492,
+    "forks": 38,
+    "pushed_at": "2024-09-26",
+    "topics": []
+  },
+  {
     "id": "gh-arpitg1304-robotics-agent-skills",
     "name": "robotics-agent-skills",
     "repo_url": "https://github.com/arpitg1304/robotics-agent-skills",
@@ -4080,6 +4379,38 @@
     "forks": 21,
     "pushed_at": "2024-09-18",
     "topics": []
+  },
+  {
+    "id": "gh-icube-robotics-ethercat-driver-ros2",
+    "name": "ethercat_driver_ros2",
+    "repo_url": "https://github.com/ICube-Robotics/ethercat_driver_ros2",
+    "category": "wbc_control",
+    "license": "Apache-2.0",
+    "org": "ICube Robotics (CNRS / Univ. Strasbourg)",
+    "country_code": "FR",
+    "city": "Strasbourg",
+    "lat": 48.5734,
+    "lng": 7.7521,
+    "language": "C++",
+    "platforms": [
+      "ROS 2",
+      "ros2_control",
+      "EtherCAT"
+    ],
+    "summary": "Open-source EtherCAT hardware interface plugin integrating industrial/humanoid servo drives into ros2_control.",
+    "stars": 352,
+    "forks": 134,
+    "pushed_at": "2026-12-15",
+    "topics": [
+      "driver",
+      "ethercat",
+      "industrial-automation",
+      "robot-control",
+      "robotics",
+      "ros",
+      "ros2",
+      "ros2-control"
+    ]
   },
   {
     "id": "gh-noietch-eva-client",
@@ -5189,6 +5520,34 @@
     "topics": []
   },
   {
+    "id": "gh-open-x-humanoid-xr-1",
+    "name": "XR-1",
+    "repo_url": "https://github.com/Open-X-Humanoid/XR-1",
+    "category": "vla_models",
+    "license": "Check repo LICENSE",
+    "org": "Open-X-Humanoid (Beijing Center)",
+    "country_code": "CN",
+    "city": "Beijing",
+    "lat": 39.795,
+    "lng": 116.506,
+    "language": "Python",
+    "platforms": [
+      "Tiangong",
+      "VLA"
+    ],
+    "summary": "Cross-embodiment Vision-Language-Action foundation model framework released by Beijing X-Humanoid.",
+    "stars": 172,
+    "forks": 24,
+    "pushed_at": "2026-07-16",
+    "topics": [
+      "diffusion-policy",
+      "embodied-ai",
+      "foundation-models",
+      "vision-language-action",
+      "vla-model"
+    ]
+  },
+  {
     "id": "gh-ayproject-xiao-robot-lab",
     "name": "XIAO-Robot-Lab",
     "repo_url": "https://github.com/AYproject/XIAO-Robot-Lab",
@@ -5438,6 +5797,28 @@
     "stars": 139,
     "forks": 6,
     "pushed_at": "2026-03-08",
+    "topics": []
+  },
+  {
+    "id": "gh-loongopen-openloong-hardware",
+    "name": "OpenLoong-Hardware",
+    "repo_url": "https://github.com/loongOpen/OpenLoong-Hardware",
+    "category": "open_hardware",
+    "license": "Check repo LICENSE",
+    "org": "OpenLoong / OpenAtom Foundation",
+    "country_code": "CN",
+    "city": "Shanghai",
+    "lat": 31.2044,
+    "lng": 121.592,
+    "language": "Multi",
+    "platforms": [
+      "Qinglong",
+      "OpenLoong"
+    ],
+    "summary": "Official mechanical drawings, structural layouts, and hardware integration manuals for the OpenLoong (Qinglong) full-size humanoid.",
+    "stars": 137,
+    "forks": 43,
+    "pushed_at": "2025-09-05",
     "topics": []
   },
   {
@@ -5967,6 +6348,29 @@
     "topics": []
   },
   {
+    "id": "gh-loongopen-openloong-gymloong",
+    "name": "OpenLoong-Gymloong",
+    "repo_url": "https://github.com/loongOpen/OpenLoong-Gymloong",
+    "category": "simulation_rl",
+    "license": "Apache-2.0",
+    "org": "OpenLoong / OpenAtom Foundation",
+    "country_code": "CN",
+    "city": "Shanghai",
+    "lat": 31.2044,
+    "lng": 121.592,
+    "language": "HTML",
+    "platforms": [
+      "Qinglong",
+      "OpenLoong",
+      "Isaac Gym"
+    ],
+    "summary": "Reinforcement learning training environment for OpenLoong/Qinglong bipedal locomotion and gait generation.",
+    "stars": 90,
+    "forks": 7,
+    "pushed_at": "2024-08-28",
+    "topics": []
+  },
+  {
     "id": "gh-roverrobotics-roverrobotics-ros2",
     "name": "roverrobotics_ros2",
     "repo_url": "https://github.com/RoverRobotics/roverrobotics_ros2",
@@ -6112,6 +6516,36 @@
     "forks": 17,
     "pushed_at": "2025-10-22",
     "topics": []
+  },
+  {
+    "id": "gh-open-x-humanoid-x-humanoid-training-toolchain",
+    "name": "x-humanoid-training-toolchain",
+    "repo_url": "https://github.com/Open-X-Humanoid/x-humanoid-training-toolchain",
+    "category": "simulation_rl",
+    "license": "Apache-2.0",
+    "org": "Open-X-Humanoid (Beijing Center)",
+    "country_code": "CN",
+    "city": "Beijing",
+    "lat": 39.795,
+    "lng": 116.506,
+    "language": "Python",
+    "platforms": [
+      "Tiangong",
+      "X-Humanoid"
+    ],
+    "summary": "End-to-end training toolchain supporting Beijing X-Humanoid embodied AI and whole-body locomotion development.",
+    "stars": 82,
+    "forks": 17,
+    "pushed_at": "2026-09-16",
+    "topics": [
+      "data-flywheel",
+      "embodied-ai",
+      "embodied-devops",
+      "lerobot",
+      "robomind",
+      "robotics-pipeline",
+      "toolchain"
+    ]
   },
   {
     "id": "gh-phantomcybernetics-phntm-bridge-client",
@@ -6518,6 +6952,29 @@
     "stars": 64,
     "forks": 3,
     "pushed_at": "2026-03-03",
+    "topics": []
+  },
+  {
+    "id": "gh-open-x-humanoid-tienkung-urdf",
+    "name": "TienKung_URDF",
+    "repo_url": "https://github.com/Open-X-Humanoid/TienKung_URDF",
+    "category": "open_hardware",
+    "license": "Check repo LICENSE",
+    "org": "Open-X-Humanoid (Beijing Center)",
+    "country_code": "CN",
+    "city": "Beijing",
+    "lat": 39.795,
+    "lng": 116.506,
+    "language": "Python",
+    "platforms": [
+      "Tiangong",
+      "TienKung",
+      "URDF"
+    ],
+    "summary": "Official URDF kinematic and dynamic robot description files for Beijing X-Humanoid Tiangong/TienKung variants.",
+    "stars": 63,
+    "forks": 15,
+    "pushed_at": "2026-12-29",
     "topics": []
   },
   {
@@ -7020,6 +7477,29 @@
     "topics": []
   },
   {
+    "id": "gh-loongopen-openloong-framework",
+    "name": "OpenLoong-Framework",
+    "repo_url": "https://github.com/loongOpen/OpenLoong-Framework",
+    "category": "wbc_control",
+    "license": "Apache-2.0",
+    "org": "OpenLoong / OpenAtom Foundation",
+    "country_code": "CN",
+    "city": "Shanghai",
+    "lat": 31.2044,
+    "lng": 121.592,
+    "language": "Multi",
+    "platforms": [
+      "Qinglong",
+      "OpenLoong",
+      "EtherCAT"
+    ],
+    "summary": "Lightweight, ROS-free C++ modular control framework with drivers and real-time utilities for the OpenLoong humanoid platform.",
+    "stars": 33,
+    "forks": 8,
+    "pushed_at": "2025-05-28",
+    "topics": []
+  },
+  {
     "id": "gh-poftwaresatent-stanford-wbc",
     "name": "stanford_wbc",
     "repo_url": "https://github.com/poftwaresatent/stanford_wbc",
@@ -7099,6 +7579,29 @@
       "mpc-control",
       "grasping"
     ]
+  },
+  {
+    "id": "gh-open-x-humanoid-robomind-sim",
+    "name": "RoboMIND-Sim",
+    "repo_url": "https://github.com/Open-X-Humanoid/RoboMIND-Sim",
+    "category": "datasets",
+    "license": "Check repo LICENSE",
+    "org": "Open-X-Humanoid (Beijing Center)",
+    "country_code": "CN",
+    "city": "Beijing",
+    "lat": 39.795,
+    "lng": 116.506,
+    "language": "Python",
+    "platforms": [
+      "Tiangong",
+      "RoboMIND",
+      "Franka"
+    ],
+    "summary": "Simulation environment and standardized evaluation benchmark accompanying the RoboMIND multi-embodiment manipulation dataset.",
+    "stars": 20,
+    "forks": 0,
+    "pushed_at": "2026-03-26",
+    "topics": []
   },
   {
     "id": "reachy2-sdk",

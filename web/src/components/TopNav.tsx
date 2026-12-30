@@ -31,6 +31,7 @@ export function TopNav({
     { id: 'opensource', label: t('nav_opensource', 'Open source') },
     { id: 'capital', label: t('nav_capital', 'Capital') },
     { id: 'news', label: t('nav_news', 'News') },
+    { id: 'history', label: t('nav_history', 'History') },
     { id: 'roadmap', label: t('nav_roadmap', 'Roadmap') },
     { id: 'media', label: t('nav_glossary', 'Glossary') },
     { id: 'docs', label: t('nav_docs', 'Docs') },

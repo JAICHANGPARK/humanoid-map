@@ -1,14 +1,18 @@
 import { useMemo, useState } from 'react';
 import { Download, ExternalLink, MapPin, Search } from 'lucide-react';
-import type { RobotRecord, SupplyChainRecord } from '../types/data';
+import type { CompanyRecord, RobotRecord, SupplyChainRecord } from '../types/data';
 import { downloadCsv } from '../utils/exportData';
 import { extractDomain } from '../utils/urlMeta';
 import { RobotVisual } from './RobotVisual';
 import { DonutChart, ScatterPlotChart, StackedColumnChart } from './Charts';
 
 interface RobotsMarketViewProps {
+  companies: CompanyRecord[];
   robots: RobotRecord[];
   supplyChain: SupplyChainRecord[];
+  locale: string;
+  formatUSD: (m: number | null) => string;
+  onLocateCompany: (company: CompanyRecord) => void;
   onLocate: (robot: RobotRecord) => void;
   onLocateSupplyChain: (s: SupplyChainRecord) => void;
   t: (key: string, fallback?: string) => string;
@@ -16,6 +20,15 @@ interface RobotsMarketViewProps {
   formFactorLabel: (ff: string) => string;
   stageLabel: (stage: string) => string;
 }
+
+const COMPANY_TYPE_LABEL: Record<string, string> = {
+  startup: 'Startup',
+  public_oem: 'Public OEM',
+  automotive_oem: 'Automotive OEM',
+  industrial_oem: 'Industrial OEM',
+  physical_ai: 'Physical AI',
+  national_center: 'National Center',
+};
 
 const FORECASTS = [
   { id: '2025-26', label: '2025–26', fullLabel: 'TrendForce (2025–2026)', value: 1, display: '$1B', note: '50k to 90k early shipments', visual: 18, color: '#1D4ED8' },
@@ -48,8 +61,12 @@ function stageDotColor(stage: string): string {
 }
 
 export function RobotsMarketView({
+  companies,
   robots,
   supplyChain,
+  locale,
+  formatUSD,
+  onLocateCompany,
   onLocate,
   onLocateSupplyChain,
   t,
@@ -57,6 +74,12 @@ export function RobotsMarketView({
   formFactorLabel,
   stageLabel,
 }: RobotsMarketViewProps) {
+  const [compCountry, setCompCountry] = useState('ALL');
+  const [compType, setCompType] = useState('ALL');
+  const [compQuery, setCompQuery] = useState('');
+  const [compSort, setCompSort] = useState<'funding' | 'models' | 'founded' | 'name'>('funding');
+  const [compLimit, setCompLimit] = useState(24);
+
   const [query, setQuery] = useState('');
   const [formFactor, setFormFactor] = useState('ALL');
   const [stage, setStage] = useState('ALL');
@@ -125,6 +148,32 @@ export function RobotsMarketView({
     return [...map.entries()].sort((a, b) => b[1].total - a[1].total).slice(0, 10);
   }, [robots]);
 
+  const companyCountryCounts = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const c of companies) {
+      map.set(c.country_code, (map.get(c.country_code) || 0) + 1);
+    }
+    return [...map.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  }, [companies]);
+
+  const filteredCompanies = useMemo(() => {
+    const q = compQuery.trim().toLowerCase();
+    const list = companies.filter((c) => {
+      if (compCountry !== 'ALL' && c.country_code !== compCountry) return false;
+      if (compType !== 'ALL' && c.company_type !== compType) return false;
+      if (!q) return true;
+      return `${c.name} ${c.native_name || ''} ${c.city} ${countryName(c.country_code)} ${c.flagship_robots.join(' ')} ${c.commercial_partners.join(' ')} ${c.core_technology} ${c.ticker || ''}`
+        .toLowerCase()
+        .includes(q);
+    });
+    return [...list].sort((a, b) => {
+      if (compSort === 'models') return b.flagship_robots.length - a.flagship_robots.length || (b.tracked_funding_usd_m || 0) - (a.tracked_funding_usd_m || 0);
+      if (compSort === 'founded') return (b.founded_year || 0) - (a.founded_year || 0);
+      if (compSort === 'name') return a.name.localeCompare(b.name);
+      return (b.tracked_funding_usd_m || -1) - (a.tracked_funding_usd_m || -1) || b.flagship_robots.length - a.flagship_robots.length;
+    });
+  }, [companies, compCountry, compType, compQuery, compSort, countryName]);
+
   const robotCountries = useMemo(
     () => Array.from(new Set(robots.map((r) => r.country_code))).sort(),
     [robots]
@@ -187,7 +236,7 @@ export function RobotsMarketView({
           <div>
             <h1 className="page-h1">{t('nav_robots', 'Robots')}</h1>
             <p className="page-subtitle">
-              {t('market_forecasts', 'Market forecasts')}, {t('bom_breakdown', 'Component cost share')},{' '}
+              <span className="num">{companies.length}</span> {t('unit_companies', 'companies')} ·{' '}
               <span className="num">{robots.length}</span> {t('unit_platforms', 'platforms')} ·{' '}
               <span className="num">{supplyChain.length}</span> {t('unit_suppliers', 'suppliers')}
             </p>
@@ -387,6 +436,180 @@ export function RobotsMarketView({
             }}
             ariaLabel={t('chart_robots_by_country', 'Top countries by robot platforms')}
           />
+        </section>
+
+        {/* Humanoid Companies Directory by Country */}
+        <section style={{ marginBottom: 36 }}>
+          <div className="filter-bar" style={{ justifyContent: 'space-between', marginBottom: 10 }}>
+            <h2 className="section-heading" style={{ margin: 0 }}>
+              {t('companies_directory', 'Humanoid companies by country')} ({filteredCompanies.length})
+            </h2>
+            <button
+              type="button"
+              className="export-btn"
+              onClick={() => downloadCsv('humanoid-map-companies.csv', filteredCompanies)}
+            >
+              <Download size={14} /> {t('export_csv', 'Export CSV')}
+            </button>
+          </div>
+
+          <div className="country-chip-bar" role="group" aria-label="Filter companies by country">
+            <button
+              type="button"
+              className={`country-chip ${compCountry === 'ALL' ? 'active' : ''}`}
+              onClick={() => { setCompCountry('ALL'); setCompLimit(24); }}
+            >
+              {t('all_countries', 'All countries')} <span className="num">({companies.length})</span>
+            </button>
+            {companyCountryCounts.slice(0, 12).map(([cc, count]) => (
+              <button
+                key={cc}
+                type="button"
+                className={`country-chip ${compCountry === cc ? 'active' : ''}`}
+                onClick={() => { setCompCountry(cc); setCompLimit(24); }}
+              >
+                {countryName(cc)} <span className="num">({count})</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="filter-bar">
+            <div className="search-wrap" style={{ minWidth: 230, flex: '1 1 230px', maxWidth: 340 }}>
+              <Search size={15} aria-hidden="true" />
+              <input
+                type="text"
+                className="text-input"
+                placeholder={t('search_placeholder', 'Search robots, labs, countries...')}
+                value={compQuery}
+                onChange={(e) => { setCompQuery(e.target.value); setCompLimit(24); }}
+              />
+            </div>
+
+            <select
+              className="native-select"
+              style={{ width: 165 }}
+              value={compCountry}
+              onChange={(e) => { setCompCountry(e.target.value); setCompLimit(24); }}
+            >
+              <option value="ALL">{t('all_countries', 'All countries')}</option>
+              {companyCountryCounts.map(([cc, count]) => (
+                <option key={cc} value={cc}>{countryName(cc)} ({count})</option>
+              ))}
+            </select>
+
+            <select
+              className="native-select"
+              style={{ width: 165 }}
+              value={compType}
+              onChange={(e) => { setCompType(e.target.value); setCompLimit(24); }}
+            >
+              <option value="ALL">{t('all_company_types', 'All company types')}</option>
+              {Object.entries(COMPANY_TYPE_LABEL).map(([k, label]) => (
+                <option key={k} value={k}>{label}</option>
+              ))}
+            </select>
+
+            <select
+              className="native-select"
+              style={{ width: 135 }}
+              value={compSort}
+              onChange={(e) => setCompSort(e.target.value as 'funding' | 'models' | 'founded' | 'name')}
+            >
+              <option value="funding">{t('tracked_funding', 'Funding')}</option>
+              <option value="models">{t('layer_robots', 'Robots')}</option>
+              <option value="founded">{t('founded', 'Founded')}</option>
+              <option value="name">A–Z</option>
+            </select>
+          </div>
+
+          <div className="company-grid">
+            {filteredCompanies.slice(0, compLimit).map((c) => {
+              const summary = locale === 'ko' ? c.summary_ko : c.summary_en;
+              return (
+                <article key={c.id} className="company-card">
+                  <div className="company-card-head">
+                    <div style={{ minWidth: 0 }}>
+                      <h3 className="company-name">
+                        {c.name}
+                        {c.native_name && <span className="company-native"> · {c.native_name}</span>}
+                      </h3>
+                      <div className="company-sub">
+                        {countryName(c.country_code)} · {c.city}
+                        {c.founded_year ? ` · ${t('founded', 'Founded')} ${c.founded_year}` : ''}
+                      </div>
+                    </div>
+                    <span className="type-tag">
+                      {c.ticker || COMPANY_TYPE_LABEL[c.company_type] || c.company_type}
+                    </span>
+                  </div>
+
+                  <p className="company-summary">{summary}</p>
+
+                  <div className="company-meta-row">
+                    <span className="company-pill num">
+                      {c.tracked_funding_usd_m !== null ? formatUSD(c.tracked_funding_usd_m) : t('undisclosed', 'Undisclosed')}
+                    </span>
+                    {c.latest_valuation_usd_m !== null && (
+                      <span className="company-pill num">Val {formatUSD(c.latest_valuation_usd_m)}</span>
+                    )}
+                    <span className="status-dot-label" style={{ fontSize: '11.5px' }}>
+                      <span className="series-dot" style={{ background: stageDotColor(c.stage) }} />
+                      {stageLabel(c.stage)}
+                    </span>
+                    {c.opensource_repos_count > 0 && (
+                      <span className="company-pill num">OSS {c.opensource_repos_count}</span>
+                    )}
+                  </div>
+
+                  {c.flagship_robots.length > 0 && (
+                    <div className="company-chip-list">
+                      {c.flagship_robots.slice(0, 4).map((rm) => (
+                        <span key={rm} className="company-robot-chip">{rm}</span>
+                      ))}
+                    </div>
+                  )}
+
+                  <div className="company-tech">
+                    <strong>{t('core_tech', 'Core tech')}:</strong> {c.core_technology}
+                  </div>
+
+                  {c.commercial_partners.length > 0 && (
+                    <div className="company-tech">
+                      <strong>{t('partners_pilots', 'Partners')}:</strong> {c.commercial_partners.slice(0, 4).join(', ')}
+                    </div>
+                  )}
+
+                  <div className="company-card-footer">
+                    <button
+                      type="button"
+                      className="text-action"
+                      onClick={() => onLocateCompany(c)}
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                    >
+                      <MapPin size={13} /> {t('locate', 'Locate')}
+                    </button>
+                    <a
+                      href={c.official_url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-action"
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                    >
+                      {extractDomain(c.official_url)} <ExternalLink size={12} />
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+          {filteredCompanies.length > compLimit && (
+            <div className="pagination-bar">
+              <span>Showing {Math.min(compLimit, filteredCompanies.length)} of {filteredCompanies.length}</span>
+              <button type="button" className="export-btn" onClick={() => setCompLimit((n) => n + 24)}>
+                {t('show_more', 'Show more')} (+24)
+              </button>
+            </div>
+          )}
         </section>
 
         <div className="filter-bar">

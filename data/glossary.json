@@ -1242,5 +1242,219 @@
       "actuator",
       "humanoid"
     ]
+  },
+  {
+    "id": "miit-tc8-heis",
+    "i18n_key": "term_miit_tc8_heis",
+    "term_en": "MIIT/TC8 & HEIS 2026",
+    "term_ko": "중국 MIIT/TC8 및 HEIS 2026 표준체계",
+    "category": "standards",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "China's Humanoid Robot and Embodied Intelligence Standardization Technical Committee (MIIT/TC8) and its 6-pillar HEIS 2026 framework covering basic commonality, brain-like computing, limbs/components, complete machines, application scenarios, and safety/ethics (targeting 100+ standards by 2028).",
+    "definition_ko": "중국 공업정보화부(MIIT) 산하 휴머노이드·임바디드 AI 표준화 기술위원회(MIIT/TC8)와 6대 표준 축(기초 공통, 뇌형 컴퓨팅, 사지·부품, 완제품, 응용, 안전·윤리)으로 구성된 HEIS 2026 체계. 2028년까지 100개 이상 핵심 표준 제정을 목표로 함.",
+    "related_terms": [
+      "gbt-48316-48317",
+      "sjt-12355-l0-l5",
+      "sjt-12356-12357"
+    ]
+  },
+  {
+    "id": "gbt-48316-48317",
+    "i18n_key": "term_gbt_48316_48317",
+    "term_en": "GB/T 48316 & GB/T 48317",
+    "term_ko": "GB/T 48316 · 48317 국가 휴머노이드 표준",
+    "category": "standards",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Chinese national standards approved by SAMR/SAC covering humanoid simulation testing platforms (GB/T 48316) and multi-part technical requirements (GB/T 48317 series: general specs, perception, planning, motion control, and manipulation).",
+    "definition_ko": "중국 국가시장감독관리총국(SAMR)·표준화관리위원회(SAC)가 승인한 휴머노이드 국가표준으로 시뮬레이션 검증 플랫폼(GB/T 48316) 및 일반·인지·판단·모션 제어·조작 기술요구사항(GB/T 48317 시리즈)을 규정함.",
+    "related_terms": [
+      "miit-tc8-heis",
+      "openusd-simready"
+    ]
+  },
+  {
+    "id": "sjt-12355-l0-l5",
+    "i18n_key": "term_sjt_12355",
+    "term_en": "SJ/T 12355 (L0–L5 Intelligence Grading)",
+    "term_ko": "SJ/T 12355 휴머노이드 지능 등급 (L0–L5)",
+    "category": "standards",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "MIIT industry standard classifying humanoid intelligence from L0 (preset execution) to L5 (high autonomy and self-evolution) using a four-axis radar profile: perception/cognition, decision/learning, execution performance, and collaboration/interaction.",
+    "definition_ko": "중국 공업정보화부 산업표준으로, 휴머노이드 지능을 L0(사전 설정 실행)부터 L5(고도 자율·자기진화)까지 6단계로 분류하고 인지·판단·실행·협업 4대 축 레이더 프로파일로 평가함.",
+    "related_terms": [
+      "miit-tc8-heis",
+      "vla"
+    ]
+  },
+  {
+    "id": "sjt-12356-12357",
+    "i18n_key": "term_sjt_12356_12357",
+    "term_en": "SJ/T 12356 / 12357 (Joint & Hand Standards)",
+    "term_ko": "SJ/T 12356·12357 일체형 관절·로봇손 표준",
+    "category": "standards",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Chinese MIIT component standards harmonizing mechanical/communication interfaces, performance metrics, EMC, and safety test methods for integrated electric-drive joints (SJ/T 12356) and multi-fingered dexterous hands (SJ/T 12357).",
+    "definition_ko": "중국 휴머노이드 핵심 부품의 파편화를 줄이기 위해 전동 일체형 관절(SJ/T 12356)과 다지 정교한 로봇손(SJ/T 12357)의 기계·통신 인터페이스, 성능 지표, EMC, 안전 시험법을 표준화한 규격.",
+    "related_terms": [
+      "qdd",
+      "dexterous-hand",
+      "miit-tc8-heis"
+    ]
+  },
+  {
+    "id": "openloong-openatom",
+    "i18n_key": "term_openloong",
+    "term_en": "OpenLoong (OpenAtom)",
+    "term_ko": "오픈룽 (OpenLoong / OpenAtom)",
+    "category": "ecosystem",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Open-source full-size humanoid reference platform (Qinglong) initiated in Shanghai and incubated by the OpenAtom Foundation, publishing CAD drawings, ROS-free C++ control framework, MPC/WBC dynamics, and RL environments on AtomGit and GitHub.",
+    "definition_ko": "상하이 국가·지방 공동 휴머노이드 혁신센터가 주도하고 오픈아톰(OpenAtom) 재단이 인큐베이팅하는 오픈소스 풀사이즈 휴머노이드(칭룽) 플랫폼. CAD/기구 도면, ROS-free C++ 제어 프레임워크, MPC/WBC·RL 코드를 공개함.",
+    "related_terms": [
+      "tiangong-tienkung",
+      "mpc",
+      "wbc"
+    ]
+  },
+  {
+    "id": "tiangong-tienkung",
+    "i18n_key": "term_tiangong",
+    "term_en": "Tiangong / TienKung (X-Humanoid)",
+    "term_ko": "톈궁 (Tiangong / X-Humanoid)",
+    "category": "ecosystem",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Open-source full-size electric humanoid reference ecosystem led by the Beijing Humanoid Robot Innovation Center (X-Humanoid), offering URDF/CAD docs, IsaacLab RL toolchains (TienKung-Lab), XR-1 VLA, and the RoboMIND manipulation benchmark.",
+    "definition_ko": "베이징 휴머노이드 로봇 혁신센터(X-Humanoid)가 공개한 전동 휴머노이드 레퍼런스 생태계로 URDF·기구 문서, IsaacLab 강화학습(TienKung-Lab), XR-1 VLA 모델, RoboMIND 벤치마크·시뮬레이터를 포함함.",
+    "related_terms": [
+      "openloong-openatom",
+      "rlds-format"
+    ]
+  },
+  {
+    "id": "sto-active-stability",
+    "i18n_key": "term_sto_active_stability",
+    "term_en": "Safe Torque Off (STO) vs Active Stability",
+    "term_ko": "안전 토크 차단(STO)과 능동 안정 제어",
+    "category": "standards",
+    "is_standard_iso": true,
+    "iso_ref": "ISO 25785-1 / ISO 13849-1",
+    "definition_en": "In statically stable industrial arms, cutting motor torque (STO) is safe. In dynamically stable humanoids, abrupt STO causes an uncontrolled fall hazard; ISO 25785-1 addresses safe active damping, controlled crouching/parking, and fall-zone clearances.",
+    "definition_ko": "정적 안정 산업용 로봇은 모터 토크 차단(STO)이 안전하지만, 동적 안정형 휴머노이드는 급정지 시 전도·낙하 충격 위험이 큼. ISO 25785-1은 능동 감쇠 정지(Safe Active Damping), 안전 착지 자세 전환, 낙하 반경(Fall Zone) 안전거리를 다룸.",
+    "related_terms": [
+      "iso-25785-1",
+      "iso-10218-2025"
+    ]
+  },
+  {
+    "id": "can-fd",
+    "i18n_key": "term_can_fd",
+    "term_en": "CAN-FD (Flexible Data-Rate Bus)",
+    "term_ko": "CAN-FD 고속 제어 버스",
+    "category": "hardware",
+    "is_standard_iso": true,
+    "iso_ref": "ISO 11898-1:2015",
+    "definition_en": "Extension of classic CAN bus supporting up to 64-byte payloads and higher data-phase bit rates (typically 2–5 Mbps). Commonly used in humanoid hands, wrist nodes, and distributed sensors where heavy EtherCAT cabling is impractical.",
+    "definition_ko": "기존 CAN 버스를 확장해 최대 64바이트 페이로드와 고속 데이터 전송(2–5 Mbps)을 지원하는 통신 규격. 배선 제약이 큰 휴머노이드 로봇손, 손목 노드, 분산 센서 연결에 널리 쓰임.",
+    "related_terms": [
+      "ethercat"
+    ]
+  },
+  {
+    "id": "dds-middleware",
+    "i18n_key": "term_dds_middleware",
+    "term_en": "DDS (Data Distribution Service)",
+    "term_ko": "DDS 실시간 분산 미들웨어",
+    "category": "software",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "OMG real-time publish-subscribe networking standard with configurable QoS policies that underpins ROS 2 and commercial robot SDKs (e.g., Fast-DDS, CycloneDDS in Unitree SDK2) without a single central broker.",
+    "definition_ko": "중앙 브로커 없이 QoS 정책 기반의 실시간 발행-구독 통신을 제공하는 OMG 표준 미들웨어. ROS 2와 주요 상용 휴머노이드 SDK(Fast-DDS, CycloneDDS 기반 Unitree SDK2 등)의 핵심 전송 계층.",
+    "related_terms": [
+      "aimrt-middleware",
+      "mcap-format"
+    ]
+  },
+  {
+    "id": "aimrt-middleware",
+    "i18n_key": "term_aimrt",
+    "term_en": "AimRT",
+    "term_ko": "AimRT 로보틱스 미들웨어",
+    "category": "software",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Modern C++ open-source robotics communication and runtime middleware released by AgiBot (Zhiyuan Robotics), designed for lightweight cloud-edge deployment with ROS 2, gRPC, HTTP, and Zenoh compatibility.",
+    "definition_ko": "상하이 지위안(AgiBot)이 공개한 경량 현대 C++ 로보틱스 통신·런타임 미들웨어. ROS 2·gRPC·HTTP 등과 상호운용되며 온보드 제어와 클라우드 연동을 동시에 지원함.",
+    "related_terms": [
+      "dds-middleware",
+      "openloong-openatom"
+    ]
+  },
+  {
+    "id": "mcap-format",
+    "i18n_key": "term_mcap",
+    "term_en": "MCAP (Robotics Logging Container)",
+    "term_ko": "MCAP 로봇 데이터 로깅 포맷",
+    "category": "software",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Default ROS 2 high-performance recording format featuring chunk compression, append-only crash resilience, and embedded message schemas for lossless multimodal camera, IMU, LiDAR, and joint-state capture.",
+    "definition_ko": "ROS 2의 기본 고성능 로깅 컨테이너 포맷으로 청크 압축, 추가 전용(append-only) 장애 복원성, 스키마 내장을 지원해 카메라·IMU·LiDAR·관절 상태 데이터를 무손실로 기록함.",
+    "related_terms": [
+      "lerobot-format",
+      "rlds-format"
+    ]
+  },
+  {
+    "id": "lerobot-format",
+    "i18n_key": "term_lerobot_format",
+    "term_en": "LeRobot Dataset Format",
+    "term_ko": "LeRobot 데이터셋 규격",
+    "category": "ai",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "PyTorch-native robotics dataset standard from Hugging Face packaging synchronized state/action trajectories in Apache Parquet tables with MP4 video streams for imitation learning and VLA fine-tuning.",
+    "definition_ko": "Hugging Face가 주도하는 PyTorch 친화적 로봇 학습 데이터셋 규격. 관절·행동 시계열은 Parquet 테이블로, 카메라 영상은 MP4로 분리 패키징해 모방학습과 VLA 파인튜닝을 단순화함.",
+    "related_terms": [
+      "mcap-format",
+      "rlds-format",
+      "vla"
+    ]
+  },
+  {
+    "id": "rlds-format",
+    "i18n_key": "term_rlds_format",
+    "term_en": "RLDS (Reinforcement Learning Datasets)",
+    "term_ko": "RLDS 멀티임바디먼트 데이터셋 규격",
+    "category": "ai",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Standardized episode-and-step schema originally created at Google Research and widely used in cross-embodiment corpora such as Open X-Embodiment to train generalist robot policies.",
+    "definition_ko": "Google Research가 제안한 에피소드·스텝 기반 데이터 스키마로 Open X-Embodiment 등 대규모 이기종(multi-embodiment) 로봇 학습 코퍼스의 대표 교환 규격으로 활용됨.",
+    "related_terms": [
+      "lerobot-format",
+      "mcap-format"
+    ]
+  },
+  {
+    "id": "openusd-simready",
+    "i18n_key": "term_openusd_simready",
+    "term_en": "SimReady OpenUSD",
+    "term_ko": "SimReady OpenUSD 물리 시뮬레이션 규격",
+    "category": "software",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Standardized OpenUSD asset profile carrying physically accurate mass, inertia, joint articulations, collider meshes, PBR materials, and sensor properties so humanoid twins transfer cleanly across Isaac Sim and digital factories.",
+    "definition_ko": "질량·관성 모멘트·관절 구조·충돌 메시·PBR 재질·센서 속성을 통합 정의한 OpenUSD 자산 규격. Isaac Sim 및 디지털 트윈 환경 간 휴머노이드 모델 재사용을 표준화함.",
+    "related_terms": [
+      "openusd",
+      "urdf-mjcf",
+      "gbt-48316-48317"
+    ]
   }
 ]

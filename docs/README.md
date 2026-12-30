@@ -20,24 +20,27 @@
 | 07 | [07-robotics-taxonomy-and-glossary.md](./07-robotics-taxonomy-and-glossary.md) | 로봇·로보틱스·휴머노이드·안드로이드·**치타로이드(Cheetaroid)** 분류 체계 및 다국어 전략 |
 | 08 | [08-data-dictionary-and-sources.md](./08-data-dictionary-and-sources.md) | JSON/GeoJSON 전체 데이터 사전, OpenAlex/arXiv 수집 쿼리·약관, 30개 언어 로케일 매트릭스 |
 | 09 | [09-china-humanoid-deep-dive.md](./09-china-humanoid-deep-dive.md) | 중국 휴머노이드 생태계 심층 분석(4대 지역 클러스터, Top 15 대학, 49개 로봇, 29개 공급망, 오픈소스 VLA, 표준·수출통제) |
+| 10 | [10-standards-and-core-technologies.md](./10-standards-and-core-technologies.md) | 중국 공통 규격(`MIIT/TC8 · HEIS 2026`, `GB/T 48316–48317`, `SJ/T 12353–12357`), 오픈소스 플랫폼(`OpenLoong`, `Tiangong`, `Lingxi X1`), 국제표준 및 7계층 기술 스택 |
+| 11 | [11-global-humanoid-companies-by-country.md](./11-global-humanoid-companies-by-country.md) | 전 세계 19개국 92개 휴머노이드·피지컬 AI 기업 디렉토리(티커, 투자, 파트너십, 핵심 기술, 대표 플랫폼) |
 
 ## 2. 데이터셋 요약 (`data/`, `i18n/`)
 
 | 항목 | 건수 | 연동 파일 |
 | :--- | ---: | :--- |
 | 국가 (Macro Indicators) | 92 | `../data/countries.json`, `../data/geo/countries.geojson` |
-| 휴머노이드 & 치타로이드 참조 로봇 | 145 | `../data/robots.json`, `../data/geo/robots_and_companies.geojson` |
+| 휴머노이드 & 피지컬 AI 기업 디렉토리 | 92 | `../data/companies.json` |
+| 휴머노이드 & 치타로이드 참조 로봇 | 152 | `../data/robots.json`, `../data/geo/robots_and_companies.geojson` |
 | 하드웨어 핵심 부품 공급망 | 91 | `../data/supply_chain.json`, `../data/geo/supply_chain.geojson` |
-| 대학 및 연구소 (OpenAlex ROR + WGS84) | 500 | `../data/institutions.json`, `../data/geo/institutions.geojson` |
+| 대학 및 연구소 (OpenAlex ROR + WGS84) | 600 | `../data/institutions.json`, `../data/geo/institutions.geojson` |
 | 논문 (Curated + OpenAlex + arXiv) | 2,959 | `../data/papers.json` |
 | 연도별 연구 추이 (2010–2026) | 17 | `../data/trends.json` |
-| 오픈소스 리포지토리 | 286 | `../data/opensource.json` |
+| 오픈소스 리포지토리 | 305 | `../data/opensource.json` |
 | 투자 라운드 · M&A · IPO · 공공 프로그램 | 101 | `../data/investments.json` |
-| 정책 · 규제 · 국제표준 | 62 | `../data/policies.json` |
+| 정책 · 규제 · 국제표준 | 72 | `../data/policies.json` |
 | 소셜 · YouTube · 팟캐스트 · 학회 | 107 | `../data/media_channels.json` |
-| 로보틱스 용어사전 | 82 | `../data/glossary.json` |
+| 로보틱스 용어사전 | 96 | `../data/glossary.json` |
 | 지원 언어 (RTL 3개 포함) | 30 | `../i18n/locales.json`, `../i18n/glossary-30lang.json`, `../i18n/ui-messages-30lang.json` |
-| 통합 GeoJSON 피처 | 1,277 | `../data/geo/global_all_layers.geojson` |
+| 통합 GeoJSON 피처 | 1,413 | `../data/geo/global_all_layers.geojson` |
 
 ## 3. 자동 검증 및 재현
 
