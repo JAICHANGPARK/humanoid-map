@@ -12,6 +12,7 @@ import { InvestmentsPoliciesView } from './components/InvestmentsPoliciesView';
 import { NewsView } from './components/NewsView';
 import { MediaGlossaryView } from './components/MediaGlossaryView';
 import { ResearchDocsView } from './components/ResearchDocsView';
+import { RoadmapView } from './components/RoadmapView';
 
 export function App() {
   const { data, loading, error } = useHumanoidData();
@@ -27,7 +28,36 @@ export function App() {
     formatUSD,
   } = useI18n(data?.localesFile, data?.glossary30, data?.uiMessages30);
 
-  const [activeTab, setActiveTab] = useState<ViewTab>('map');
+  const [activeTab, setActiveTab] = useState<ViewTab>(() => {
+    try {
+      const tab = new URLSearchParams(window.location.search).get('tab');
+      if (
+        tab === 'map' ||
+        tab === 'robots' ||
+        tab === 'research' ||
+        tab === 'opensource' ||
+        tab === 'capital' ||
+        tab === 'news' ||
+        tab === 'roadmap' ||
+        tab === 'media' ||
+        tab === 'docs'
+      ) {
+        return tab;
+      }
+    } catch {
+      // ignore
+    }
+    return 'map';
+  });
+  const [docsMode, setDocsMode] = useState<'reports' | 'okf'>(() => {
+    try {
+      return new URLSearchParams(window.location.search).get('docsMode') === 'okf'
+        ? 'okf'
+        : 'reports';
+    } catch {
+      return 'reports';
+    }
+  });
   const [mapMode, setMapMode] = useState<'atlas' | 'civ'>(() => {
     try {
       const p = new URLSearchParams(window.location.search).get('view');
@@ -70,6 +100,12 @@ export function App() {
 
   const openDoc = (filename: string) => {
     setActiveDoc(filename);
+    setDocsMode('reports');
+    setActiveTab('docs');
+  };
+
+  const openOkf = () => {
+    setDocsMode('okf');
     setActiveTab('docs');
   };
 
@@ -240,10 +276,40 @@ export function App() {
           />
         )}
 
+        {activeTab === 'roadmap' && (
+          <RoadmapView
+            data={data}
+            onNavigateTab={setActiveTab}
+            onOpenDoc={openDoc}
+            onOpenOkf={openOkf}
+            onLocateRepo={(repo) =>
+              jumpToMap({
+                layer: 'opensource',
+                id: repo.id,
+                lat: repo.lat,
+                lng: repo.lng,
+                country_code: repo.country_code,
+              })
+            }
+            onLocateRobot={(robot) =>
+              jumpToMap({
+                layer: 'robot_oem',
+                id: robot.id,
+                lat: robot.lat,
+                lng: robot.lng,
+                country_code: robot.country_code,
+              })
+            }
+            formatNumber={formatNumber}
+            t={t}
+          />
+        )}
+
         {activeTab === 'docs' && (
           <ResearchDocsView
             manifest={data.docsManifest}
             initialDoc={activeDoc}
+            initialMode={docsMode}
             locale={locale}
             locales={data.localesFile.locales}
             t={t}

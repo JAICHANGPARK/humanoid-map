@@ -89,11 +89,29 @@ def main() -> None:
         encoding="utf-8",
     )
 
+    # 5. Open Knowledge Format (OKF) bundle + interactive graph viewer
+    okf_src = ROOT / "okf"
+    okf_count = 0
+    if okf_src.exists():
+        okf_out = OUT / "okf"
+        okf_out.mkdir(parents=True, exist_ok=True)
+        for src in sorted(okf_src.rglob("*")):
+            if not src.is_file():
+                continue
+            if src.suffix not in (".md", ".html"):
+                continue
+            rel = src.relative_to(okf_src)
+            dst = okf_out / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst)
+            okf_count += 1
+
     print(f"Synced web assets to {OUT}: "
           f"{len(list(data_out.glob('*.json')))} data, "
           f"{len(list(geo_out.glob('*.geojson')))} geo, "
           f"{len(list(i18n_out.glob('*.json')))} i18n, "
-          f"{len(manifest)} docs.")
+          f"{len(manifest)} docs, "
+          f"{okf_count} okf.")
 
 
 if __name__ == "__main__":

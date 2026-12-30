@@ -17,6 +17,7 @@ export type ViewTab =
   | 'opensource'
   | 'capital'
   | 'news'
+  | 'roadmap'
   | 'media'
   | 'docs';
 
