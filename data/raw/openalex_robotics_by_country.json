@@ -1,0 +1,1045 @@
+{
+  "meta": {
+    "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+    "count": 520548,
+    "db_response_time_ms": 46,
+    "page": 1,
+    "per_page": 200,
+    "groups_count": 200,
+    "x_query": {
+      "oql": "get works where published from 2020 through 2026\n  and title-abstract has (robotics);\nthen, group those works by institution country",
+      "x_new_oql": "get works where published from 2020 through 2026\n  and title-abstract has (robotics);\nthen, group those works by institution country",
+      "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+          {
+            "column_id": "publication_year",
+            "value": 2020,
+            "operator": ">="
+          },
+          {
+            "column_id": "publication_year",
+            "value": 2026,
+            "operator": "<="
+          },
+          {
+            "column_id": "title_and_abstract.search",
+            "value": "robotics",
+            "operator": "has"
+          }
+        ],
+        "group_by": [
+          {
+            "column_id": "authorships.institutions.country_code"
+          }
+        ]
+      },
+      "url": "/works?filter=publication_year:2020-2026,title_and_abstract.search:robotics&group_by=authorships.institutions.country_code",
+      "order": "most works first",
+      "order_default": true
+    },
+    "cost_usd": 0.001
+  },
+  "group_by": [
+    {
+      "key": "https://openalex.org/countries/CN",
+      "key_display_name": "China",
+      "count": 108399
+    },
+    {
+      "key": "https://openalex.org/countries/US",
+      "key_display_name": "United States",
+      "count": 76014
+    },
+    {
+      "key": "https://openalex.org/countries/JP",
+      "key_display_name": "Japan",
+      "count": 27158
+    },
+    {
+      "key": "https://openalex.org/countries/IN",
+      "key_display_name": "India",
+      "count": 27000
+    },
+    {
+      "key": "https://openalex.org/countries/DE",
+      "key_display_name": "Germany",
+      "count": 23815
+    },
+    {
+      "key": "https://openalex.org/countries/GB",
+      "key_display_name": "United Kingdom",
+      "count": 23431
+    },
+    {
+      "key": "https://openalex.org/countries/IT",
+      "key_display_name": "Italy",
+      "count": 20468
+    },
+    {
+      "key": "https://openalex.org/countries/KR",
+      "key_display_name": "South Korea",
+      "count": 16161
+    },
+    {
+      "key": "https://openalex.org/countries/FR",
+      "key_display_name": "France",
+      "count": 13491
+    },
+    {
+      "key": "https://openalex.org/countries/CA",
+      "key_display_name": "Canada",
+      "count": 11003
+    },
+    {
+      "key": "https://openalex.org/countries/ES",
+      "key_display_name": "Spain",
+      "count": 10958
+    },
+    {
+      "key": "https://openalex.org/countries/RU",
+      "key_display_name": "Russia",
+      "count": 9783
+    },
+    {
+      "key": "https://openalex.org/countries/AU",
+      "key_display_name": "Australia",
+      "count": 8382
+    },
+    {
+      "key": "https://openalex.org/countries/HK",
+      "key_display_name": "Hong Kong",
+      "count": 7377
+    },
+    {
+      "key": "https://openalex.org/countries/TR",
+      "key_display_name": "Turkey",
+      "count": 7076
+    },
+    {
+      "key": "https://openalex.org/countries/NL",
+      "key_display_name": "Netherlands",
+      "count": 7027
+    },
+    {
+      "key": "https://openalex.org/countries/ID",
+      "key_display_name": "Indonesia",
+      "count": 6876
+    },
+    {
+      "key": "https://openalex.org/countries/BR",
+      "key_display_name": "Brazil",
+      "count": 6598
+    },
+    {
+      "key": "https://openalex.org/countries/CH",
+      "key_display_name": "Switzerland",
+      "count": 6423
+    },
+    {
+      "key": "https://openalex.org/countries/SG",
+      "key_display_name": "Singapore",
+      "count": 5932
+    },
+    {
+      "key": "https://openalex.org/countries/TW",
+      "key_display_name": "Taiwan",
+      "count": 4717
+    },
+    {
+      "key": "https://openalex.org/countries/SE",
+      "key_display_name": "Sweden",
+      "count": 4682
+    },
+    {
+      "key": "https://openalex.org/countries/PL",
+      "key_display_name": "Poland",
+      "count": 3931
+    },
+    {
+      "key": "https://openalex.org/countries/MY",
+      "key_display_name": "Malaysia",
+      "count": 3907
+    },
+    {
+      "key": "https://openalex.org/countries/BE",
+      "key_display_name": "Belgium",
+      "count": 3655
+    },
+    {
+      "key": "https://openalex.org/countries/MX",
+      "key_display_name": "Mexico",
+      "count": 3584
+    },
+    {
+      "key": "https://openalex.org/countries/PT",
+      "key_display_name": "Portugal",
+      "count": 3351
+    },
+    {
+      "key": "https://openalex.org/countries/GR",
+      "key_display_name": "Greece",
+      "count": 3272
+    },
+    {
+      "key": "https://openalex.org/countries/SA",
+      "key_display_name": "Saudi Arabia",
+      "count": 3257
+    },
+    {
+      "key": "https://openalex.org/countries/IR",
+      "key_display_name": "Iran",
+      "count": 3246
+    },
+    {
+      "key": "https://openalex.org/countries/AT",
+      "key_display_name": "Austria",
+      "count": 3185
+    },
+    {
+      "key": "https://openalex.org/countries/UA",
+      "key_display_name": "Ukraine",
+      "count": 3123
+    },
+    {
+      "key": "https://openalex.org/countries/DK",
+      "key_display_name": "Denmark",
+      "count": 2982
+    },
+    {
+      "key": "https://openalex.org/countries/VN",
+      "key_display_name": "Vietnam",
+      "count": 2978
+    },
+    {
+      "key": "https://openalex.org/countries/FI",
+      "key_display_name": "Finland",
+      "count": 2806
+    },
+    {
+      "key": "https://openalex.org/countries/PK",
+      "key_display_name": "Pakistan",
+      "count": 2766
+    },
+    {
+      "key": "https://openalex.org/countries/RO",
+      "key_display_name": "Romania",
+      "count": 2578
+    },
+    {
+      "key": "https://openalex.org/countries/CZ",
+      "key_display_name": "Czechia",
+      "count": 2565
+    },
+    {
+      "key": "https://openalex.org/countries/NO",
+      "key_display_name": "Norway",
+      "count": 2461
+    },
+    {
+      "key": "https://openalex.org/countries/AE",
+      "key_display_name": "United Arab Emirates",
+      "count": 2361
+    },
+    {
+      "key": "https://openalex.org/countries/EG",
+      "key_display_name": "Egypt",
+      "count": 2216
+    },
+    {
+      "key": "https://openalex.org/countries/TH",
+      "key_display_name": "Thailand",
+      "count": 1936
+    },
+    {
+      "key": "https://openalex.org/countries/IL",
+      "key_display_name": "Israel",
+      "count": 1883
+    },
+    {
+      "key": "https://openalex.org/countries/IQ",
+      "key_display_name": "Iraq",
+      "count": 1827
+    },
+    {
+      "key": "https://openalex.org/countries/IE",
+      "key_display_name": "Ireland",
+      "count": 1668
+    },
+    {
+      "key": "https://openalex.org/countries/CO",
+      "key_display_name": "Colombia",
+      "count": 1658
+    },
+    {
+      "key": "https://openalex.org/countries/HU",
+      "key_display_name": "Hungary",
+      "count": 1531
+    },
+    {
+      "key": "https://openalex.org/countries/ZA",
+      "key_display_name": "South Africa",
+      "count": 1481
+    },
+    {
+      "key": "https://openalex.org/countries/NG",
+      "key_display_name": "Nigeria",
+      "count": 1471
+    },
+    {
+      "key": "https://openalex.org/countries/EC",
+      "key_display_name": "Ecuador",
+      "count": 1446
+    },
+    {
+      "key": "https://openalex.org/countries/BD",
+      "key_display_name": "Bangladesh",
+      "count": 1267
+    },
+    {
+      "key": "https://openalex.org/countries/NZ",
+      "key_display_name": "New Zealand",
+      "count": 1188
+    },
+    {
+      "key": "https://openalex.org/countries/MO",
+      "key_display_name": "Macao",
+      "count": 1079
+    },
+    {
+      "key": "https://openalex.org/countries/KZ",
+      "key_display_name": "Kazakhstan",
+      "count": 1029
+    },
+    {
+      "key": "https://openalex.org/countries/BG",
+      "key_display_name": "Bulgaria",
+      "count": 957
+    },
+    {
+      "key": "https://openalex.org/countries/UZ",
+      "key_display_name": "Uzbekistan",
+      "count": 949
+    },
+    {
+      "key": "https://openalex.org/countries/PE",
+      "key_display_name": "Peru",
+      "count": 932
+    },
+    {
+      "key": "https://openalex.org/countries/SK",
+      "key_display_name": "Slovakia",
+      "count": 929
+    },
+    {
+      "key": "https://openalex.org/countries/DZ",
+      "key_display_name": "Algeria",
+      "count": 910
+    },
+    {
+      "key": "https://openalex.org/countries/CL",
+      "key_display_name": "Chile",
+      "count": 888
+    },
+    {
+      "key": "https://openalex.org/countries/TN",
+      "key_display_name": "Tunisia",
+      "count": 858
+    },
+    {
+      "key": "https://openalex.org/countries/MA",
+      "key_display_name": "Morocco",
+      "count": 833
+    },
+    {
+      "key": "https://openalex.org/countries/JO",
+      "key_display_name": "Jordan",
+      "count": 824
+    },
+    {
+      "key": "https://openalex.org/countries/SI",
+      "key_display_name": "Slovenia",
+      "count": 824
+    },
+    {
+      "key": "https://openalex.org/countries/RS",
+      "key_display_name": "Serbia",
+      "count": 732
+    },
+    {
+      "key": "https://openalex.org/countries/HR",
+      "key_display_name": "Croatia",
+      "count": 727
+    },
+    {
+      "key": "https://openalex.org/countries/PH",
+      "key_display_name": "Philippines",
+      "count": 707
+    },
+    {
+      "key": "https://openalex.org/countries/AR",
+      "key_display_name": "Argentina",
+      "count": 619
+    },
+    {
+      "key": "https://openalex.org/countries/EE",
+      "key_display_name": "Estonia",
+      "count": 540
+    },
+    {
+      "key": "https://openalex.org/countries/LU",
+      "key_display_name": "Luxembourg",
+      "count": 528
+    },
+    {
+      "key": "https://openalex.org/countries/CY",
+      "key_display_name": "Cyprus",
+      "count": 509
+    },
+    {
+      "key": "https://openalex.org/countries/LK",
+      "key_display_name": "Sri Lanka",
+      "count": 508
+    },
+    {
+      "key": "https://openalex.org/countries/QA",
+      "key_display_name": "Qatar",
+      "count": 497
+    },
+    {
+      "key": "https://openalex.org/countries/LT",
+      "key_display_name": "Lithuania",
+      "count": 489
+    },
+    {
+      "key": "https://openalex.org/countries/LB",
+      "key_display_name": "Lebanon",
+      "count": 438
+    },
+    {
+      "key": "https://openalex.org/countries/OM",
+      "key_display_name": "Oman",
+      "count": 376
+    },
+    {
+      "key": "https://openalex.org/countries/KW",
+      "key_display_name": "Kuwait",
+      "count": 274
+    },
+    {
+      "key": "https://openalex.org/countries/AZ",
+      "key_display_name": "Azerbaijan",
+      "count": 266
+    },
+    {
+      "key": "https://openalex.org/countries/BA",
+      "key_display_name": "Bosnia & Herzegovina",
+      "count": 258
+    },
+    {
+      "key": "https://openalex.org/countries/ET",
+      "key_display_name": "Ethiopia",
+      "count": 237
+    },
+    {
+      "key": "https://openalex.org/countries/LV",
+      "key_display_name": "Latvia",
+      "count": 224
+    },
+    {
+      "key": "https://openalex.org/countries/BY",
+      "key_display_name": "Belarus",
+      "count": 186
+    },
+    {
+      "key": "https://openalex.org/countries/LY",
+      "key_display_name": "Libya",
+      "count": 183
+    },
+    {
+      "key": "https://openalex.org/countries/GH",
+      "key_display_name": "Ghana",
+      "count": 164
+    },
+    {
+      "key": "https://openalex.org/countries/KE",
+      "key_display_name": "Kenya",
+      "count": 164
+    },
+    {
+      "key": "https://openalex.org/countries/BH",
+      "key_display_name": "Bahrain",
+      "count": 162
+    },
+    {
+      "key": "https://openalex.org/countries/VE",
+      "key_display_name": "Venezuela",
+      "count": 148
+    },
+    {
+      "key": "https://openalex.org/countries/NP",
+      "key_display_name": "Nepal",
+      "count": 143
+    },
+    {
+      "key": "https://openalex.org/countries/MK",
+      "key_display_name": "North Macedonia",
+      "count": 138
+    },
+    {
+      "key": "https://openalex.org/countries/UY",
+      "key_display_name": "Uruguay",
+      "count": 134
+    },
+    {
+      "key": "https://openalex.org/countries/SY",
+      "key_display_name": "Syria",
+      "count": 129
+    },
+    {
+      "key": "https://openalex.org/countries/CR",
+      "key_display_name": "Costa Rica",
+      "count": 123
+    },
+    {
+      "key": "https://openalex.org/countries/GE",
+      "key_display_name": "Georgia",
+      "count": 111
+    },
+    {
+      "key": "https://openalex.org/countries/HN",
+      "key_display_name": "Honduras",
+      "count": 111
+    },
+    {
+      "key": "https://openalex.org/countries/PS",
+      "key_display_name": "Palestine",
+      "count": 110
+    },
+    {
+      "key": "https://openalex.org/countries/UG",
+      "key_display_name": "Uganda",
+      "count": 106
+    },
+    {
+      "key": "https://openalex.org/countries/YE",
+      "key_display_name": "Yemen",
+      "count": 104
+    },
+    {
+      "key": "https://openalex.org/countries/BN",
+      "key_display_name": "Brunei",
+      "count": 101
+    },
+    {
+      "key": "https://openalex.org/countries/AM",
+      "key_display_name": "Armenia",
+      "count": 100
+    },
+    {
+      "key": "https://openalex.org/countries/PA",
+      "key_display_name": "Panama",
+      "count": 95
+    },
+    {
+      "key": "https://openalex.org/countries/ZW",
+      "key_display_name": "Zimbabwe",
+      "count": 91
+    },
+    {
+      "key": "https://openalex.org/countries/SD",
+      "key_display_name": "Sudan",
+      "count": 85
+    },
+    {
+      "key": "https://openalex.org/countries/MT",
+      "key_display_name": "Malta",
+      "count": 84
+    },
+    {
+      "key": "https://openalex.org/countries/SV",
+      "key_display_name": "El Salvador",
+      "count": 83
+    },
+    {
+      "key": "https://openalex.org/countries/FJ",
+      "key_display_name": "Fiji",
+      "count": 79
+    },
+    {
+      "key": "https://openalex.org/countries/AL",
+      "key_display_name": "Albania",
+      "count": 70
+    },
+    {
+      "key": "https://openalex.org/countries/CU",
+      "key_display_name": "Cuba",
+      "count": 68
+    },
+    {
+      "key": "https://openalex.org/countries/KG",
+      "key_display_name": "Kyrgyzstan",
+      "count": 68
+    },
+    {
+      "key": "https://openalex.org/countries/PR",
+      "key_display_name": "Puerto Rico",
+      "count": 68
+    },
+    {
+      "key": "https://openalex.org/countries/RW",
+      "key_display_name": "Rwanda",
+      "count": 65
+    },
+    {
+      "key": "https://openalex.org/countries/MM",
+      "key_display_name": "Myanmar",
+      "count": 64
+    },
+    {
+      "key": "https://openalex.org/countries/CM",
+      "key_display_name": "Cameroon",
+      "count": 63
+    },
+    {
+      "key": "https://openalex.org/countries/AF",
+      "key_display_name": "Afghanistan",
+      "count": 60
+    },
+    {
+      "key": "https://openalex.org/countries/IS",
+      "key_display_name": "Iceland",
+      "count": 57
+    },
+    {
+      "key": "https://openalex.org/countries/TZ",
+      "key_display_name": "Tanzania",
+      "count": 55
+    },
+    {
+      "key": "https://openalex.org/countries/XK",
+      "key_display_name": "Kosovo",
+      "count": 53
+    },
+    {
+      "key": "https://openalex.org/countries/BW",
+      "key_display_name": "Botswana",
+      "count": 47
+    },
+    {
+      "key": "https://openalex.org/countries/BO",
+      "key_display_name": "Bolivia",
+      "count": 43
+    },
+    {
+      "key": "https://openalex.org/countries/MD",
+      "key_display_name": "Moldova",
+      "count": 42
+    },
+    {
+      "key": "https://openalex.org/countries/GD",
+      "key_display_name": "Grenada",
+      "count": 39
+    },
+    {
+      "key": "https://openalex.org/countries/SN",
+      "key_display_name": "Senegal",
+      "count": 39
+    },
+    {
+      "key": "https://openalex.org/countries/MN",
+      "key_display_name": "Mongolia",
+      "count": 38
+    },
+    {
+      "key": "https://openalex.org/countries/TT",
+      "key_display_name": "Trinidad & Tobago",
+      "count": 34
+    },
+    {
+      "key": "https://openalex.org/countries/GT",
+      "key_display_name": "Guatemala",
+      "count": 30
+    },
+    {
+      "key": "https://openalex.org/countries/BB",
+      "key_display_name": "Barbados",
+      "count": 29
+    },
+    {
+      "key": "https://openalex.org/countries/GP",
+      "key_display_name": "Guadeloupe",
+      "count": 29
+    },
+    {
+      "key": "https://openalex.org/countries/KH",
+      "key_display_name": "Cambodia",
+      "count": 28
+    },
+    {
+      "key": "https://openalex.org/countries/RE",
+      "key_display_name": "Réunion",
+      "count": 28
+    },
+    {
+      "key": "https://openalex.org/countries/CD",
+      "key_display_name": "DR Congo",
+      "count": 24
+    },
+    {
+      "key": "https://openalex.org/countries/KP",
+      "key_display_name": "North Korea",
+      "count": 24
+    },
+    {
+      "key": "https://openalex.org/countries/MU",
+      "key_display_name": "Mauritius",
+      "count": 24
+    },
+    {
+      "key": "https://openalex.org/countries/NA",
+      "key_display_name": "Namibia",
+      "count": 24
+    },
+    {
+      "key": "https://openalex.org/countries/PY",
+      "key_display_name": "Paraguay",
+      "count": 24
+    },
+    {
+      "key": "https://openalex.org/countries/ZM",
+      "key_display_name": "Zambia",
+      "count": 22
+    },
+    {
+      "key": "https://openalex.org/countries/DO",
+      "key_display_name": "Dominican Rep.",
+      "count": 21
+    },
+    {
+      "key": "https://openalex.org/countries/JM",
+      "key_display_name": "Jamaica",
+      "count": 20
+    },
+    {
+      "key": "https://openalex.org/countries/PG",
+      "key_display_name": "Papua New Guinea",
+      "count": 19
+    },
+    {
+      "key": "https://openalex.org/countries/ME",
+      "key_display_name": "Montenegro",
+      "count": 18
+    },
+    {
+      "key": "https://openalex.org/countries/BJ",
+      "key_display_name": "Benin",
+      "count": 15
+    },
+    {
+      "key": "https://openalex.org/countries/TJ",
+      "key_display_name": "Tajikistan",
+      "count": 15
+    },
+    {
+      "key": "https://openalex.org/countries/CI",
+      "key_display_name": "Ivory Coast",
+      "count": 14
+    },
+    {
+      "key": "https://openalex.org/countries/MV",
+      "key_display_name": "Maldives",
+      "count": 14
+    },
+    {
+      "key": "https://openalex.org/countries/KN",
+      "key_display_name": "St. Kitts & Nevis",
+      "count": 12
+    },
+    {
+      "key": "https://openalex.org/countries/LI",
+      "key_display_name": "Liechtenstein",
+      "count": 12
+    },
+    {
+      "key": "https://openalex.org/countries/NI",
+      "key_display_name": "Nicaragua",
+      "count": 12
+    },
+    {
+      "key": "https://openalex.org/countries/AG",
+      "key_display_name": "Antigua and Barbuda",
+      "count": 11
+    },
+    {
+      "key": "https://openalex.org/countries/GM",
+      "key_display_name": "Gambia",
+      "count": 11
+    },
+    {
+      "key": "https://openalex.org/countries/AO",
+      "key_display_name": "Angola",
+      "count": 9
+    },
+    {
+      "key": "https://openalex.org/countries/MC",
+      "key_display_name": "Monaco",
+      "count": 8
+    },
+    {
+      "key": "https://openalex.org/countries/SO",
+      "key_display_name": "Somalia",
+      "count": 8
+    },
+    {
+      "key": "https://openalex.org/countries/TD",
+      "key_display_name": "Chad",
+      "count": 8
+    },
+    {
+      "key": "https://openalex.org/countries/TM",
+      "key_display_name": "Turkmenistan",
+      "count": 8
+    },
+    {
+      "key": "https://openalex.org/countries/BT",
+      "key_display_name": "Bhutan",
+      "count": 7
+    },
+    {
+      "key": "https://openalex.org/countries/DM",
+      "key_display_name": "Dominica",
+      "count": 7
+    },
+    {
+      "key": "https://openalex.org/countries/GY",
+      "key_display_name": "Guyana",
+      "count": 7
+    },
+    {
+      "key": "https://openalex.org/countries/BF",
+      "key_display_name": "Burkina Faso",
+      "count": 6
+    },
+    {
+      "key": "https://openalex.org/countries/CW",
+      "key_display_name": "Curaçao",
+      "count": 6
+    },
+    {
+      "key": "https://openalex.org/countries/KY",
+      "key_display_name": "Cayman Islands",
+      "count": 6
+    },
+    {
+      "key": "https://openalex.org/countries/LA",
+      "key_display_name": "Laos",
+      "count": 6
+    },
+    {
+      "key": "https://openalex.org/countries/MW",
+      "key_display_name": "Malawi",
+      "count": 6
+    },
+    {
+      "key": "https://openalex.org/countries/NC",
+      "key_display_name": "New Caledonia",
+      "count": 6
+    },
+    {
+      "key": "https://openalex.org/countries/NE",
+      "key_display_name": "Niger",
+      "count": 6
+    },
+    {
+      "key": "https://openalex.org/countries/SX",
+      "key_display_name": "Sint Maarten",
+      "count": 6
+    },
+    {
+      "key": "https://openalex.org/countries/MZ",
+      "key_display_name": "Mozambique",
+      "count": 5
+    },
+    {
+      "key": "https://openalex.org/countries/SJ",
+      "key_display_name": "Svalbard and Jan Mayen",
+      "count": 5
+    },
+    {
+      "key": "https://openalex.org/countries/SL",
+      "key_display_name": "Sierra Leone",
+      "count": 5
+    },
+    {
+      "key": "https://openalex.org/countries/SZ",
+      "key_display_name": "Eswatini",
+      "count": 5
+    },
+    {
+      "key": "https://openalex.org/countries/VI",
+      "key_display_name": "US Virgin Islands",
+      "count": 5
+    },
+    {
+      "key": "https://openalex.org/countries/BM",
+      "key_display_name": "Bermuda",
+      "count": 4
+    },
+    {
+      "key": "https://openalex.org/countries/BS",
+      "key_display_name": "Bahamas",
+      "count": 4
+    },
+    {
+      "key": "https://openalex.org/countries/CG",
+      "key_display_name": "Congo",
+      "count": 4
+    },
+    {
+      "key": "https://openalex.org/countries/GF",
+      "key_display_name": "French Guiana",
+      "count": 4
+    },
+    {
+      "key": "https://openalex.org/countries/LR",
+      "key_display_name": "Liberia",
+      "count": 4
+    },
+    {
+      "key": "https://openalex.org/countries/MG",
+      "key_display_name": "Madagascar",
+      "count": 4
+    },
+    {
+      "key": "https://openalex.org/countries/ML",
+      "key_display_name": "Mali",
+      "count": 4
+    },
+    {
+      "key": "https://openalex.org/countries/SM",
+      "key_display_name": "San Marino",
+      "count": 4
+    },
+    {
+      "key": "https://openalex.org/countries/VA",
+      "key_display_name": "Vatican City",
+      "count": 4
+    },
+    {
+      "key": "https://openalex.org/countries/VC",
+      "key_display_name": "St. Vincent & Grenadines",
+      "count": 4
+    },
+    {
+      "key": "https://openalex.org/countries/BI",
+      "key_display_name": "Burundi",
+      "count": 3
+    },
+    {
+      "key": "https://openalex.org/countries/DJ",
+      "key_display_name": "Djibouti",
+      "count": 3
+    },
+    {
+      "key": "https://openalex.org/countries/GA",
+      "key_display_name": "Gabon",
+      "count": 3
+    },
+    {
+      "key": "https://openalex.org/countries/KM",
+      "key_display_name": "Comoros",
+      "count": 3
+    },
+    {
+      "key": "https://openalex.org/countries/MR",
+      "key_display_name": "Mauritania",
+      "count": 3
+    },
+    {
+      "key": "https://openalex.org/countries/PF",
+      "key_display_name": "French Polynesia",
+      "count": 3
+    },
+    {
+      "key": "https://openalex.org/countries/CF",
+      "key_display_name": "Central African Republic",
+      "count": 2
+    },
+    {
+      "key": "https://openalex.org/countries/CV",
+      "key_display_name": "Cabo Verde",
+      "count": 2
+    },
+    {
+      "key": "https://openalex.org/countries/FO",
+      "key_display_name": "Faroe Islands",
+      "count": 2
+    },
+    {
+      "key": "https://openalex.org/countries/GQ",
+      "key_display_name": "Equatorial Guinea",
+      "count": 2
+    },
+    {
+      "key": "https://openalex.org/countries/HT",
+      "key_display_name": "Haiti",
+      "count": 2
+    },
+    {
+      "key": "https://openalex.org/countries/LC",
+      "key_display_name": "Saint Lucia",
+      "count": 2
+    },
+    {
+      "key": "https://openalex.org/countries/SS",
+      "key_display_name": "South Sudan",
+      "count": 2
+    },
+    {
+      "key": "https://openalex.org/countries/TC",
+      "key_display_name": "Turks & Caicos Islands",
+      "count": 2
+    },
+    {
+      "key": "https://openalex.org/countries/TG",
+      "key_display_name": "Togo",
+      "count": 2
+    },
+    {
+      "key": "https://openalex.org/countries/YT",
+      "key_display_name": "Mayotte",
+      "count": 2
+    },
+    {
+      "key": "https://openalex.org/countries/AD",
+      "key_display_name": "Andorra",
+      "count": 1
+    },
+    {
+      "key": "https://openalex.org/countries/BZ",
+      "key_display_name": "Belize",
+      "count": 1
+    },
+    {
+      "key": "https://openalex.org/countries/ER",
+      "key_display_name": "Eritrea",
+      "count": 1
+    },
+    {
+      "key": "https://openalex.org/countries/GI",
+      "key_display_name": "Gibraltar",
+      "count": 1
+    },
+    {
+      "key": "https://openalex.org/countries/GL",
+      "key_display_name": "Greenland",
+      "count": 1
+    },
+    {
+      "key": "https://openalex.org/countries/GN",
+      "key_display_name": "Guinea",
+      "count": 1
+    }
+  ]
+}

@@ -1,131 +1,185 @@
 {
   "as_of_date": "2026-12-30",
-  "source": "OpenAlex publication_year aggregations (2010-2026)",
+  "source": "OpenAlex strict title/abstract & curated topic aggregations (2010-2026)",
+  "methodology": {
+    "provider": "OpenAlex (CC0)",
+    "counting_rule": "Full counting per participating country/institution for multi-author works; country and institution totals are not mutually exclusive.",
+    "tracks": {
+      "humanoid": {
+        "label": "Humanoid Robot (Strict)",
+        "scope": "Title & Abstract exact phrase (excludes passing full-text mentions)",
+        "query": "title_and_abstract.search:\"humanoid robot\"",
+        "country_window": "2020-2026"
+      },
+      "vla": {
+        "label": "Vision-Language-Action (VLA)",
+        "scope": "Title & Abstract exact phrase",
+        "query": "title_and_abstract.search:\"vision-language-action\"",
+        "country_window": "2020-2026"
+      },
+      "locomotion": {
+        "label": "Robotic Locomotion & Control",
+        "scope": "OpenAlex curated Topic T10879 (bipedal, quadruped & legged control)",
+        "query": "topics.id:T10879",
+        "country_window": "2020-2026"
+      },
+      "manipulation": {
+        "label": "Robot Manipulation & Learning",
+        "scope": "OpenAlex curated Topic T10653 (grasping, hands & manipulation)",
+        "query": "topics.id:T10653",
+        "country_window": "2020-2026"
+      },
+      "robotics": {
+        "label": "General Robotics (Benchmark)",
+        "scope": "Title & Abstract keyword 'robotics' (broad discipline benchmark)",
+        "query": "title_and_abstract.search:robotics",
+        "country_window": "2020-2026"
+      }
+    }
+  },
   "totals": {
-    "humanoid": 111028,
+    "humanoid": 20115,
     "locomotion": 68556,
     "manipulation": 129154,
-    "vla": 213834
+    "vla": 4413,
+    "robotics": 870851
   },
   "yearly": [
     {
       "year": 2010,
-      "humanoid": 2328,
+      "humanoid": 864,
       "locomotion": 3437,
       "manipulation": 3248,
-      "vla": 2285
+      "vla": 0,
+      "robotics": 24658
     },
     {
       "year": 2011,
-      "humanoid": 2350,
+      "humanoid": 924,
       "locomotion": 3781,
       "manipulation": 3561,
-      "vla": 2562
+      "vla": 0,
+      "robotics": 27833
     },
     {
       "year": 2012,
-      "humanoid": 2708,
+      "humanoid": 965,
       "locomotion": 3820,
       "manipulation": 3760,
-      "vla": 2937
+      "vla": 0,
+      "robotics": 29009
     },
     {
       "year": 2013,
-      "humanoid": 3069,
+      "humanoid": 1057,
       "locomotion": 3980,
       "manipulation": 3967,
-      "vla": 3132
+      "vla": 0,
+      "robotics": 31101
     },
     {
       "year": 2014,
-      "humanoid": 3233,
+      "humanoid": 1100,
       "locomotion": 3821,
       "manipulation": 4133,
-      "vla": 3729
+      "vla": 0,
+      "robotics": 31935
     },
     {
       "year": 2015,
-      "humanoid": 3589,
+      "humanoid": 1103,
       "locomotion": 3823,
       "manipulation": 4312,
-      "vla": 4310
+      "vla": 0,
+      "robotics": 33410
     },
     {
       "year": 2016,
-      "humanoid": 3942,
+      "humanoid": 1139,
       "locomotion": 3837,
       "manipulation": 4672,
-      "vla": 5054
+      "vla": 0,
+      "robotics": 35850
     },
     {
       "year": 2017,
-      "humanoid": 4451,
+      "humanoid": 1125,
       "locomotion": 3734,
       "manipulation": 4858,
-      "vla": 5894
+      "vla": 0,
+      "robotics": 40126
     },
     {
       "year": 2018,
-      "humanoid": 5558,
+      "humanoid": 1215,
       "locomotion": 3774,
       "manipulation": 5723,
-      "vla": 7558
+      "vla": 0,
+      "robotics": 45467
     },
     {
       "year": 2019,
-      "humanoid": 6265,
+      "humanoid": 1118,
       "locomotion": 3989,
       "manipulation": 6396,
-      "vla": 9139
+      "vla": 0,
+      "robotics": 50914
     },
     {
       "year": 2020,
-      "humanoid": 6781,
+      "humanoid": 962,
       "locomotion": 3479,
       "manipulation": 6692,
-      "vla": 11033
+      "vla": 1,
+      "robotics": 52022
     },
     {
       "year": 2021,
-      "humanoid": 7436,
+      "humanoid": 954,
       "locomotion": 3629,
       "manipulation": 7187,
-      "vla": 12482
+      "vla": 0,
+      "robotics": 55234
     },
     {
       "year": 2022,
-      "humanoid": 7509,
+      "humanoid": 932,
       "locomotion": 3657,
       "manipulation": 7810,
-      "vla": 13199
+      "vla": 1,
+      "robotics": 57762
     },
     {
       "year": 2023,
-      "humanoid": 9050,
+      "humanoid": 941,
       "locomotion": 3863,
       "manipulation": 9066,
-      "vla": 17996
+      "vla": 3,
+      "robotics": 65464
     },
     {
       "year": 2024,
-      "humanoid": 10283,
+      "humanoid": 1151,
       "locomotion": 4331,
       "manipulation": 10900,
-      "vla": 25767
+      "vla": 36,
+      "robotics": 76521
     },
     {
       "year": 2025,
-      "humanoid": 12607,
+      "humanoid": 1747,
       "locomotion": 5010,
       "manipulation": 15056,
-      "vla": 34344
+      "vla": 408,
+      "robotics": 94589
     },
     {
       "year": 2026,
-      "humanoid": 19869,
+      "humanoid": 2818,
       "locomotion": 6591,
       "manipulation": 27813,
-      "vla": 52413
+      "vla": 3964,
+      "robotics": 118956
     }
   ]
 }

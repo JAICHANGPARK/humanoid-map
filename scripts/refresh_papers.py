@@ -124,10 +124,11 @@ def main() -> None:
     if not args.skip_openalex:
         print("\n=== 1. OpenAlex Yearly Trends (2010-2026) ===")
         trend_jobs = [
-            ("openalex_trend_humanoid.json", ["--search", "humanoid robot", "--filter", "publication_year:2010-2026", "--group-by", "publication_year"]),
+            ("openalex_trend_humanoid.json", ["--filter", 'title_and_abstract.search:"humanoid robot",publication_year:2010-2026', "--group-by", "publication_year"]),
             ("openalex_trend_locomotion.json", ["--filter", "topics.id:T10879,publication_year:2010-2026", "--group-by", "publication_year"]),
             ("openalex_trend_manipulation.json", ["--filter", "topics.id:T10653,publication_year:2010-2026", "--group-by", "publication_year"]),
-            ("openalex_trend_vla.json", ["--search", "vision language action robot", "--filter", "publication_year:2010-2026", "--group-by", "publication_year"]),
+            ("openalex_trend_vla.json", ["--filter", 'title_and_abstract.search:"vision-language-action",publication_year:2010-2026', "--group-by", "publication_year"]),
+            ("openalex_trend_robotics.json", ["--filter", "title_and_abstract.search:robotics,publication_year:2010-2026", "--group-by", "publication_year"]),
         ]
         for fname, extra in trend_jobs:
             ok = run_to_file(oa + ["filter", "works"] + extra, RAW / fname, env, sleep_sec=1.2, force=args.force)
@@ -140,12 +141,14 @@ def main() -> None:
             agg_jobs = [
                 ("openalex_locomotion_by_country.json", ["--filter", "topics.id:T10879,publication_year:2020-2026", "--group-by", "authorships.institutions.country_code"]),
                 ("openalex_manipulation_by_country.json", ["--filter", "topics.id:T10653,publication_year:2020-2026", "--group-by", "authorships.institutions.country_code"]),
-                ("openalex_humanoid_by_country.json", ["--search", "humanoid robot", "--filter", "publication_year:2020-2026", "--group-by", "authorships.institutions.country_code"]),
-                ("openalex_vla_by_country.json", ["--search", "vision language action robot", "--filter", "publication_year:2020-2026", "--group-by", "authorships.institutions.country_code"]),
-                ("openalex_humanoid_top_institutions.json", ["--search", "humanoid robot", "--filter", "publication_year:2020-2026", "--group-by", "authorships.institutions.id"]),
+                ("openalex_humanoid_by_country.json", ["--filter", 'title_and_abstract.search:"humanoid robot",publication_year:2020-2026', "--group-by", "authorships.institutions.country_code"]),
+                ("openalex_vla_by_country.json", ["--filter", 'title_and_abstract.search:"vision-language-action",publication_year:2020-2026', "--group-by", "authorships.institutions.country_code"]),
+                ("openalex_robotics_by_country.json", ["--filter", "title_and_abstract.search:robotics,publication_year:2020-2026", "--group-by", "authorships.institutions.country_code"]),
+                ("openalex_humanoid_top_institutions.json", ["--filter", 'title_and_abstract.search:"humanoid robot",publication_year:2020-2026', "--group-by", "authorships.institutions.id"]),
                 ("openalex_locomotion_top_institutions.json", ["--filter", "topics.id:T10879,publication_year:2020-2026", "--group-by", "authorships.institutions.id"]),
                 ("openalex_manipulation_top_institutions.json", ["--filter", "topics.id:T10653,publication_year:2020-2026", "--group-by", "authorships.institutions.id"]),
-                ("openalex_vla_top_institutions.json", ["--search", "vision language action robot", "--filter", "publication_year:2020-2026", "--group-by", "authorships.institutions.id"]),
+                ("openalex_vla_top_institutions.json", ["--filter", 'title_and_abstract.search:"vision-language-action",publication_year:2020-2026', "--group-by", "authorships.institutions.id"]),
+                ("openalex_robotics_top_institutions.json", ["--filter", "title_and_abstract.search:robotics,publication_year:2020-2026", "--group-by", "authorships.institutions.id"]),
             ]
             for fname, extra in agg_jobs:
                 ok = run_to_file(oa + ["filter", "works"] + extra, RAW / fname, env, sleep_sec=1.2, force=args.force)

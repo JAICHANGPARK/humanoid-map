@@ -22,25 +22,56 @@ interface ResearchPapersViewProps {
 
 type MetricField =
   | 'humanoid_works_2020_2026'
+  | 'vla_works_2020_2026'
   | 'locomotion_works_2020_2026'
   | 'manipulation_works_2020_2026'
-  | 'vla_works_2020_2026';
+  | 'robotics_works_2020_2026';
 
-type TrendKey = 'humanoid' | 'locomotion' | 'manipulation' | 'vla';
+type TrendKey = 'humanoid' | 'vla' | 'locomotion' | 'manipulation' | 'robotics';
 type InstTypeFilter = 'ALL' | 'education' | 'company' | 'facility' | 'other';
 
 const METRIC_TO_TREND: Record<MetricField, TrendKey> = {
   humanoid_works_2020_2026: 'humanoid',
+  vla_works_2020_2026: 'vla',
   locomotion_works_2020_2026: 'locomotion',
   manipulation_works_2020_2026: 'manipulation',
-  vla_works_2020_2026: 'vla',
+  robotics_works_2020_2026: 'robotics',
 };
 
 const METRIC_COLOR: Record<MetricField, string> = {
   humanoid_works_2020_2026: '#1D4ED8',
+  vla_works_2020_2026: '#6D28D9',
   locomotion_works_2020_2026: '#0F766E',
   manipulation_works_2020_2026: '#C2410C',
-  vla_works_2020_2026: '#6D28D9',
+  robotics_works_2020_2026: '#475569',
+};
+
+const FALLBACK_TRACK_META: Record<TrendKey, { label: string; scope: string; query: string }> = {
+  humanoid: {
+    label: 'Humanoid Robot (Strict)',
+    scope: 'Title & Abstract exact phrase (excludes passing full-text mentions)',
+    query: 'title_and_abstract.search:"humanoid robot"',
+  },
+  vla: {
+    label: 'Vision-Language-Action (VLA)',
+    scope: 'Title & Abstract exact phrase',
+    query: 'title_and_abstract.search:"vision-language-action"',
+  },
+  locomotion: {
+    label: 'Robotic Locomotion & Control',
+    scope: 'OpenAlex curated Topic T10879 (bipedal, quadruped & legged control)',
+    query: 'topics.id:T10879',
+  },
+  manipulation: {
+    label: 'Robot Manipulation & Learning',
+    scope: 'OpenAlex curated Topic T10653 (grasping, hands & manipulation)',
+    query: 'topics.id:T10653',
+  },
+  robotics: {
+    label: 'General Robotics (Benchmark)',
+    scope: "Title & Abstract keyword 'robotics' (broad discipline benchmark)",
+    query: 'title_and_abstract.search:robotics',
+  },
 };
 
 function matchesInstType(rawType: string, filter: InstTypeFilter): boolean {
@@ -98,6 +129,9 @@ export function ResearchPapersView({
 
   const trendKey = METRIC_TO_TREND[metric];
   const barColor = METRIC_COLOR[metric];
+  const activeTrackMeta = trends.methodology?.tracks?.[trendKey] ?? FALLBACK_TRACK_META[trendKey];
+  const verifyFilter = `${activeTrackMeta.query},publication_year:2020-2026`;
+  const verifyOpenAlexUrl = `https://api.openalex.org/works?filter=${encodeURIComponent(verifyFilter)}&group_by=authorships.institutions.country_code`;
 
   const maxTrend = useMemo(
     () => Math.max(1, ...trends.yearly.map((y) => y[trendKey] || 0)),
@@ -120,15 +154,23 @@ export function ResearchPapersView({
 
   const filteredInsts = useMemo(() => {
     const q = instQuery.trim().toLowerCase();
-    return institutions.filter((i) => {
-      if (instCountry !== 'ALL' && i.country_code !== instCountry) return false;
-      if (!matchesInstType(i.type, instType)) return false;
-      if (!q) return true;
-      return `${i.name} ${i.city} ${countryName(i.country_code)} ${i.notable_labs.join(' ')} ${i.type}`
-        .toLowerCase()
-        .includes(q);
-    });
-  }, [institutions, instCountry, instType, instQuery, countryName]);
+    return institutions
+      .filter((i) => {
+        if (instCountry !== 'ALL' && i.country_code !== instCountry) return false;
+        if (!matchesInstType(i.type, instType)) return false;
+        if (!q) return true;
+        return `${i.name} ${i.city} ${countryName(i.country_code)} ${i.notable_labs.join(' ')} ${i.type}`
+          .toLowerCase()
+          .includes(q);
+      })
+      .sort((a, b) => {
+        const diff = Number(b[metric] || 0) - Number(a[metric] || 0);
+        if (diff !== 0) return diff;
+        const humDiff = (b.humanoid_works_2020_2026 || 0) - (a.humanoid_works_2020_2026 || 0);
+        if (humDiff !== 0) return humDiff;
+        return (b.total_cited_by_count || 0) - (a.total_cited_by_count || 0);
+      });
+  }, [institutions, instCountry, instType, instQuery, countryName, metric]);
 
   const paperCategories = useMemo(
     () => Array.from(new Set(papers.map((p) => p.category))).sort(),
@@ -212,6 +254,13 @@ export function ResearchPapersView({
             </button>
             <button
               type="button"
+              className={`seg-btn ${metric === 'vla_works_2020_2026' ? 'active' : ''}`}
+              onClick={() => setMetric('vla_works_2020_2026')}
+            >
+              VLA
+            </button>
+            <button
+              type="button"
               className={`seg-btn ${metric === 'locomotion_works_2020_2026' ? 'active' : ''}`}
               onClick={() => setMetric('locomotion_works_2020_2026')}
             >
@@ -226,25 +275,39 @@ export function ResearchPapersView({
             </button>
             <button
               type="button"
-              className={`seg-btn ${metric === 'vla_works_2020_2026' ? 'active' : ''}`}
-              onClick={() => setMetric('vla_works_2020_2026')}
+              className={`seg-btn ${metric === 'robotics_works_2020_2026' ? 'active' : ''}`}
+              onClick={() => setMetric('robotics_works_2020_2026')}
             >
-              VLA / AI
+              Robotics (All)
             </button>
           </div>
         </div>
 
-        <p className="note-line">
-          Live bibliometrics &amp; author affiliations (universities, companies, labs) via{' '}
-          <a href="https://help.openalex.org/" target="_blank" rel="noreferrer">
-            OpenAlex
-          </a>{' '}
-          (CC0) and{' '}
-          <a href="https://info.arxiv.org/help/api/index.html" target="_blank" rel="noreferrer">
-            arXiv API
-          </a>
-          . Always verify individual paper licenses at the linked publisher or arXiv page.
-        </p>
+        <div className="methodology-card">
+          <div className="methodology-head">
+            <span className="methodology-title">
+              {activeTrackMeta.label} · {activeTrackMeta.scope}
+            </span>
+            <a
+              href={verifyOpenAlexUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="text-action"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 4, flexShrink: 0 }}
+            >
+              {t('verify_openalex', 'Verify on OpenAlex')} <ExternalLink size={12} />
+            </a>
+          </div>
+          <div className="methodology-meta">
+            <code className="methodology-query">{verifyFilter}</code>
+            <span>
+              Strict Title/Abstract &amp; curated Topic IDs exclude passing full-text/reference mentions.
+              Multi-country co-authored works are full-counted per participating country (via{' '}
+              <a href="https://help.openalex.org/" target="_blank" rel="noreferrer">OpenAlex</a> CC0 &amp;{' '}
+              <a href="https://info.arxiv.org/help/api/index.html" target="_blank" rel="noreferrer">arXiv</a>).
+            </span>
+          </div>
+        </div>
 
         {/* Yearly Publication Growth Chart (2010-2026) */}
         <section style={{ marginBottom: 40 }}>
@@ -253,7 +316,7 @@ export function ResearchPapersView({
               {t('yearly_trends', 'Yearly publication trends (2010–2026)')}
             </h2>
             <span className="num" style={{ fontSize: 'var(--text-sm)', color: 'var(--text-muted)' }}>
-              {formatNumber(trends.totals[trendKey])} total indexed works
+              {formatNumber(trends.totals[trendKey] || 0)} total indexed works
             </span>
           </div>
           <div className="trend-chart" role="img" aria-label={t('yearly_trends', 'Yearly publication trends (2010–2026)')}>
@@ -366,10 +429,11 @@ export function ResearchPapersView({
                   <th>{t('layer_institutions', 'Universities')}</th>
                   <th>{t('inst_type', 'Organization type')}</th>
                   <th>{t('location', 'Location')}</th>
-                  <th>Humanoid</th>
-                  <th>Locomotion</th>
-                  <th>Manip.</th>
-                  <th>VLA</th>
+                  <th className={metric === 'humanoid_works_2020_2026' ? 'active-metric-col' : ''}>Humanoid</th>
+                  <th className={metric === 'vla_works_2020_2026' ? 'active-metric-col' : ''}>VLA</th>
+                  <th className={metric === 'locomotion_works_2020_2026' ? 'active-metric-col' : ''}>Locomotion</th>
+                  <th className={metric === 'manipulation_works_2020_2026' ? 'active-metric-col' : ''}>Manip.</th>
+                  <th className={metric === 'robotics_works_2020_2026' ? 'active-metric-col' : ''}>Robotics</th>
                   <th>{t('notable_labs', 'Notable labs')}</th>
                   <th>{t('locate', 'Locate')}</th>
                 </tr>
@@ -389,9 +453,10 @@ export function ResearchPapersView({
                     </td>
                     <td>{inst.city}, {countryName(inst.country_code)}</td>
                     <td className="num">{formatNumber(inst.humanoid_works_2020_2026)}</td>
+                    <td className="num">{formatNumber(inst.vla_works_2020_2026 || 0)}</td>
                     <td className="num">{formatNumber(inst.locomotion_works_2020_2026)}</td>
                     <td className="num">{formatNumber(inst.manipulation_works_2020_2026 || 0)}</td>
-                    <td className="num">{formatNumber(inst.vla_works_2020_2026 || 0)}</td>
+                    <td className="num">{formatNumber(inst.robotics_works_2020_2026 || 0)}</td>
                     <td style={{ maxWidth: 220 }}>
                       {inst.notable_labs.length > 0 ? inst.notable_labs.join(', ') : ''}
                     </td>

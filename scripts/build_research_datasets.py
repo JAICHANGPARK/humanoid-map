@@ -190,7 +190,8 @@ def build_trends() -> dict[str, Any]:
     loco = parse_year_group_by(RAW_DIR / "openalex_trend_locomotion.json")
     manip = parse_year_group_by(RAW_DIR / "openalex_trend_manipulation.json")
     vla = parse_year_group_by(RAW_DIR / "openalex_trend_vla.json")
-    years = sorted(set(hum) | set(loco) | set(manip) | set(vla) | set(range(2010, 2027)))
+    rob = parse_year_group_by(RAW_DIR / "openalex_trend_robotics.json")
+    years = sorted(set(hum) | set(loco) | set(manip) | set(vla) | set(rob) | set(range(2010, 2027)))
     yearly = [
         {
             "year": y,
@@ -198,18 +199,56 @@ def build_trends() -> dict[str, Any]:
             "locomotion": loco.get(y, 0),
             "manipulation": manip.get(y, 0),
             "vla": vla.get(y, 0),
+            "robotics": rob.get(y, 0),
         }
         for y in years
         if 2010 <= y <= 2026
     ]
     payload = {
         "as_of_date": "2026-12-30",
-        "source": "OpenAlex publication_year aggregations (2010-2026)",
+        "source": "OpenAlex strict title/abstract & curated topic aggregations (2010-2026)",
+        "methodology": {
+            "provider": "OpenAlex (CC0)",
+            "counting_rule": "Full counting per participating country/institution for multi-author works; country and institution totals are not mutually exclusive.",
+            "tracks": {
+                "humanoid": {
+                    "label": "Humanoid Robot (Strict)",
+                    "scope": "Title & Abstract exact phrase (excludes passing full-text mentions)",
+                    "query": 'title_and_abstract.search:"humanoid robot"',
+                    "country_window": "2020-2026",
+                },
+                "vla": {
+                    "label": "Vision-Language-Action (VLA)",
+                    "scope": "Title & Abstract exact phrase",
+                    "query": 'title_and_abstract.search:"vision-language-action"',
+                    "country_window": "2020-2026",
+                },
+                "locomotion": {
+                    "label": "Robotic Locomotion & Control",
+                    "scope": "OpenAlex curated Topic T10879 (bipedal, quadruped & legged control)",
+                    "query": "topics.id:T10879",
+                    "country_window": "2020-2026",
+                },
+                "manipulation": {
+                    "label": "Robot Manipulation & Learning",
+                    "scope": "OpenAlex curated Topic T10653 (grasping, hands & manipulation)",
+                    "query": "topics.id:T10653",
+                    "country_window": "2020-2026",
+                },
+                "robotics": {
+                    "label": "General Robotics (Benchmark)",
+                    "scope": "Title & Abstract keyword 'robotics' (broad discipline benchmark)",
+                    "query": "title_and_abstract.search:robotics",
+                    "country_window": "2020-2026",
+                },
+            },
+        },
         "totals": {
             "humanoid": sum(r["humanoid"] for r in yearly),
             "locomotion": sum(r["locomotion"] for r in yearly),
             "manipulation": sum(r["manipulation"] for r in yearly),
             "vla": sum(r["vla"] for r in yearly),
+            "robotics": sum(r["robotics"] for r in yearly),
         },
         "yearly": yearly,
     }
@@ -222,6 +261,7 @@ def build_institutions() -> tuple[list[dict[str, Any]], set[str]]:
     loco_counts = parse_inst_group_by(RAW_DIR / "openalex_locomotion_top_institutions.json")
     manip_counts = parse_inst_group_by(RAW_DIR / "openalex_manipulation_top_institutions.json")
     vla_counts = parse_inst_group_by(RAW_DIR / "openalex_vla_top_institutions.json")
+    rob_counts = parse_inst_group_by(RAW_DIR / "openalex_robotics_top_institutions.json")
 
     institutions: list[dict[str, Any]] = []
     seen_ids: set[str] = set()
@@ -259,6 +299,7 @@ def build_institutions() -> tuple[list[dict[str, Any]], set[str]]:
                 "locomotion_works_2020_2026": loco_counts.get(iid, 0),
                 "manipulation_works_2020_2026": manip_counts.get(iid, 0),
                 "vla_works_2020_2026": vla_counts.get(iid, 0),
+                "robotics_works_2020_2026": rob_counts.get(iid, 0),
                 "total_works_count": int(inst.get("works_count") or 0),
                 "total_cited_by_count": int(inst.get("cited_by_count") or 0),
                 "notable_labs": curated.get("notable_labs", []),
@@ -497,6 +538,7 @@ def enrich_countries(
     loco_cc = parse_country_group_by(RAW_DIR / "openalex_locomotion_by_country.json")
     manip_cc = parse_country_group_by(RAW_DIR / "openalex_manipulation_by_country.json")
     vla_cc = parse_country_group_by(RAW_DIR / "openalex_vla_by_country.json")
+    rob_cc = parse_country_group_by(RAW_DIR / "openalex_robotics_by_country.json")
 
     inst_by_cc = defaultdict(int)
     for x in institutions:
@@ -535,6 +577,7 @@ def enrich_countries(
         c["locomotion_works_2020_2026"] = loco_cc.get(cc, 0)
         c["manipulation_works_2020_2026"] = manip_cc.get(cc, 0)
         c["vla_works_2020_2026"] = vla_cc.get(cc, 0)
+        c["robotics_works_2020_2026"] = rob_cc.get(cc, 0)
         c["mapped_institutions_count"] = inst_by_cc.get(cc, 0)
         c["tracked_robots_count"] = robots_by_cc.get(cc, 0)
         c["tracked_companies_count"] = len(companies_by_cc.get(cc, set()))

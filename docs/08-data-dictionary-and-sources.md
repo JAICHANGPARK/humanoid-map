@@ -13,10 +13,10 @@
 
 | 파일 | 필수/핵심 필드 | 비고 |
 | :--- | :--- | :--- |
-| `countries.json` | `country_code`, `iso3`, `name_en`, `native_name`, `region`, `lat`, `lng`, `market_tier`, `policy_maturity`, `humanoid_works_2020_2026`, `locomotion_works_2020_2026`, `manipulation_works_2020_2026`, `vla_works_2020_2026`, `mapped_institutions_count`, `tracked_robots_count`, `tracked_supply_chain_count`, `tracked_funding_usd_m` | `build_research_datasets.py`가 OpenAlex 4트랙 집계와 타 컬렉션을 자동 합산 (92개국) |
-| `institutions.json` | `openalex_id`, `ror`, `name`, `country_code`, `city`, `lat`, `lng`, `type`, `humanoid_works_2020_2026`, `locomotion_works_2020_2026`, `manipulation_works_2020_2026`, `vla_works_2020_2026`, `total_works_count`, `total_cited_by_count`, `notable_labs`, `notable_researchers`, `homepage_url` | OpenAlex `institutions` API 배치 조회 결과 (500개 기관) |
+| `countries.json` | `country_code`, `iso3`, `name_en`, `native_name`, `region`, `lat`, `lng`, `market_tier`, `policy_maturity`, `humanoid_works_2020_2026`, `vla_works_2020_2026`, `locomotion_works_2020_2026`, `manipulation_works_2020_2026`, `robotics_works_2020_2026`, `mapped_institutions_count`, `tracked_robots_count`, `tracked_supply_chain_count`, `tracked_funding_usd_m` | `build_research_datasets.py`가 OpenAlex 엄격 5트랙 집계와 타 컬렉션을 자동 합산 (92개국) |
+| `institutions.json` | `openalex_id`, `ror`, `name`, `country_code`, `city`, `lat`, `lng`, `type`, `humanoid_works_2020_2026`, `vla_works_2020_2026`, `locomotion_works_2020_2026`, `manipulation_works_2020_2026`, `robotics_works_2020_2026`, `total_works_count`, `total_cited_by_count`, `notable_labs`, `notable_researchers`, `homepage_url` | OpenAlex `institutions` API 배치 조회 결과 (600개 기관) |
 | `papers.json` | `id`, `title`, `year`, `published_date`, `citations`, `url`, `doi`, `arxiv_id`, `category`, `venue`, `authors`, `institution_ids`, `country_codes`, `source` | `source`: `curated_landmark`(31) / `openalex`(982) / `arxiv`(1,946): 총 2,959편, compact JSON |
-| `trends.json` | `as_of_date`, `source`, `totals`, `yearly[]` | 2010–2026 OpenAlex 연도별 출판 집계 (4트랙: humanoid/locomotion/manipulation/vla) |
+| `trends.json` | `as_of_date`, `source`, `methodology`, `totals`, `yearly[]` | 2010–2026 OpenAlex 엄격 연도별 출판 집계 (5트랙: humanoid/vla/locomotion/manipulation/robotics) 및 쿼리 메타데이터 |
 | `robots.json` | `id`, `name`, `company`, `country_code`, `city`, `lat`, `lng`, `form_factor`, `dof`, `height_cm`, `weight_kg`, `payload_kg`, `estimated_price_usd`, `commercialization_stage`, `release_year`, `actuator_type`, `official_url` | 145종 (`commercial`, `pilot`, `rd`, `historical`) |
 | `supply_chain.json` | `id`, `company`, `country_code`, `city`, `lat`, `lng`, `category`, `tier`, `flagship_products[]`, `used_by[]`, `official_url`, `notes` | 91개 글로벌 핵심 부품/반도체/센서 공급사 |
 | `opensource.json` | `id`, `name`, `repo_url`, `category`, `license`, `org`, `country_code`, `city`, `lat`, `lng`, `language`, `platforms`, `summary`, `stars`, `forks`, `pushed_at`, `topics[]` | 286개 GitHub GraphQL 라이브 검증 저장소 (`scripts/harvest_github_repos.py`) |
@@ -39,11 +39,14 @@
 - `T10653`: Robot Manipulation and Learning
 - `T10709`: Social Robot Interaction and HRI
 
-### 주요 API 쿼리
-- 국가별 집계:
-  - `topics.id:T10879,publication_year:2020-2026` (`group-by: authorships.institutions.country_code`)
-  - `topics.id:T10653,publication_year:2020-2026` (`group-by: authorships.institutions.country_code`)
-  - `--search "humanoid robot" --filter "publication_year:2020-2026"` (`group-by: authorships.institutions.country_code`)
+### 주요 API 쿼리 (엄격 5트랙 분리 집계)
+- 국가별·기관별·연도별 집계 (full counting, 본문 단순 언급 제외):
+  - **Humanoid (Strict)**: `title_and_abstract.search:"humanoid robot",publication_year:2020-2026`
+  - **VLA (Strict)**: `title_and_abstract.search:"vision-language-action",publication_year:2020-2026`
+  - **Locomotion**: `topics.id:T10879,publication_year:2020-2026`
+  - **Manipulation**: `topics.id:T10653,publication_year:2020-2026`
+  - **General Robotics (Benchmark)**: `title_and_abstract.search:robotics,publication_year:2020-2026`
+  - (`group_by`: `authorships.institutions.country_code`, `authorships.institutions.id`, `publication_year`)
 - 상위 논문:
   - `"humanoid robot"` (2021–2026, top 50 by citations)
   - `"bipedal locomotion reinforcement learning humanoid"` (2022–2026, top 50 by citations)

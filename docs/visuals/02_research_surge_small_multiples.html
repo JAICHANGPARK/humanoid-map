@@ -74,46 +74,46 @@
 </head>
 <body>
 <div class="canvas">
-  <h1>VLA and manipulation research drove a 23x publication surge from 2010 to 2026</h1>
+  <h1>Strict OpenAlex trends show VLA exploded post-2023 while humanoid papers tripled</h1>
   <div class="grid" id="grid"></div>
 </div>
 <script>
 const YEARS = [2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026];
 const PANELS = [
   {
-    title: "VLA and embodied AI",
-    values: [2285,2562,2937,3132,3729,4310,5054,5894,7558,9139,11033,12482,13199,17996,25767,34344,52413],
-    color: "#1D4ED8",
+    title: 'VLA ("vision-language-action", Title/Abs)',
+    values: [0,0,0,0,0,0,0,0,0,0,1,0,1,3,36,408,3964],
+    color: "#6D28D9",
     accent: true,
-    yMax: 55000,
-    ticks: [0, 25000, 50000],
-    mult: "22.9x"
+    yMax: 4500,
+    ticks: [0, 2000, 4000],
+    mult: "3 → 3,964"
   },
   {
-    title: "Manipulation",
+    title: 'Humanoid ("humanoid robot", Title/Abs)',
+    values: [864,924,965,1057,1100,1103,1139,1125,1215,1118,962,954,932,941,1151,1747,2818],
+    color: "#1D4ED8",
+    accent: true,
+    yMax: 3200,
+    ticks: [0, 1500, 3000],
+    mult: "3.3x"
+  },
+  {
+    title: "Manipulation & Learning (Topic T10653)",
     values: [3248,3561,3760,3967,4133,4312,4672,4858,5723,6396,6692,7187,7810,9066,10900,15056,27813],
-    color: "#374151",
+    color: "#C2410C",
     accent: false,
-    yMax: 55000,
-    ticks: [0, 25000, 50000],
+    yMax: 30000,
+    ticks: [0, 15000, 30000],
     mult: "8.6x"
   },
   {
-    title: "Humanoid robotics",
-    values: [2328,2350,2708,3069,3233,3589,3942,4451,5558,6265,6781,7436,7509,9050,10283,12607,19869],
-    color: "#1D4ED8",
-    accent: true,
-    yMax: 55000,
-    ticks: [0, 25000, 50000],
-    mult: "8.5x"
-  },
-  {
-    title: "Locomotion",
+    title: "Locomotion & Control (Topic T10879)",
     values: [3437,3781,3820,3980,3821,3823,3837,3734,3774,3989,3479,3629,3657,3863,4331,5010,6591],
-    color: "#6B7280",
+    color: "#0F766E",
     accent: false,
-    yMax: 55000,
-    ticks: [0, 25000, 50000],
+    yMax: 8000,
+    ticks: [0, 4000, 8000],
     mult: "1.9x"
   }
 ];
@@ -161,7 +161,7 @@ PANELS.forEach((p, idx) => {
       <path d="${areaD}" fill="${p.color}" fill-opacity="0.08"/>
       <path d="${lineD}" fill="none" stroke="${p.color}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
       <circle cx="${xOf(0)}" cy="${yOf(vStart)}" r="3" fill="${p.color}"/>
-      <text x="${xOf(0) + 5}" y="${yOf(vStart) - 7}" font-size="10.5" fill="#575B5F" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">${(vStart/1000).toFixed(1)}k</text>
+      <text x="${xOf(0) + 5}" y="${Math.min(padT + ph - 6, yOf(vStart) - 7)}" font-size="10.5" fill="#575B5F" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">${vStart >= 1000 ? (vStart/1000).toFixed(1) + "k" : vStart}</text>
       <circle cx="${xOf(16)}" cy="${yEnd}" r="3.8" fill="${p.color}"/>
       <text x="${xOf(16) + 7}" y="${Math.max(padT + 10, yEnd + 4)}" font-size="11.5" font-weight="650" fill="${p.color}">${(vEnd/1000).toFixed(1)}k</text>
       ${xTicks}

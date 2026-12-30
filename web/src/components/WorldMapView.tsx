@@ -1106,7 +1106,7 @@ export function WorldMapView({
     choroplethMetric === 'activity'
       ? t('metric_activity', 'Activity index')
       : choroplethMetric === 'papers'
-        ? t('humanoid_papers', 'Humanoid papers')
+        ? `${t('humanoid_papers', 'Humanoid papers')} (Title/Abs, 2020–2026)`
         : choroplethMetric === 'funding'
           ? t('tracked_funding', 'Tracked funding')
           : t('layer_robots', 'Robots');
@@ -1184,7 +1184,7 @@ export function WorldMapView({
             onChange={(e) => setChoroplethMetric(e.target.value as ChoroplethMetric)}
           >
             <option value="activity">{t('metric_activity', 'Activity index')}</option>
-            <option value="papers">{t('humanoid_papers', 'Humanoid papers')}</option>
+            <option value="papers">{t('humanoid_papers', 'Humanoid papers')} (Title/Abs, 2020–2026)</option>
             <option value="funding">{t('tracked_funding', 'Tracked funding')}</option>
             <option value="robots">{t('layer_robots', 'Robots')}</option>
           </select>

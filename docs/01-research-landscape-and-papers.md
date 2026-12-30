@@ -4,58 +4,58 @@
 
 ## 1. 국가별 연구 생산량 (OpenAlex, 2020–2026)
 
-![VLA and manipulation research drove a 23x publication surge from 2010 to 2026](visuals/02_research_surge_small_multiples.png)
-*Sources: OpenAlex API yearly publication counts (2010 to 2026), stored in `data/trends.json` (CC0).*
+![Strict OpenAlex title/abstract and topic trends from 2010 to 2026](visuals/02_research_surge_small_multiples.png)
+*Sources: OpenAlex API yearly publication counts (2010 to 2026) using strict `title_and_abstract.search` exact phrases and curated Topic IDs (`T10879`, `T10653`), stored in `data/trends.json` (CC0).*
 
-OpenAlex 집계(`data/raw/openalex_*_by_country.json`) 기준, **중국과 미국이 양강 체제**를 형성하고 있으며 유럽(영국·독일·이탈리아·프랑스·네덜란드·스위스), 동아시아(일본·한국·홍콩·싱가포르), 인도·캐나다·호주가 뒤를 잇고 있습니다.
+OpenAlex 엄격 집계(`data/raw/openalex_*_by_country.json`, 본문 단순 언급 제외) 기준, **휴머노이드(`title_and_abstract.search:"humanoid robot"`) · VLA(`title_and_abstract.search:"vision-language-action"`) · 보행(`T10879`) · 조작(`T10653`) · 일반 로보틱스(`title_and_abstract.search:robotics`)** 5개 트랙으로 분리 집계했습니다. 모든 국가·기관 집계는 다국적 공저 논문을 참여 국가/기관별로 각각 1건씩(full counting) 반영합니다.
 
-| 순위 | 국가 | 코드 | Humanoid 검색 논문 | Locomotion & Control (`T10879`) | Manipulation & Learning (`T10653`) | 매핑 기관 수 |
-| :---: | :--- | :---: | ---: | ---: | ---: | ---: |
-| 1 | China | `CN` | 12,674 | 8,064 | 24,264 | 28 |
-| 2 | United States | `US` | 11,857 | 4,973 | 13,879 | 26 |
-| 3 | United Kingdom | `GB` | 5,227 | 1,269 | 4,334 | 9 |
-| 4 | Germany | `DE` | 4,844 | 1,296 | 5,481 | 4 |
-| 5 | Japan | `JP` | 4,061 | 3,228 | 5,592 | 5 |
-| 6 | Italy | `IT` | 3,639 | 952 | 3,139 | 3 |
-| 7 | France | `FR` | 2,717 | 729 | 1,792 | 4 |
-| 8 | India | `IN` | 2,586 | 932 | 1,922 | 0* |
-| 9 | South Korea | `KR` | 2,354 | 960 | 2,973 | 2 |
-| 10 | Canada | `CA` | 2,146 | 636 | 1,836 | 3 |
-| 11 | Australia | `AU` | 1,713 | 276 | 1,367 | 0* |
-| 12 | Spain | `ES` | 1,679 | 372 | 1,343 | 0* |
-| 13 | Netherlands | `NL` | 1,675 | 420 | 845 | 3 |
-| 14 | Hong Kong | `HK` | 1,518 | 415 | 2,533 | 4 |
-| 15 | Switzerland | `CH` | 1,290 | 518 | 1,163 | 2 |
-| 16 | Singapore | `SG` | 1,156 | 360 | 1,876 | 2 |
+| 순위 | 국가 | 코드 | 휴머노이드 (엄격) | VLA (엄격) | Locomotion (`T10879`) | Manipulation (`T10653`) | 일반 로보틱스 (벤치마크) | 매핑 기관 수 |
+| :---: | :--- | :---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | China | `CN` | 1,902 | 1,935 | 8,064 | 24,264 | 108,399 | 129 |
+| 2 | United States | `US` | 1,127 | 885 | 4,973 | 13,879 | 76,014 | 126 |
+| 3 | Japan | `JP` | 735 | 96 | 3,228 | 5,592 | 27,158 | 37 |
+| 4 | Germany | `DE` | 671 | 132 | 1,296 | 5,481 | 23,815 | 27 |
+| 5 | Italy | `IT` | 631 | 39 | 952 | 3,139 | 20,468 | 16 |
+| 6 | United Kingdom | `GB` | 455 | 146 | 1,269 | 4,334 | 23,431 | 33 |
+| 7 | India | `IN` | 420 | 43 | 932 | 1,922 | 27,000 | 12 |
+| 8 | France | `FR` | 353 | 31 | 729 | 1,792 | 13,491 | 30 |
+| 9 | South Korea | `KR` | 329 | 242 | 960 | 2,973 | 16,161 | 23 |
+| 10 | Canada | `CA` | 200 | 88 | 636 | 1,836 | 11,003 | 16 |
+| 11 | Australia | `AU` | 160 | 111 | 276 | 1,367 | 8,382 | 21 |
+| 12 | Hong Kong | `HK` | 154 | 358 | 415 | 2,533 | 7,377 | 7 |
+| 13 | Netherlands | `NL` | 118 | 20 | 420 | 845 | 7,027 | 12 |
+| 14 | Spain | `ES` | 114 | 19 | 372 | 1,343 | 10,958 | 17 |
+| 15 | Singapore | `SG` | 111 | 254 | 360 | 1,876 | 5,932 | 7 |
+| 16 | Switzerland | `CH` | 104 | 33 | 518 | 1,163 | 6,423 | 7 |
 
-> *주석: 현재 `institutions.json`은 글로벌 상위 100개 집중 기관만 배치 수집한 결과입니다. Phase 2에서는 국가별 Top 5 대학(인도 IIT, 호주 CSIRO/QUT, 스페인 UPC/CSIC 등)을 추가 배치 수집해 28개국 전체에 기관 핀을 채울 수 있습니다.*
+> *주석: 현재 `data/institutions.json`에는 글로벌 **600개** 대학·기업·연구소가 ROR/WGS84 좌표와 함께 매핑되어 있습니다.*
 
-## 2. 글로벌 Top 20 대학·연구소 (지도 매핑 검증 완료)
+## 2. 글로벌 Top 20 대학·연구소 (엄격 휴머노이드 기준, 지도 매핑 검증 완료)
 
 [`data/institutions.json`](file:///Users/jaichang/Documents/GitHub/humanoid-map/data/institutions.json) 및 [`data/geo/institutions.geojson`](file:///Users/jaichang/Documents/GitHub/humanoid-map/data/geo/institutions.geojson) 에 **ROR ID + WGS84 좌표(`lat`/`lng`)** 와 함께 저장된 상위 20개 기관입니다.
 
-| 순위 | 기관명 | 국가 / 도시 | Humanoid 논문 | Locomotion 논문 | 좌표 (`lat, lng`) | 주요 연구실 / 대표 분야 |
-| :---: | :--- | :--- | ---: | ---: | :---: | :--- |
-| 1 | Tsinghua University | CN / Beijing | 1,258 | 384 | `39.9075, 116.3972` | IIIS, Dept. of Automation (Embodied AI, RobotEra) |
-| 2 | CNRS (incl. LAAS-CNRS) | FR / Paris/Toulouse | 1,095 | 397 | `48.8534, 2.3488` | LAAS-CNRS Gepetto (Pinocchio, MPC/WBC) |
-| 3 | Italian Institute of Technology | IT / Genoa | 888 | 308 | `44.4048, 8.9444` | iCub / ergoCub / Centauro |
-| 4 | Carnegie Mellon University | US / Pittsburgh | 818 | 275 | `40.4406, -79.9959` | Robotics Institute, LeCAR Lab (OmniH2O, ASAP) |
-| 5 | Shanghai Jiao Tong University | CN / Shanghai | 811 | 423 | `31.2222, 121.4581` | Machine Vision & Intelligence, AgiBot World |
-| 6 | Zhejiang University | CN / Hangzhou | 782 | 446 | `30.2937, 120.1614` | Legged Locomotion, Control Science |
-| 7 | Chinese Academy of Sciences | CN / Beijing | 769 | 408 | `39.9075, 116.3972` | Automation & Shenyang Robotics Institutes |
-| 8 | The University of Tokyo | JP / Tokyo | 670 | 338 | `35.6895, 139.6917` | JSK Lab (Jouhou System Kougaku) |
-| 9 | Peking University | CN / Beijing | 663 | 125 | `39.9075, 116.3972` | Embodied AI Lab (Galbot 연계) |
-| 10 | Stanford University | US / Stanford | 654 | 142 | `37.4241, -122.1661` | IRIS Lab, TML (HumanPlus, ToddlerBot, OpenVLA) |
-| 11 | UC Berkeley | US / Berkeley | 647 | 166 | `37.8716, -122.2728` | Hybrid Robotics Lab, BAIR (Berkeley Humanoid) |
-| 12 | Harbin Institute of Technology | CN / Harbin | 608 | 661 | `45.7500, 126.6500` | Space & Legged Robotics |
-| 13 | Technical University of Munich | DE / Munich | 603 | 207 | `48.1374, 11.5755` | MIRMI (RIG 주관) |
-| 14 | MIT | US / Cambridge | 583 | 204 | `42.3751, -71.1056` | Biomimetic Robotics Lab, CSAIL (MIT Cheetah, QDD) |
-| 15 | Nanyang Technological University | SG / Singapore | 537 | 128 | `1.2897, 103.8501` | Robotic Research Centre (RRC) |
-| 16 | Georgia Tech | US / Atlanta | 511 | 313 | `33.7490, -84.3880` | Legged Locomotion & Control |
-| 17 | ETH Zurich | CH / Zurich | 504 | 263 | `47.3667, 8.5500` | Robotic Systems Lab (RSL), ETH AI Center (ANYmal) |
-| 18 | National University of Singapore | SG / Singapore | 498 | 180 | `1.2897, 103.8501` | Advanced Robotics Centre |
-| 19 | The University of Osaka | JP / Osaka | 470 | 274 | `34.6938, 135.5011` | HRI & Android Research |
-| 20 | University of Oxford | GB / Oxford | 425 | 109 | `51.7522, -1.2560` | Oxford Robotics Institute |
+| 순위 | 기관명 | 국가 / 도시 | 휴머노이드 | VLA | 보행 (`T10879`) | 조작 (`T10653`) | 일반 로보틱스 | 좌표 (`lat, lng`) | 주요 연구실 / 대표 분야 |
+| :---: | :--- | :--- | ---: | ---: | ---: | ---: | ---: | :---: | :--- |
+| 1 | Italian Institute of Technology | IT / Genoa | 264 | 9 | 308 | 547 | 1,819 | `44.4048, 8.9444` | IIT (iCub / ergoCub / Centauro) |
+| 2 | CNRS (incl. LAAS-CNRS) | FR / Paris | 195 | 10 | 397 | 718 | 4,167 | `48.8534, 2.3488` | LAAS-CNRS (Gepetto Team) |
+| 3 | Harbin Institute of Technology | CN / Harbin | 144 | 114 | 661 | 1,207 | 4,463 | `45.7500, 126.6500` | HIT State Key Lab of Robotics and System |
+| 4 | Tsinghua University | CN / Beijing | 137 | 397 | 384 | 2,349 | 4,730 | `39.9075, 116.3972` | IIIS, Dept. of Automation |
+| 5 | Chinese Academy of Sciences | CN / Beijing | 130 | 166 | 408 | 1,801 | 6,602 | `39.9075, 116.3972` | Automation & Shenyang Robotics |
+| 6 | Beijing Institute of Technology | CN / Beijing | 119 | 43 | 498 | 632 | 3,006 | `39.9075, 116.3972` | Legged & Humanoid Control |
+| 7 | University of Genoa | IT / Genoa | 110 | 0 | 90 | 310 | 1,233 | `44.4048, 8.9444` | IIT Joint Robotics & Control |
+| 8 | Zhejiang University | CN / Hangzhou | 108 | 190 | 446 | 1,464 | 4,336 | `30.2937, 120.1614` | State Key Lab of Fluid Power & Mechatronics |
+| 9 | The University of Tokyo | JP / Tokyo | 106 | 32 | 338 | 662 | 2,441 | `35.6895, 139.6917` | JSK Lab (Jouhou System Kougaku) |
+| 10 | AIST | JP / Tsukuba | 102 | 8 | 101 | 406 | 858 | `36.0833, 140.1167` | HRP Series Humanoid Platforms |
+| 11 | Shanghai Jiao Tong University | CN / Shanghai | 95 | 235 | 423 | 1,677 | 4,630 | `31.2222, 121.4581` | MVIG, Shanghai AI Lab collab |
+| 12 | University of Manchester | GB / Manchester | 93 | 9 | 114 | 209 | 1,172 | `53.4810, -2.2374` | Cognitive & Humanoid Robotics |
+| 13 | CNRS-AIST JRL | JP / Tsukuba | 89 | 0 | 77 | 0 | 0 | `36.0833, 140.1167` | Joint Robotics Laboratory |
+| 14 | The University of Osaka | JP / Osaka | 81 | 0 | 274 | 463 | 1,617 | `34.6938, 135.5011` | Osaka Univ. Intelligent Robotics Lab |
+| 15 | USTC | CN / Hefei | 74 | 119 | 197 | 716 | 1,939 | `31.8639, 117.2808` | Multi-Agent & Robotics Lab |
+| 16 | Huazhong Univ. of Sci. & Tech. | CN / Wuhan | 74 | 66 | 153 | 671 | 2,523 | `30.5833, 114.2667` | Legged & Embodied Systems |
+| 17 | Karlsruhe Institute of Technology | DE / Karlsruhe | 74 | 16 | 0 | 461 | 1,121 | `49.0094, 8.4044` | KIT H2T (High Performance Humanoid Tech) |
+| 18 | Technical University of Munich | DE / Munich | 70 | 34 | 207 | 1,067 | 2,701 | `48.1374, 11.5755` | MIRMI (TU Munich) |
+| 19 | Univ. of Chinese Academy of Sciences | CN / Beijing | 67 | 111 | 207 | 1,111 | 3,307 | `39.9075, 116.3972` | Embodied AI & Manipulation |
+| 20 | DLR | DE / Cologne | 67 | 0 | 186 | 359 | 1,256 | `50.9333, 6.9500` | Institute of Robotics and Mechatronics |
 
 ## 3. 휴머노이드 연구 패러다임 진화사 (2018 → 2026)
 
@@ -69,8 +69,8 @@ OpenAlex 집계(`data/raw/openalex_*_by_country.json`) 기준, **중국과 미�
 - **정확한 매핑 파이프라인**:
   1. `openalex_cli.py` 로 논문(`authorships.institutions.id`) 추출
   2. `filter institutions --filter "id:I1|I2|..."` 배치 호출로 `ror`, `geo.latitude`, `geo.longitude`, `country_code` 확보
-  3. **주의점 (Precision Hygiene)**: OpenAlex 키워드 검색(`--search "humanoid robot"`)은 본문에 해당 단어가 언급된 범용 AI 모델(`GPT-4`, `Qwen2-VL` 등)을 일부 포함합니다. Phase 2 운영 파이프라인에서는 `topics.id:T10879|T10653|T10709` 토픽 필터를 병합해 순수 로보틱스 논문 정밀도를 높이는 것을 권장합니다.
-  4. **arXiv 프리프린트 보완**: arXiv API는 기관 좌표 필드를 제공하지 않으므로, PDF/TeX 메타데이터 또는 발표 3–6개월 후 OpenAlex 인덱싱 시 자동 연결하는 하이브리드 구조를 사용합니다.
+  3. **엄격 정밀도 필터 (Strict Precision Hygiene)**: 과거 OpenAlex `--search "humanoid robot"`(`fulltext.search`)는 본문·참고문헌에 두 단어가 단순 언급된 일반 AI/로봇 논문까지 과대 집계했습니다. 현재 파이프라인(`scripts/refresh_papers.py`)은 **`title_and_abstract.search:"humanoid robot"`** 및 **`title_and_abstract.search:"vision-language-action"`** 정확 구문 필터를 적용하고, 일반 로보틱스(`title_and_abstract.search:robotics`)를 별도 벤치마크 트랙으로 분리해 과대집계를 제거했습니다.
+  4. **arXiv 프리프린트 보완**: arXiv API는 기관 좌표 필드를 제공하지 않으므로 `scripts/enrich_arxiv_affiliations.py`로 OpenAlex DOI/arXiv 매칭을 수행해 1,991편의 논문을 매핑된 대학·기업·연구소에 연결했습니다.
 
 ## 5. 사용된 핵심 논문 URL 목록 (OpenAlex / arXiv / Curated)
 

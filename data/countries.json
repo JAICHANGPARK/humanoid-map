@@ -15,7 +15,7 @@
       "Private Mega-VC Ecosystem"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 11857,
+    "humanoid_works_2020_2026": 1127,
     "locomotion_works_2020_2026": 4973,
     "manipulation_works_2020_2026": 13879,
     "mapped_institutions_count": 126,
@@ -25,8 +25,9 @@
     "tracked_policies_count": 7,
     "tracked_funding_rounds_count": 29,
     "tracked_funding_usd_m": 10099.0,
-    "vla_works_2020_2026": 30669,
-    "tracked_supply_chain_count": 13
+    "vla_works_2020_2026": 885,
+    "tracked_supply_chain_count": 13,
+    "robotics_works_2020_2026": 76014
   },
   {
     "country_code": "CN",
@@ -44,7 +45,7 @@
       "Beijing/Shanghai Innovation Centers"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 12674,
+    "humanoid_works_2020_2026": 1902,
     "locomotion_works_2020_2026": 8064,
     "manipulation_works_2020_2026": 24264,
     "mapped_institutions_count": 129,
@@ -54,8 +55,9 @@
     "tracked_policies_count": 9,
     "tracked_funding_rounds_count": 34,
     "tracked_funding_usd_m": 7297.0,
-    "vla_works_2020_2026": 26566,
-    "tracked_supply_chain_count": 29
+    "vla_works_2020_2026": 1935,
+    "tracked_supply_chain_count": 29,
+    "robotics_works_2020_2026": 108399
   },
   {
     "country_code": "KR",
@@ -73,7 +75,7 @@
       "Hyundai/Samsung Ecosystem"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 2354,
+    "humanoid_works_2020_2026": 329,
     "locomotion_works_2020_2026": 960,
     "manipulation_works_2020_2026": 2973,
     "mapped_institutions_count": 23,
@@ -83,8 +85,9 @@
     "tracked_policies_count": 5,
     "tracked_funding_rounds_count": 8,
     "tracked_funding_usd_m": 3146.0,
-    "vla_works_2020_2026": 3793,
-    "tracked_supply_chain_count": 11
+    "vla_works_2020_2026": 242,
+    "tracked_supply_chain_count": 11,
+    "robotics_works_2020_2026": 16161
   },
   {
     "country_code": "JP",
@@ -102,7 +105,7 @@
       "Precision Actuator Dominance"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 4061,
+    "humanoid_works_2020_2026": 735,
     "locomotion_works_2020_2026": 3228,
     "manipulation_works_2020_2026": 5592,
     "mapped_institutions_count": 37,
@@ -112,8 +115,9 @@
     "tracked_policies_count": 3,
     "tracked_funding_rounds_count": 4,
     "tracked_funding_usd_m": 500.0,
-    "vla_works_2020_2026": 3557,
-    "tracked_supply_chain_count": 9
+    "vla_works_2020_2026": 96,
+    "tracked_supply_chain_count": 9,
+    "robotics_works_2020_2026": 27158
   },
   {
     "country_code": "DE",
@@ -131,7 +135,7 @@
       "Industry 4.0/5.0"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 4844,
+    "humanoid_works_2020_2026": 671,
     "locomotion_works_2020_2026": 1296,
     "manipulation_works_2020_2026": 5481,
     "mapped_institutions_count": 27,
@@ -141,8 +145,9 @@
     "tracked_policies_count": 2,
     "tracked_funding_rounds_count": 4,
     "tracked_funding_usd_m": 1765.0,
-    "vla_works_2020_2026": 8765,
-    "tracked_supply_chain_count": 9
+    "vla_works_2020_2026": 132,
+    "tracked_supply_chain_count": 9,
+    "robotics_works_2020_2026": 23815
   },
   {
     "country_code": "GB",
@@ -160,7 +165,7 @@
       "UK Industrial Strategy"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 5227,
+    "humanoid_works_2020_2026": 455,
     "locomotion_works_2020_2026": 1269,
     "manipulation_works_2020_2026": 4334,
     "mapped_institutions_count": 33,
@@ -170,8 +175,9 @@
     "tracked_policies_count": 2,
     "tracked_funding_rounds_count": 2,
     "tracked_funding_usd_m": 100.0,
-    "vla_works_2020_2026": 13080,
-    "tracked_supply_chain_count": 2
+    "vla_works_2020_2026": 146,
+    "tracked_supply_chain_count": 2,
+    "robotics_works_2020_2026": 23431
   },
   {
     "country_code": "FR",
@@ -189,7 +195,7 @@
       "Hugging Face LeRobot Ecosystem"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 2717,
+    "humanoid_works_2020_2026": 353,
     "locomotion_works_2020_2026": 729,
     "manipulation_works_2020_2026": 1792,
     "mapped_institutions_count": 30,
@@ -199,8 +205,9 @@
     "tracked_policies_count": 1,
     "tracked_funding_rounds_count": 4,
     "tracked_funding_usd_m": 128.0,
-    "vla_works_2020_2026": 5870,
-    "tracked_supply_chain_count": 2
+    "vla_works_2020_2026": 31,
+    "tracked_supply_chain_count": 2,
+    "robotics_works_2020_2026": 13491
   },
   {
     "country_code": "IT",
@@ -218,7 +225,7 @@
       "EU Horizon Europe"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 3639,
+    "humanoid_works_2020_2026": 631,
     "locomotion_works_2020_2026": 952,
     "manipulation_works_2020_2026": 3139,
     "mapped_institutions_count": 16,
@@ -228,8 +235,9 @@
     "tracked_policies_count": 1,
     "tracked_funding_rounds_count": 1,
     "tracked_funding_usd_m": 30.0,
-    "vla_works_2020_2026": 6314,
-    "tracked_supply_chain_count": 0
+    "vla_works_2020_2026": 39,
+    "tracked_supply_chain_count": 0,
+    "robotics_works_2020_2026": 20468
   },
   {
     "country_code": "CH",
@@ -247,7 +255,7 @@
       "Precision Drive Supply Chain"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 1290,
+    "humanoid_works_2020_2026": 104,
     "locomotion_works_2020_2026": 518,
     "manipulation_works_2020_2026": 1163,
     "mapped_institutions_count": 7,
@@ -257,8 +265,9 @@
     "tracked_policies_count": 10,
     "tracked_funding_rounds_count": 3,
     "tracked_funding_usd_m": 5501.0,
-    "vla_works_2020_2026": 2558,
-    "tracked_supply_chain_count": 5
+    "vla_works_2020_2026": 33,
+    "tracked_supply_chain_count": 5,
+    "robotics_works_2020_2026": 6423
   },
   {
     "country_code": "NO",
@@ -275,7 +284,7 @@
       "EU/EEA Safety Alignment"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 543,
+    "humanoid_works_2020_2026": 45,
     "locomotion_works_2020_2026": 136,
     "manipulation_works_2020_2026": 301,
     "mapped_institutions_count": 3,
@@ -285,8 +294,9 @@
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 2,
     "tracked_funding_usd_m": 100.0,
-    "vla_works_2020_2026": 1984,
-    "tracked_supply_chain_count": 0
+    "vla_works_2020_2026": 11,
+    "tracked_supply_chain_count": 0,
+    "robotics_works_2020_2026": 2461
   },
   {
     "country_code": "ES",
@@ -303,7 +313,7 @@
       "CSIC-UPC IRI"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 1679,
+    "humanoid_works_2020_2026": 114,
     "locomotion_works_2020_2026": 372,
     "manipulation_works_2020_2026": 1343,
     "mapped_institutions_count": 17,
@@ -313,8 +323,9 @@
     "tracked_policies_count": 1,
     "tracked_funding_rounds_count": 0,
     "tracked_funding_usd_m": 0.0,
-    "vla_works_2020_2026": 4714,
-    "tracked_supply_chain_count": 0
+    "vla_works_2020_2026": 19,
+    "tracked_supply_chain_count": 0,
+    "robotics_works_2020_2026": 10958
   },
   {
     "country_code": "NL",
@@ -331,7 +342,7 @@
       "NL AIC"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 1675,
+    "humanoid_works_2020_2026": 118,
     "locomotion_works_2020_2026": 420,
     "manipulation_works_2020_2026": 845,
     "mapped_institutions_count": 12,
@@ -341,8 +352,9 @@
     "tracked_policies_count": 1,
     "tracked_funding_rounds_count": 0,
     "tracked_funding_usd_m": 0.0,
-    "vla_works_2020_2026": 3774,
-    "tracked_supply_chain_count": 2
+    "vla_works_2020_2026": 20,
+    "tracked_supply_chain_count": 2,
+    "robotics_works_2020_2026": 7027
   },
   {
     "country_code": "PL",
@@ -359,7 +371,7 @@
       "EU Robotics Manufacturing Base"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 808,
+    "humanoid_works_2020_2026": 82,
     "locomotion_works_2020_2026": 150,
     "manipulation_works_2020_2026": 281,
     "mapped_institutions_count": 1,
@@ -369,8 +381,9 @@
     "tracked_policies_count": 1,
     "tracked_funding_rounds_count": 1,
     "tracked_funding_usd_m": 0.0,
-    "vla_works_2020_2026": 1926,
-    "tracked_supply_chain_count": 0
+    "vla_works_2020_2026": 4,
+    "tracked_supply_chain_count": 0,
+    "robotics_works_2020_2026": 3931
   },
   {
     "country_code": "SE",
@@ -387,7 +400,7 @@
       "KTH Royal Institute of Technology"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 1055,
+    "humanoid_works_2020_2026": 79,
     "locomotion_works_2020_2026": 100,
     "manipulation_works_2020_2026": 963,
     "mapped_institutions_count": 5,
@@ -397,8 +410,9 @@
     "tracked_policies_count": 1,
     "tracked_funding_rounds_count": 0,
     "tracked_funding_usd_m": 0.0,
-    "vla_works_2020_2026": 2752,
-    "tracked_supply_chain_count": 2
+    "vla_works_2020_2026": 23,
+    "tracked_supply_chain_count": 2,
+    "robotics_works_2020_2026": 4682
   },
   {
     "country_code": "FI",
@@ -415,7 +429,7 @@
       "Industrial Automation R&D"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 733,
+    "humanoid_works_2020_2026": 61,
     "locomotion_works_2020_2026": 46,
     "manipulation_works_2020_2026": 490,
     "mapped_institutions_count": 6,
@@ -425,8 +439,9 @@
     "tracked_policies_count": 1,
     "tracked_funding_rounds_count": 0,
     "tracked_funding_usd_m": 0.0,
-    "vla_works_2020_2026": 2535,
-    "tracked_supply_chain_count": 0
+    "vla_works_2020_2026": 17,
+    "tracked_supply_chain_count": 0,
+    "robotics_works_2020_2026": 2806
   },
   {
     "country_code": "BE",
@@ -444,7 +459,7 @@
       "euRobotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 459,
+    "humanoid_works_2020_2026": 36,
     "locomotion_works_2020_2026": 171,
     "manipulation_works_2020_2026": 396,
     "mapped_institutions_count": 4,
@@ -454,8 +469,9 @@
     "tracked_policies_count": 4,
     "tracked_funding_rounds_count": 1,
     "tracked_funding_usd_m": 1200.0,
-    "vla_works_2020_2026": 1463,
-    "tracked_supply_chain_count": 0
+    "vla_works_2020_2026": 7,
+    "tracked_supply_chain_count": 0,
+    "robotics_works_2020_2026": 3655
   },
   {
     "country_code": "CA",
@@ -473,7 +489,7 @@
       "University of Toronto / Waterloo"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 2146,
+    "humanoid_works_2020_2026": 200,
     "locomotion_works_2020_2026": 636,
     "manipulation_works_2020_2026": 1836,
     "mapped_institutions_count": 16,
@@ -483,8 +499,9 @@
     "tracked_policies_count": 1,
     "tracked_funding_rounds_count": 1,
     "tracked_funding_usd_m": 58.5,
-    "vla_works_2020_2026": 5891,
-    "tracked_supply_chain_count": 0
+    "vla_works_2020_2026": 88,
+    "tracked_supply_chain_count": 0,
+    "robotics_works_2020_2026": 11003
   },
   {
     "country_code": "SG",
@@ -502,7 +519,7 @@
       "NUS / NTU"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 1156,
+    "humanoid_works_2020_2026": 111,
     "locomotion_works_2020_2026": 360,
     "manipulation_works_2020_2026": 1876,
     "mapped_institutions_count": 7,
@@ -512,8 +529,9 @@
     "tracked_policies_count": 1,
     "tracked_funding_rounds_count": 1,
     "tracked_funding_usd_m": 300.0,
-    "vla_works_2020_2026": 3545,
-    "tracked_supply_chain_count": 0
+    "vla_works_2020_2026": 254,
+    "tracked_supply_chain_count": 0,
+    "robotics_works_2020_2026": 5932
   },
   {
     "country_code": "TW",
@@ -531,7 +549,7 @@
       "Precision Bearings/Sensors"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 629,
+    "humanoid_works_2020_2026": 119,
     "locomotion_works_2020_2026": 215,
     "manipulation_works_2020_2026": 814,
     "mapped_institutions_count": 1,
@@ -541,8 +559,9 @@
     "tracked_policies_count": 1,
     "tracked_funding_rounds_count": 0,
     "tracked_funding_usd_m": 0.0,
-    "vla_works_2020_2026": 981,
-    "tracked_supply_chain_count": 4
+    "vla_works_2020_2026": 18,
+    "tracked_supply_chain_count": 4,
+    "robotics_works_2020_2026": 4717
   },
   {
     "country_code": "HK",
@@ -559,7 +578,7 @@
       "HKEX Listing Venue (UBTECH)"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 1518,
+    "humanoid_works_2020_2026": 154,
     "locomotion_works_2020_2026": 415,
     "manipulation_works_2020_2026": 2533,
     "mapped_institutions_count": 7,
@@ -569,8 +588,9 @@
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
     "tracked_funding_usd_m": 0.0,
-    "vla_works_2020_2026": 4398,
-    "tracked_supply_chain_count": 0
+    "vla_works_2020_2026": 358,
+    "tracked_supply_chain_count": 0,
+    "robotics_works_2020_2026": 7377
   },
   {
     "country_code": "IN",
@@ -588,7 +608,7 @@
       "IITs / Addverb / Muks"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 2586,
+    "humanoid_works_2020_2026": 420,
     "locomotion_works_2020_2026": 932,
     "manipulation_works_2020_2026": 1922,
     "mapped_institutions_count": 12,
@@ -598,8 +618,9 @@
     "tracked_policies_count": 1,
     "tracked_funding_rounds_count": 2,
     "tracked_funding_usd_m": 1332.0,
-    "vla_works_2020_2026": 7062,
-    "tracked_supply_chain_count": 0
+    "vla_works_2020_2026": 43,
+    "tracked_supply_chain_count": 0,
+    "robotics_works_2020_2026": 27000
   },
   {
     "country_code": "AU",
@@ -617,7 +638,7 @@
       "QUT Centre for Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 1713,
+    "humanoid_works_2020_2026": 160,
     "locomotion_works_2020_2026": 276,
     "manipulation_works_2020_2026": 1367,
     "mapped_institutions_count": 21,
@@ -627,8 +648,9 @@
     "tracked_policies_count": 1,
     "tracked_funding_rounds_count": 0,
     "tracked_funding_usd_m": 0.0,
-    "vla_works_2020_2026": 5341,
-    "tracked_supply_chain_count": 1
+    "vla_works_2020_2026": 111,
+    "tracked_supply_chain_count": 1,
+    "robotics_works_2020_2026": 8382
   },
   {
     "country_code": "IL",
@@ -645,7 +667,7 @@
       "Technion / Tel Aviv Univ."
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 365,
+    "humanoid_works_2020_2026": 39,
     "locomotion_works_2020_2026": 107,
     "manipulation_works_2020_2026": 237,
     "mapped_institutions_count": 2,
@@ -655,8 +677,9 @@
     "tracked_policies_count": 1,
     "tracked_funding_rounds_count": 2,
     "tracked_funding_usd_m": 917.0,
-    "vla_works_2020_2026": 798,
-    "tracked_supply_chain_count": 1
+    "vla_works_2020_2026": 6,
+    "tracked_supply_chain_count": 1,
+    "robotics_works_2020_2026": 1883
   },
   {
     "country_code": "SA",
@@ -674,7 +697,7 @@
       "QSS Sara & Muhammad"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 573,
+    "humanoid_works_2020_2026": 32,
     "locomotion_works_2020_2026": 47,
     "manipulation_works_2020_2026": 209,
     "mapped_institutions_count": 2,
@@ -684,8 +707,9 @@
     "tracked_policies_count": 1,
     "tracked_funding_rounds_count": 1,
     "tracked_funding_usd_m": 1000.0,
-    "vla_works_2020_2026": 2132,
-    "tracked_supply_chain_count": 0
+    "vla_works_2020_2026": 16,
+    "tracked_supply_chain_count": 0,
+    "robotics_works_2020_2026": 3257
   },
   {
     "country_code": "AE",
@@ -703,7 +727,7 @@
       "G42 / Smart City Pilots"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 418,
+    "humanoid_works_2020_2026": 48,
     "locomotion_works_2020_2026": 100,
     "manipulation_works_2020_2026": 486,
     "mapped_institutions_count": 3,
@@ -713,8 +737,9 @@
     "tracked_policies_count": 1,
     "tracked_funding_rounds_count": 0,
     "tracked_funding_usd_m": 0.0,
-    "vla_works_2020_2026": 1448,
-    "tracked_supply_chain_count": 0
+    "vla_works_2020_2026": 56,
+    "tracked_supply_chain_count": 0,
+    "robotics_works_2020_2026": 2361
   },
   {
     "country_code": "TR",
@@ -731,7 +756,7 @@
       "AKINROBOTICS / Industrial Hubs"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 1615,
+    "humanoid_works_2020_2026": 176,
     "locomotion_works_2020_2026": 353,
     "manipulation_works_2020_2026": 499,
     "mapped_institutions_count": 3,
@@ -741,8 +766,9 @@
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
     "tracked_funding_usd_m": 0.0,
-    "vla_works_2020_2026": 2764,
-    "tracked_supply_chain_count": 0
+    "vla_works_2020_2026": 13,
+    "tracked_supply_chain_count": 0,
+    "robotics_works_2020_2026": 7076
   },
   {
     "country_code": "BR",
@@ -759,7 +785,7 @@
       "Industrial Automation Adoption"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 800,
+    "humanoid_works_2020_2026": 98,
     "locomotion_works_2020_2026": 295,
     "manipulation_works_2020_2026": 496,
     "mapped_institutions_count": 2,
@@ -769,8 +795,9 @@
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
     "tracked_funding_usd_m": 0.0,
-    "vla_works_2020_2026": 2121,
-    "tracked_supply_chain_count": 0
+    "vla_works_2020_2026": 2,
+    "tracked_supply_chain_count": 0,
+    "robotics_works_2020_2026": 6598
   },
   {
     "country_code": "MX",
@@ -786,7 +813,7 @@
       "Nearshoring Auto/Electronics Manufacturing Hub"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 423,
+    "humanoid_works_2020_2026": 69,
     "locomotion_works_2020_2026": 241,
     "manipulation_works_2020_2026": 276,
     "mapped_institutions_count": 1,
@@ -796,8 +823,9 @@
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
     "tracked_funding_usd_m": 0.0,
-    "vla_works_2020_2026": 827,
-    "tracked_supply_chain_count": 0
+    "vla_works_2020_2026": 2,
+    "tracked_supply_chain_count": 0,
+    "robotics_works_2020_2026": 3584
   },
   {
     "country_code": "AT",
@@ -814,10 +842,10 @@
       "FFG AI & Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 589,
+    "humanoid_works_2020_2026": 58,
     "locomotion_works_2020_2026": 83,
     "manipulation_works_2020_2026": 590,
-    "vla_works_2020_2026": 1491,
+    "vla_works_2020_2026": 10,
     "mapped_institutions_count": 2,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -825,7 +853,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 1,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 3185
   },
   {
     "country_code": "DK",
@@ -842,10 +871,10 @@
       "SDU / Universal Robots Ecosystem"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 532,
+    "humanoid_works_2020_2026": 30,
     "locomotion_works_2020_2026": 191,
     "manipulation_works_2020_2026": 422,
-    "vla_works_2020_2026": 1515,
+    "vla_works_2020_2026": 11,
     "mapped_institutions_count": 5,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -853,7 +882,8 @@
     "tracked_opensource_count": 2,
     "tracked_policies_count": 1,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 2982
   },
   {
     "country_code": "CZ",
@@ -870,10 +900,10 @@
       "National AI Strategy"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 294,
+    "humanoid_works_2020_2026": 37,
     "locomotion_works_2020_2026": 133,
     "manipulation_works_2020_2026": 391,
-    "vla_works_2020_2026": 682,
+    "vla_works_2020_2026": 12,
     "mapped_institutions_count": 3,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -881,7 +911,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 2565
   },
   {
     "country_code": "PT",
@@ -898,10 +929,10 @@
       "FEUP Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 572,
+    "humanoid_works_2020_2026": 46,
     "locomotion_works_2020_2026": 108,
     "manipulation_works_2020_2026": 551,
-    "vla_works_2020_2026": 1759,
+    "vla_works_2020_2026": 4,
     "mapped_institutions_count": 4,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -909,7 +940,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 3351
   },
   {
     "country_code": "IE",
@@ -926,10 +958,10 @@
       "Analog Devices / Enterprise Ireland"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 300,
+    "humanoid_works_2020_2026": 19,
     "locomotion_works_2020_2026": 34,
     "manipulation_works_2020_2026": 174,
-    "vla_works_2020_2026": 1036,
+    "vla_works_2020_2026": 3,
     "mapped_institutions_count": 6,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -937,7 +969,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 1668
   },
   {
     "country_code": "GR",
@@ -954,10 +987,10 @@
       "NTUA Control Systems"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 511,
+    "humanoid_works_2020_2026": 42,
     "locomotion_works_2020_2026": 79,
     "manipulation_works_2020_2026": 541,
-    "vla_works_2020_2026": 1574,
+    "vla_works_2020_2026": 8,
     "mapped_institutions_count": 1,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -965,7 +998,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 3272
   },
   {
     "country_code": "HU",
@@ -981,10 +1015,10 @@
       "SZTAKI / ELTE Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 302,
+    "humanoid_works_2020_2026": 19,
     "locomotion_works_2020_2026": 55,
     "manipulation_works_2020_2026": 205,
-    "vla_works_2020_2026": 630,
+    "vla_works_2020_2026": 5,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -992,7 +1026,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 1531
   },
   {
     "country_code": "RO",
@@ -1008,10 +1043,10 @@
       "UPB Bucharest Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 386,
+    "humanoid_works_2020_2026": 52,
     "locomotion_works_2020_2026": 127,
     "manipulation_works_2020_2026": 191,
-    "vla_works_2020_2026": 1047,
+    "vla_works_2020_2026": 2,
     "mapped_institutions_count": 1,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1019,7 +1054,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 2578
   },
   {
     "country_code": "SK",
@@ -1035,10 +1071,10 @@
       "STU Bratislava Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 173,
+    "humanoid_works_2020_2026": 28,
     "locomotion_works_2020_2026": 38,
     "manipulation_works_2020_2026": 126,
-    "vla_works_2020_2026": 317,
+    "vla_works_2020_2026": 2,
     "mapped_institutions_count": 1,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1046,7 +1082,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 929
   },
   {
     "country_code": "SI",
@@ -1062,10 +1099,10 @@
       "Jožef Stefan Institute (JSI)"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 221,
+    "humanoid_works_2020_2026": 40,
     "locomotion_works_2020_2026": 24,
     "manipulation_works_2020_2026": 222,
-    "vla_works_2020_2026": 389,
+    "vla_works_2020_2026": 1,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1073,7 +1110,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 824
   },
   {
     "country_code": "HR",
@@ -1089,10 +1127,10 @@
       "FER Zagreb Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 119,
+    "humanoid_works_2020_2026": 12,
     "locomotion_works_2020_2026": 21,
     "manipulation_works_2020_2026": 111,
-    "vla_works_2020_2026": 304,
+    "vla_works_2020_2026": 0,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1100,7 +1138,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 727
   },
   {
     "country_code": "BG",
@@ -1116,10 +1155,10 @@
       "INSAIT / BAS Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 163,
+    "humanoid_works_2020_2026": 29,
     "locomotion_works_2020_2026": 22,
     "manipulation_works_2020_2026": 90,
-    "vla_works_2020_2026": 360,
+    "vla_works_2020_2026": 4,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1127,7 +1166,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 957
   },
   {
     "country_code": "EE",
@@ -1143,10 +1183,10 @@
       "TalTech / UT Autonomous Systems"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 98,
+    "humanoid_works_2020_2026": 8,
     "locomotion_works_2020_2026": 18,
     "manipulation_works_2020_2026": 54,
-    "vla_works_2020_2026": 306,
+    "vla_works_2020_2026": 1,
     "mapped_institutions_count": 1,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1154,7 +1194,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 540
   },
   {
     "country_code": "LV",
@@ -1170,10 +1211,10 @@
       "RTU Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 23,
+    "humanoid_works_2020_2026": 0,
     "locomotion_works_2020_2026": 3,
     "manipulation_works_2020_2026": 26,
-    "vla_works_2020_2026": 137,
+    "vla_works_2020_2026": 0,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1181,7 +1222,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 224
   },
   {
     "country_code": "LT",
@@ -1197,10 +1239,10 @@
       "KTU Mechatronics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 93,
+    "humanoid_works_2020_2026": 2,
     "locomotion_works_2020_2026": 10,
     "manipulation_works_2020_2026": 42,
-    "vla_works_2020_2026": 267,
+    "vla_works_2020_2026": 0,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1208,7 +1250,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 489
   },
   {
     "country_code": "LU",
@@ -1224,10 +1267,10 @@
       "SnT University of Luxembourg"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 93,
+    "humanoid_works_2020_2026": 3,
     "locomotion_works_2020_2026": 7,
     "manipulation_works_2020_2026": 89,
-    "vla_works_2020_2026": 303,
+    "vla_works_2020_2026": 0,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1235,7 +1278,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 528
   },
   {
     "country_code": "RS",
@@ -1251,10 +1295,10 @@
       "ETF Belgrade Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 135,
+    "humanoid_works_2020_2026": 20,
     "locomotion_works_2020_2026": 32,
     "manipulation_works_2020_2026": 88,
-    "vla_works_2020_2026": 318,
+    "vla_works_2020_2026": 0,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1262,7 +1306,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 732
   },
   {
     "country_code": "UA",
@@ -1278,10 +1323,10 @@
       "KPI Kyiv Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 336,
+    "humanoid_works_2020_2026": 36,
     "locomotion_works_2020_2026": 118,
     "manipulation_works_2020_2026": 171,
-    "vla_works_2020_2026": 1098,
+    "vla_works_2020_2026": 2,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1289,7 +1334,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 3123
   },
   {
     "country_code": "RU",
@@ -1306,10 +1352,10 @@
       "Sber Robotics Center"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 871,
+    "humanoid_works_2020_2026": 73,
     "locomotion_works_2020_2026": 524,
     "manipulation_works_2020_2026": 620,
-    "vla_works_2020_2026": 2242,
+    "vla_works_2020_2026": 28,
     "mapped_institutions_count": 7,
     "tracked_robots_count": 1,
     "tracked_companies_count": 1,
@@ -1317,7 +1363,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 9783
   },
   {
     "country_code": "BY",
@@ -1333,10 +1380,10 @@
       "BSUIR Mechatronics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 30,
+    "humanoid_works_2020_2026": 0,
     "locomotion_works_2020_2026": 8,
     "manipulation_works_2020_2026": 3,
-    "vla_works_2020_2026": 53,
+    "vla_works_2020_2026": 0,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1344,7 +1391,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 186
   },
   {
     "country_code": "IS",
@@ -1360,10 +1408,10 @@
       "University of Iceland Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 15,
+    "humanoid_works_2020_2026": 1,
     "locomotion_works_2020_2026": 13,
     "manipulation_works_2020_2026": 8,
-    "vla_works_2020_2026": 69,
+    "vla_works_2020_2026": 0,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1371,7 +1419,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 57
   },
   {
     "country_code": "CY",
@@ -1387,10 +1436,10 @@
       "KIOS Research Center"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 91,
+    "humanoid_works_2020_2026": 7,
     "locomotion_works_2020_2026": 2,
     "manipulation_works_2020_2026": 23,
-    "vla_works_2020_2026": 328,
+    "vla_works_2020_2026": 0,
     "mapped_institutions_count": 1,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1398,7 +1447,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 509
   },
   {
     "country_code": "MY",
@@ -1414,10 +1464,10 @@
       "National Robotics Roadmap 2030"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 775,
+    "humanoid_works_2020_2026": 61,
     "locomotion_works_2020_2026": 155,
     "manipulation_works_2020_2026": 277,
-    "vla_works_2020_2026": 1955,
+    "vla_works_2020_2026": 13,
     "mapped_institutions_count": 2,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1425,7 +1475,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 1,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 3907
   },
   {
     "country_code": "TH",
@@ -1442,10 +1493,10 @@
       "EEC Robotics Hub"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 257,
+    "humanoid_works_2020_2026": 23,
     "locomotion_works_2020_2026": 145,
     "manipulation_works_2020_2026": 197,
-    "vla_works_2020_2026": 526,
+    "vla_works_2020_2026": 3,
     "mapped_institutions_count": 1,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1453,7 +1504,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 1,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 1936
   },
   {
     "country_code": "VN",
@@ -1470,10 +1522,10 @@
       "HUST Mechatronics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 353,
+    "humanoid_works_2020_2026": 55,
     "locomotion_works_2020_2026": 140,
     "manipulation_works_2020_2026": 394,
-    "vla_works_2020_2026": 612,
+    "vla_works_2020_2026": 18,
     "mapped_institutions_count": 2,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1481,7 +1533,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 1,
     "tracked_funding_rounds_count": 1,
-    "tracked_funding_usd_m": 40.0
+    "tracked_funding_usd_m": 40.0,
+    "robotics_works_2020_2026": 2978
   },
   {
     "country_code": "ID",
@@ -1497,10 +1550,10 @@
       "ITB / ITS Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 1414,
+    "humanoid_works_2020_2026": 148,
     "locomotion_works_2020_2026": 227,
     "manipulation_works_2020_2026": 325,
-    "vla_works_2020_2026": 1980,
+    "vla_works_2020_2026": 1,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1508,7 +1561,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 6876
   },
   {
     "country_code": "PH",
@@ -1524,10 +1578,10 @@
       "UP Diliman Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 228,
+    "humanoid_works_2020_2026": 6,
     "locomotion_works_2020_2026": 22,
     "manipulation_works_2020_2026": 55,
-    "vla_works_2020_2026": 411,
+    "vla_works_2020_2026": 0,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1535,7 +1589,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 707
   },
   {
     "country_code": "PK",
@@ -1551,10 +1606,10 @@
       "NUST Robotics & AI"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 475,
+    "humanoid_works_2020_2026": 43,
     "locomotion_works_2020_2026": 75,
     "manipulation_works_2020_2026": 181,
-    "vla_works_2020_2026": 1593,
+    "vla_works_2020_2026": 5,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1562,7 +1617,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 2766
   },
   {
     "country_code": "BD",
@@ -1578,10 +1634,10 @@
       "BUET Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 232,
+    "humanoid_works_2020_2026": 21,
     "locomotion_works_2020_2026": 34,
     "manipulation_works_2020_2026": 105,
-    "vla_works_2020_2026": 909,
+    "vla_works_2020_2026": 7,
     "mapped_institutions_count": 2,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1589,7 +1645,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 1267
   },
   {
     "country_code": "LK",
@@ -1605,10 +1662,10 @@
       "Univ. of Moratuwa Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 67,
+    "humanoid_works_2020_2026": 11,
     "locomotion_works_2020_2026": 23,
     "manipulation_works_2020_2026": 64,
-    "vla_works_2020_2026": 177,
+    "vla_works_2020_2026": 1,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1616,7 +1673,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 508
   },
   {
     "country_code": "NZ",
@@ -1632,10 +1690,10 @@
       "Univ. of Auckland Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 253,
+    "humanoid_works_2020_2026": 19,
     "locomotion_works_2020_2026": 20,
     "manipulation_works_2020_2026": 212,
-    "vla_works_2020_2026": 726,
+    "vla_works_2020_2026": 14,
     "mapped_institutions_count": 1,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1643,7 +1701,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 1188
   },
   {
     "country_code": "KZ",
@@ -1659,10 +1718,10 @@
       "Nazarbayev Univ. ISSAI"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 171,
+    "humanoid_works_2020_2026": 23,
     "locomotion_works_2020_2026": 60,
     "manipulation_works_2020_2026": 122,
-    "vla_works_2020_2026": 389,
+    "vla_works_2020_2026": 6,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1670,7 +1729,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 1029
   },
   {
     "country_code": "UZ",
@@ -1686,10 +1746,10 @@
       "TUIT Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 82,
+    "humanoid_works_2020_2026": 8,
     "locomotion_works_2020_2026": 4,
     "manipulation_works_2020_2026": 58,
-    "vla_works_2020_2026": 208,
+    "vla_works_2020_2026": 2,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1697,7 +1757,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 949
   },
   {
     "country_code": "MO",
@@ -1713,10 +1774,10 @@
       "Univ. of Macau Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 165,
+    "humanoid_works_2020_2026": 20,
     "locomotion_works_2020_2026": 52,
     "manipulation_works_2020_2026": 219,
-    "vla_works_2020_2026": 474,
+    "vla_works_2020_2026": 32,
     "mapped_institutions_count": 1,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1724,7 +1785,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 1079
   },
   {
     "country_code": "AR",
@@ -1740,10 +1802,10 @@
       "UBA / CONICET Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 54,
+    "humanoid_works_2020_2026": 4,
     "locomotion_works_2020_2026": 22,
     "manipulation_works_2020_2026": 34,
-    "vla_works_2020_2026": 214,
+    "vla_works_2020_2026": 0,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1751,7 +1813,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 619
   },
   {
     "country_code": "CL",
@@ -1767,10 +1830,10 @@
       "Univ. de Chile AMTC"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 121,
+    "humanoid_works_2020_2026": 8,
     "locomotion_works_2020_2026": 28,
     "manipulation_works_2020_2026": 99,
-    "vla_works_2020_2026": 403,
+    "vla_works_2020_2026": 1,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1778,7 +1841,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 888
   },
   {
     "country_code": "CO",
@@ -1794,10 +1858,10 @@
       "Uniandes Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 255,
+    "humanoid_works_2020_2026": 25,
     "locomotion_works_2020_2026": 97,
     "manipulation_works_2020_2026": 155,
-    "vla_works_2020_2026": 612,
+    "vla_works_2020_2026": 1,
     "mapped_institutions_count": 1,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1805,7 +1869,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 1658
   },
   {
     "country_code": "PE",
@@ -1821,10 +1886,10 @@
       "PUCP Mechatronics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 132,
+    "humanoid_works_2020_2026": 22,
     "locomotion_works_2020_2026": 54,
     "manipulation_works_2020_2026": 50,
-    "vla_works_2020_2026": 290,
+    "vla_works_2020_2026": 0,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1832,7 +1897,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 932
   },
   {
     "country_code": "EC",
@@ -1848,10 +1914,10 @@
       "ESPOL Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 179,
+    "humanoid_works_2020_2026": 12,
     "locomotion_works_2020_2026": 88,
     "manipulation_works_2020_2026": 159,
-    "vla_works_2020_2026": 309,
+    "vla_works_2020_2026": 0,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1859,7 +1925,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 1446
   },
   {
     "country_code": "UY",
@@ -1875,10 +1942,10 @@
       "UdelaR Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 17,
+    "humanoid_works_2020_2026": 5,
     "locomotion_works_2020_2026": 13,
     "manipulation_works_2020_2026": 13,
-    "vla_works_2020_2026": 54,
+    "vla_works_2020_2026": 0,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1886,7 +1953,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 134
   },
   {
     "country_code": "CR",
@@ -1902,10 +1970,10 @@
       "TEC Mechatronics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 23,
+    "humanoid_works_2020_2026": 10,
     "locomotion_works_2020_2026": 5,
     "manipulation_works_2020_2026": 29,
-    "vla_works_2020_2026": 58,
+    "vla_works_2020_2026": 0,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1913,7 +1981,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 123
   },
   {
     "country_code": "CU",
@@ -1929,10 +1998,10 @@
       "CUJAE Automation"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 8,
+    "humanoid_works_2020_2026": 0,
     "locomotion_works_2020_2026": 0,
     "manipulation_works_2020_2026": 1,
-    "vla_works_2020_2026": 26,
+    "vla_works_2020_2026": 0,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1940,7 +2009,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 68
   },
   {
     "country_code": "IR",
@@ -1957,10 +2027,10 @@
       "Sharif Univ."
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 482,
+    "humanoid_works_2020_2026": 54,
     "locomotion_works_2020_2026": 271,
     "manipulation_works_2020_2026": 248,
-    "vla_works_2020_2026": 992,
+    "vla_works_2020_2026": 3,
     "mapped_institutions_count": 1,
     "tracked_robots_count": 1,
     "tracked_companies_count": 1,
@@ -1968,7 +2038,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 3246
   },
   {
     "country_code": "QA",
@@ -1984,10 +2055,10 @@
       "QCRI / HBKU Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 111,
+    "humanoid_works_2020_2026": 14,
     "locomotion_works_2020_2026": 6,
     "manipulation_works_2020_2026": 31,
-    "vla_works_2020_2026": 356,
+    "vla_works_2020_2026": 1,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -1995,7 +2066,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 497
   },
   {
     "country_code": "KW",
@@ -2011,10 +2083,10 @@
       "Kuwait Univ. Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 52,
+    "humanoid_works_2020_2026": 14,
     "locomotion_works_2020_2026": 11,
     "manipulation_works_2020_2026": 13,
-    "vla_works_2020_2026": 125,
+    "vla_works_2020_2026": 0,
     "mapped_institutions_count": 1,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -2022,7 +2094,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 274
   },
   {
     "country_code": "JO",
@@ -2038,10 +2111,10 @@
       "JUST Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 100,
+    "humanoid_works_2020_2026": 4,
     "locomotion_works_2020_2026": 12,
     "manipulation_works_2020_2026": 49,
-    "vla_works_2020_2026": 383,
+    "vla_works_2020_2026": 0,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -2049,7 +2122,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 824
   },
   {
     "country_code": "OM",
@@ -2065,10 +2139,10 @@
       "SQU Mechatronics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 61,
+    "humanoid_works_2020_2026": 3,
     "locomotion_works_2020_2026": 7,
     "manipulation_works_2020_2026": 17,
-    "vla_works_2020_2026": 175,
+    "vla_works_2020_2026": 0,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -2076,7 +2150,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 376
   },
   {
     "country_code": "LB",
@@ -2092,10 +2167,10 @@
       "AUB Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 61,
+    "humanoid_works_2020_2026": 7,
     "locomotion_works_2020_2026": 16,
     "manipulation_works_2020_2026": 40,
-    "vla_works_2020_2026": 216,
+    "vla_works_2020_2026": 0,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -2103,7 +2178,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 438
   },
   {
     "country_code": "EG",
@@ -2119,10 +2195,10 @@
       "Cairo Univ. / Zewail City Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 356,
+    "humanoid_works_2020_2026": 39,
     "locomotion_works_2020_2026": 97,
     "manipulation_works_2020_2026": 166,
-    "vla_works_2020_2026": 872,
+    "vla_works_2020_2026": 6,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -2130,7 +2206,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 2216
   },
   {
     "country_code": "MA",
@@ -2146,10 +2223,10 @@
       "UM6P Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 116,
+    "humanoid_works_2020_2026": 16,
     "locomotion_works_2020_2026": 7,
     "manipulation_works_2020_2026": 44,
-    "vla_works_2020_2026": 456,
+    "vla_works_2020_2026": 0,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -2157,7 +2234,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 833
   },
   {
     "country_code": "TN",
@@ -2173,10 +2251,10 @@
       "INSAT Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 57,
+    "humanoid_works_2020_2026": 6,
     "locomotion_works_2020_2026": 38,
     "manipulation_works_2020_2026": 37,
-    "vla_works_2020_2026": 226,
+    "vla_works_2020_2026": 0,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -2184,7 +2262,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 858
   },
   {
     "country_code": "DZ",
@@ -2200,10 +2279,10 @@
       "USTHB Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 93,
+    "humanoid_works_2020_2026": 7,
     "locomotion_works_2020_2026": 30,
     "manipulation_works_2020_2026": 44,
-    "vla_works_2020_2026": 347,
+    "vla_works_2020_2026": 1,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -2211,7 +2290,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 910
   },
   {
     "country_code": "ZA",
@@ -2227,10 +2307,10 @@
       "CSIR / UCT Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 270,
+    "humanoid_works_2020_2026": 24,
     "locomotion_works_2020_2026": 71,
     "manipulation_works_2020_2026": 67,
-    "vla_works_2020_2026": 1400,
+    "vla_works_2020_2026": 2,
     "mapped_institutions_count": 1,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -2238,7 +2318,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 1481
   },
   {
     "country_code": "NG",
@@ -2254,10 +2335,10 @@
       "Lagos Robotics Ecosystem"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 273,
+    "humanoid_works_2020_2026": 12,
     "locomotion_works_2020_2026": 19,
     "manipulation_works_2020_2026": 53,
-    "vla_works_2020_2026": 1140,
+    "vla_works_2020_2026": 1,
     "mapped_institutions_count": 1,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -2265,7 +2346,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 1471
   },
   {
     "country_code": "KE",
@@ -2281,10 +2363,10 @@
       "UoN Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 34,
+    "humanoid_works_2020_2026": 1,
     "locomotion_works_2020_2026": 1,
     "manipulation_works_2020_2026": 17,
-    "vla_works_2020_2026": 191,
+    "vla_works_2020_2026": 0,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -2292,7 +2374,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 164
   },
   {
     "country_code": "ET",
@@ -2308,10 +2391,10 @@
       "AAiT Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 42,
+    "humanoid_works_2020_2026": 3,
     "locomotion_works_2020_2026": 4,
     "manipulation_works_2020_2026": 16,
-    "vla_works_2020_2026": 145,
+    "vla_works_2020_2026": 0,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -2319,7 +2402,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 237
   },
   {
     "country_code": "GH",
@@ -2335,10 +2419,10 @@
       "KNUST Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 44,
+    "humanoid_works_2020_2026": 2,
     "locomotion_works_2020_2026": 3,
     "manipulation_works_2020_2026": 9,
-    "vla_works_2020_2026": 174,
+    "vla_works_2020_2026": 2,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -2346,7 +2430,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 164
   },
   {
     "country_code": "RW",
@@ -2362,10 +2447,10 @@
       "Kigali Innovation City / Robotics"
     ],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 10,
+    "humanoid_works_2020_2026": 3,
     "locomotion_works_2020_2026": 2,
     "manipulation_works_2020_2026": 8,
-    "vla_works_2020_2026": 43,
+    "vla_works_2020_2026": 1,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -2373,7 +2458,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 65
   },
   {
     "country_code": "VE",
@@ -2387,10 +2473,10 @@
     "policy_maturity": "research_led",
     "flagship_initiatives": [],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 15,
+    "humanoid_works_2020_2026": 0,
     "locomotion_works_2020_2026": 4,
     "manipulation_works_2020_2026": 4,
-    "vla_works_2020_2026": 57,
+    "vla_works_2020_2026": 0,
     "mapped_institutions_count": 1,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -2398,7 +2484,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 148
   },
   {
     "country_code": "GE",
@@ -2412,10 +2499,10 @@
     "policy_maturity": "research_led",
     "flagship_initiatives": [],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 8,
+    "humanoid_works_2020_2026": 1,
     "locomotion_works_2020_2026": 0,
     "manipulation_works_2020_2026": 1,
-    "vla_works_2020_2026": 50,
+    "vla_works_2020_2026": 0,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -2423,7 +2510,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 111
   },
   {
     "country_code": "AM",
@@ -2437,10 +2525,10 @@
     "policy_maturity": "research_led",
     "flagship_initiatives": [],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 8,
+    "humanoid_works_2020_2026": 1,
     "locomotion_works_2020_2026": 6,
     "manipulation_works_2020_2026": 2,
-    "vla_works_2020_2026": 25,
+    "vla_works_2020_2026": 1,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -2448,7 +2536,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 100
   },
   {
     "country_code": "AZ",
@@ -2462,10 +2551,10 @@
     "policy_maturity": "research_led",
     "flagship_initiatives": [],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 32,
+    "humanoid_works_2020_2026": 2,
     "locomotion_works_2020_2026": 5,
     "manipulation_works_2020_2026": 14,
-    "vla_works_2020_2026": 115,
+    "vla_works_2020_2026": 0,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -2473,7 +2562,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 266
   },
   {
     "country_code": "NP",
@@ -2487,10 +2577,10 @@
     "policy_maturity": "research_led",
     "flagship_initiatives": [],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 26,
+    "humanoid_works_2020_2026": 4,
     "locomotion_works_2020_2026": 3,
     "manipulation_works_2020_2026": 13,
-    "vla_works_2020_2026": 100,
+    "vla_works_2020_2026": 0,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -2498,7 +2588,8 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 143
   },
   {
     "country_code": "IQ",
@@ -2512,10 +2603,10 @@
     "policy_maturity": "research_led",
     "flagship_initiatives": [],
     "as_of_date": "2026-12-30",
-    "humanoid_works_2020_2026": 293,
+    "humanoid_works_2020_2026": 20,
     "locomotion_works_2020_2026": 92,
     "manipulation_works_2020_2026": 81,
-    "vla_works_2020_2026": 765,
+    "vla_works_2020_2026": 0,
     "mapped_institutions_count": 0,
     "tracked_robots_count": 0,
     "tracked_companies_count": 0,
@@ -2523,6 +2614,7 @@
     "tracked_opensource_count": 0,
     "tracked_policies_count": 0,
     "tracked_funding_rounds_count": 0,
-    "tracked_funding_usd_m": 0.0
+    "tracked_funding_usd_m": 0.0,
+    "robotics_works_2020_2026": 1827
   }
 ]

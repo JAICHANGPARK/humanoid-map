@@ -257,7 +257,7 @@ export function DetailDrawer({
         </div>
 
         <div className="summary-grid" style={{ borderInlineStart: 'none' }}>
-          <div className="summary-cell">
+          <div className="summary-cell" title='OpenAlex 2020–2026 · title_and_abstract.search:"humanoid robot"'>
             <span className="summary-num num">{formatNumber(c.humanoid_works_2020_2026)}</span>
             <span className="summary-caption">{t('humanoid_papers', 'Humanoid papers')}</span>
           </div>
@@ -267,17 +267,61 @@ export function DetailDrawer({
             </span>
             <span className="summary-caption">{t('tracked_funding', 'Tracked funding')}</span>
           </div>
-          <div className="summary-cell">
+          <div className="summary-cell" title="OpenAlex 2020–2026 · topics.id:T10879">
             <span className="summary-num num">{formatNumber(c.locomotion_works_2020_2026)}</span>
             <span className="summary-caption">{t('locomotion_papers', 'Locomotion papers')}</span>
           </div>
-          <div className="summary-cell">
+          <div className="summary-cell" title="OpenAlex 2020–2026 · topics.id:T10653">
             <span className="summary-num num">{formatNumber(c.manipulation_works_2020_2026)}</span>
             <span className="summary-caption">{t('manipulation_papers', 'Manipulation papers')}</span>
           </div>
         </div>
 
         <div className="sheet-body">
+          <section>
+            <h3 className="sheet-section-title">{t('research_tracks', 'Research tracks (2020–2026)')}</h3>
+            <div className="track-breakdown-grid">
+              <div className="track-row">
+                <div>
+                  <span className="track-name">{t('humanoid_papers', 'Humanoid papers')}</span>
+                  <span className="track-scope">&quot;humanoid robot&quot; · Title/Abs</span>
+                </div>
+                <strong className="num">{formatNumber(c.humanoid_works_2020_2026)}</strong>
+              </div>
+              <div className="track-row">
+                <div>
+                  <span className="track-name">{t('vla_papers', 'VLA papers')}</span>
+                  <span className="track-scope">&quot;vision-language-action&quot; · Title/Abs</span>
+                </div>
+                <strong className="num">{formatNumber(c.vla_works_2020_2026 || 0)}</strong>
+              </div>
+              <div className="track-row">
+                <div>
+                  <span className="track-name">{t('locomotion_papers', 'Locomotion papers')}</span>
+                  <span className="track-scope">Topic T10879</span>
+                </div>
+                <strong className="num">{formatNumber(c.locomotion_works_2020_2026)}</strong>
+              </div>
+              <div className="track-row">
+                <div>
+                  <span className="track-name">{t('manipulation_papers', 'Manipulation papers')}</span>
+                  <span className="track-scope">Topic T10653</span>
+                </div>
+                <strong className="num">{formatNumber(c.manipulation_works_2020_2026)}</strong>
+              </div>
+              <div className="track-row">
+                <div>
+                  <span className="track-name">{t('robotics_papers', 'Robotics (general)')}</span>
+                  <span className="track-scope">robotics · Title/Abs benchmark</span>
+                </div>
+                <strong className="num">{formatNumber(c.robotics_works_2020_2026 || 0)}</strong>
+              </div>
+            </div>
+            <p className="track-footnote">
+              OpenAlex CC0 strict Title/Abstract &amp; Topic queries (excludes passing full-text mentions). Co-authored papers are full-counted per country.
+            </p>
+          </section>
+
           {c.flagship_initiatives.length > 0 && (
             <p className="sheet-prose" style={{ fontSize: 'var(--text-sm)' }}>
               {c.flagship_initiatives.join(' · ')}
@@ -482,15 +526,27 @@ export function DetailDrawer({
         </div>
 
         <div className="summary-grid" style={{ borderInlineStart: 'none' }}>
-          <div className="summary-cell">
+          <div className="summary-cell" title='OpenAlex 2020–2026 · title_and_abstract.search:"humanoid robot"'>
             <span className="summary-num num">{formatNumber(inst.humanoid_works_2020_2026)}</span>
             <span className="summary-caption">{t('humanoid_papers', 'Humanoid papers')}</span>
           </div>
-          <div className="summary-cell">
+          <div className="summary-cell" title='OpenAlex 2020–2026 · title_and_abstract.search:"vision-language-action"'>
+            <span className="summary-num num">{formatNumber(inst.vla_works_2020_2026 || 0)}</span>
+            <span className="summary-caption">{t('vla_papers', 'VLA papers')}</span>
+          </div>
+          <div className="summary-cell" title="OpenAlex 2020–2026 · topics.id:T10879">
             <span className="summary-num num">{formatNumber(inst.locomotion_works_2020_2026)}</span>
             <span className="summary-caption">{t('locomotion_papers', 'Locomotion papers')}</span>
           </div>
-          <div className="summary-cell" style={{ gridColumn: '1 / -1' }}>
+          <div className="summary-cell" title="OpenAlex 2020–2026 · topics.id:T10653">
+            <span className="summary-num num">{formatNumber(inst.manipulation_works_2020_2026 || 0)}</span>
+            <span className="summary-caption">{t('manipulation_papers', 'Manipulation papers')}</span>
+          </div>
+          <div className="summary-cell" title="OpenAlex 2020–2026 · title_and_abstract.search:robotics">
+            <span className="summary-num num">{formatNumber(inst.robotics_works_2020_2026 || 0)}</span>
+            <span className="summary-caption">{t('robotics_papers', 'Robotics (general)')}</span>
+          </div>
+          <div className="summary-cell">
             <span className="summary-num num">{formatNumber(inst.total_cited_by_count)}</span>
             <span className="summary-caption">{t('total_citations', 'Total citations')}</span>
           </div>

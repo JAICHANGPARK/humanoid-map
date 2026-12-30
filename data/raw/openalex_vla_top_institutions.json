@@ -1,22 +1,17 @@
 {
   "meta": {
     "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
-    "count": 167234,
-    "db_response_time_ms": 637,
+    "count": 4413,
+    "db_response_time_ms": 184,
     "page": 1,
     "per_page": 200,
     "groups_count": 200,
     "x_query": {
-      "oql": "get works where full text has (vision language action robot)\n  and published from 2020 through 2026;\nthen, group those works by exact institution",
-      "x_new_oql": "get works where full text has (vision language action robot)\n  and published from 2020 through 2026;\nthen, group those works by exact institution",
+      "oql": "get works where published from 2020 through 2026\n  and title-abstract has (stemmed \"vision-language-action\");\nthen, group those works by exact institution",
+      "x_new_oql": "get works where published from 2020 through 2026\n  and title-abstract has (stemmed \"vision-language-action\");\nthen, group those works by exact institution",
       "oqo": {
         "get_rows": "works",
         "filter_rows": [
-          {
-            "column_id": "fulltext.search",
-            "value": "vision language action robot",
-            "operator": "has"
-          },
           {
             "column_id": "publication_year",
             "value": 2020,
@@ -26,6 +21,11 @@
             "column_id": "publication_year",
             "value": 2026,
             "operator": "<="
+          },
+          {
+            "column_id": "title_and_abstract.search",
+            "value": "\"vision-language-action\"",
+            "operator": "has"
           }
         ],
         "group_by": [
@@ -34,7 +34,7 @@
           }
         ]
       },
-      "url": "/works?filter=fulltext.search:vision language action robot,publication_year:2020-2026&group_by=authorships.institutions.id",
+      "url": "/works?filter=publication_year:2020-2026,title_and_abstract.search:%22vision-language-action%22&group_by=authorships.institutions.id",
       "order": "most works first",
       "order_default": true
     },
@@ -44,1002 +44,1002 @@
     {
       "key": "https://openalex.org/I99065089",
       "key_display_name": "Tsinghua University",
-      "count": 3247
-    },
-    {
-      "key": "https://openalex.org/I183067930",
-      "key_display_name": "Shanghai Jiao Tong University",
-      "count": 2004
+      "count": 397
     },
     {
       "key": "https://openalex.org/I20231570",
       "key_display_name": "Peking University",
-      "count": 1928
+      "count": 237
+    },
+    {
+      "key": "https://openalex.org/I183067930",
+      "key_display_name": "Shanghai Jiao Tong University",
+      "count": 235
     },
     {
       "key": "https://openalex.org/I76130692",
       "key_display_name": "Zhejiang University",
-      "count": 1810
-    },
-    {
-      "key": "https://openalex.org/I74973139",
-      "key_display_name": "Carnegie Mellon University",
-      "count": 1800
+      "count": 190
     },
     {
       "key": "https://openalex.org/I19820366",
       "key_display_name": "Chinese Academy of Sciences",
-      "count": 1799
+      "count": 166
     },
     {
       "key": "https://openalex.org/I172675005",
       "key_display_name": "Nanyang Technological University",
-      "count": 1794
-    },
-    {
-      "key": "https://openalex.org/I97018004",
-      "key_display_name": "Stanford University",
-      "count": 1672
-    },
-    {
-      "key": "https://openalex.org/I165932596",
-      "key_display_name": "National University of Singapore",
-      "count": 1399
-    },
-    {
-      "key": "https://openalex.org/I1294671590",
-      "key_display_name": "Centre National de la Recherche Scientifique",
-      "count": 1398
-    },
-    {
-      "key": "https://openalex.org/I63966007",
-      "key_display_name": "Massachusetts Institute of Technology",
-      "count": 1370
-    },
-    {
-      "key": "https://openalex.org/I95457486",
-      "key_display_name": "University of California, Berkeley",
-      "count": 1355
-    },
-    {
-      "key": "https://openalex.org/I4210165038",
-      "key_display_name": "University of Chinese Academy of Sciences",
-      "count": 1205
-    },
-    {
-      "key": "https://openalex.org/I200769079",
-      "key_display_name": "Hong Kong University of Science and Technology",
-      "count": 1196
-    },
-    {
-      "key": "https://openalex.org/I40120149",
-      "key_display_name": "University of Oxford",
-      "count": 1182
-    },
-    {
-      "key": "https://openalex.org/I889458895",
-      "key_display_name": "University of Hong Kong",
-      "count": 1163
+      "count": 137
     },
     {
       "key": "https://openalex.org/I24943067",
       "key_display_name": "Fudan University",
-      "count": 1114
-    },
-    {
-      "key": "https://openalex.org/I45129253",
-      "key_display_name": "University College London",
-      "count": 1092
-    },
-    {
-      "key": "https://openalex.org/I177725633",
-      "key_display_name": "Chinese University of Hong Kong",
-      "count": 1079
-    },
-    {
-      "key": "https://openalex.org/I62916508",
-      "key_display_name": "Technical University of Munich",
-      "count": 1042
-    },
-    {
-      "key": "https://openalex.org/I157725225",
-      "key_display_name": "University of Illinois Urbana-Champaign",
-      "count": 1012
-    },
-    {
-      "key": "https://openalex.org/I130701444",
-      "key_display_name": "Georgia Institute of Technology",
-      "count": 978
-    },
-    {
-      "key": "https://openalex.org/I185261750",
-      "key_display_name": "University of Toronto",
-      "count": 948
+      "count": 125
     },
     {
       "key": "https://openalex.org/I126520041",
       "key_display_name": "University of Science and Technology of China",
-      "count": 927
-    },
-    {
-      "key": "https://openalex.org/I136199984",
-      "key_display_name": "Harvard University",
-      "count": 926
-    },
-    {
-      "key": "https://openalex.org/I241749",
-      "key_display_name": "University of Cambridge",
-      "count": 925
-    },
-    {
-      "key": "https://openalex.org/I201448701",
-      "key_display_name": "University of Washington",
-      "count": 906
-    },
-    {
-      "key": "https://openalex.org/I27837315",
-      "key_display_name": "University of Michigan",
-      "count": 902
-    },
-    {
-      "key": "https://openalex.org/I4391012619",
-      "key_display_name": "Shanghai Artificial Intelligence Laboratory",
-      "count": 883
-    },
-    {
-      "key": "https://openalex.org/I35440088",
-      "key_display_name": "ETH Zurich",
-      "count": 878
+      "count": 119
     },
     {
       "key": "https://openalex.org/I4210112150",
       "key_display_name": "Institute of Automation",
-      "count": 869
+      "count": 119
     },
     {
       "key": "https://openalex.org/I82880672",
       "key_display_name": "Beihang University",
-      "count": 867
+      "count": 119
     },
     {
-      "key": "https://openalex.org/I98358874",
-      "key_display_name": "Delft University of Technology",
-      "count": 857
+      "key": "https://openalex.org/I165932596",
+      "key_display_name": "National University of Singapore",
+      "count": 115
     },
     {
-      "key": "https://openalex.org/I14243506",
-      "key_display_name": "Hong Kong Polytechnic University",
-      "count": 830
+      "key": "https://openalex.org/I177725633",
+      "key_display_name": "Chinese University of Hong Kong",
+      "count": 115
     },
     {
       "key": "https://openalex.org/I204983213",
       "key_display_name": "Harbin Institute of Technology",
-      "count": 815
+      "count": 114
     },
     {
       "key": "https://openalex.org/I4405261251",
       "key_display_name": "The Hong Kong University of Science and Technology (Guangzhou)",
-      "count": 800
+      "count": 112
     },
     {
-      "key": "https://openalex.org/I86519309",
-      "key_display_name": "The University of Texas at Austin",
-      "count": 773
+      "key": "https://openalex.org/I4210165038",
+      "key_display_name": "University of Chinese Academy of Sciences",
+      "count": 111
+    },
+    {
+      "key": "https://openalex.org/I200769079",
+      "key_display_name": "Hong Kong University of Science and Technology",
+      "count": 110
+    },
+    {
+      "key": "https://openalex.org/I889458895",
+      "key_display_name": "University of Hong Kong",
+      "count": 104
+    },
+    {
+      "key": "https://openalex.org/I97018004",
+      "key_display_name": "Stanford University",
+      "count": 97
     },
     {
       "key": "https://openalex.org/I116953780",
       "key_display_name": "Tongji University",
-      "count": 767
+      "count": 76
     },
     {
-      "key": "https://openalex.org/I36258959",
-      "key_display_name": "University of California San Diego",
-      "count": 752
-    },
-    {
-      "key": "https://openalex.org/I57206974",
-      "key_display_name": "New York University",
-      "count": 738
-    },
-    {
-      "key": "https://openalex.org/I47508984",
-      "key_display_name": "Imperial College London",
-      "count": 723
+      "key": "https://openalex.org/I4391012619",
+      "key_display_name": "Shanghai Artificial Intelligence Laboratory",
+      "count": 75
     },
     {
       "key": "https://openalex.org/I881766915",
       "key_display_name": "Nanjing University",
-      "count": 714
-    },
-    {
-      "key": "https://openalex.org/I157773358",
-      "key_display_name": "Sun Yat-sen University",
-      "count": 711
+      "count": 75
     },
     {
       "key": "https://openalex.org/I4210127875",
       "key_display_name": "Nvidia (United States)",
-      "count": 702
+      "count": 70
     },
     {
-      "key": "https://openalex.org/I1174212",
-      "key_display_name": "University of Southern California",
-      "count": 672
-    },
-    {
-      "key": "https://openalex.org/I74801974",
-      "key_display_name": "The University of Tokyo",
-      "count": 666
-    },
-    {
-      "key": "https://openalex.org/I1291425158",
-      "key_display_name": "Google (United States)",
-      "count": 657
-    },
-    {
-      "key": "https://openalex.org/I12912129",
-      "key_display_name": "Northeastern University",
-      "count": 654
+      "key": "https://openalex.org/I95457486",
+      "key_display_name": "University of California, Berkeley",
+      "count": 68
     },
     {
       "key": "https://openalex.org/I157485424",
       "key_display_name": "Korea Advanced Institute of Science and Technology",
-      "count": 650
+      "count": 67
     },
     {
-      "key": "https://openalex.org/I161318765",
-      "key_display_name": "University of California, Los Angeles",
-      "count": 638
-    },
-    {
-      "key": "https://openalex.org/I125839683",
-      "key_display_name": "Beijing Institute of Technology",
-      "count": 624
-    },
-    {
-      "key": "https://openalex.org/I56590836",
-      "key_display_name": "Monash University",
-      "count": 619
-    },
-    {
-      "key": "https://openalex.org/I219193219",
-      "key_display_name": "Purdue University West Lafayette",
-      "count": 616
-    },
-    {
-      "key": "https://openalex.org/I204778367",
-      "key_display_name": "Norwegian University of Science and Technology",
-      "count": 602
-    },
-    {
-      "key": "https://openalex.org/I98677209",
-      "key_display_name": "University of Edinburgh",
-      "count": 602
-    },
-    {
-      "key": "https://openalex.org/I1290206253",
-      "key_display_name": "Microsoft (United States)",
-      "count": 585
-    },
-    {
-      "key": "https://openalex.org/I79576946",
-      "key_display_name": "University of Pennsylvania",
-      "count": 581
-    },
-    {
-      "key": "https://openalex.org/I205783295",
-      "key_display_name": "Cornell University",
-      "count": 571
-    },
-    {
-      "key": "https://openalex.org/I145311948",
-      "key_display_name": "Johns Hopkins University",
-      "count": 569
-    },
-    {
-      "key": "https://openalex.org/I66946132",
-      "key_display_name": "University of Maryland, College Park",
-      "count": 569
-    },
-    {
-      "key": "https://openalex.org/I47720641",
-      "key_display_name": "Huazhong University of Science and Technology",
-      "count": 552
-    },
-    {
-      "key": "https://openalex.org/I86987016",
-      "key_display_name": "KTH Royal Institute of Technology",
-      "count": 552
-    },
-    {
-      "key": "https://openalex.org/I78577930",
-      "key_display_name": "Columbia University",
-      "count": 547
-    },
-    {
-      "key": "https://openalex.org/I129604602",
-      "key_display_name": "The University of Sydney",
-      "count": 545
-    },
-    {
-      "key": "https://openalex.org/I76569877",
-      "key_display_name": "Southeast University",
-      "count": 532
-    },
-    {
-      "key": "https://openalex.org/I87445476",
-      "key_display_name": "Xi'an Jiaotong University",
-      "count": 530
-    },
-    {
-      "key": "https://openalex.org/I102335020",
-      "key_display_name": "Karlsruhe Institute of Technology",
-      "count": 529
-    },
-    {
-      "key": "https://openalex.org/I20089843",
-      "key_display_name": "Princeton University",
-      "count": 514
-    },
-    {
-      "key": "https://openalex.org/I4210090411",
-      "key_display_name": "Google DeepMind (United Kingdom)",
-      "count": 514
-    },
-    {
-      "key": "https://openalex.org/I139759216",
-      "key_display_name": "Beijing University of Posts and Telecommunications",
-      "count": 505
-    },
-    {
-      "key": "https://openalex.org/I93860229",
-      "key_display_name": "Politecnico di Milano",
-      "count": 503
-    },
-    {
-      "key": "https://openalex.org/I139264467",
-      "key_display_name": "Seoul National University",
-      "count": 481
-    },
-    {
-      "key": "https://openalex.org/I31746571",
-      "key_display_name": "UNSW Sydney",
-      "count": 480
-    },
-    {
-      "key": "https://openalex.org/I114017466",
-      "key_display_name": "University of Technology Sydney",
-      "count": 473
-    },
-    {
-      "key": "https://openalex.org/I168719708",
-      "key_display_name": "City University of Hong Kong",
-      "count": 471
-    },
-    {
-      "key": "https://openalex.org/I135310074",
-      "key_display_name": "University of Wisconsin\u2013Madison",
-      "count": 466
-    },
-    {
-      "key": "https://openalex.org/I39804081",
-      "key_display_name": "Sorbonne Universit\u00e9",
-      "count": 466
-    },
-    {
-      "key": "https://openalex.org/I151746483",
-      "key_display_name": "University of Waterloo",
-      "count": 456
-    },
-    {
-      "key": "https://openalex.org/I183935753",
-      "key_display_name": "King's College London",
-      "count": 455
-    },
-    {
-      "key": "https://openalex.org/I2250653659",
-      "key_display_name": "Tencent (China)",
-      "count": 454
-    },
-    {
-      "key": "https://openalex.org/I9927081",
-      "key_display_name": "Aalto University",
-      "count": 452
-    },
-    {
-      "key": "https://openalex.org/I5124864",
-      "key_display_name": "\u00c9cole Polytechnique F\u00e9d\u00e9rale de Lausanne",
-      "count": 451
-    },
-    {
-      "key": "https://openalex.org/I28407311",
-      "key_display_name": "University of Manchester",
-      "count": 450
-    },
-    {
-      "key": "https://openalex.org/I5023651",
-      "key_display_name": "McGill University",
-      "count": 444
-    },
-    {
-      "key": "https://openalex.org/I150229711",
-      "key_display_name": "University of Electronic Science and Technology of China",
-      "count": 441
-    },
-    {
-      "key": "https://openalex.org/I37461747",
-      "key_display_name": "Wuhan University",
-      "count": 438
-    },
-    {
-      "key": "https://openalex.org/I91045830",
-      "key_display_name": "Texas A&M University",
-      "count": 436
-    },
-    {
-      "key": "https://openalex.org/I4210114444",
-      "key_display_name": "Meta (United States)",
-      "count": 435
-    },
-    {
-      "key": "https://openalex.org/I165779595",
-      "key_display_name": "The University of Melbourne",
-      "count": 430
-    },
-    {
-      "key": "https://openalex.org/I4210116924",
-      "key_display_name": "Chinese University of Hong Kong, Shenzhen",
-      "count": 429
-    },
-    {
-      "key": "https://openalex.org/I83019370",
-      "key_display_name": "Eindhoven University of Technology",
-      "count": 428
-    },
-    {
-      "key": "https://openalex.org/I99464096",
-      "key_display_name": "KU Leuven",
-      "count": 426
-    },
-    {
-      "key": "https://openalex.org/I55732556",
-      "key_display_name": "Arizona State University",
-      "count": 423
-    },
-    {
-      "key": "https://openalex.org/I9360294",
-      "key_display_name": "University of Bologna",
-      "count": 419
-    },
-    {
-      "key": "https://openalex.org/I4210113480",
-      "key_display_name": "Mohamed bin Zayed University of Artificial Intelligence",
-      "count": 418
-    },
-    {
-      "key": "https://openalex.org/I141945490",
-      "key_display_name": "University of British Columbia",
-      "count": 415
-    },
-    {
-      "key": "https://openalex.org/I166825849",
-      "key_display_name": "Tampere University",
-      "count": 414
-    },
-    {
-      "key": "https://openalex.org/I90610280",
-      "key_display_name": "South China University of Technology",
-      "count": 413
-    },
-    {
-      "key": "https://openalex.org/I160993911",
-      "key_display_name": "Queensland University of Technology",
-      "count": 410
-    },
-    {
-      "key": "https://openalex.org/I277688954",
-      "key_display_name": "Universit\u00e9 Paris-Saclay",
-      "count": 404
-    },
-    {
-      "key": "https://openalex.org/I1311688040",
-      "key_display_name": "Amazon (United States)",
-      "count": 394
-    },
-    {
-      "key": "https://openalex.org/I7882870",
-      "key_display_name": "University of Glasgow",
-      "count": 394
-    },
-    {
-      "key": "https://openalex.org/I861853513",
-      "key_display_name": "Sapienza University of Rome",
-      "count": 394
-    },
-    {
-      "key": "https://openalex.org/I17145004",
-      "key_display_name": "Northwestern Polytechnical University",
-      "count": 392
-    },
-    {
-      "key": "https://openalex.org/I887064364",
-      "key_display_name": "University of Amsterdam",
-      "count": 390
-    },
-    {
-      "key": "https://openalex.org/I145847075",
-      "key_display_name": "TU Wien",
-      "count": 389
-    },
-    {
-      "key": "https://openalex.org/I70931966",
-      "key_display_name": "Universit\u00e9 de Montr\u00e9al",
-      "count": 389
-    },
-    {
-      "key": "https://openalex.org/I4210155236",
-      "key_display_name": "National Research Council",
-      "count": 386
-    },
-    {
-      "key": "https://openalex.org/I45928872",
-      "key_display_name": "Alibaba Group (China)",
-      "count": 381
-    },
-    {
-      "key": "https://openalex.org/I3045169105",
-      "key_display_name": "Southern University of Science and Technology",
-      "count": 380
-    },
-    {
-      "key": "https://openalex.org/I111979921",
-      "key_display_name": "Northwestern University",
-      "count": 379
-    },
-    {
-      "key": "https://openalex.org/I4210136793",
-      "key_display_name": "Peng Cheng Laboratory",
-      "count": 374
-    },
-    {
-      "key": "https://openalex.org/I859038795",
-      "key_display_name": "Virginia Tech",
-      "count": 368
-    },
-    {
-      "key": "https://openalex.org/I1326498283",
-      "key_display_name": "Institut national de recherche en sciences et technologies du num\u00e9rique",
-      "count": 366
+      "key": "https://openalex.org/I157773358",
+      "key_display_name": "Sun Yat-sen University",
+      "count": 67
     },
     {
       "key": "https://openalex.org/I4405279436",
       "key_display_name": "Shanghai Innovation Institute",
-      "count": 359
+      "count": 67
     },
     {
-      "key": "https://openalex.org/I66867065",
-      "key_display_name": "East China Normal University",
-      "count": 356
+      "key": "https://openalex.org/I87445476",
+      "key_display_name": "Xi'an Jiaotong University",
+      "count": 67
     },
     {
-      "key": "https://openalex.org/I17974374",
-      "key_display_name": "Universidade de S\u00e3o Paulo",
-      "count": 354
+      "key": "https://openalex.org/I47720641",
+      "key_display_name": "Huazhong University of Science and Technology",
+      "count": 66
     },
     {
-      "key": "https://openalex.org/I177477856",
-      "key_display_name": "Politecnico di Torino",
-      "count": 350
-    },
-    {
-      "key": "https://openalex.org/I94624287",
-      "key_display_name": "University of Twente",
-      "count": 350
-    },
-    {
-      "key": "https://openalex.org/I32971472",
-      "key_display_name": "Yale University",
-      "count": 348
-    },
-    {
-      "key": "https://openalex.org/I162868743",
-      "key_display_name": "Tianjin University",
-      "count": 347
-    },
-    {
-      "key": "https://openalex.org/I184942183",
-      "key_display_name": "University of Oslo",
-      "count": 347
-    },
-    {
-      "key": "https://openalex.org/I118347636",
-      "key_display_name": "Australian National University",
-      "count": 345
-    },
-    {
-      "key": "https://openalex.org/I180726961",
-      "key_display_name": "Shenzhen University",
-      "count": 345
-    },
-    {
-      "key": "https://openalex.org/I154425047",
-      "key_display_name": "University of Alberta",
-      "count": 342
-    },
-    {
-      "key": "https://openalex.org/I130238516",
-      "key_display_name": "University of Minnesota",
-      "count": 338
-    },
-    {
-      "key": "https://openalex.org/I154099455",
-      "key_display_name": "Shandong University",
-      "count": 338
-    },
-    {
-      "key": "https://openalex.org/I146655781",
-      "key_display_name": "University of Liverpool",
-      "count": 337
-    },
-    {
-      "key": "https://openalex.org/I114027177",
-      "key_display_name": "University of North Carolina at Chapel Hill",
-      "count": 335
-    },
-    {
-      "key": "https://openalex.org/I130769515",
-      "key_display_name": "Pennsylvania State University",
-      "count": 334
-    },
-    {
-      "key": "https://openalex.org/I204337017",
-      "key_display_name": "Aarhus University",
-      "count": 333
-    },
-    {
-      "key": "https://openalex.org/I36234482",
-      "key_display_name": "University of Bristol",
-      "count": 328
-    },
-    {
-      "key": "https://openalex.org/I891191580",
-      "key_display_name": "Aalborg University",
-      "count": 323
-    },
-    {
-      "key": "https://openalex.org/I182534213",
-      "key_display_name": "Universidade do Porto",
-      "count": 317
-    },
-    {
-      "key": "https://openalex.org/I102322142",
-      "key_display_name": "Rutgers, The State University of New Jersey",
-      "count": 315
-    },
-    {
-      "key": "https://openalex.org/I4210164802",
-      "key_display_name": "Mila - Quebec Artificial Intelligence Institute",
-      "count": 315
-    },
-    {
-      "key": "https://openalex.org/I170215575",
-      "key_display_name": "National University of Defense Technology",
-      "count": 313
-    },
-    {
-      "key": "https://openalex.org/I33256026",
-      "key_display_name": "German Research Centre for Artificial Intelligence",
-      "count": 311
-    },
-    {
-      "key": "https://openalex.org/I78988378",
-      "key_display_name": "Renmin University of China",
-      "count": 308
-    },
-    {
-      "key": "https://openalex.org/I79619799",
-      "key_display_name": "University of Birmingham",
-      "count": 307
-    },
-    {
-      "key": "https://openalex.org/I2250955327",
-      "key_display_name": "Huawei Technologies (China)",
-      "count": 306
-    },
-    {
-      "key": "https://openalex.org/I9617848",
-      "key_display_name": "Universitat Polit\u00e8cnica de Catalunya",
-      "count": 306
-    },
-    {
-      "key": "https://openalex.org/I33213144",
-      "key_display_name": "University of Florida",
-      "count": 305
-    },
-    {
-      "key": "https://openalex.org/I124055696",
-      "key_display_name": "University of Copenhagen",
-      "count": 302
-    },
-    {
-      "key": "https://openalex.org/I24027795",
-      "key_display_name": "University of Johannesburg",
-      "count": 301
-    },
-    {
-      "key": "https://openalex.org/I8204097",
-      "key_display_name": "Ludwig-Maximilians-Universit\u00e4t M\u00fcnchen",
-      "count": 301
-    },
-    {
-      "key": "https://openalex.org/I88060688",
-      "key_display_name": "Universidad Polit\u00e9cnica de Madrid",
-      "count": 300
-    },
-    {
-      "key": "https://openalex.org/I102134673",
-      "key_display_name": "Link\u00f6ping University",
-      "count": 296
-    },
-    {
-      "key": "https://openalex.org/I106165777",
-      "key_display_name": "University of Central Florida",
-      "count": 296
-    },
-    {
-      "key": "https://openalex.org/I887968799",
-      "key_display_name": "RWTH Aachen University",
-      "count": 296
-    },
-    {
-      "key": "https://openalex.org/I100066346",
-      "key_display_name": "University of Stuttgart",
-      "count": 295
-    },
-    {
-      "key": "https://openalex.org/I204250578",
-      "key_display_name": "University of California, Irvine",
-      "count": 295
-    },
-    {
-      "key": "https://openalex.org/I193662353",
-      "key_display_name": "Utrecht University",
-      "count": 294
-    },
-    {
-      "key": "https://openalex.org/I31512782",
-      "key_display_name": "Technische Universit\u00e4t Darmstadt",
-      "count": 294
-    },
-    {
-      "key": "https://openalex.org/I4405263052",
-      "key_display_name": "Tsinghua Shenzhen International Graduate School",
-      "count": 292
-    },
-    {
-      "key": "https://openalex.org/I149704539",
-      "key_display_name": "Deakin University",
-      "count": 290
-    },
-    {
-      "key": "https://openalex.org/I30771326",
-      "key_display_name": "Italian Institute of Technology",
-      "count": 290
-    },
-    {
-      "key": "https://openalex.org/I4577782",
-      "key_display_name": "Technische Universit\u00e4t Berlin",
-      "count": 288
-    },
-    {
-      "key": "https://openalex.org/I187531555",
-      "key_display_name": "Lund University",
-      "count": 275
-    },
-    {
-      "key": "https://openalex.org/I98381234",
-      "key_display_name": "University of Oulu",
-      "count": 275
-    },
-    {
-      "key": "https://openalex.org/I39555362",
-      "key_display_name": "University of Warwick",
-      "count": 273
-    },
-    {
-      "key": "https://openalex.org/I142263535",
-      "key_display_name": "University of Nottingham",
-      "count": 272
-    },
-    {
-      "key": "https://openalex.org/I108290504",
-      "key_display_name": "University of Pisa",
-      "count": 271
-    },
-    {
-      "key": "https://openalex.org/I149594827",
-      "key_display_name": "Xidian University",
-      "count": 271
-    },
-    {
-      "key": "https://openalex.org/I141596103",
-      "key_display_name": "University of Lisbon",
-      "count": 269
-    },
-    {
-      "key": "https://openalex.org/I165143802",
-      "key_display_name": "The University of Queensland",
-      "count": 269
-    },
-    {
-      "key": "https://openalex.org/I51556381",
-      "key_display_name": "University of Virginia",
-      "count": 268
-    },
-    {
-      "key": "https://openalex.org/I60053951",
-      "key_display_name": "Universitat Polit\u00e8cnica de Val\u00e8ncia",
-      "count": 268
-    },
-    {
-      "key": "https://openalex.org/I197347611",
-      "key_display_name": "Korea University",
-      "count": 267
-    },
-    {
-      "key": "https://openalex.org/I3133055985",
-      "key_display_name": "Westlake University",
-      "count": 267
-    },
-    {
-      "key": "https://openalex.org/I204512498",
-      "key_display_name": "University of Macau",
-      "count": 265
-    },
-    {
-      "key": "https://openalex.org/I138689650",
-      "key_display_name": "University of Padua",
-      "count": 264
-    },
-    {
-      "key": "https://openalex.org/I170897317",
-      "key_display_name": "Duke University",
-      "count": 263
-    },
-    {
-      "key": "https://openalex.org/I18014758",
-      "key_display_name": "Simon Fraser University",
-      "count": 263
-    },
-    {
-      "key": "https://openalex.org/I865915315",
-      "key_display_name": "Vrije Universiteit Amsterdam",
-      "count": 263
-    },
-    {
-      "key": "https://openalex.org/I876193797",
-      "key_display_name": "Vellore Institute of Technology University",
-      "count": 262
-    },
-    {
-      "key": "https://openalex.org/I899635006",
-      "key_display_name": "Universit\u00e9 Grenoble Alpes",
-      "count": 262
-    },
-    {
-      "key": "https://openalex.org/I27804330",
-      "key_display_name": "Brown University",
-      "count": 260
-    },
-    {
-      "key": "https://openalex.org/I67415387",
-      "key_display_name": "Lancaster University",
-      "count": 259
-    },
-    {
-      "key": "https://openalex.org/I91136226",
-      "key_display_name": "University of Sheffield",
-      "count": 258
-    },
-    {
-      "key": "https://openalex.org/I115228651",
-      "key_display_name": "Agency for Science, Technology and Research",
-      "count": 257
-    },
-    {
-      "key": "https://openalex.org/I133731052",
-      "key_display_name": "University of Helsinki",
-      "count": 256
-    },
-    {
-      "key": "https://openalex.org/I83816512",
-      "key_display_name": "University of Genoa",
-      "count": 256
-    },
-    {
-      "key": "https://openalex.org/I24185976",
-      "key_display_name": "Sichuan University",
-      "count": 255
-    },
-    {
-      "key": "https://openalex.org/I193775966",
-      "key_display_name": "Yonsei University",
-      "count": 254
+      "key": "https://openalex.org/I74973139",
+      "key_display_name": "Carnegie Mellon University",
+      "count": 63
     },
     {
       "key": "https://openalex.org/I4210100255",
       "key_display_name": "Beijing Academy of Artificial Intelligence",
-      "count": 254
+      "count": 56
     },
     {
-      "key": "https://openalex.org/I40347166",
-      "key_display_name": "University of Chicago",
-      "count": 249
+      "key": "https://openalex.org/I139759216",
+      "key_display_name": "Beijing University of Posts and Telecommunications",
+      "count": 50
     },
     {
-      "key": "https://openalex.org/I130828816",
-      "key_display_name": "University of Leeds",
-      "count": 248
+      "key": "https://openalex.org/I139264467",
+      "key_display_name": "Seoul National University",
+      "count": 48
     },
     {
-      "key": "https://openalex.org/I193223587",
-      "key_display_name": "University of Trento",
-      "count": 248
+      "key": "https://openalex.org/I14243506",
+      "key_display_name": "Hong Kong Polytechnic University",
+      "count": 47
     },
     {
-      "key": "https://openalex.org/I202697423",
-      "key_display_name": "University of Zurich",
-      "count": 247
+      "key": "https://openalex.org/I37461747",
+      "key_display_name": "Wuhan University",
+      "count": 46
     },
     {
-      "key": "https://openalex.org/I24603500",
-      "key_display_name": "University of Massachusetts Amherst",
-      "count": 247
+      "key": "https://openalex.org/I4210113480",
+      "key_display_name": "Mohamed bin Zayed University of Artificial Intelligence",
+      "count": 46
     },
     {
-      "key": "https://openalex.org/I82951845",
-      "key_display_name": "RMIT University",
-      "count": 247
+      "key": "https://openalex.org/I3133055985",
+      "key_display_name": "Westlake University",
+      "count": 44
     },
     {
-      "key": "https://openalex.org/I4405256866",
-      "key_display_name": "ByteDance (China)",
-      "count": 245
+      "key": "https://openalex.org/I90610280",
+      "key_display_name": "South China University of Technology",
+      "count": 44
     },
     {
-      "key": "https://openalex.org/I78650965",
-      "key_display_name": "Technische Universit\u00e4t Dresden",
-      "count": 244
+      "key": "https://openalex.org/I125839683",
+      "key_display_name": "Beijing Institute of Technology",
+      "count": 43
     },
     {
-      "key": "https://openalex.org/I79510175",
-      "key_display_name": "Cardiff University",
-      "count": 243
+      "key": "https://openalex.org/I4210116924",
+      "key_display_name": "Chinese University of Hong Kong, Shenzhen",
+      "count": 43
     },
     {
-      "key": "https://openalex.org/I848706",
-      "key_display_name": "Sungkyunkwan University",
-      "count": 243
+      "key": "https://openalex.org/I150229711",
+      "key_display_name": "University of Electronic Science and Technology of China",
+      "count": 42
+    },
+    {
+      "key": "https://openalex.org/I78988378",
+      "key_display_name": "Renmin University of China",
+      "count": 42
+    },
+    {
+      "key": "https://openalex.org/I3045169105",
+      "key_display_name": "Southern University of Science and Technology",
+      "count": 41
+    },
+    {
+      "key": "https://openalex.org/I76569877",
+      "key_display_name": "Southeast University",
+      "count": 41
+    },
+    {
+      "key": "https://openalex.org/I2250955327",
+      "key_display_name": "Huawei Technologies (China)",
+      "count": 40
+    },
+    {
+      "key": "https://openalex.org/I130701444",
+      "key_display_name": "Georgia Institute of Technology",
+      "count": 36
+    },
+    {
+      "key": "https://openalex.org/I1174212",
+      "key_display_name": "University of Southern California",
+      "count": 35
+    },
+    {
+      "key": "https://openalex.org/I66867065",
+      "key_display_name": "East China Normal University",
+      "count": 35
+    },
+    {
+      "key": "https://openalex.org/I45928872",
+      "key_display_name": "Alibaba Group (China)",
+      "count": 34
+    },
+    {
+      "key": "https://openalex.org/I62916508",
+      "key_display_name": "Technical University of Munich",
+      "count": 34
+    },
+    {
+      "key": "https://openalex.org/I168719708",
+      "key_display_name": "City University of Hong Kong",
+      "count": 32
+    },
+    {
+      "key": "https://openalex.org/I63966007",
+      "key_display_name": "Massachusetts Institute of Technology",
+      "count": 32
+    },
+    {
+      "key": "https://openalex.org/I74801974",
+      "key_display_name": "The University of Tokyo",
+      "count": 32
+    },
+    {
+      "key": "https://openalex.org/I1290206253",
+      "key_display_name": "Microsoft (United States)",
+      "count": 29
+    },
+    {
+      "key": "https://openalex.org/I129604602",
+      "key_display_name": "The University of Sydney",
+      "count": 29
+    },
+    {
+      "key": "https://openalex.org/I36258959",
+      "key_display_name": "University of California San Diego",
+      "count": 29
+    },
+    {
+      "key": "https://openalex.org/I862669128",
+      "key_display_name": "Xiaomi (China)",
+      "count": 29
+    },
+    {
+      "key": "https://openalex.org/I161318765",
+      "key_display_name": "University of California, Los Angeles",
+      "count": 27
+    },
+    {
+      "key": "https://openalex.org/I162868743",
+      "key_display_name": "Tianjin University",
+      "count": 27
+    },
+    {
+      "key": "https://openalex.org/I185261750",
+      "key_display_name": "University of Toronto",
+      "count": 27
+    },
+    {
+      "key": "https://openalex.org/I20089843",
+      "key_display_name": "Princeton University",
+      "count": 27
+    },
+    {
+      "key": "https://openalex.org/I40120149",
+      "key_display_name": "University of Oxford",
+      "count": 27
+    },
+    {
+      "key": "https://openalex.org/I86519309",
+      "key_display_name": "The University of Texas at Austin",
+      "count": 27
+    },
+    {
+      "key": "https://openalex.org/I12912129",
+      "key_display_name": "Northeastern University",
+      "count": 26
+    },
+    {
+      "key": "https://openalex.org/I157725225",
+      "key_display_name": "University of Illinois Urbana-Champaign",
+      "count": 26
+    },
+    {
+      "key": "https://openalex.org/I201448701",
+      "key_display_name": "University of Washington",
+      "count": 26
+    },
+    {
+      "key": "https://openalex.org/I45129253",
+      "key_display_name": "University College London",
+      "count": 26
+    },
+    {
+      "key": "https://openalex.org/I17145004",
+      "key_display_name": "Northwestern Polytechnical University",
+      "count": 25
+    },
+    {
+      "key": "https://openalex.org/I205237279",
+      "key_display_name": "Nankai University",
+      "count": 25
+    },
+    {
+      "key": "https://openalex.org/I27837315",
+      "key_display_name": "University of Michigan",
+      "count": 25
+    },
+    {
+      "key": "https://openalex.org/I4405263052",
+      "key_display_name": "Tsinghua Shenzhen International Graduate School",
+      "count": 25
+    },
+    {
+      "key": "https://openalex.org/I79576946",
+      "key_display_name": "University of Pennsylvania",
+      "count": 25
+    },
+    {
+      "key": "https://openalex.org/I219193219",
+      "key_display_name": "Purdue University West Lafayette",
+      "count": 24
     },
     {
       "key": "https://openalex.org/I194450716",
       "key_display_name": "Jilin University",
-      "count": 241
+      "count": 23
     },
     {
-      "key": "https://openalex.org/I55143463",
-      "key_display_name": "University of Turin",
-      "count": 240
+      "key": "https://openalex.org/I4210136793",
+      "key_display_name": "Peng Cheng Laboratory",
+      "count": 23
+    },
+    {
+      "key": "https://openalex.org/I4405256866",
+      "key_display_name": "ByteDance (China)",
+      "count": 23
+    },
+    {
+      "key": "https://openalex.org/I16609230",
+      "key_display_name": "Hunan University",
+      "count": 22
+    },
+    {
+      "key": "https://openalex.org/I21193070",
+      "key_display_name": "Beijing Jiaotong University",
+      "count": 22
+    },
+    {
+      "key": "https://openalex.org/I30809798",
+      "key_display_name": "ShanghaiTech University",
+      "count": 22
+    },
+    {
+      "key": "https://openalex.org/I113940042",
+      "key_display_name": "Shanghai University",
+      "count": 21
+    },
+    {
+      "key": "https://openalex.org/I114027177",
+      "key_display_name": "University of North Carolina at Chapel Hill",
+      "count": 21
+    },
+    {
+      "key": "https://openalex.org/I115228651",
+      "key_display_name": "Agency for Science, Technology and Research",
+      "count": 20
+    },
+    {
+      "key": "https://openalex.org/I149594827",
+      "key_display_name": "Xidian University",
+      "count": 20
+    },
+    {
+      "key": "https://openalex.org/I204512498",
+      "key_display_name": "University of Macau",
+      "count": 20
+    },
+    {
+      "key": "https://openalex.org/I4405259049",
+      "key_display_name": "Shanghai Qi Zhi Institute",
+      "count": 20
+    },
+    {
+      "key": "https://openalex.org/I1311688040",
+      "key_display_name": "Amazon (United States)",
+      "count": 19
+    },
+    {
+      "key": "https://openalex.org/I146655781",
+      "key_display_name": "University of Liverpool",
+      "count": 19
+    },
+    {
+      "key": "https://openalex.org/I4210113369",
+      "key_display_name": "Microsoft Research Asia (China)",
+      "count": 19
+    },
+    {
+      "key": "https://openalex.org/I56590836",
+      "key_display_name": "Monash University",
+      "count": 19
+    },
+    {
+      "key": "https://openalex.org/I57206974",
+      "key_display_name": "New York University",
+      "count": 19
+    },
+    {
+      "key": "https://openalex.org/I135310074",
+      "key_display_name": "University of Wisconsin–Madison",
+      "count": 18
+    },
+    {
+      "key": "https://openalex.org/I139660479",
+      "key_display_name": "Central South University",
+      "count": 18
+    },
+    {
+      "key": "https://openalex.org/I31746571",
+      "key_display_name": "UNSW Sydney",
+      "count": 18
+    },
+    {
+      "key": "https://openalex.org/I35440088",
+      "key_display_name": "ETH Zurich",
+      "count": 18
+    },
+    {
+      "key": "https://openalex.org/I4405255904",
+      "key_display_name": "Shenzhen University of Advanced Technology",
+      "count": 18
+    },
+    {
+      "key": "https://openalex.org/I47508984",
+      "key_display_name": "Imperial College London",
+      "count": 18
+    },
+    {
+      "key": "https://openalex.org/I106165777",
+      "key_display_name": "University of Central Florida",
+      "count": 17
+    },
+    {
+      "key": "https://openalex.org/I136199984",
+      "key_display_name": "Harvard University",
+      "count": 17
+    },
+    {
+      "key": "https://openalex.org/I4210090176",
+      "key_display_name": "Institute of Computing Technology",
+      "count": 17
+    },
+    {
+      "key": "https://openalex.org/I4210136246",
+      "key_display_name": "China Telecom (China)",
+      "count": 17
+    },
+    {
+      "key": "https://openalex.org/I848706",
+      "key_display_name": "Sungkyunkwan University",
+      "count": 17
+    },
+    {
+      "key": "https://openalex.org/I102335020",
+      "key_display_name": "Karlsruhe Institute of Technology",
+      "count": 16
+    },
+    {
+      "key": "https://openalex.org/I197347611",
+      "key_display_name": "Korea University",
+      "count": 16
+    },
+    {
+      "key": "https://openalex.org/I4394709157",
+      "key_display_name": "Eastern Institute of Technology, Ningbo",
+      "count": 16
+    },
+    {
+      "key": "https://openalex.org/I66946132",
+      "key_display_name": "University of Maryland, College Park",
+      "count": 16
+    },
+    {
+      "key": "https://openalex.org/I154099455",
+      "key_display_name": "Shandong University",
+      "count": 15
+    },
+    {
+      "key": "https://openalex.org/I2250653659",
+      "key_display_name": "Tencent (China)",
+      "count": 15
+    },
+    {
+      "key": "https://openalex.org/I27357992",
+      "key_display_name": "Dalian University of Technology",
+      "count": 15
+    },
+    {
+      "key": "https://openalex.org/I91045830",
+      "key_display_name": "Texas A&M University",
+      "count": 15
+    },
+    {
+      "key": "https://openalex.org/I123900574",
+      "key_display_name": "Pohang University of Science and Technology",
+      "count": 14
+    },
+    {
+      "key": "https://openalex.org/I180726961",
+      "key_display_name": "Shenzhen University",
+      "count": 14
+    },
+    {
+      "key": "https://openalex.org/I4210142044",
+      "key_display_name": "VinUniversity",
+      "count": 14
+    },
+    {
+      "key": "https://openalex.org/I4210145761",
+      "key_display_name": "Shenzhen Institutes of Advanced Technology",
+      "count": 14
+    },
+    {
+      "key": "https://openalex.org/I78715868",
+      "key_display_name": "University of Arkansas at Fayetteville",
+      "count": 14
+    },
+    {
+      "key": "https://openalex.org/I86987016",
+      "key_display_name": "KTH Royal Institute of Technology",
+      "count": 14
+    },
+    {
+      "key": "https://openalex.org/I92403157",
+      "key_display_name": "University of Science and Technology Beijing",
+      "count": 14
+    },
+    {
+      "key": "https://openalex.org/I114017466",
+      "key_display_name": "University of Technology Sydney",
+      "count": 13
+    },
+    {
+      "key": "https://openalex.org/I125989756",
+      "key_display_name": "Skolkovo Institute of Science and Technology",
+      "count": 13
+    },
+    {
+      "key": "https://openalex.org/I145311948",
+      "key_display_name": "Johns Hopkins University",
+      "count": 13
+    },
+    {
+      "key": "https://openalex.org/I170215575",
+      "key_display_name": "National University of Defense Technology",
+      "count": 13
+    },
+    {
+      "key": "https://openalex.org/I204250578",
+      "key_display_name": "University of California, Irvine",
+      "count": 13
+    },
+    {
+      "key": "https://openalex.org/I241749",
+      "key_display_name": "University of Cambridge",
+      "count": 13
+    },
+    {
+      "key": "https://openalex.org/I4210093653",
+      "key_display_name": "Midea Group (China)",
+      "count": 13
+    },
+    {
+      "key": "https://openalex.org/I4400009020",
+      "key_display_name": "Institute of Science Tokyo",
+      "count": 13
+    },
+    {
+      "key": "https://openalex.org/I4401726824",
+      "key_display_name": "Horizon Robotics (China)",
+      "count": 13
+    },
+    {
+      "key": "https://openalex.org/I4401727009",
+      "key_display_name": "Sensetime (China)",
+      "count": 13
+    },
+    {
+      "key": "https://openalex.org/I24185976",
+      "key_display_name": "Sichuan University",
+      "count": 12
+    },
+    {
+      "key": "https://openalex.org/I36399199",
+      "key_display_name": "Nanjing University of Science and Technology",
+      "count": 12
+    },
+    {
+      "key": "https://openalex.org/I4405259410",
+      "key_display_name": "Meituan (China)",
+      "count": 12
+    },
+    {
+      "key": "https://openalex.org/I100066346",
+      "key_display_name": "University of Stuttgart",
+      "count": 11
+    },
+    {
+      "key": "https://openalex.org/I142401562",
+      "key_display_name": "Electronics and Telecommunications Research Institute",
+      "count": 11
+    },
+    {
+      "key": "https://openalex.org/I205783295",
+      "key_display_name": "Cornell University",
+      "count": 11
+    },
+    {
+      "key": "https://openalex.org/I25254941",
+      "key_display_name": "Beijing Normal University",
+      "count": 11
+    },
+    {
+      "key": "https://openalex.org/I31512782",
+      "key_display_name": "Technische Universität Darmstadt",
+      "count": 11
+    },
+    {
+      "key": "https://openalex.org/I39422238",
+      "key_display_name": "University of Illinois Chicago",
+      "count": 11
+    },
+    {
+      "key": "https://openalex.org/I4392738278",
+      "key_display_name": "Beijing Institute for General Artificial Intelligence",
+      "count": 11
+    },
+    {
+      "key": "https://openalex.org/I5023651",
+      "key_display_name": "McGill University",
+      "count": 11
+    },
+    {
+      "key": "https://openalex.org/I59553526",
+      "key_display_name": "Stony Brook University",
+      "count": 11
     },
     {
       "key": "https://openalex.org/I79891267",
       "key_display_name": "Singapore Management University",
-      "count": 240
+      "count": 11
     },
     {
-      "key": "https://openalex.org/I98285908",
-      "key_display_name": "The University of Osaka",
-      "count": 240
+      "key": "https://openalex.org/I9842412",
+      "key_display_name": "Nanjing University of Aeronautics and Astronautics",
+      "count": 11
+    },
+    {
+      "key": "https://openalex.org/I102322142",
+      "key_display_name": "Rutgers, The State University of New Jersey",
+      "count": 10
+    },
+    {
+      "key": "https://openalex.org/I1294671590",
+      "key_display_name": "Centre National de la Recherche Scientifique",
+      "count": 10
+    },
+    {
+      "key": "https://openalex.org/I33256026",
+      "key_display_name": "German Research Centre for Artificial Intelligence",
+      "count": 10
+    },
+    {
+      "key": "https://openalex.org/I37796252",
+      "key_display_name": "Beijing University of Technology",
+      "count": 10
+    },
+    {
+      "key": "https://openalex.org/I51556381",
+      "key_display_name": "University of Virginia",
+      "count": 10
+    },
+    {
+      "key": "https://openalex.org/I69356397",
+      "key_display_name": "Xi’an Jiaotong-Liverpool University",
+      "count": 10
+    },
+    {
+      "key": "https://openalex.org/I71920554",
+      "key_display_name": "King Abdullah University of Science and Technology",
+      "count": 10
+    },
+    {
+      "key": "https://openalex.org/I859038795",
+      "key_display_name": "Virginia Tech",
+      "count": 10
+    },
+    {
+      "key": "https://openalex.org/I9927081",
+      "key_display_name": "Aalto University",
+      "count": 10
+    },
+    {
+      "key": "https://openalex.org/I111979921",
+      "key_display_name": "Northwestern University",
+      "count": 9
+    },
+    {
+      "key": "https://openalex.org/I118347636",
+      "key_display_name": "Australian National University",
+      "count": 9
+    },
+    {
+      "key": "https://openalex.org/I1291425158",
+      "key_display_name": "Google (United States)",
+      "count": 9
+    },
+    {
+      "key": "https://openalex.org/I130238516",
+      "key_display_name": "University of Minnesota",
+      "count": 9
+    },
+    {
+      "key": "https://openalex.org/I16733864",
+      "key_display_name": "National Taiwan University",
+      "count": 9
+    },
+    {
+      "key": "https://openalex.org/I191208505",
+      "key_display_name": "Xiamen University",
+      "count": 9
+    },
+    {
+      "key": "https://openalex.org/I196699116",
+      "key_display_name": "Wuhan University of Technology",
+      "count": 9
+    },
+    {
+      "key": "https://openalex.org/I28407311",
+      "key_display_name": "University of Manchester",
+      "count": 9
+    },
+    {
+      "key": "https://openalex.org/I30771326",
+      "key_display_name": "Italian Institute of Technology",
+      "count": 9
+    },
+    {
+      "key": "https://openalex.org/I32971472",
+      "key_display_name": "Yale University",
+      "count": 9
+    },
+    {
+      "key": "https://openalex.org/I3923682",
+      "key_display_name": "Soochow University",
+      "count": 9
+    },
+    {
+      "key": "https://openalex.org/I4210087596",
+      "key_display_name": "Qualcomm (United States)",
+      "count": 9
+    },
+    {
+      "key": "https://openalex.org/I4210098582",
+      "key_display_name": "ZTE (China)",
+      "count": 9
+    },
+    {
+      "key": "https://openalex.org/I4210128818",
+      "key_display_name": "Institute of Software",
+      "count": 9
+    },
+    {
+      "key": "https://openalex.org/I4210152380",
+      "key_display_name": "Shenzhen Technology University",
+      "count": 9
+    },
+    {
+      "key": "https://openalex.org/I4210164802",
+      "key_display_name": "Mila - Quebec Artificial Intelligence Institute",
+      "count": 9
+    },
+    {
+      "key": "https://openalex.org/I4405260597",
+      "key_display_name": "Guangdong Laboratory of Artificial Intelligence and Digital Economy (Shenzhen)",
+      "count": 9
+    },
+    {
+      "key": "https://openalex.org/I4575257",
+      "key_display_name": "Hanyang University",
+      "count": 9
+    },
+    {
+      "key": "https://openalex.org/I5681781",
+      "key_display_name": "The University of Adelaide",
+      "count": 9
+    },
+    {
+      "key": "https://openalex.org/I70931966",
+      "key_display_name": "Université de Montréal",
+      "count": 9
+    },
+    {
+      "key": "https://openalex.org/I78577930",
+      "key_display_name": "Columbia University",
+      "count": 9
+    },
+    {
+      "key": "https://openalex.org/I889804353",
+      "key_display_name": "Robert Bosch (Germany)",
+      "count": 9
+    },
+    {
+      "key": "https://openalex.org/I9224756",
+      "key_display_name": "Northeastern University",
+      "count": 9
+    },
+    {
+      "key": "https://openalex.org/I122411786",
+      "key_display_name": "California Institute of Technology",
+      "count": 8
+    },
+    {
+      "key": "https://openalex.org/I143593769",
+      "key_display_name": "East China University of Science and Technology",
+      "count": 8
+    },
+    {
+      "key": "https://openalex.org/I154130895",
+      "key_display_name": "University of Auckland",
+      "count": 8
+    },
+    {
+      "key": "https://openalex.org/I158842170",
+      "key_display_name": "Chongqing University",
+      "count": 8
+    },
+    {
+      "key": "https://openalex.org/I162361429",
+      "key_display_name": "Mondragon Unibertsitatea",
+      "count": 8
+    },
+    {
+      "key": "https://openalex.org/I170897317",
+      "key_display_name": "Duke University",
+      "count": 8
+    },
+    {
+      "key": "https://openalex.org/I18014758",
+      "key_display_name": "Simon Fraser University",
+      "count": 8
+    },
+    {
+      "key": "https://openalex.org/I187400657",
+      "key_display_name": "South China Normal University",
+      "count": 8
+    },
+    {
+      "key": "https://openalex.org/I193775966",
+      "key_display_name": "Yonsei University",
+      "count": 8
+    },
+    {
+      "key": "https://openalex.org/I2799829267",
+      "key_display_name": "Simula Research Laboratory",
+      "count": 8
+    },
+    {
+      "key": "https://openalex.org/I4210114444",
+      "key_display_name": "Meta (United States)",
+      "count": 8
+    },
+    {
+      "key": "https://openalex.org/I4210156221",
+      "key_display_name": "Allen Institute for Artificial Intelligence",
+      "count": 8
+    },
+    {
+      "key": "https://openalex.org/I4387153582",
+      "key_display_name": "University of Technology Nuremberg",
+      "count": 8
+    },
+    {
+      "key": "https://openalex.org/I4391768151",
+      "key_display_name": "Toyota Research Institute",
+      "count": 8
+    },
+    {
+      "key": "https://openalex.org/I4396570619",
+      "key_display_name": "Great Bay University",
+      "count": 8
+    },
+    {
+      "key": "https://openalex.org/I4405281272",
+      "key_display_name": "Alibaba DAMO Academy (China)",
+      "count": 8
+    },
+    {
+      "key": "https://openalex.org/I73613424",
+      "key_display_name": "National Institute of Advanced Industrial Science and Technology",
+      "count": 8
+    },
+    {
+      "key": "https://openalex.org/I98301712",
+      "key_display_name": "Baidu (China)",
+      "count": 8
+    },
+    {
+      "key": "https://openalex.org/I107639228",
+      "key_display_name": "University of Notre Dame",
+      "count": 7
+    },
+    {
+      "key": "https://openalex.org/I111950717",
+      "key_display_name": "Macau University of Science and Technology",
+      "count": 7
+    },
+    {
+      "key": "https://openalex.org/I1327237609",
+      "key_display_name": "Ministry of Education of the People's Republic of China",
+      "count": 7
+    },
+    {
+      "key": "https://openalex.org/I135428043",
+      "key_display_name": "Cisco Systems (United States)",
+      "count": 7
+    },
+    {
+      "key": "https://openalex.org/I141945490",
+      "key_display_name": "University of British Columbia",
+      "count": 7
+    },
+    {
+      "key": "https://openalex.org/I150744194",
+      "key_display_name": "Waseda University",
+      "count": 7
+    },
+    {
+      "key": "https://openalex.org/I151727225",
+      "key_display_name": "Harbin Engineering University",
+      "count": 7
+    },
+    {
+      "key": "https://openalex.org/I159176309",
+      "key_display_name": "Universität Hamburg",
+      "count": 7
+    },
+    {
+      "key": "https://openalex.org/I165779595",
+      "key_display_name": "The University of Melbourne",
+      "count": 7
+    },
+    {
+      "key": "https://openalex.org/I33213144",
+      "key_display_name": "University of Florida",
+      "count": 7
+    },
+    {
+      "key": "https://openalex.org/I35928602",
+      "key_display_name": "Kyung Hee University",
+      "count": 7
     }
   ]
 }
