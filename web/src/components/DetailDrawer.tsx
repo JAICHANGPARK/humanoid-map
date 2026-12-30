@@ -4,6 +4,7 @@ import type { CityHubRecord } from '../utils/atlasMetrics';
 import { extractDomain, formatSourceLabel } from '../utils/urlMeta';
 import { RobotVisual } from './RobotVisual';
 import { RadarProfileChart } from './Charts';
+import { CountryFlag } from './CountryFlag';
 
 interface DetailDrawerProps {
   selected: SelectedEntity | null;
@@ -62,8 +63,9 @@ export function DetailDrawer({
         <div className="sheet-header">
           <div>
             <h2 className="sheet-title">{hub.city}</h2>
-            <p className="sheet-meta">
-              {t('city_hub', 'City hub')} · {countryName(hub.country_code)}
+            <p className="sheet-meta sheet-meta-inline">
+              <CountryFlag code={hub.country_code} size="sm" label={countryName(hub.country_code)} />
+              <span>{t('city_hub', 'City hub')} · {countryName(hub.country_code)}</span>
             </p>
           </div>
           <button type="button" className="icon-btn" onClick={onClose} aria-label={t('close', 'Close')}>
@@ -247,7 +249,10 @@ export function DetailDrawer({
       <aside className="detail-sheet" aria-label={localized}>
         <div className="sheet-header">
           <div>
-            <h2 className="sheet-title">{localized}</h2>
+            <div className="sheet-title-row">
+              <CountryFlag code={c.country_code} size="lg" label={localized} />
+              <h2 className="sheet-title">{localized}</h2>
+            </div>
             <p className="sheet-meta">
               {c.region}, {c.market_tier}
               {c.native_name && c.native_name !== localized ? `, ${c.native_name}` : ''}
@@ -578,15 +583,18 @@ export function DetailDrawer({
         <div className="sheet-header">
           <div>
             <h2 className="sheet-title">{inst.name}</h2>
-            <p className="sheet-meta">
-              {inst.type === 'education'
-                ? t('inst_university', 'University')
-                : inst.type === 'company'
-                  ? t('inst_company', 'Company')
-                  : inst.type === 'facility'
-                    ? t('inst_lab', 'Research lab')
-                    : t('inst_other', 'Gov & nonprofit')}{' '}
-              · {inst.city}, {countryName(inst.country_code)} ({inst.openalex_id})
+            <p className="sheet-meta sheet-meta-inline">
+              <CountryFlag code={inst.country_code} size="sm" label={countryName(inst.country_code)} />
+              <span>
+                {inst.type === 'education'
+                  ? t('inst_university', 'University')
+                  : inst.type === 'company'
+                    ? t('inst_company', 'Company')
+                    : inst.type === 'facility'
+                      ? t('inst_lab', 'Research lab')
+                      : t('inst_other', 'Gov & nonprofit')}{' '}
+                · {inst.city}, {countryName(inst.country_code)} ({inst.openalex_id})
+              </span>
             </p>
           </div>
           <button type="button" className="icon-btn" onClick={onClose} aria-label={t('close', 'Close')}>
@@ -685,8 +693,9 @@ export function DetailDrawer({
         <div className="sheet-header">
           <div>
             <h2 className="sheet-title">{r.name}</h2>
-            <p className="sheet-meta">
-              {r.company}, {r.city}, {countryName(r.country_code)}
+            <p className="sheet-meta sheet-meta-inline">
+              <CountryFlag code={r.country_code} size="sm" label={countryName(r.country_code)} />
+              <span>{r.company}, {r.city}, {countryName(r.country_code)}</span>
             </p>
           </div>
           <button type="button" className="icon-btn" onClick={onClose} aria-label={t('close', 'Close')}>
@@ -758,8 +767,9 @@ export function DetailDrawer({
         <div className="sheet-header">
           <div>
             <h2 className="sheet-title">{o.name}</h2>
-            <p className="sheet-meta">
-              {o.org}, {o.city}, {countryName(o.country_code)}
+            <p className="sheet-meta sheet-meta-inline">
+              <CountryFlag code={o.country_code} size="sm" label={countryName(o.country_code)} />
+              <span>{o.org}, {o.city}, {countryName(o.country_code)}</span>
             </p>
           </div>
           <button type="button" className="icon-btn" onClick={onClose} aria-label={t('close', 'Close')}>
@@ -803,8 +813,9 @@ export function DetailDrawer({
         <div className="sheet-header">
           <div>
             <h2 className="sheet-title">{inv.entity}</h2>
-            <p className="sheet-meta">
-              {inv.round_type}, {inv.city}, {countryName(inv.country_code)} ({inv.date})
+            <p className="sheet-meta sheet-meta-inline">
+              <CountryFlag code={inv.country_code} size="sm" label={countryName(inv.country_code)} />
+              <span>{inv.round_type}, {inv.city}, {countryName(inv.country_code)} ({inv.date})</span>
             </p>
           </div>
           <button type="button" className="icon-btn" onClick={onClose} aria-label={t('close', 'Close')}>
@@ -847,8 +858,9 @@ export function DetailDrawer({
         <div className="sheet-header">
           <div>
             <h2 className="sheet-title">{s.company}</h2>
-            <p className="sheet-meta">
-              {s.tier} · {s.city}, {countryName(s.country_code)}
+            <p className="sheet-meta sheet-meta-inline">
+              <CountryFlag code={s.country_code} size="sm" label={countryName(s.country_code)} />
+              <span>{s.tier} · {s.city}, {countryName(s.country_code)}</span>
             </p>
           </div>
           <button type="button" className="icon-btn" onClick={onClose} aria-label={t('close', 'Close')}>
@@ -891,8 +903,9 @@ export function DetailDrawer({
       <div className="sheet-header">
         <div>
           <h2 className="sheet-title">{pol.title}</h2>
-          <p className="sheet-meta num">
-            {countryName(pol.country_code)}, {pol.year}, {pol.status}
+          <p className="sheet-meta sheet-meta-inline num">
+            <CountryFlag code={pol.country_code} size="sm" label={countryName(pol.country_code)} />
+            <span>{countryName(pol.country_code)}, {pol.year}, {pol.status}</span>
           </p>
         </div>
         <button type="button" className="icon-btn" onClick={onClose} aria-label={t('close', 'Close')}>

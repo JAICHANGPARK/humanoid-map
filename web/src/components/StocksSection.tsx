@@ -3,6 +3,7 @@ import { Download, ExternalLink, MapPin, Search } from 'lucide-react';
 import type { StockRecord } from '../types/data';
 import { downloadCsv, downloadJson } from '../utils/exportData';
 import { StackedColumnChart } from './Charts';
+import { CountryFlag } from './CountryFlag';
 
 interface StocksSectionProps {
   stocks: StockRecord[];
@@ -329,6 +330,7 @@ export function StocksSection({
             className={`country-pill ${countryFilter === cc ? 'active' : ''}`}
             onClick={() => setCountryFilter((prev) => (prev === cc ? 'ALL' : cc))}
           >
+            <CountryFlag code={cc} size="sm" label={countryName(cc)} />
             <span>{countryName(cc)}</span>
             <span className="stock-cc">{cc}</span>
             <span className="num">{cnt}</span>
@@ -405,7 +407,8 @@ export function StocksSection({
             return (
               <div key={cc} className="stock-group">
                 <div className="stock-group-head">
-                  <div className="stock-group-title">
+                  <div className="stock-group-title" style={{ alignItems: 'center' }}>
+                    <CountryFlag code={cc} size="md" label={countryName(cc)} />
                     <strong>{countryName(cc)}</strong>
                     <span className="stock-cc">{cc}</span>
                     <span className="stock-group-count num">{rows.length}</span>

@@ -27,6 +27,7 @@ import {
   type CivWorld,
 } from '../utils/civEngine';
 import { DetailDrawer } from './DetailDrawer';
+import { CountryFlag } from './CountryFlag';
 
 interface CivWorldMapViewProps {
   data: HumanoidDatasetBundle;
@@ -935,12 +936,17 @@ export function CivWorldMapView({
             }}
           >
             <div className="civ-tt-head">
-              <strong>
-                {hoverState.city
-                  ? `${hoverState.city.isCapital ? '★ ' : ''}${hoverState.city.city}`
-                  : hoverEmp
-                    ? hoverEmp.name
-                    : t(`civ_biome_${hoverState.hex.biome}`, hoverState.hex.biome)}
+              <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                {hoverState.hex.countryCode && (
+                  <CountryFlag code={hoverState.hex.countryCode} size="sm" label={hoverEmp?.name || hoverState.hex.countryCode} />
+                )}
+                <span>
+                  {hoverState.city
+                    ? `${hoverState.city.isCapital ? '★ ' : ''}${hoverState.city.city}`
+                    : hoverEmp
+                      ? hoverEmp.name
+                      : t(`civ_biome_${hoverState.hex.biome}`, hoverState.hex.biome)}
+                </span>
               </strong>
               <span className="civ-tt-sub">
                 {t(`civ_biome_${hoverState.hex.biome}`, hoverState.hex.biome)}

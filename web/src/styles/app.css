@@ -1105,6 +1105,67 @@ table.editorial-table tbody tr:hover td {
   overflow: hidden;
 }
 
+.country-flag {
+  display: inline-block;
+  object-fit: cover;
+  border-radius: 3px;
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
+  vertical-align: middle;
+  background: var(--surface-subtle);
+}
+
+.country-flag-sm {
+  width: 18px;
+  height: 13px;
+  border-radius: 2px;
+}
+
+.country-flag-md {
+  width: 24px;
+  height: 17px;
+  border-radius: 3px;
+}
+
+.country-flag-lg {
+  width: 36px;
+  height: 25px;
+  border-radius: 4px;
+}
+
+.country-flag-emoji {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.country-flag-emoji-sm {
+  font-size: 14px;
+}
+
+.country-flag-emoji-md {
+  font-size: 18px;
+}
+
+.country-flag-emoji-lg {
+  font-size: 26px;
+}
+
+.sheet-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sheet-meta-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
 /* ===== Public Robotics Stocks ===== */
 .country-pills {
   display: flex;
@@ -3950,5 +4011,248 @@ table.editorial-table tbody tr:hover td {
   }
   .history-kpi-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ===== Open-Source Relationship Graph & Paper<->GitHub Chips ===== */
+.oss-graph-section {
+  margin-bottom: 24px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.oss-graph-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.oss-search-popover {
+  position: absolute;
+  top: calc(100% + 4px);
+  inset-inline-start: 0;
+  width: 220px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.oss-search-popover button {
+  border: none;
+  background: transparent;
+  padding: 7px 10px;
+  text-align: start;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.oss-search-popover button:hover {
+  background: var(--surface-subtle);
+}
+
+.oss-graph-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(260px, 340px);
+  gap: 14px;
+  align-items: stretch;
+}
+
+.oss-graph-stage {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.oss-graph-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.oss-node-label {
+  font-size: 9.5px;
+  fill: var(--text);
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.oss-graph-hint {
+  padding: 6px 10px;
+  font-size: 11px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.oss-inspector {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  max-height: 580px;
+  overflow-y: auto;
+}
+
+.oss-inspector-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.oss-inspector-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.oss-inspector-body {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.oss-inspector-block {
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.oss-inspector-block h4 {
+  margin: 0 0 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+}
+
+.oss-inspector-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.oss-neighbor-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.oss-neighbor-chip {
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text);
+  border-radius: 4px;
+  padding: 3px 7px;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.oss-neighbor-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.paper-code-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.code-chip-group {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+}
+
+.code-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--surface-subtle);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.code-chip:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.code-chip em {
+  font-style: normal;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.code-graph-btn {
+  border: none;
+  border-inline-start: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--accent);
+  padding: 0 5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.code-graph-btn:hover {
+  background: var(--accent-soft);
+}
+
+.paper-link-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid rgba(194, 65, 12, 0.3);
+  background: rgba(194, 65, 12, 0.08);
+  color: #C2410C;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.paper-link-chip:hover {
+  background: rgba(194, 65, 12, 0.16);
+}
+
+@media (max-width: 980px) {
+  .oss-graph-grid {
+    grid-template-columns: 1fr;
   }
 }

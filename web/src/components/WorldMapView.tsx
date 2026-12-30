@@ -19,6 +19,7 @@ import {
   type CityHubRecord,
 } from '../utils/atlasMetrics';
 import { DetailDrawer } from './DetailDrawer';
+import { CountryFlag } from './CountryFlag';
 
 interface WorldMapViewProps {
   data: HumanoidDatasetBundle;
@@ -1354,7 +1355,10 @@ export function WorldMapView({
                   setMobileRailOpen(false);
                 }}
               >
-                <span>{countryName(c.country_code, c.name_en)}</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, minWidth: 0 }}>
+                  <CountryFlag code={c.country_code} size="sm" label={countryName(c.country_code, c.name_en)} />
+                  <span>{countryName(c.country_code, c.name_en)}</span>
+                </span>
                 <span className="layer-total num">{activityScores.get(c.country_code) ?? 0}</span>
               </button>
             ))}
@@ -1459,7 +1463,10 @@ export function WorldMapView({
           <div className="hover-card" style={getHoverStyle(hover.x, hover.y)}>
             <div className="hover-card-head">
               <div className="hover-card-title-row">
-                <h3 className="hover-card-title">{hover.name}</h3>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, minWidth: 0 }}>
+                  <CountryFlag code={hover.cc} size="md" label={hover.name} />
+                  <h3 className="hover-card-title">{hover.name}</h3>
+                </span>
                 {hover.hasData && (
                   <span className="hover-card-score num">{hover.metricVal} / 100</span>
                 )}
@@ -1514,7 +1521,10 @@ export function WorldMapView({
           <div className="hover-card" style={getHoverStyle(hover.x, hover.y)}>
             <div className="hover-card-head">
               <div className="hover-card-title-row">
-                <h3 className="hover-card-title">{hover.hub.city}</h3>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, minWidth: 0 }}>
+                  <CountryFlag code={hover.hub.country_code} size="md" label={countryName(hover.hub.country_code)} />
+                  <h3 className="hover-card-title">{hover.hub.city}</h3>
+                </span>
                 <span className="hover-card-score num">{hover.hub.score} / 100</span>
               </div>
               <div className="hover-card-sub">
