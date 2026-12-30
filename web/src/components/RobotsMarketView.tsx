@@ -247,6 +247,18 @@ export function RobotsMarketView({
           </section>
         </div>
 
+        {/* Publication-Grade Hardware Anatomy Cutaway (demolab research-visuals) */}
+        <figure className="research-visual-fig" style={{ marginBottom: 24 }}>
+          <img
+            src={`${import.meta.env.BASE_URL}content/docs/visuals/01_humanoid_bom_cutaway.png`}
+            alt="Actuators and dexterous hands represent 73% of humanoid hardware BOM"
+            loading="lazy"
+          />
+          <figcaption>
+            <em>Sources: Global Humanoid Atlas BOM synthesis across 91 tracked suppliers (<code>data/supply_chain.json</code>) and OEM teardowns.</em>
+          </figcaption>
+        </figure>
+
         {/* Interactive Hardware Specs Scatter + Stage/Form/Supply Donut */}
         <div className="chart-grid-two" style={{ marginBottom: 24 }}>
           <section className="chart-card">

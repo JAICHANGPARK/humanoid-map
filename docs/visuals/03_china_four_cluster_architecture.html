@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px;
+    height: 640px;
+    background: #FFFFFF;
+    color: #111111;
+    font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-variant-numeric: tabular-nums;
+    overflow: hidden;
+  }
+  .canvas {
+    width: 960px;
+    height: 640px;
+    padding: 44px 52px 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  h1 {
+    font-size: 25px;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    line-height: 1.24;
+    max-width: 840px;
+  }
+  .clusters {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 28px;
+    margin-top: 26px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #D8DCE0;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .city-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .city {
+    font-size: 16px;
+    font-weight: 650;
+    color: #111111;
+  }
+  .count {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1D4ED8;
+    letter-spacing: -0.03em;
+  }
+  .bar-track {
+    width: 100%;
+    height: 7px;
+    background: #ECEFF2;
+  }
+  .bar-fill {
+    height: 100%;
+    background: #1D4ED8;
+  }
+  .bar-fill.muted {
+    background: #4B5563;
+  }
+  .role {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #111111;
+    line-height: 1.35;
+  }
+  .entities {
+    font-size: 12px;
+    color: #575B5F;
+    line-height: 1.5;
+  }
+  .entities strong {
+    color: #111111;
+    font-weight: 600;
+  }
+  .share-note {
+    font-size: 11.5px;
+    color: #575B5F;
+    margin-top: 2px;
+  }
+  .secondary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid #D8DCE0;
+    font-size: 12.5px;
+    color: #575B5F;
+  }
+  .secondary-row strong {
+    color: #111111;
+    font-weight: 650;
+  }
+  .pipeline {
+    padding-top: 20px;
+  }
+  .pipeline-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #575B5F;
+    margin-bottom: 14px;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <h1>Four regional clusters account for 88% of China's 49 tracked humanoid platforms</h1>
+
+  <div class="clusters">
+    <div class="col">
+      <div class="city-row">
+        <span class="city">Shenzhen</span>
+        <span class="count">15</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+      <div class="share-note">30.6% of China platforms</div>
+      <div class="role">Mass production and BOM valley</div>
+      <div class="entities">
+        <strong>OEMs:</strong> UBTECH, LimX, EngineAI, Leju, Dobot, Pudu, Astribot<br>
+        <strong>Supply:</strong> Zhaowei, PaXini, Inovance, RoboSense, Livox, Orbbec<br>
+        <strong>Fund:</strong> $1.4B AI and robotics fund
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="city-row">
+        <span class="city">Beijing</span>
+        <span class="count">11</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:73.3%"></div></div>
+      <div class="share-note">22.4% of China platforms</div>
+      <div class="role">National standards and university spinouts</div>
+      <div class="entities">
+        <strong>OEMs:</strong> X-Humanoid Tiangong, Galbot, RobotEra, Booster, Noetix, Galaxea, Xiaomi<br>
+        <strong>Labs:</strong> Tsinghua, CAS, Peking Univ., BIT, Beihang<br>
+        <strong>Fund:</strong> $1.4B Beijing robotics fund
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="city-row">
+        <span class="city">Hangzhou</span>
+        <span class="count">9</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill muted" style="width:60%"></div></div>
+      <div class="share-note">18.4% of China platforms</div>
+      <div class="role">Market-led sub-$16k QDD cost disruption</div>
+      <div class="entities">
+        <strong>OEMs:</strong> Unitree R1 / G1 / H2 / Go2 / B2, DEEP Robotics, MirrorMe<br>
+        <strong>Supply:</strong> Sanhua, Shuanghuan, BrainCo<br>
+        <strong>Anchor:</strong> Zhejiang University
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="city-row">
+        <span class="city">Shanghai</span>
+        <span class="count">8</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill muted" style="width:53.3%"></div></div>
+      <div class="share-note">16.3% of China platforms</div>
+      <div class="role">Heterogeneous data and VLA hub</div>
+      <div class="entities">
+        <strong>OEMs:</strong> AgiBot A2 / Lingxi, Fourier GR-1 to GR-3, Kepler K2, OpenLoong<br>
+        <strong>Infra:</strong> 5,000 m&#178; training ground, Shanghai AI Lab<br>
+        <strong>Supply:</strong> Moons', Hesai
+      </div>
+    </div>
+  </div>
+
+  <div class="secondary-row">
+    <span><strong>Emerging hubs (6 platforms, 12.2%):</strong> Guangzhou (XPeng IRON, GAC GoMate) · Suzhou (MagicLab, Leaderdrive) · Wuhu (Chery Mornine) · Harbin (HIT)</span>
+    <span><strong>43 / 49</strong> in top 4 cities</span>
+  </div>
+
+  <div class="pipeline">
+    <div class="pipeline-title">Vertical cost-collapse pipeline inside China's ecosystem</div>
+    <svg viewBox="0 0 856 126" width="856" height="126" style="display:block">
+      <!-- Connecting spine -->
+      <line x1="196" y1="42" x2="226" y2="42" stroke="#111111" stroke-width="1.4"/>
+      <polygon points="226,42 219,38 219,46" fill="#111111"/>
+      <line x1="420" y1="42" x2="450" y2="42" stroke="#111111" stroke-width="1.4"/>
+      <polygon points="450,42 443,38 443,46" fill="#111111"/>
+      <line x1="644" y1="42" x2="674" y2="42" stroke="#111111" stroke-width="1.4"/>
+      <polygon points="674,42 667,38 667,46" fill="#111111"/>
+
+      <!-- Node 1 -->
+      <line x1="0" y1="4" x2="188" y2="4" stroke="#111111" stroke-width="2"/>
+      <text x="0" y="34" font-size="22" font-weight="700" fill="#111111">107</text>
+      <text x="0" y="54" font-size="12.5" font-weight="600" fill="#111111">Mapped universities &amp; labs</text>
+      <text x="0" y="72" font-size="11.5" fill="#575B5F">12,674 humanoid papers</text>
+      <text x="0" y="88" font-size="11.5" fill="#575B5F">8,064 locomotion papers (#1)</text>
+
+      <!-- Node 2 -->
+      <line x1="230" y1="4" x2="414" y2="4" stroke="#111111" stroke-width="2"/>
+      <text x="230" y="34" font-size="22" font-weight="700" fill="#111111">29</text>
+      <text x="230" y="54" font-size="12.5" font-weight="600" fill="#111111">Domestic BOM suppliers</text>
+      <text x="230" y="72" font-size="11.5" fill="#575B5F">Reducers, roller screws, QDD</text>
+      <text x="230" y="88" font-size="11.5" fill="#575B5F">LiDAR, tactile skin, batteries</text>
+
+      <!-- Node 3 -->
+      <line x1="454" y1="4" x2="638" y2="4" stroke="#1D4ED8" stroke-width="2"/>
+      <text x="454" y="34" font-size="22" font-weight="700" fill="#1D4ED8">$7.3B</text>
+      <text x="454" y="54" font-size="12.5" font-weight="600" fill="#111111">Tracked capital (34 deals)</text>
+      <text x="454" y="72" font-size="11.5" fill="#575B5F">$2.94B state guidance funds</text>
+      <text x="454" y="88" font-size="11.5" fill="#575B5F">HKEX IPOs: UBTECH, Dobot</text>
+
+      <!-- Node 4 -->
+      <line x1="678" y1="4" x2="856" y2="4" stroke="#1D4ED8" stroke-width="2"/>
+      <text x="678" y="34" font-size="22" font-weight="700" fill="#1D4ED8">$5.9k–16k</text>
+      <text x="678" y="54" font-size="12.5" font-weight="600" fill="#111111">Commercial bipedal floor</text>
+      <text x="678" y="72" font-size="11.5" fill="#575B5F">Unitree R1 / G1, EngineAI PM01</text>
+      <text x="678" y="88" font-size="11.5" fill="#575B5F">23 commercial · 18 pilot</text>
+    </svg>
+  </div>
+</div>
+</body>
+</html>

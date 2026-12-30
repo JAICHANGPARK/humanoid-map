@@ -5,6 +5,9 @@
 
 ## 1. 국가별 자본 집중도 요약 (`data/countries.json` 집계 기준)
 
+![Annual humanoid funding jumped 32x from 2023 to 2025 as China and the US split leadership](visuals/04_global_capital_and_leadership.png)
+*Sources: Global Humanoid Atlas verified capital rounds (`data/investments.json`, 101 records) and country totals (`data/countries.json`).*
+
 - **미국 (`US`)**: 집계 트래킹 기준 **\$6.81B** — 순수 VC·빅테크 주도 초대형 라운드(Figure AI, Physical Intelligence, Skild AI, Apptronik)로 **"두뇌(Foundation Model) + 풀스택"** 에 자본이 집중.
 - **중국 (`CN`)**: 집계 트래킹 기준 **\$2.93B+** — 자동차·물류 대기업, 지방정부 산업기금, 부품 공급망이 결합해 **양산·스핀아웃·IPO(Unitree 2026년 8월 상하이 상장)** 로 빠르게 전환.
 - **독일 (`DE`)**: **\$1.42B+** — NEURA Robotics Series C(조건부 최대 \$1.4B) 및 RIG 공공 R&D.

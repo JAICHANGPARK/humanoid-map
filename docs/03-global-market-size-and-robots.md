@@ -13,6 +13,9 @@
 
 ## 2. BOM 원가 하락 곡선 및 구조
 
+![Actuators and dexterous hands represent 73% of humanoid hardware BOM](visuals/01_humanoid_bom_cutaway.png)
+*Sources: Global Humanoid Atlas hardware supply-chain synthesis (`data/supply_chain.json`, 91 tracked suppliers) and published OEM teardown estimates.*
+
 - **단가 압축**: 과거 연구용 휴머노이드(\$150,000~\$250,000)에서 2024–2026년 양산형 플랫폼 기준 **\$12,000~\$30,000대**까지 진입 (예: Unitree G1 \$16,000+, EngineAI PM01 \$12,000, Tesla Optimus 목표 \$20,000~\$30,000, K-Bot \$8,999~\$15,000).
 - **핵심 원가 비중 (추정 합의)**: 액추에이터(모터·감속기·볼/롤러 스크류·인코더)가 전체 BOM의 **약 50~60%**, 다자유도 덱스터러스 핸드와 촉각 센서가 **15~20%**, 온보드 AI 컴퓨팅·배터리·외장 프레임이 나머지를 차지.
 - **폼팩터 전략 분화**: 험지·계단·범용성은 **2족보행(Bipedal)**, 2025–2027년 단기 공장/물류 ROI는 **휠드 휴머노이드(Wheeled Humanoid)**(Galbot G1, RB-Y1, HMND 01 Wheeled, AI Worker)가 빠르게 선점 중.

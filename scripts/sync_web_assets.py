@@ -46,9 +46,17 @@ def main() -> None:
     for src in sorted((ROOT / "i18n").glob("*.json")):
         shutil.copy2(src, i18n_out / src.name)
 
-    # 4. Research docs + manifest
+    # 4. Research docs + manifest + final research visuals
     docs_out = OUT / "docs"
     docs_out.mkdir(parents=True, exist_ok=True)
+    visuals_src = ROOT / "docs" / "visuals"
+    if visuals_src.exists():
+        visuals_out = docs_out / "visuals"
+        visuals_out.mkdir(parents=True, exist_ok=True)
+        for img in sorted(visuals_src.glob("*.png")):
+            if any(tag in img.stem for tag in ("_cutout", "_draft", "_comp")):
+                continue
+            shutil.copy2(img, visuals_out / img.name)
     manifest = []
     doc_files = sorted((ROOT / "docs").glob("*.md"))
     # Put README.md first, then numbered docs

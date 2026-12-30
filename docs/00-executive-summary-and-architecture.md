@@ -13,6 +13,12 @@
 5. **정책 및 국제표준 (Policies & Standards)**: 각국 전략·규제(중국 MIIT, 한국 K-휴머노이드 얼라이언스, EU 기계류 규정 2023/1230, ISO 10218:2025, ISO 25785-1)
 6. **소셜·유튜브·컨퍼런스 (Media & Community)**: 공식 OEM 채널, 대학 랩 채널, 팟캐스트, 뉴스레터, 주요 학회 및 전시회
 
+![VLA and manipulation research drove a 23x publication surge from 2010 to 2026](visuals/02_research_surge_small_multiples.png)
+*Sources: OpenAlex API indexed works (2010 to 2026), aggregated in `data/trends.json`.*
+
+![Annual humanoid funding jumped 32x from 2023 to 2025 as China and the US split leadership](visuals/04_global_capital_and_leadership.png)
+*Sources: Global Humanoid Atlas investment tracker (101 rounds, IPOs, and state programs in `data/investments.json`) and OpenAlex/Atlas country metrics (`data/countries.json`).*
+
 ## 2. 데이터 아키텍처 (Multi-Layer GeoJSON + Canonical JSON)
 
 ```mermaid

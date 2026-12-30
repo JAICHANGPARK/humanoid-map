@@ -4,6 +4,9 @@
 
 ## 1. 국가별 연구 생산량 (OpenAlex, 2020–2026)
 
+![VLA and manipulation research drove a 23x publication surge from 2010 to 2026](visuals/02_research_surge_small_multiples.png)
+*Sources: OpenAlex API yearly publication counts (2010 to 2026), stored in `data/trends.json` (CC0).*
+
 OpenAlex 집계(`data/raw/openalex_*_by_country.json`) 기준, **중국과 미국이 양강 체제**를 형성하고 있으며 유럽(영국·독일·이탈리아·프랑스·네덜란드·스위스), 동아시아(일본·한국·홍콩·싱가포르), 인도·캐나다·호주가 뒤를 잇고 있습니다.
 
 | 순위 | 국가 | 코드 | Humanoid 검색 논문 | Locomotion & Control (`T10879`) | Manipulation & Learning (`T10653`) | 매핑 기관 수 |

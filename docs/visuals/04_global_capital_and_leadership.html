@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 960px;
+    height: 640px;
+    background: #FFFFFF;
+    color: #111111;
+    font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-variant-numeric: tabular-nums;
+    overflow: hidden;
+  }
+  .canvas {
+    width: 960px;
+    height: 640px;
+    padding: 44px 52px 44px;
+    display: flex;
+    flex-direction: column;
+  }
+  h1 {
+    font-size: 25px;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    line-height: 1.24;
+    max-width: 840px;
+    margin-bottom: 24px;
+  }
+  .split {
+    display: grid;
+    grid-template-columns: 1.04fr 1px 0.96fr;
+    column-gap: 32px;
+    flex: 1;
+    min-height: 0;
+  }
+  .divider {
+    background: #D8DCE0;
+    width: 1px;
+    height: 100%;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+  }
+  .subhead {
+    font-size: 14px;
+    font-weight: 650;
+    color: #111111;
+    margin-bottom: 8px;
+  }
+  .legend {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 14px;
+    font-size: 12px;
+    color: #575B5F;
+  }
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .swatch {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  svg {
+    width: 100%;
+    display: block;
+  }
+  .note-strip {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid #ECEFF2;
+    font-size: 12px;
+    color: #575B5F;
+    line-height: 1.45;
+  }
+  .note-strip strong {
+    color: #111111;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <h1>Annual humanoid funding jumped 32x from 2023 to 2025 as China and the US split leadership</h1>
+
+  <div class="split">
+    <!-- Left: Annual Tracked Funding Stacked Columns -->
+    <div class="col">
+      <div class="subhead">Annual tracked capital ($B, 2021 to 2026)</div>
+      <div class="legend">
+        <span class="leg-item"><span class="swatch" style="background:#1D4ED8"></span>United States</span>
+        <span class="leg-item"><span class="swatch" style="background:#C2410C"></span>China</span>
+        <span class="leg-item"><span class="swatch" style="background:#CBD5E1"></span>Rest of world</span>
+      </div>
+      <svg id="cap-svg" viewBox="0 0 416 340"></svg>
+      <div class="note-strip">
+        <strong>$33.5B cumulative</strong> tracked across 101 rounds, IPOs, and state programs. 2026 figure reflects partial-year rounds logged through December 2026.
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Right: CN vs US Dumbbell Comparison -->
+    <div class="col">
+      <div class="subhead">China vs United States capability balance</div>
+      <div class="legend">
+        <span class="leg-item"><span class="dot" style="background:#C2410C"></span>China (CN)</span>
+        <span class="leg-item"><span class="dot" style="background:#1D4ED8"></span>United States (US)</span>
+      </div>
+      <svg id="dumb-svg" viewBox="0 0 390 340"></svg>
+      <div class="note-strip">
+        <strong>Structural split:</strong> China leads in hardware count, BOM supply density, and locomotion papers; the US leads in tracked capital, VLA papers, and open-source repos.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// 1. Stacked columns from data/investments.json
+const capData = [
+  { yr: "2021", us: 0.88, cn: 0.00, row: 0.22, total: "$1.1B", deals: 2 },
+  { yr: "2022", us: 0.15, cn: 0.06, row: 0.13, total: "$0.3B", deals: 3 },
+  { yr: "2023", us: 0.07, cn: 0.13, row: 0.32, total: "$0.5B", deals: 6 },
+  { yr: "2024", us: 1.50, cn: 2.02, row: 3.33, total: "$6.8B", deals: 34 },
+  { yr: "2025", us: 4.08, cn: 2.88, row: 9.72, total: "$16.7B", deals: 42 },
+  { yr: "2026", us: 3.42, cn: 2.20, row: 2.40, total: "$8.0B", deals: 14 },
+];
+const capSvg = document.getElementById("cap-svg");
+const cw = 416, ch = 340, padL = 36, padR = 8, padT = 26, padB = 42;
+const plotW = cw - padL - padR, plotH = ch - padT - padB;
+const yMax = 20;
+const yOf = (v) => padT + plotH - (v / yMax) * plotH;
+
+let capHtml = "";
+[0, 5, 10, 15, 20].forEach(t => {
+  const y = yOf(t);
+  capHtml += `<line x1="${padL}" y1="${y}" x2="${cw - padR}" y2="${y}" stroke="${t === 0 ? "#B8BFC7" : "#ECEFF2"}" stroke-width="1"/>`;
+  capHtml += `<text x="${padL - 7}" y="${y + 4}" text-anchor="end" font-size="11" fill="#575B5F">$${t}B</text>`;
+});
+
+const slot = plotW / capData.length;
+const bw = 38;
+capData.forEach((d, i) => {
+  const cx = padL + (i + 0.5) * slot;
+  const x = cx - bw / 2;
+  let y = padT + plotH;
+
+  const hUs = (d.us / yMax) * plotH;
+  if (hUs > 0.3) {
+    y -= hUs;
+    capHtml += `<rect x="${x}" y="${y}" width="${bw}" height="${hUs}" fill="#1D4ED8"/>`;
+  }
+  const hCn = (d.cn / yMax) * plotH;
+  if (hCn > 0.3) {
+    y -= hCn;
+    capHtml += `<rect x="${x}" y="${y}" width="${bw}" height="${hCn}" fill="#C2410C"/>`;
+  }
+  const hRow = (d.row / yMax) * plotH;
+  if (hRow > 0.3) {
+    y -= hRow;
+    capHtml += `<rect x="${x}" y="${y}" width="${bw}" height="${hRow}" fill="#CBD5E1"/>`;
+  }
+
+  capHtml += `<text x="${cx}" y="${Math.max(14, y - 7)}" text-anchor="middle" font-size="11.5" font-weight="${d.yr === "2025" ? "700" : "600"}" fill="#111111">${d.total}</text>`;
+  capHtml += `<text x="${cx}" y="${padT + plotH + 17}" text-anchor="middle" font-size="11.5" fill="#111111">${d.yr}</text>`;
+  capHtml += `<text x="${cx}" y="${padT + plotH + 31}" text-anchor="middle" font-size="10" fill="#575B5F">${d.deals} deals</text>`;
+});
+capSvg.innerHTML = capHtml;
+
+// 2. Horizontal Dumbbell CN vs US
+const metrics = [
+  { label: "Humanoid papers", cn: 12674, us: 11857, cnTxt: "12,674", usTxt: "11,857", max: 14500 },
+  { label: "Locomotion papers", cn: 8064, us: 4973, cnTxt: "8,064", usTxt: "4,973", max: 9500 },
+  { label: "Tracked robots", cn: 49, us: 32, cnTxt: "49", usTxt: "32", max: 56 },
+  { label: "Supply chain firms", cn: 29, us: 13, cnTxt: "29", usTxt: "13", max: 34 },
+  { label: "Tracked capital", cn: 7.297, us: 10.099, cnTxt: "$7.3B", usTxt: "$10.1B", max: 12 },
+];
+const dumbSvg = document.getElementById("dumb-svg");
+const dl = 20, dr = 370;
+let dHtml = "";
+metrics.forEach((m, i) => {
+  const y = 44 + i * 62;
+  const xCn = dl + (m.cn / m.max) * (dr - dl);
+  const xUs = dl + (m.us / m.max) * (dr - dl);
+  const xMin = Math.min(xCn, xUs);
+  const xMax = Math.max(xCn, xUs);
+  const winner = m.cn >= m.us ? "China leads" : "US leads";
+  const winnerColor = m.cn >= m.us ? "#C2410C" : "#1D4ED8";
+
+  dHtml += `<text x="0" y="${y - 16}" font-size="12.5" font-weight="600" fill="#111111">${m.label}</text>`;
+  dHtml += `<text x="${dr}" y="${y - 16}" text-anchor="end" font-size="11" font-weight="600" fill="${winnerColor}">${winner}</text>`;
+  dHtml += `<line x1="${dl}" y1="${y}" x2="${dr}" y2="${y}" stroke="#ECEFF2" stroke-width="2" stroke-linecap="round"/>`;
+  dHtml += `<line x1="${xMin}" y1="${y}" x2="${xMax}" y2="${y}" stroke="#9CA3AF" stroke-width="2.5"/>`;
+
+  const cnRight = xCn >= xUs;
+  dHtml += `<circle cx="${xUs}" cy="${y}" r="6" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="1.5"/>`;
+  dHtml += `<circle cx="${xCn}" cy="${y}" r="6" fill="#C2410C" stroke="#FFFFFF" stroke-width="1.5"/>`;
+
+  dHtml += `<text x="${cnRight ? xCn + 10 : xCn - 10}" y="${y + 4}" text-anchor="${cnRight ? "start" : "end"}" font-size="11.5" font-weight="650" fill="#C2410C" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">${m.cnTxt}</text>`;
+  dHtml += `<text x="${cnRight ? xUs - 10 : xUs + 10}" y="${y + 4}" text-anchor="${cnRight ? "end" : "start"}" font-size="11.5" font-weight="650" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">${m.usTxt}</text>`;
+});
+dumbSvg.innerHTML = dHtml;
+</script>
+</body>
+</html>

@@ -31,6 +31,9 @@
 
 ## 2. 중국 "1+N" 4대 핵심 지역 클러스터 지도
 
+![Four regional clusters account for 88% of China's 49 tracked humanoid platforms](visuals/03_china_four_cluster_architecture.png)
+*Sources: Global Humanoid Atlas repository (`data/robots.json`, `data/institutions.json`, `data/supply_chain.json`, `data/investments.json`), as of 2026-12-30.*
+
 본 데이터셋의 중국 로봇 49대 분포는 **선전(15대) · 베이징(11대) · 항저우(9대) · 상하이(8대)** 4대 도시가 전체의 <strong>87.8%(43/49대)</strong>를 차지합니다.
 
 | 클러스터 | 로봇 수 | 도시 정체성 | 앵커 기관 · 공공 인프라 | 대표 OEM · 스타트업 · 공급망 |
@@ -119,6 +122,9 @@
 ---
 
 ## 5. 수직 계열화 BOM 공급망과 "원가 붕괴" 메커니즘 (29개 핵심 기업)
+
+![Actuators and dexterous hands represent 73% of humanoid hardware BOM](visuals/01_humanoid_bom_cutaway.png)
+*Sources: Global Humanoid Atlas supply-chain dataset (`data/supply_chain.json`, 29 Chinese Tier 1/2 suppliers among 91 globally).*
 
 글로벌 휴머노이드 BOM의 약 **55%가 액추에이터·감속기·스크류**, **18%가 덱스터러스 핸드·촉각센서**, **17%가 연산·센서·배터리**입니다. 중국은 이 모든 계층에 Tier 1~2 자국 상장사·전문화 기업을 갖추며 **\$5,900–\$16,000** 가격대의 토대를 만들었습니다.
 

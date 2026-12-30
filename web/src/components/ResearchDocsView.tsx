@@ -43,7 +43,8 @@ export function ResearchDocsView({ manifest, initialDoc, t }: ResearchDocsViewPr
   }, [selectedDoc]);
 
   const html = useMemo(() => {
-    return marked.parse(markdown, { gfm: true, breaks: false }) as string;
+    const raw = marked.parse(markdown, { gfm: true, breaks: false }) as string;
+    return raw.replace(/src="visuals\//g, `src="${BASE}content/docs/visuals/`);
   }, [markdown]);
 
   const handleDocClick = (e: React.MouseEvent<HTMLDivElement>) => {
