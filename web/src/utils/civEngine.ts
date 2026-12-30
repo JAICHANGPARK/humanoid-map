@@ -226,6 +226,19 @@ interface BBoxPoly {
 
 let cachedPolys: BBoxPoly[] | null = null;
 
+function unwrapRing(ring: number[][]): number[][] {
+  if (ring.length === 0) return ring;
+  const out: number[][] = [[ring[0][0], ring[0][1]]];
+  for (let i = 1; i < ring.length; i++) {
+    const prevLng = out[i - 1][0];
+    let lng = ring[i][0];
+    while (lng - prevLng > 180) lng -= 360;
+    while (lng - prevLng < -180) lng += 360;
+    out.push([lng, ring[i][1]]);
+  }
+  return out;
+}
+
 function getLandPolygons(): BBoxPoly[] {
   if (cachedPolys) return cachedPolys;
   const topo = worldAtlasRaw as unknown as Topology<{ countries: GeometryCollection }>;
@@ -245,17 +258,27 @@ function getLandPolygons(): BBoxPoly[] {
     for (const rings of rawPolys) {
       const outer = rings[0];
       if (!outer || outer.length < 3) continue;
+      const unwrappedRings = rings.map((r, ri) => {
+        const ur = unwrapRing(r);
+        if (ri === 0 || ur.length === 0) return ur;
+        const refLon = outer[0][0];
+        let shift = 0;
+        while (ur[0][0] + shift - refLon > 180) shift -= 360;
+        while (ur[0][0] + shift - refLon < -180) shift += 360;
+        return shift === 0 ? ur : ur.map(([x, y]) => [x + shift, y]);
+      });
+      const uOuter = unwrappedRings[0];
       let minLon = Infinity;
       let maxLon = -Infinity;
       let minLat = Infinity;
       let maxLat = -Infinity;
-      for (const pt of outer) {
+      for (const pt of uOuter) {
         if (pt[0] < minLon) minLon = pt[0];
         if (pt[0] > maxLon) maxLon = pt[0];
         if (pt[1] < minLat) minLat = pt[1];
         if (pt[1] > maxLat) maxLat = pt[1];
       }
-      out.push({ iso2, rings, minLon, maxLon, minLat, maxLat });
+      out.push({ iso2, rings: unwrappedRings, minLon, maxLon, minLat, maxLat });
     }
   }
   cachedPolys = out;
@@ -279,11 +302,21 @@ function pointInRing(lon: number, lat: number, ring: number[][]): boolean {
 
 function lookupCountryAt(lon: number, lat: number, polys: BBoxPoly[]): string | null {
   for (const p of polys) {
-    if (lon < p.minLon || lon > p.maxLon || lat < p.minLat || lat > p.maxLat) continue;
-    if (pointInRing(lon, lat, p.rings[0])) {
+    if (lat < p.minLat || lat > p.maxLat) continue;
+    let qLon: number;
+    if (lon >= p.minLon && lon <= p.maxLon) {
+      qLon = lon;
+    } else if (p.maxLon > 180 && lon + 360 >= p.minLon && lon + 360 <= p.maxLon) {
+      qLon = lon + 360;
+    } else if (p.minLon < -180 && lon - 360 >= p.minLon && lon - 360 <= p.maxLon) {
+      qLon = lon - 360;
+    } else {
+      continue;
+    }
+    if (pointInRing(qLon, lat, p.rings[0])) {
       let inHole = false;
       for (let h = 1; h < p.rings.length; h++) {
-        if (pointInRing(lon, lat, p.rings[h])) {
+        if (pointInRing(qLon, lat, p.rings[h])) {
           inHole = true;
           break;
         }
