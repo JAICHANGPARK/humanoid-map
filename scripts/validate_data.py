@@ -74,6 +74,7 @@ def main() -> None:
     # 1. Load & verify core JSON array files
     core_files = [
         "countries.json",
+        "companies.json",
         "robots.json",
         "supply_chain.json",
         "institutions.json",
@@ -83,6 +84,7 @@ def main() -> None:
         "policies.json",
         "media_channels.json",
         "news.json",
+        "stocks.json",
         "glossary.json",
     ]
     loaded: dict[str, list[dict[str, Any]]] = {}
@@ -114,6 +116,28 @@ def main() -> None:
         else:
             trends_years = len(yearly)
 
+    # 1c. Timeline object validation
+    timeline_path = DATA_DIR / "timeline.json"
+    timeline_events = 0
+    timeline_snaps = 0
+    if not timeline_path.exists():
+        errors.append("Missing required data file: data/timeline.json")
+    else:
+        tl = load_json(timeline_path)
+        eras = tl.get("eras") if isinstance(tl, dict) else None
+        tl_evs = tl.get("events") if isinstance(tl, dict) else None
+        snaps = tl.get("yearly_snapshots") if isinstance(tl, dict) else None
+        if not isinstance(eras, list) or len(eras) < 5:
+            errors.append("data/timeline.json: expected 'eras' list with >= 5 entries")
+        if not isinstance(tl_evs, list) or len(tl_evs) < 100:
+            errors.append("data/timeline.json: expected 'events' list with >= 100 entries")
+        else:
+            timeline_events = len(tl_evs)
+        if not isinstance(snaps, list) or len(snaps) < 20:
+            errors.append("data/timeline.json: expected 'yearly_snapshots' list with >= 20 entries")
+        else:
+            timeline_snaps = len(snaps)
+
     # 2. Country codes & coordinates
     country_codes: set[str] = set()
     centroids: dict[str, tuple[float, float]] = {}
@@ -126,7 +150,7 @@ def main() -> None:
         if isinstance(c.get("lat"), (int, float)) and isinstance(c.get("lng"), (int, float)):
             centroids[cc] = (float(c["lat"]), float(c["lng"]))
 
-    for fname in ["robots.json", "supply_chain.json", "institutions.json", "opensource.json", "investments.json", "policies.json"]:
+    for fname in ["companies.json", "robots.json", "supply_chain.json", "institutions.json", "opensource.json", "investments.json", "policies.json", "stocks.json"]:
         for rec in loaded.get(fname, []):
             label = f"{fname}:{rec.get('id') or rec.get('openalex_id')}"
             cc = rec.get("country_code", "")
@@ -203,12 +227,14 @@ def main() -> None:
         "humanoidroboticstechnology.com",
     )
     url_field_map = {
+        "companies.json": ("official_url",),
         "robots.json": ("official_url", "video_url"),
         "supply_chain.json": ("official_url",),
         "investments.json": ("source_url",),
         "policies.json": ("source_url",),
         "media_channels.json": ("url",),
         "news.json": ("url",),
+        "stocks.json": ("yahoo_url",),
     }
     for fname, fields in url_field_map.items():
         for rec in loaded.get(fname, []):
@@ -222,6 +248,10 @@ def main() -> None:
                 for bad in bad_url_fragments:
                     if bad in str(u).lower():
                         errors.append(f"{label}.{f}: blocked dead/hijacked url '{u}'")
+            if fname == "companies.json":
+                for rf in ("id", "name", "country_code", "city", "company_type", "core_technology", "summary_en", "summary_ko", "official_url"):
+                    if not str(rec.get(rf, "")).strip():
+                        errors.append(f"{label}: missing required company field '{rf}'")
             if fname in ("investments.json", "policies.json"):
                 if not str(rec.get("source_name", "")).strip():
                     errors.append(f"{label}: missing explicit source_name attribution")
@@ -229,6 +259,26 @@ def main() -> None:
                 for rf in ("title", "source_name", "source_domain", "published_at", "language", "category"):
                     if not str(rec.get(rf, "")).strip():
                         errors.append(f"{label}: missing required news field '{rf}'")
+
+    if timeline_path.exists():
+        for ev_item in load_json(timeline_path).get("events", []):
+            label = f"timeline:{ev_item.get('id')}"
+            cc = ev_item.get("country_code", "")
+            if len(cc) != 2 or not cc.isupper():
+                errors.append(f"{label}: invalid country_code '{cc}'")
+            check_lat_lng(ev_item.get("lat"), ev_item.get("lng"), label, errors)
+            u = str(ev_item.get("source_url") or "")
+            if u and not u.startswith(("http://", "https://")):
+                errors.append(f"{label}.source_url: non-HTTP(S) url '{u}'")
+            for bad in bad_url_fragments:
+                if bad in u.lower():
+                    errors.append(f"{label}.source_url: blocked dead/hijacked url '{u}'")
+            if fname == "stocks.json":
+                for rf in ("ticker", "company", "currency", "sector", "price_as_of"):
+                    if not str(rec.get(rf, "")).strip():
+                        errors.append(f"{label}: missing required stock field '{rf}'")
+                if not isinstance(rec.get("price"), (int, float)) or rec.get("price") <= 0:
+                    errors.append(f"{label}: invalid stock price '{rec.get('price')}'")
 
     # 5. 30-language i18n completeness
     locales_obj = load_json(I18N_DIR / "locales.json")
@@ -267,6 +317,7 @@ def main() -> None:
     for fname in core_files:
         print(f"  data/{fname:<24} : {len(loaded.get(fname, [])):>5} records")
     print(f"  data/trends.json              : {trends_years:>5} years")
+    print(f"  data/timeline.json            : {timeline_events:>5} events ({timeline_snaps} years)")
     print(f"  TOTAL STRUCTURED RECORDS      : {total_records:>5}")
     print(f"  papers by source              : {dict(paper_sources)}")
     print(f"  papers linked to mapped insts : {linked_papers}")

@@ -10,6 +10,7 @@ import { ResearchPapersView } from './components/ResearchPapersView';
 import { OpenSourceView } from './components/OpenSourceView';
 import { InvestmentsPoliciesView } from './components/InvestmentsPoliciesView';
 import { NewsView } from './components/NewsView';
+import { HistoryTimelineView } from './components/HistoryTimelineView';
 import { MediaGlossaryView } from './components/MediaGlossaryView';
 import { ResearchDocsView } from './components/ResearchDocsView';
 import { RoadmapView } from './components/RoadmapView';
@@ -38,6 +39,7 @@ export function App() {
         tab === 'opensource' ||
         tab === 'capital' ||
         tab === 'news' ||
+        tab === 'history' ||
         tab === 'roadmap' ||
         tab === 'media' ||
         tab === 'docs'
@@ -163,8 +165,32 @@ export function App() {
 
         {activeTab === 'robots' && (
           <RobotsMarketView
+            companies={data.companies}
             robots={data.robots}
             supplyChain={data.supplyChain}
+            locale={locale}
+            formatUSD={formatUSD}
+            onLocateCompany={(c) => {
+              const firstRobot = c.robot_ids.length > 0 ? data.robots.find((r) => r.id === c.robot_ids[0]) : undefined;
+              if (firstRobot) {
+                jumpToMap({
+                  layer: 'robot_oem',
+                  id: firstRobot.id,
+                  lat: firstRobot.lat,
+                  lng: firstRobot.lng,
+                  country_code: firstRobot.country_code,
+                });
+              } else {
+                const country = data.countries.find((x) => x.country_code === c.country_code);
+                jumpToMap({
+                  layer: 'country',
+                  id: c.country_code,
+                  lat: country?.lat ?? c.lat,
+                  lng: country?.lng ?? c.lng,
+                  country_code: c.country_code,
+                });
+              }
+            }}
             onLocate={(r) =>
               jumpToMap({
                 layer: 'robot_oem',
@@ -240,6 +266,7 @@ export function App() {
             countries={data.countries}
             investments={data.investments}
             policies={data.policies}
+            stocks={data.stocks}
             onLocatePolicy={(p) =>
               jumpToMap({
                 layer: 'policy',
@@ -249,7 +276,17 @@ export function App() {
                 country_code: p.country_code,
               })
             }
+            onLocateStock={(s) =>
+              jumpToMap({
+                layer: 'country',
+                id: s.country_code,
+                lat: s.lat,
+                lng: s.lng,
+                country_code: s.country_code,
+              })
+            }
             countryName={countryName}
+            formatNumber={formatNumber}
             formatUSD={formatUSD}
             t={t}
           />
@@ -260,6 +297,27 @@ export function App() {
             news={data.news}
             countryName={countryName}
             formatNumber={formatNumber}
+            t={t}
+          />
+        )}
+
+        {activeTab === 'history' && (
+          <HistoryTimelineView
+            timeline={data.timeline}
+            locale={locale}
+            onLocateEvent={(ev) => {
+              const country = data.countries.find((x) => x.country_code === ev.country_code);
+              jumpToMap({
+                layer: 'country',
+                id: ev.country_code,
+                lat: ev.lat || country?.lat || 0,
+                lng: ev.lng || country?.lng || 0,
+                country_code: ev.country_code,
+              });
+            }}
+            countryName={countryName}
+            formatNumber={formatNumber}
+            formatUSD={formatUSD}
             t={t}
           />
         )}

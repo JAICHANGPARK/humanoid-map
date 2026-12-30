@@ -198,12 +198,14 @@ export function DetailDrawer({
   if (selected.layer === 'country') {
     const c = data.countries.find((x) => x.country_code === selected.id);
     if (!c) return null;
+    const companies = (data.companies || []).filter((x) => x.country_code === c.country_code);
     const robots = data.robots.filter((r) => r.country_code === c.country_code);
     const suppliers = data.supplyChain.filter((s) => s.country_code === c.country_code);
     const insts = data.institutions.filter((i) => i.country_code === c.country_code);
     const repos = data.opensource.filter((o) => o.country_code === c.country_code);
     const invs = data.investments.filter((x) => x.country_code === c.country_code);
     const pols = data.policies.filter((p) => p.country_code === c.country_code);
+    const countryStocks = (data.stocks || []).filter((s) => s.country_code === c.country_code);
     const localized = countryName(c.country_code, c.name_en);
 
     const logNorm = (val: number, maxVal: number) =>
@@ -351,6 +353,35 @@ export function DetailDrawer({
             />
           </section>
 
+          {companies.length > 0 && (
+            <section>
+              <h3 className="sheet-section-title">
+                {t('companies_directory', 'Humanoid companies')} ({formatNumber(companies.length)})
+              </h3>
+              <div className="hairline-list">
+                {companies.slice(0, 20).map((comp) => (
+                  <a
+                    key={comp.id}
+                    href={comp.official_url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hairline-row"
+                    style={{ textDecoration: 'none' }}
+                  >
+                    <strong>
+                      {comp.name}
+                      {comp.ticker ? ` (${comp.ticker})` : ''}
+                    </strong>
+                    <span className="hairline-row-meta">
+                      {comp.city} · {comp.flagship_robots.slice(0, 2).join(', ') || comp.company_type}
+                      {comp.tracked_funding_usd_m !== null ? ` · ${formatUSD(comp.tracked_funding_usd_m)}` : ''}
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+
           {robots.length > 0 && (
             <section>
               <h3 className="sheet-section-title">
@@ -440,6 +471,41 @@ export function DetailDrawer({
                     </span>
                   </button>
                 ))}
+              </div>
+            </section>
+          )}
+
+          {countryStocks.length > 0 && (
+            <section>
+              <h3 className="sheet-section-title">
+                {t('public_stocks_label', 'Public robotics stocks')} ({formatNumber(countryStocks.length)})
+              </h3>
+              <div className="hairline-list">
+                {countryStocks.slice(0, 12).map((s) => {
+                  const ret = s.return_1y_pct;
+                  return (
+                    <a key={s.id} className="hairline-row" href={s.yahoo_url} target="_blank" rel="noreferrer">
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
+                        <strong>
+                          {s.company} <span className="stock-cc num">{s.ticker}</span>
+                        </strong>
+                        {ret !== null && (
+                          <span className={`num ${ret >= 0 ? 'stock-ret-pos' : 'stock-ret-neg'}`} style={{ fontWeight: 600 }}>
+                            {ret >= 0 ? '+' : ''}
+                            {ret.toFixed(1)}%
+                          </span>
+                        )}
+                      </div>
+                      <span className="hairline-row-meta num">
+                        {s.price.toLocaleString('en-US', {
+                          minimumFractionDigits: s.currency === 'KRW' || s.currency === 'JPY' ? 0 : 2,
+                          maximumFractionDigits: s.currency === 'KRW' || s.currency === 'JPY' ? 0 : 2,
+                        })}{' '}
+                        {s.currency} · {s.exchange}
+                      </span>
+                    </a>
+                  );
+                })}
               </div>
             </section>
           )}

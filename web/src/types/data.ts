@@ -17,6 +17,7 @@ export type ViewTab =
   | 'opensource'
   | 'capital'
   | 'news'
+  | 'history'
   | 'roadmap'
   | 'media'
   | 'docs';
@@ -46,6 +47,32 @@ export interface CountryRecord {
   tracked_funding_rounds_count: number;
   tracked_funding_usd_m: number;
   as_of_date: string;
+}
+
+export interface CompanyRecord {
+  id: string;
+  name: string;
+  native_name: string | null;
+  country_code: string;
+  city: string;
+  lat: number;
+  lng: number;
+  founded_year: number | null;
+  company_type: string;
+  listing_status: string;
+  ticker: string | null;
+  stage: string;
+  flagship_robots: string[];
+  robot_ids: string[];
+  tracked_funding_usd_m: number | null;
+  latest_valuation_usd_m: number | null;
+  commercial_partners: string[];
+  target_sectors: string[];
+  core_technology: string;
+  summary_en: string;
+  summary_ko: string;
+  official_url: string;
+  opensource_repos_count: number;
 }
 
 export interface RobotRecord {
@@ -316,16 +343,115 @@ export interface GeoJsonFC {
   features: GeoJsonPointFeature[];
 }
 
+export interface StockRecord {
+  id: string;
+  ticker: string;
+  company: string;
+  country_code: string;
+  city: string;
+  lat: number;
+  lng: number;
+  exchange: string;
+  currency: string;
+  sector:
+    | 'humanoid_oem'
+    | 'actuators_bom'
+    | 'ai_compute'
+    | 'sensors_lidar'
+    | 'battery_power'
+    | 'industrial_robotics'
+    | 'robotics_etf'
+    | string;
+  humanoid_role: string;
+  price: number;
+  return_1y_pct: number | null;
+  high_52w: number | null;
+  low_52w: number | null;
+  sparkline_1y: number[];
+  price_as_of: string;
+  yahoo_url: string;
+  source_name: string;
+}
+
+export interface TimelineEra {
+  id: string;
+  start_year: number;
+  end_year: number;
+  title_en: string;
+  title_ko: string;
+  summary_en: string;
+  summary_ko: string;
+}
+
+export interface TimelineEvent {
+  id: string;
+  year: number;
+  era_id: string;
+  category: 'robot' | 'research' | 'company' | 'policy' | 'capital' | string;
+  impact: 'landmark' | 'major' | 'minor' | string;
+  country_code: string;
+  city: string;
+  lat: number;
+  lng: number;
+  entity_name: string;
+  title_en: string;
+  title_ko: string;
+  summary_en: string;
+  summary_ko: string;
+  source_url: string;
+}
+
+export interface TimelineCountryStat {
+  events: number;
+  cumulative_events: number;
+  robots: number;
+  cumulative_robots: number;
+  companies: number;
+  cumulative_companies: number;
+  funding_usd_m: number;
+  cumulative_funding_usd_m: number;
+}
+
+export interface TimelineYearSnapshot {
+  year: number;
+  era_id: string;
+  events_count: number;
+  cumulative_events: number;
+  robots_released: number;
+  cumulative_robots: number;
+  companies_founded: number;
+  cumulative_companies: number;
+  policies_enacted: number;
+  cumulative_policies: number;
+  funding_usd_m: number;
+  cumulative_funding_usd_m: number;
+  humanoid_papers: number;
+  vla_papers: number;
+  by_country: Record<string, TimelineCountryStat>;
+}
+
+export interface TimelineDataset {
+  as_of_date: string;
+  min_year: number;
+  max_year: number;
+  eras: TimelineEra[];
+  events: TimelineEvent[];
+  yearly_snapshots: TimelineYearSnapshot[];
+}
+
 export interface HumanoidDatasetBundle {
   countries: CountryRecord[];
+  companies: CompanyRecord[];
   robots: RobotRecord[];
   supplyChain: SupplyChainRecord[];
   institutions: InstitutionRecord[];
   papers: PaperRecord[];
   trends: TrendsDataset;
+  timeline: TimelineDataset;
   opensource: OpenSourceRecord[];
   investments: InvestmentRecord[];
   policies: PolicyRecord[];
+  stocks: StockRecord[];
   media: MediaChannelRecord[];
   news: NewsRecord[];
   glossary: GlossaryRecord[];

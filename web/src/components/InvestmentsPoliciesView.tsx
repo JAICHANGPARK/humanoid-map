@@ -1,18 +1,24 @@
 import { useMemo, useState } from 'react';
 import { Download, ExternalLink, MapPin, Search } from 'lucide-react';
-import type { CountryRecord, InvestmentRecord, PolicyRecord } from '../types/data';
+import type { CountryRecord, InvestmentRecord, PolicyRecord, StockRecord } from '../types/data';
 import { downloadCsv } from '../utils/exportData';
 import { extractDomain, formatSourceLabel } from '../utils/urlMeta';
 import { DonutChart, ScatterPlotChart, StackedColumnChart } from './Charts';
+import { StocksSection } from './StocksSection';
 
 const POLICY_PALETTE = ['#4338CA', '#1D4ED8', '#0F766E', '#B45309', '#C2410C', '#BE123C', '#5C6778'];
+
+type CapitalView = 'all' | 'stocks' | 'vc' | 'policies';
 
 interface InvestmentsPoliciesViewProps {
   countries: CountryRecord[];
   investments: InvestmentRecord[];
   policies: PolicyRecord[];
+  stocks: StockRecord[];
   onLocatePolicy: (p: PolicyRecord) => void;
+  onLocateStock: (s: StockRecord) => void;
   countryName: (cc: string, fallbackEn?: string) => string;
+  formatNumber: (n: number) => string;
   formatUSD: (m: number | null) => string;
   t: (key: string, fallback?: string) => string;
 }
@@ -21,11 +27,15 @@ export function InvestmentsPoliciesView({
   countries,
   investments,
   policies,
+  stocks,
   onLocatePolicy,
+  onLocateStock,
   countryName,
+  formatNumber,
   formatUSD,
   t,
 }: InvestmentsPoliciesViewProps) {
+  const [view, setView] = useState<CapitalView>('all');
   const [invQuery, setInvQuery] = useState('');
   const [invCountry, setInvCountry] = useState('ALL');
   const [invLimit, setInvLimit] = useState(50);
@@ -140,19 +150,66 @@ export function InvestmentsPoliciesView({
           <div>
             <h1 className="page-h1">{t('nav_capital', 'Capital')}</h1>
             <p className="page-subtitle">
+              {t('public_stocks_label', 'Public robotics stocks')}: <span className="num">{stocks.length}</span> ·{' '}
               {t('funding_rounds', 'Funding rounds and programs')}: <span className="num">{investments.length}</span> ·{' '}
               {t('policies_standards', 'Policies and ISO standards')}: <span className="num">{policies.length}</span>
             </p>
           </div>
-          <button
-            type="button"
-            className="export-btn"
-            onClick={() => downloadCsv('humanoid-map-investments.csv', sortedInvestments)}
-          >
-            <Download size={14} /> {t('export_csv', 'Export CSV')}
-          </button>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
+            <div className="segmented" role="group" aria-label={t('nav_capital', 'Capital')}>
+              <button
+                type="button"
+                className={`seg-btn ${view === 'all' ? 'active' : ''}`}
+                onClick={() => setView('all')}
+              >
+                {t('capital_view_all', 'All')}
+              </button>
+              <button
+                type="button"
+                className={`seg-btn ${view === 'stocks' ? 'active' : ''}`}
+                onClick={() => setView('stocks')}
+              >
+                {t('capital_view_stocks', 'Stocks')} ({stocks.length})
+              </button>
+              <button
+                type="button"
+                className={`seg-btn ${view === 'vc' ? 'active' : ''}`}
+                onClick={() => setView('vc')}
+              >
+                {t('capital_view_vc', 'VC & M&A')} ({investments.length})
+              </button>
+              <button
+                type="button"
+                className={`seg-btn ${view === 'policies' ? 'active' : ''}`}
+                onClick={() => setView('policies')}
+              >
+                {t('capital_view_policies', 'Policies & ISO')} ({policies.length})
+              </button>
+            </div>
+            {(view === 'all' || view === 'vc') && (
+              <button
+                type="button"
+                className="export-btn"
+                onClick={() => downloadCsv('humanoid-map-investments.csv', sortedInvestments)}
+              >
+                <Download size={14} /> {t('export_csv', 'Export CSV')}
+              </button>
+            )}
+          </div>
         </div>
 
+        {(view === 'all' || view === 'stocks') && (
+          <StocksSection
+            stocks={stocks}
+            countryName={countryName}
+            formatNumber={formatNumber}
+            onLocateStock={onLocateStock}
+            t={t}
+          />
+        )}
+
+        {(view === 'all' || view === 'vc') && (
+        <>
         {/* Capital Analytics: Annual Stacked + Deal vs Valuation Scatter */}
         <div className="chart-grid-two" style={{ marginBottom: 24 }}>
           <section className="chart-card">
@@ -330,7 +387,10 @@ export function InvestmentsPoliciesView({
             </div>
           )}
         </section>
+        </>
+        )}
 
+        {(view === 'all' || view === 'policies') && (
         <section>
           <div className="filter-bar" style={{ justifyContent: 'space-between' }}>
             <h2 className="section-heading" style={{ margin: 0 }}>
@@ -403,6 +463,7 @@ export function InvestmentsPoliciesView({
             </div>
           )}
         </section>
+        )}
       </div>
     </div>
   );
