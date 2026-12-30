@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
-import { Download, ExternalLink, Globe2, MapPin, Search } from 'lucide-react';
+import { Download, ExternalLink, Github, Globe2, MapPin, Network, Search } from 'lucide-react';
 import type {
   CountryRecord,
   InstitutionRecord,
+  OpenSourceRecord,
   PaperRecord,
   TrendsDataset,
 } from '../types/data';
@@ -13,6 +14,9 @@ interface ResearchPapersViewProps {
   institutions: InstitutionRecord[];
   papers: PaperRecord[];
   trends: TrendsDataset;
+  repos?: OpenSourceRecord[];
+  graphNodeIds?: string[];
+  onOpenRepoInGraph?: (repoId: string) => void;
   onLocateInstitution: (inst: InstitutionRecord) => void;
   onLocatePaper: (paper: PaperRecord) => void;
   countryName: (cc: string, fallbackEn?: string) => string;
@@ -101,6 +105,9 @@ export function ResearchPapersView({
   institutions,
   papers,
   trends,
+  repos = [],
+  graphNodeIds = [],
+  onOpenRepoInGraph,
   onLocateInstitution,
   onLocatePaper,
   countryName,
@@ -118,6 +125,7 @@ export function ResearchPapersView({
   const [yearFilter, setYearFilter] = useState('ALL');
   const [paperAffilType, setPaperAffilType] = useState<InstTypeFilter>('ALL');
   const [onlyAffiliated, setOnlyAffiliated] = useState(false);
+  const [onlyWithCode, setOnlyWithCode] = useState(false);
   const [paperSort, setPaperSort] = useState<'citations' | 'newest'>('citations');
   const [paperQuery, setPaperQuery] = useState('');
   const [paperLimit, setPaperLimit] = useState(50);
@@ -126,6 +134,8 @@ export function ResearchPapersView({
     () => new Map(institutions.map((i) => [i.openalex_id, i])),
     [institutions]
   );
+  const repoById = useMemo(() => new Map(repos.map((r) => [r.id, r])), [repos]);
+  const graphNodeSet = useMemo(() => new Set(graphNodeIds), [graphNodeIds]);
 
   const trendKey = METRIC_TO_TREND[metric];
   const barColor = METRIC_COLOR[metric];
@@ -200,6 +210,7 @@ export function ResearchPapersView({
         .map((id) => instById.get(id))
         .filter((x): x is InstitutionRecord => Boolean(x));
       if (onlyAffiliated && mapped.length === 0) return false;
+      if (onlyWithCode && (!p.github_urls || p.github_urls.length === 0)) return false;
       if (paperAffilType !== 'ALL' && !mapped.some((m) => matchesInstType(m.type, paperAffilType))) {
         return false;
       }
@@ -226,7 +237,7 @@ export function ResearchPapersView({
       if (cb !== ca) return cb - ca;
       return (b.published_date || '').localeCompare(a.published_date || '');
     });
-  }, [papers, sourceFilter, catFilter, yearFilter, onlyAffiliated, paperAffilType, paperQuery, paperSort, instById]);
+  }, [papers, sourceFilter, catFilter, yearFilter, onlyAffiliated, onlyWithCode, paperAffilType, paperQuery, paperSort, instById]);
 
   return (
     <div className="page-scroll">
@@ -574,6 +585,14 @@ export function ResearchPapersView({
               />
               <span>{t('with_affiliations_only', 'With mapped affiliations')}</span>
             </label>
+            <label className="affil-check-label">
+              <input
+                type="checkbox"
+                checked={onlyWithCode}
+                onChange={(e) => { setOnlyWithCode(e.target.checked); setPaperLimit(50); }}
+              />
+              <span>{t('with_github_code', 'With GitHub code')}</span>
+            </label>
             <div className="segmented" role="group" aria-label={t('source', 'Source')}>
               {[
                 { id: 'ALL', label: t('all', 'All') },
@@ -621,6 +640,43 @@ export function ResearchPapersView({
                           {p.authors.length > 4 ? ' et al.' : ''}
                           {p.venue ? ` · ${p.venue}` : ''}
                         </div>
+                        {(p.github_urls?.length || 0) > 0 && (
+                          <div className="paper-code-row">
+                            {(p.linked_repo_ids || []).map((rid) => {
+                              const r = repoById.get(rid);
+                              if (!r) return null;
+                              return (
+                                <span key={rid} className="code-chip-group">
+                                  <a href={r.repo_url} target="_blank" rel="noreferrer" className="code-chip">
+                                    <Github size={11} />
+                                    <span>{r.name}</span>
+                                    {typeof r.stars === 'number' && r.stars > 0 && <em>★{r.stars >= 1000 ? `${(r.stars/1000).toFixed(1)}k` : r.stars}</em>}
+                                  </a>
+                                  {graphNodeSet.has(rid) && onOpenRepoInGraph && (
+                                    <button
+                                      type="button"
+                                      className="code-graph-btn"
+                                      onClick={() => onOpenRepoInGraph(rid)}
+                                      title={t('oss_graph_view', 'Open in relationship graph')}
+                                      aria-label={`Open ${r.name} in graph`}
+                                    >
+                                      <Network size={11} />
+                                    </button>
+                                  )}
+                                </span>
+                              );
+                            })}
+                            {(p.github_urls || [])
+                              .filter((u) => !(p.linked_repo_ids || []).some((rid) => repoById.get(rid)?.repo_url.toLowerCase() === u.toLowerCase()))
+                              .slice(0, 2)
+                              .map((u) => (
+                                <a key={u} href={u} target="_blank" rel="noreferrer" className="code-chip">
+                                  <Github size={11} />
+                                  <span>{u.replace('https://github.com/', '')}</span>
+                                </a>
+                              ))}
+                          </div>
+                        )}
                       </td>
                       <td style={{ maxWidth: 320 }}>
                         {mappedInsts.length > 0 ? (

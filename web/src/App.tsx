@@ -71,6 +71,7 @@ export function App() {
   const [activeDoc, setActiveDoc] = useState<string | null>(null);
   const [selectedEntity, setSelectedEntity] = useState<SelectedEntity | null>(null);
   const [focusedPaper, setFocusedPaper] = useState<PaperRecord | null>(null);
+  const [focusedRepoId, setFocusedRepoId] = useState<string | null>(null);
   const [theme, setTheme] = useState<'dark' | 'light'>('light');
 
   useEffect(() => {
@@ -222,6 +223,12 @@ export function App() {
             institutions={data.institutions}
             papers={data.papers}
             trends={data.trends}
+            repos={data.opensource}
+            graphNodeIds={data.ossGraph.nodes.map((n) => n.id)}
+            onOpenRepoInGraph={(repoId) => {
+              setFocusedRepoId(repoId);
+              setActiveTab('opensource');
+            }}
             onLocateInstitution={(inst) => {
               setFocusedPaper(null);
               jumpToMap({
@@ -247,6 +254,10 @@ export function App() {
         {activeTab === 'opensource' && (
           <OpenSourceView
             repos={data.opensource}
+            ossGraph={data.ossGraph}
+            papers={data.papers}
+            initialFocusRepoId={focusedRepoId}
+            onClearFocusRepo={() => setFocusedRepoId(null)}
             onLocate={(o) =>
               jumpToMap({
                 layer: 'opensource',

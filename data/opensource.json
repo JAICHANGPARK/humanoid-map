@@ -20,7 +20,13 @@
     "stars": 30583,
     "forks": 2995,
     "pushed_at": "2026-12-29",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-taichi-dev-taichi",
+      "mujoco"
+    ]
   },
   {
     "id": "lerobot",
@@ -44,7 +50,23 @@
     "stars": 29799,
     "forks": 6370,
     "pushed_at": "2026-12-30",
-    "topics": []
+    "topics": [],
+    "paper_urls": [
+      "https://arxiv.org/abs/2602.22818"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-tianxingchen-embodied-ai-guide",
+      "openpi",
+      "isaac-gr00t",
+      "gh-starvla-starvla",
+      "unitree-rl-gym",
+      "agibot-world",
+      "mujoco-playground",
+      "gh-tonyzhaozh-act",
+      "gh-tonyzhaozh-aloha",
+      "asap"
+    ]
   },
   {
     "id": "gh-taichi-dev-taichi",
@@ -72,6 +94,13 @@
       "sparse-computation",
       "gpu",
       "computer-graphics"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/1910.00935"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "genesis-world"
     ]
   },
   {
@@ -97,6 +126,20 @@
       "robotics",
       "physics",
       "mujoco"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "genesis-world",
+      "gh-newton-physics-newton",
+      "gh-google-deepmind-dm-control",
+      "gh-google-deepmind-mujoco-menagerie",
+      "unitree-rl-gym",
+      "gh-nvlabs-protomotions",
+      "mujoco-playground",
+      "humanoid-gym",
+      "gh-agibottech-agibot-x1-infer",
+      "mujoco-mpc"
     ]
   },
   {
@@ -126,6 +169,17 @@
       "embodied",
       "robot",
       "robotic"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2506.18088",
+      "https://arxiv.org/abs/2604.23001",
+      "https://arxiv.org/abs/2607.24744"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "lerobot",
+      "gh-robotwin-platform-robotwin",
+      "gh-tianxingchen-roboscholar"
     ]
   },
   {
@@ -149,7 +203,19 @@
     "stars": 15128,
     "forks": 2726,
     "pushed_at": "2026-08-24",
-    "topics": []
+    "topics": [],
+    "paper_urls": [
+      "https://arxiv.org/abs/2410.24164",
+      "https://arxiv.org/abs/2504.16054"
+    ],
+    "linked_paper_ids": [
+      "curated-pi0-2024",
+      "curated-pi05-2025"
+    ],
+    "related_repo_ids": [
+      "lerobot",
+      "gh-open-x-humanoid-xr-1"
+    ]
   },
   {
     "id": "gh-bulletphysics-bullet3",
@@ -179,6 +245,12 @@
       "computer-animation",
       "game-development",
       "simulator"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-facebookresearch-habitat-sim",
+      "gh-benelot-pybullet-gym"
     ]
   },
   {
@@ -209,6 +281,14 @@
       "farama-foundation",
       "gymnasium",
       "mujoco"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2407.17032"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-thu-ml-tianshou",
+      "gh-sail-sg-envpool"
     ]
   },
   {
@@ -230,7 +310,18 @@
     "stars": 12744,
     "forks": 1011,
     "pushed_at": "2026-12-29",
-    "topics": []
+    "topics": [],
+    "paper_urls": [
+      "https://arxiv.org/abs/2501.03575"
+    ],
+    "linked_paper_ids": [
+      "curated-cosmos-2025"
+    ],
+    "related_repo_ids": [
+      "isaac-lab",
+      "isaac-gr00t",
+      "gh-isaac-sim-isaacsim"
+    ]
   },
   {
     "id": "gh-rerun-io-rerun",
@@ -258,7 +349,10 @@
       "physical-ai",
       "rust-community",
       "visualization-tools"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-thu-ml-tianshou",
@@ -288,6 +382,26 @@
       "ddpg",
       "ppo",
       "td3"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/1502.05477",
+      "https://arxiv.org/abs/1506.02438",
+      "https://arxiv.org/abs/1509.02971",
+      "https://arxiv.org/abs/1509.06461",
+      "https://arxiv.org/abs/1511.05952",
+      "https://arxiv.org/abs/1511.06581",
+      "https://arxiv.org/abs/1606.03476",
+      "https://arxiv.org/abs/1705.05363"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-farama-foundation-gymnasium",
+      "gh-ikostrikov-pytorch-a2c-ppo-acktr-gail",
+      "gh-opendilab-di-engine",
+      "gh-thu-ml-roboticsdiffusiontransformer",
+      "gh-sail-sg-envpool",
+      "gh-agi-brain-xuance",
+      "gh-openrl-lab-openrl"
     ]
   },
   {
@@ -317,6 +431,22 @@
       "robotics",
       "omniverse-kit-extension",
       "isaac-sim"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2511.04831"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-nvidia-cosmos",
+      "isaac-gr00t",
+      "gh-isaac-sim-isaacsim",
+      "gh-leggedrobotics-rsl-rl",
+      "gh-leggedrobotics-legged-gym",
+      "gh-nvlabs-protomotions",
+      "asap",
+      "gh-unitreerobotics-unitree-rl-lab",
+      "gh-abizovnuralem-go2-omniverse",
+      "gh-open-x-humanoid-tienkung-lab"
     ]
   },
   {
@@ -339,7 +469,10 @@
     "stars": 8721,
     "forks": 830,
     "pushed_at": "2026-11-20",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "isaac-gr00t",
@@ -363,7 +496,20 @@
     "stars": 8550,
     "forks": 1581,
     "pushed_at": "2026-12-08",
-    "topics": []
+    "topics": [],
+    "paper_urls": [
+      "https://arxiv.org/abs/2503.14734"
+    ],
+    "linked_paper_ids": [
+      "curated-gr00t-n1-2025"
+    ],
+    "related_repo_ids": [
+      "lerobot",
+      "gh-nvidia-cosmos",
+      "isaac-lab",
+      "gh-rlinf-rlinf",
+      "gh-starvla-starvla"
+    ]
   },
   {
     "id": "gh-pixaranimationstudios-openusd",
@@ -386,7 +532,12 @@
     "stars": 7847,
     "forks": 1509,
     "pushed_at": "2026-12-24",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-isaac-sim-isaacsim"
+    ]
   },
   {
     "id": "openvla",
@@ -409,7 +560,20 @@
     "stars": 7456,
     "forks": 898,
     "pushed_at": "2025-03-23",
-    "topics": []
+    "topics": [],
+    "paper_urls": [
+      "https://arxiv.org/abs/2406.09246"
+    ],
+    "linked_paper_ids": [
+      "curated-openvla-2024"
+    ],
+    "related_repo_ids": [
+      "gh-lifelong-robot-learning-libero",
+      "octo",
+      "gh-thu-ml-roboticsdiffusiontransformer",
+      "gh-opendrivelab-univla",
+      "gh-google-research-rlds"
+    ]
   },
   {
     "id": "ros2",
@@ -430,7 +594,18 @@
     "stars": 6563,
     "forks": 1011,
     "pushed_at": "2026-12-17",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-eprosima-fast-dds",
+      "gh-moveit-moveit2",
+      "gh-aimrt-aimrt",
+      "gh-eclipse-cyclonedds-cyclonedds",
+      "gh-foxglove-mcap",
+      "gh-ros-controls-ros2-control",
+      "open-rmf"
+    ]
   },
   {
     "id": "gh-newton-physics-newton",
@@ -456,6 +631,12 @@
       "robotics",
       "nvidia-warp",
       "newton-physics"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "mujoco",
+      "gh-google-deepmind-mujoco-warp"
     ]
   },
   {
@@ -484,6 +665,22 @@
       "vla-rl",
       "embodied-ai",
       "rl-infra"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2110.06169",
+      "https://arxiv.org/abs/2506.15799",
+      "https://arxiv.org/abs/2509.15965",
+      "https://arxiv.org/abs/2509.25756",
+      "https://arxiv.org/abs/2510.06710",
+      "https://arxiv.org/abs/2510.25889",
+      "https://arxiv.org/abs/2512.22036",
+      "https://arxiv.org/abs/2602.04634"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "isaac-gr00t",
+      "gh-starvla-starvla",
+      "gh-robotwin-platform-robotwin"
     ]
   },
   {
@@ -514,7 +711,10 @@
       "simulation",
       "quadruped-robot-gaits",
       "raspberry-pi"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-ros-navigation-navigation2",
@@ -539,7 +739,10 @@
       "ros2",
       "navigation",
       "robotics"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "open-duck-mini",
@@ -560,7 +763,10 @@
     "stars": 4972,
     "forks": 653,
     "pushed_at": "2026-01-31",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-real-stanford-diffusion-policy",
@@ -583,6 +789,18 @@
     "pushed_at": "2024-12-24",
     "topics": [
       "robotics"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2303.04137"
+    ],
+    "linked_paper_ids": [
+      "curated-diffusion-policy-2023"
+    ],
+    "related_repo_ids": [
+      "gh-mani-skill-maniskill",
+      "gh-real-stanford-universal-manipulation-interface",
+      "gh-yanjieze-3d-diffusion-policy",
+      "gh-sage-physicalai-internnav"
     ]
   },
   {
@@ -612,6 +830,11 @@
       "reinforcement-learning",
       "physics-simulation",
       "mujoco"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "mujoco"
     ]
   },
   {
@@ -636,6 +859,12 @@
     "topics": [
       "mujoco",
       "robotics"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "mujoco",
+      "humanoid-bench"
     ]
   },
   {
@@ -657,7 +886,14 @@
     "stars": 4714,
     "forks": 624,
     "pushed_at": "2026-12-23",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-nvidia-cosmos",
+      "isaac-lab",
+      "gh-pixaranimationstudios-openusd"
+    ]
   },
   {
     "id": "gh-markfzp-mobile-aloha",
@@ -681,6 +917,20 @@
     "topics": [
       "imitation-learning",
       "robotics"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2401.02117"
+    ],
+    "linked_paper_ids": [
+      "curated-mobile-aloha-2024"
+    ],
+    "related_repo_ids": [
+      "gh-tonyzhaozh-act",
+      "gh-tonyzhaozh-aloha",
+      "gh-thu-ml-roboticsdiffusiontransformer",
+      "gh-huangwl18-rekep",
+      "gh-yanjieze-twist",
+      "dexcap"
     ]
   },
   {
@@ -705,7 +955,10 @@
     "topics": [
       "robotics",
       "drake"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-starvla-starvla",
@@ -731,6 +984,21 @@
       "robotics",
       "vision-language-action-model",
       "world-action-model"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2604.05014",
+      "https://arxiv.org/abs/2604.11757",
+      "https://arxiv.org/abs/2608.27550",
+      "https://arxiv.org/abs/2610.18950"
+    ],
+    "linked_paper_ids": [
+      "arxiv-2610.18950"
+    ],
+    "related_repo_ids": [
+      "lerobot",
+      "isaac-gr00t",
+      "gh-rlinf-rlinf",
+      "gh-robotwin-platform-robotwin"
     ]
   },
   {
@@ -761,7 +1029,10 @@
       "autograding",
       "document-ai",
       "eu-ai-act"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "pinocchio",
@@ -791,6 +1062,18 @@
       "rigid-body-dynamics",
       "code-generation",
       "python"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2509.25999"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-kevinzakka-mink",
+      "ocs2",
+      "gh-loco-3d-crocoddyl",
+      "gh-dexsuite-dex-retargeting",
+      "gh-pink-kinematics-pink",
+      "openloong-dyn-control"
     ]
   },
   {
@@ -821,6 +1104,22 @@
       "advantage-actor-critic",
       "a2c",
       "ppo"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/1602.01783",
+      "https://arxiv.org/abs/1606.03476",
+      "https://arxiv.org/abs/1707.06347",
+      "https://arxiv.org/abs/1708.05144",
+      "https://arxiv.org/abs/1709.06560",
+      "https://arxiv.org/abs/1801.00690",
+      "https://arxiv.org/abs/1812.05905"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-thu-ml-tianshou",
+      "gh-opendilab-di-engine",
+      "gh-openrl-lab-openrl",
+      "gh-denisyarats-pytorch-sac"
     ]
   },
   {
@@ -849,6 +1148,20 @@
       "simulator",
       "sim2real",
       "cplusplus"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/1904.01201",
+      "https://arxiv.org/abs/2106.14405",
+      "https://arxiv.org/abs/2204.11918",
+      "https://arxiv.org/abs/2310.13724"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-bulletphysics-bullet3",
+      "gh-facebookresearch-habitat-lab",
+      "gh-facebookresearch-project-superdex",
+      "gh-facebookresearch-rolt",
+      "gh-facebookresearch-sparsh-multisensory-touch"
     ]
   },
   {
@@ -879,6 +1192,11 @@
       "open-source",
       "python",
       "reinforcement-learning"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-enactic-openarm-isaac-lab"
     ]
   },
   {
@@ -903,7 +1221,21 @@
     "stars": 3731,
     "forks": 630,
     "pushed_at": "2025-07-25",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "lerobot",
+      "mujoco",
+      "gh-leggedrobotics-rsl-rl",
+      "gh-leggedrobotics-legged-gym",
+      "gh-unitreerobotics-xr-teleoperate",
+      "gh-unitreerobotics-unitree-sdk2",
+      "gh-unitreerobotics-unitree-rl-lab",
+      "gh-unitreerobotics-unitree-mujoco",
+      "gh-unitreerobotics-unitree-ros2",
+      "gh-unitreerobotics-unitree-sdk2-python"
+    ]
   },
   {
     "id": "gh-opendilab-di-engine",
@@ -933,6 +1265,22 @@
       "exploration-exploitation",
       "distributed-system",
       "python"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/1506.02438",
+      "https://arxiv.org/abs/1509.02971",
+      "https://arxiv.org/abs/1510.09142",
+      "https://arxiv.org/abs/1511.04143",
+      "https://arxiv.org/abs/1511.05952",
+      "https://arxiv.org/abs/1602.01783",
+      "https://arxiv.org/abs/1603.00448",
+      "https://arxiv.org/abs/1606.03476"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-thu-ml-tianshou",
+      "gh-ikostrikov-pytorch-a2c-ppo-acktr-gail",
+      "gh-openrl-lab-openrl"
     ]
   },
   {
@@ -961,6 +1309,16 @@
       "embodied-ai",
       "robot-learning",
       "simulation"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2410.00425"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-real-stanford-diffusion-policy",
+      "octo",
+      "gh-thu-ml-roboticsdiffusiontransformer",
+      "bunny-visionpro"
     ]
   },
   {
@@ -983,7 +1341,10 @@
     "stars": 3361,
     "forks": 1053,
     "pushed_at": "2023-10-18",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-google-brax",
@@ -1009,6 +1370,18 @@
       "reinforcement-learning",
       "robotics",
       "physics-simulation"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2106.13281"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "mujoco-playground",
+      "gh-google-deepmind-mujoco-warp",
+      "gh-sail-sg-envpool",
+      "gh-lecar-lab-dial-mpc",
+      "gh-google-research-rlds",
+      "gh-google-research-x-as-policies"
     ]
   },
   {
@@ -1035,6 +1408,17 @@
       "vision-language-action-model",
       "pretraining-for-robotics",
       "robotic-foundation-model"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2503.06669"
+    ],
+    "linked_paper_ids": [
+      "curated-agibot-world-2025"
+    ],
+    "related_repo_ids": [
+      "lerobot",
+      "gh-robotwin-platform-robotwin",
+      "gh-google-research-rlds"
     ]
   },
   {
@@ -1056,7 +1440,23 @@
     "stars": 3223,
     "forks": 741,
     "pushed_at": "2026-12-14",
-    "topics": []
+    "topics": [],
+    "paper_urls": [
+      "https://arxiv.org/abs/2509.10771"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "isaac-lab",
+      "unitree-rl-gym",
+      "gh-leggedrobotics-legged-gym",
+      "mujoco-playground",
+      "humanoid-gym",
+      "gh-agibottech-agibot-x1-train",
+      "ocs2",
+      "gh-improbable-ai-walk-these-ways",
+      "gh-open-x-humanoid-tienkung-lab",
+      "humanplus"
+    ]
   },
   {
     "id": "gh-leggedrobotics-legged-gym",
@@ -1078,7 +1478,25 @@
     "stars": 3222,
     "forks": 590,
     "pushed_at": "2025-05-29",
-    "topics": []
+    "topics": [],
+    "paper_urls": [
+      "https://arxiv.org/abs/2109.11978"
+    ],
+    "linked_paper_ids": [
+      "curated-rudin-walk-minutes-2022"
+    ],
+    "related_repo_ids": [
+      "isaac-lab",
+      "unitree-rl-gym",
+      "gh-leggedrobotics-rsl-rl",
+      "humanoid-gym",
+      "gh-ethz-adrl-control-toolbox",
+      "gh-agibottech-agibot-x1-train",
+      "ocs2",
+      "gh-improbable-ai-walk-these-ways",
+      "gh-loco-3d-crocoddyl",
+      "omnih2o"
+    ]
   },
   {
     "id": "gh-facebookresearch-habitat-lab",
@@ -1108,6 +1526,17 @@
       "deep-learning",
       "deep-reinforcement-learning",
       "reinforcement-learning"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/1904.01201",
+      "https://arxiv.org/abs/2106.14405",
+      "https://arxiv.org/abs/2109.07703",
+      "https://arxiv.org/abs/2310.13724"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-facebookresearch-habitat-sim",
+      "gh-anjiecheng-navila"
     ]
   },
   {
@@ -1134,6 +1563,21 @@
       "embodied-ai",
       "robotics",
       "data-generator"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2409.02920",
+      "https://arxiv.org/abs/2504.13059",
+      "https://arxiv.org/abs/2506.18088",
+      "https://arxiv.org/abs/2506.23351"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-tianxingchen-embodied-ai-guide",
+      "gh-rlinf-rlinf",
+      "gh-starvla-starvla",
+      "agibot-world",
+      "gh-yanjieze-3d-diffusion-policy",
+      "gh-isaac-sim-isaaclab-arena"
     ]
   },
   {
@@ -1165,6 +1609,11 @@
       "omg",
       "robotics",
       "ros2"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "ros2"
     ]
   },
   {
@@ -1192,6 +1641,14 @@
       "reinforcement-learning",
       "physics-simulation",
       "robot-learning"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2009.12293"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-robocasa-robocasa",
+      "humanoid-bench"
     ]
   },
   {
@@ -1220,6 +1677,14 @@
       "manipulation",
       "multitask-learning",
       "robot-learning"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2306.03310"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "openvla",
+      "gh-robocasa-robocasa"
     ]
   },
   {
@@ -1248,6 +1713,14 @@
       "humanoid-robots",
       "physics-simulation",
       "reinforcement-learning"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "mujoco",
+      "isaac-lab",
+      "gh-kevinzakka-mink",
+      "gh-nvidia-soma-retargeter"
     ]
   },
   {
@@ -1271,6 +1744,13 @@
     "pushed_at": "2026-03-10",
     "topics": [
       "berkeley-humanoids"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2504.17249"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "berkeley-humanoid-isaac"
     ]
   },
   {
@@ -1295,7 +1775,16 @@
     "stars": 2458,
     "forks": 410,
     "pushed_at": "2026-12-30",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "lerobot",
+      "mujoco",
+      "gh-google-brax",
+      "gh-leggedrobotics-rsl-rl",
+      "gh-google-deepmind-mujoco-warp"
+    ]
   },
   {
     "id": "gh-tonyzhaozh-act",
@@ -1316,7 +1805,19 @@
     "stars": 2396,
     "forks": 444,
     "pushed_at": "2024-07-23",
-    "topics": []
+    "topics": [],
+    "paper_urls": [
+      "https://arxiv.org/abs/2304.13705"
+    ],
+    "linked_paper_ids": [
+      "curated-act-aloha-2023"
+    ],
+    "related_repo_ids": [
+      "lerobot",
+      "gh-markfzp-mobile-aloha",
+      "gh-tonyzhaozh-aloha",
+      "humanplus"
+    ]
   },
   {
     "id": "gh-tonyzhaozh-aloha",
@@ -1337,7 +1838,14 @@
     "stars": 2388,
     "forks": 343,
     "pushed_at": "2024-04-19",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "lerobot",
+      "gh-markfzp-mobile-aloha",
+      "gh-tonyzhaozh-act"
+    ]
   },
   {
     "id": "gh-casadi-casadi",
@@ -1367,7 +1875,10 @@
       "academic-project",
       "scientific-computing",
       "mathematics"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-moveit-moveit2",
@@ -1388,7 +1899,12 @@
     "stars": 2191,
     "forks": 880,
     "pushed_at": "2026-12-29",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "ros2"
+    ]
   },
   {
     "id": "gh-openethercatsociety-soem",
@@ -1416,6 +1932,12 @@
       "industrial-automation",
       "protocol-library",
       "soem"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-icube-robotics-ethercat-driver-ros2",
+      "gh-loongopen-openloong-framework"
     ]
   },
   {
@@ -1441,6 +1963,18 @@
       "humanoid",
       "reinforcement-learning",
       "robotics"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2502.01143"
+    ],
+    "linked_paper_ids": [
+      "curated-asap-2025"
+    ],
+    "related_repo_ids": [
+      "lerobot",
+      "isaac-lab",
+      "gh-zhengyiluo-phc",
+      "omnih2o"
     ]
   },
   {
@@ -1462,7 +1996,16 @@
     "stars": 2141,
     "forks": 134,
     "pushed_at": "2026-12-03",
-    "topics": []
+    "topics": [],
+    "paper_urls": [
+      "https://arxiv.org/abs/2310.08864"
+    ],
+    "linked_paper_ids": [
+      "curated-oxe-2023"
+    ],
+    "related_repo_ids": [
+      "gh-google-research-rlds"
+    ]
   },
   {
     "id": "humanoid-gym",
@@ -1492,6 +2035,17 @@
       "locomotion",
       "machine-learning",
       "robotics"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2404.05695"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "mujoco",
+      "gh-leggedrobotics-rsl-rl",
+      "gh-leggedrobotics-legged-gym",
+      "gh-agibottech-agibot-x1-train",
+      "gh-open-x-humanoid-tienkung-lab"
     ]
   },
   {
@@ -1518,6 +2072,15 @@
       "physics-simulation",
       "robot-learning",
       "robotics"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2406.02523",
+      "https://arxiv.org/abs/2603.04356"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-arise-initiative-robosuite",
+      "gh-lifelong-robot-learning-libero"
     ]
   },
   {
@@ -1539,7 +2102,15 @@
     "stars": 1885,
     "forks": 292,
     "pushed_at": "2024-07-31",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "openvla",
+      "gh-mani-skill-maniskill",
+      "gh-thu-ml-roboticsdiffusiontransformer",
+      "gh-simpler-env-simplerenv"
+    ]
   },
   {
     "id": "gh-qiayuanl-legged-control",
@@ -1561,7 +2132,13 @@
     "stars": 1858,
     "forks": 375,
     "pushed_at": "2025-02-13",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "ocs2",
+      "gh-legubiao-quadruped-ros2-control"
+    ]
   },
   {
     "id": "gh-allenai-ai2thor",
@@ -1588,6 +2165,13 @@
       "visual-ai",
       "interaction",
       "physics-engine"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/1712.05474"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-allenai-molmo"
     ]
   },
   {
@@ -1616,6 +2200,14 @@
       "inference",
       "open-source",
       "robotics"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "mujoco",
+      "gh-agibottech-agibot-x1-train",
+      "gh-aimrt-aimrt",
+      "gh-agibottech-agibot-x1-hardware"
     ]
   },
   {
@@ -1642,7 +2234,10 @@
       "simulation",
       "benchmark",
       "embodied-ai"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-thu-ml-roboticsdiffusiontransformer",
@@ -1664,7 +2259,21 @@
     "stars": 1830,
     "forks": 173,
     "pushed_at": "2026-01-21",
-    "topics": []
+    "topics": [],
+    "paper_urls": [
+      "https://arxiv.org/abs/1812.07035",
+      "https://arxiv.org/abs/2410.07864"
+    ],
+    "linked_paper_ids": [
+      "curated-rdt1b-2024"
+    ],
+    "related_repo_ids": [
+      "gh-thu-ml-tianshou",
+      "openvla",
+      "gh-markfzp-mobile-aloha",
+      "gh-mani-skill-maniskill",
+      "octo"
+    ]
   },
   {
     "id": "mujoco-mpc",
@@ -1694,6 +2303,13 @@
       "mujoco",
       "predictive-control",
       "motor-control"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2212.00541"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "mujoco"
     ]
   },
   {
@@ -1718,6 +2334,15 @@
     "topics": [
       "nvidia-warp",
       "mujoco-warp"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "mujoco",
+      "gh-newton-physics-newton",
+      "gh-google-brax",
+      "mujoco-playground",
+      "gh-unitreerobotics-unitree-rl-mjlab"
     ]
   },
   {
@@ -1740,7 +2365,21 @@
     "stars": 1769,
     "forks": 373,
     "pushed_at": "2026-11-17",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "lerobot",
+      "unitree-rl-gym",
+      "gh-robfiras-loco-mujoco",
+      "gh-unitreerobotics-unitree-sdk2",
+      "gh-unitreerobotics-unitree-mujoco",
+      "opentelevision",
+      "omnih2o",
+      "gh-unitreerobotics-unitree-sdk2-python",
+      "humanoid-bench",
+      "gh-unitreerobotics-unitree-lerobot"
+    ]
   },
   {
     "id": "gh-ethz-adrl-control-toolbox",
@@ -1771,6 +2410,13 @@
       "trajectory-optimization",
       "lqr-controller",
       "control-systems"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/1801.04290"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-leggedrobotics-legged-gym"
     ]
   },
   {
@@ -1797,6 +2443,17 @@
       "open-source",
       "reinforcement-learning",
       "robotics"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2404.05695"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-leggedrobotics-rsl-rl",
+      "gh-leggedrobotics-legged-gym",
+      "humanoid-gym",
+      "gh-agibottech-agibot-x1-infer",
+      "gh-agibottech-agibot-x1-hardware"
     ]
   },
   {
@@ -1818,7 +2475,12 @@
     "stars": 1670,
     "forks": 307,
     "pushed_at": "2026-05-26",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-real-stanford-diffusion-policy"
+    ]
   },
   {
     "id": "gh-kevinzakka-mink",
@@ -1843,6 +2505,16 @@
       "inverse-kinematics",
       "mujoco",
       "python"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/1812.01537"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "mujoco",
+      "pinocchio",
+      "gh-nvlabs-protomotions",
+      "gh-pink-kinematics-pink"
     ]
   },
   {
@@ -1873,6 +2545,11 @@
       "simulation",
       "robotics-simulation",
       "cpp"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-gazebosim-gazebo-classic"
     ]
   },
   {
@@ -1903,6 +2580,16 @@
       "threadpool",
       "atari-games",
       "vizdoom"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2206.10558"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-farama-foundation-gymnasium",
+      "gh-thu-ml-tianshou",
+      "gh-google-brax",
+      "gh-openrl-lab-openrl"
     ]
   },
   {
@@ -1925,7 +2612,12 @@
     "stars": 1576,
     "forks": 267,
     "pushed_at": "2022-09-06",
-    "topics": []
+    "topics": [],
+    "paper_urls": [
+      "https://arxiv.org/abs/1910.00093"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "ocs2",
@@ -1952,6 +2644,14 @@
       "mpc",
       "robotics",
       "control"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "pinocchio",
+      "gh-leggedrobotics-rsl-rl",
+      "gh-leggedrobotics-legged-gym",
+      "gh-qiayuanl-legged-control"
     ]
   },
   {
@@ -1973,7 +2673,15 @@
     "stars": 1531,
     "forks": 206,
     "pushed_at": "2026-08-16",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "mujoco",
+      "gh-unitreerobotics-unitree-sdk2",
+      "gh-unitreerobotics-unitree-mujoco",
+      "gh-legubiao-quadruped-ros2-control"
+    ]
   },
   {
     "id": "gh-robfiras-loco-mujoco",
@@ -1996,7 +2704,17 @@
     "stars": 1519,
     "forks": 158,
     "pushed_at": "2026-11-26",
-    "topics": []
+    "topics": [],
+    "paper_urls": [
+      "https://arxiv.org/abs/2311.02496",
+      "https://arxiv.org/abs/2611.26293v2"
+    ],
+    "linked_paper_ids": [
+      "arxiv-2611.26293"
+    ],
+    "related_repo_ids": [
+      "gh-unitreerobotics-xr-teleoperate"
+    ]
   },
   {
     "id": "gh-unitreerobotics-unitree-sdk2",
@@ -2019,7 +2737,21 @@
     "stars": 1512,
     "forks": 409,
     "pushed_at": "2026-12-24",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "unitree-rl-gym",
+      "gh-unitreerobotics-xr-teleoperate",
+      "gh-fan-ziqi-rl-sar",
+      "gh-eclipse-cyclonedds-cyclonedds",
+      "gh-unitreerobotics-unitree-mujoco",
+      "omnih2o",
+      "gh-unitreerobotics-unitree-ros2",
+      "gh-unitreerobotics-unitree-lerobot",
+      "gh-teddy-liao-walk-these-ways-go2",
+      "gh-unitreerobotics-unitree-sim-isaaclab"
+    ]
   },
   {
     "id": "gh-unitreerobotics-unitree-rl-lab",
@@ -2040,7 +2772,15 @@
     "stars": 1509,
     "forks": 358,
     "pushed_at": "2026-12-03",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "mujoco",
+      "isaac-lab",
+      "unitree-rl-gym",
+      "gh-unitreerobotics-unitree-mujoco"
+    ]
   },
   {
     "id": "gh-improbable-ai-walk-these-ways",
@@ -2067,6 +2807,18 @@
       "unitree",
       "reinforcement-learning",
       "robotics"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2108.10470",
+      "https://arxiv.org/abs/2109.11978"
+    ],
+    "linked_paper_ids": [
+      "curated-rudin-walk-minutes-2022"
+    ],
+    "related_repo_ids": [
+      "gh-leggedrobotics-rsl-rl",
+      "gh-leggedrobotics-legged-gym",
+      "gh-teddy-liao-walk-these-ways-go2"
     ]
   },
   {
@@ -2088,7 +2840,22 @@
     "stars": 1482,
     "forks": 173,
     "pushed_at": "2025-10-17",
-    "topics": []
+    "topics": [],
+    "paper_urls": [
+      "https://arxiv.org/abs/2403.03954",
+      "https://arxiv.org/abs/2403.20328",
+      "https://arxiv.org/abs/2406.01586",
+      "https://arxiv.org/abs/2407.01479",
+      "https://arxiv.org/abs/2407.03162",
+      "https://arxiv.org/abs/2408.11805",
+      "https://arxiv.org/abs/2409.02920",
+      "https://arxiv.org/abs/2409.07163"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-real-stanford-diffusion-policy",
+      "gh-robotwin-platform-robotwin"
+    ]
   },
   {
     "id": "gh-aimrt-aimrt",
@@ -2114,6 +2881,12 @@
     "topics": [
       "cpp20",
       "robotics"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "ros2",
+      "gh-agibottech-agibot-x1-infer"
     ]
   },
   {
@@ -2139,6 +2912,15 @@
     "pushed_at": "2026-12-29",
     "topics": [
       "dds"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "ros2",
+      "gh-unitreerobotics-unitree-sdk2",
+      "gh-unitreerobotics-unitree-ros2",
+      "gh-unitreerobotics-unitree-sdk2-python",
+      "gh-unitreerobotics-unitree-rl-mjlab"
     ]
   },
   {
@@ -2162,7 +2944,19 @@
     "stars": 1362,
     "forks": 455,
     "pushed_at": "2026-09-07",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "mujoco",
+      "unitree-rl-gym",
+      "gh-unitreerobotics-xr-teleoperate",
+      "gh-fan-ziqi-rl-sar",
+      "gh-unitreerobotics-unitree-sdk2",
+      "gh-unitreerobotics-unitree-rl-lab",
+      "gh-unitreerobotics-unitree-ros2",
+      "gh-unitreerobotics-unitree-sdk2-python"
+    ]
   },
   {
     "id": "gh-loco-3d-crocoddyl",
@@ -2193,6 +2987,17 @@
       "code-generation",
       "ros",
       "conda"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2010.00411",
+      "https://arxiv.org/abs/2209.05375",
+      "https://arxiv.org/abs/2403.17161",
+      "https://arxiv.org/abs/2503.03897"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "pinocchio",
+      "gh-leggedrobotics-legged-gym"
     ]
   },
   {
@@ -2218,6 +3023,12 @@
       "dexterous-manipulation",
       "dexterous-robotic-hand",
       "motion-retargeting"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "pinocchio",
+      "gh-chengxuxin-expressive-humanoid"
     ]
   },
   {
@@ -2248,6 +3059,11 @@
       "physics",
       "rendering",
       "gui"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-gazebosim-gz-sim"
     ]
   },
   {
@@ -2274,7 +3090,12 @@
       "motor-control",
       "mujoco",
       "musculoskeletal"
-    ]
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2205.13600"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "opentelevision",
@@ -2296,7 +3117,15 @@
     "stars": 1335,
     "forks": 134,
     "pushed_at": "2024-09-27",
-    "topics": []
+    "topics": [],
+    "paper_urls": [
+      "https://arxiv.org/abs/2407.01512"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-unitreerobotics-xr-teleoperate",
+      "omnih2o"
+    ]
   },
   {
     "id": "gh-zhengyiluo-phc",
@@ -2323,6 +3152,15 @@
       "humanoid-robot",
       "isaac-gym",
       "physics-simulation"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2305.06456"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "asap",
+      "gh-lecar-lab-dial-mpc",
+      "gh-lecar-lab-bfm-zero"
     ]
   },
   {
@@ -2352,7 +3190,17 @@
       "reinforcement-learning",
       "jvrc-1",
       "mujoco"
-    ]
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2207.12644",
+      "https://arxiv.org/abs/2207.12644v2",
+      "https://arxiv.org/abs/2303.03724"
+    ],
+    "linked_paper_ids": [
+      "arxiv-2207.12644",
+      "arxiv-2303.03724"
+    ],
+    "related_repo_ids": []
   },
   {
     "id": "gh-sage-physicalai-internnav",
@@ -2382,6 +3230,20 @@
       "visual-navigation",
       "spatial-ai",
       "spatial-intelligence"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2004.02857",
+      "https://arxiv.org/abs/2505.08712",
+      "https://arxiv.org/abs/2507.13019",
+      "https://arxiv.org/abs/2512.08186"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "lerobot",
+      "gh-real-stanford-diffusion-policy",
+      "gh-opendrivelab-univla",
+      "gh-sage-physicalai-internvla-m1",
+      "gh-opendrivelab-egohumanoid"
     ]
   },
   {
@@ -2412,6 +3274,12 @@
       "robot-manipulation",
       "robotics",
       "robotics-simulation"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "octo",
+      "gh-opendrivelab-univla"
     ]
   },
   {
@@ -2444,6 +3312,11 @@
       "robotics",
       "serialization",
       "swift"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "ros2"
     ]
   },
   {
@@ -2469,6 +3342,16 @@
       "robot-learning",
       "vla",
       "vision-language-actions-models"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/1711.00937",
+      "https://arxiv.org/abs/2505.06111"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "openvla",
+      "gh-sage-physicalai-internnav",
+      "gh-simpler-env-simplerenv"
     ]
   },
   {
@@ -2494,7 +3377,10 @@
       "robotics",
       "poppy",
       "robot"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-agi-brain-xuance",
@@ -2524,6 +3410,21 @@
       "tensorflow2",
       "atari",
       "mujoco"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/1509.02971",
+      "https://arxiv.org/abs/1511.05952",
+      "https://arxiv.org/abs/1706.01905",
+      "https://arxiv.org/abs/1706.05296",
+      "https://arxiv.org/abs/1707.06347",
+      "https://arxiv.org/abs/1810.06394",
+      "https://arxiv.org/abs/1812.09755",
+      "https://arxiv.org/abs/1905.04388"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-thu-ml-tianshou",
+      "gh-openrl-lab-openrl"
     ]
   },
   {
@@ -2554,6 +3455,12 @@
       "controllers",
       "robotics",
       "robot-control"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "ros2",
+      "gh-icube-robotics-ethercat-driver-ros2"
     ]
   },
   {
@@ -2584,6 +3491,11 @@
       "machine-learning",
       "robotics",
       "jax"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-skylark0924-rofunc"
     ]
   },
   {
@@ -2615,6 +3527,16 @@
       "isaac-gym",
       "isaac-sim",
       "isaac-lab"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "isaac-lab",
+      "gh-abizovnuralem-go2-ros2-sdk",
+      "gh-teddy-liao-walk-these-ways-go2",
+      "gh-zhefan-xu-isaac-go2-ros2",
+      "gh-jizhang-cmu-autonomy-stack-go2",
+      "gh-zeonsunlightyu-locomotionwithnp3o"
     ]
   },
   {
@@ -2642,6 +3564,13 @@
       "unitree",
       "unitree-go2",
       "ros"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-abizovnuralem-go2-omniverse",
+      "gh-legion1581-unitree-webrtc-connect",
+      "gh-tfoldi-go2-webrtc"
     ]
   },
   {
@@ -2667,6 +3596,12 @@
     "topics": [
       "open-source",
       "robotics"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-agibottech-agibot-x1-infer",
+      "gh-agibottech-agibot-x1-train"
     ]
   },
   {
@@ -2688,7 +3623,17 @@
     "stars": 1090,
     "forks": 97,
     "pushed_at": "2025-02-21",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-leggedrobotics-legged-gym",
+      "asap",
+      "gh-unitreerobotics-xr-teleoperate",
+      "gh-unitreerobotics-unitree-sdk2",
+      "opentelevision",
+      "gh-nvlabs-hover"
+    ]
   },
   {
     "id": "gh-lecar-lab-dial-mpc",
@@ -2718,6 +3663,15 @@
       "optimal-control",
       "quadruped",
       "sampling-based-control"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2409.15610"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-google-brax",
+      "gh-zhengyiluo-phc",
+      "gh-unitreerobotics-unitree-sdk2-python"
     ]
   },
   {
@@ -2739,7 +3693,12 @@
     "stars": 1003,
     "forks": 103,
     "pushed_at": "2025-02-20",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-markfzp-mobile-aloha"
+    ]
   },
   {
     "id": "gh-deepglint-fast-lio-localization-humanoid",
@@ -2760,7 +3719,10 @@
     "stars": 955,
     "forks": 91,
     "pushed_at": "2026-01-06",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-litchicheng-mujoco-learning",
@@ -2781,7 +3743,10 @@
     "stars": 954,
     "forks": 103,
     "pushed_at": "2026-08-23",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-allenai-molmo",
@@ -2802,7 +3767,14 @@
     "stars": 950,
     "forks": 98,
     "pushed_at": "2024-12-12",
-    "topics": []
+    "topics": [],
+    "paper_urls": [
+      "https://arxiv.org/abs/2409.17146"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-allenai-ai2thor"
+    ]
   },
   {
     "id": "gh-facebookresearch-project-superdex",
@@ -2823,7 +3795,12 @@
     "stars": 945,
     "forks": 99,
     "pushed_at": "2026-12-30",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-facebookresearch-habitat-sim"
+    ]
   },
   {
     "id": "gh-open-x-humanoid-tienkung-lab",
@@ -2855,6 +3832,18 @@
       "reinforcement-learning",
       "sim2sim",
       "tienkung"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "mujoco",
+      "isaac-lab",
+      "gh-leggedrobotics-rsl-rl",
+      "humanoid-gym",
+      "gh-open-x-humanoid-xr-1",
+      "gh-open-x-humanoid-x-humanoid-training-toolchain",
+      "gh-open-x-humanoid-tienkung-urdf",
+      "gh-open-x-humanoid-robomind-sim"
     ]
   },
   {
@@ -2877,7 +3866,16 @@
     "stars": 918,
     "forks": 270,
     "pushed_at": "2026-07-02",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "unitree-rl-gym",
+      "gh-unitreerobotics-unitree-sdk2",
+      "gh-eclipse-cyclonedds-cyclonedds",
+      "gh-unitreerobotics-unitree-mujoco",
+      "gh-legubiao-quadruped-ros2-control"
+    ]
   },
   {
     "id": "gh-pink-kinematics-pink",
@@ -2905,6 +3903,12 @@
       "robotics",
       "kinematics",
       "urdf"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "pinocchio",
+      "gh-kevinzakka-mink"
     ]
   },
   {
@@ -2930,6 +3934,11 @@
       "python",
       "openai-gym",
       "pybullet"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-bulletphysics-bullet3"
     ]
   },
   {
@@ -2951,7 +3960,20 @@
     "stars": 871,
     "forks": 359,
     "pushed_at": "2026-09-21",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "unitree-rl-gym",
+      "gh-unitreerobotics-xr-teleoperate",
+      "gh-eclipse-cyclonedds-cyclonedds",
+      "gh-unitreerobotics-unitree-mujoco",
+      "gh-lecar-lab-dial-mpc",
+      "gh-yanjieze-twist",
+      "gh-unitreerobotics-unitree-lerobot",
+      "gh-nvlabs-hover",
+      "gh-unitreerobotics-unitree-sim-isaaclab"
+    ]
   },
   {
     "id": "gh-zeroth-robotics-zeroth-bot",
@@ -2977,7 +3999,10 @@
       "robotics",
       "rl",
       "simulation"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-lecar-lab-bfm-zero",
@@ -3003,6 +4028,13 @@
       "sim2real",
       "unsupervised-learning",
       "reinforcement-learning"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2511.04131"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-zhengyiluo-phc"
     ]
   },
   {
@@ -3033,6 +4065,24 @@
       "multi-agent-reinforcement-learning",
       "pytorch",
       "reinforcement-learning"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/1312.5602",
+      "https://arxiv.org/abs/1509.02971",
+      "https://arxiv.org/abs/1602.01783",
+      "https://arxiv.org/abs/1606.03476",
+      "https://arxiv.org/abs/1706.05296",
+      "https://arxiv.org/abs/1707.06347",
+      "https://arxiv.org/abs/1812.05905",
+      "https://arxiv.org/abs/1912.09729"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-thu-ml-tianshou",
+      "gh-ikostrikov-pytorch-a2c-ppo-acktr-gail",
+      "gh-opendilab-di-engine",
+      "gh-sail-sg-envpool",
+      "gh-agi-brain-xuance"
     ]
   },
   {
@@ -3059,6 +4109,13 @@
       "imitation-learning",
       "reinforcement-learning",
       "robotics"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-leggedrobotics-rsl-rl",
+      "gh-leggedrobotics-legged-gym",
+      "gh-tonyzhaozh-act"
     ]
   },
   {
@@ -3080,7 +4137,17 @@
     "stars": 829,
     "forks": 74,
     "pushed_at": "2025-11-01",
-    "topics": []
+    "topics": [],
+    "paper_urls": [
+      "https://arxiv.org/abs/2505.02833"
+    ],
+    "linked_paper_ids": [
+      "curated-twist-2025"
+    ],
+    "related_repo_ids": [
+      "gh-markfzp-mobile-aloha",
+      "gh-unitreerobotics-unitree-sdk2-python"
+    ]
   },
   {
     "id": "toddlerbot",
@@ -3101,7 +4168,13 @@
     "stars": 827,
     "forks": 106,
     "pushed_at": "2026-11-16",
-    "topics": []
+    "topics": [],
+    "paper_urls": [
+      "https://arxiv.org/abs/2502.00893",
+      "https://arxiv.org/abs/2601.03607"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "humanoid-bench",
@@ -3123,7 +4196,16 @@
     "stars": 810,
     "forks": 130,
     "pushed_at": "2025-09-18",
-    "topics": []
+    "topics": [],
+    "paper_urls": [
+      "https://arxiv.org/abs/2403.10506"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-google-deepmind-mujoco-menagerie",
+      "gh-arise-initiative-robosuite",
+      "gh-unitreerobotics-xr-teleoperate"
+    ]
   },
   {
     "id": "gh-unitreerobotics-unitree-lerobot",
@@ -3144,7 +4226,17 @@
     "stars": 798,
     "forks": 148,
     "pushed_at": "2026-05-25",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "lerobot",
+      "unitree-rl-gym",
+      "gh-unitreerobotics-xr-teleoperate",
+      "gh-unitreerobotics-unitree-sdk2",
+      "gh-unitreerobotics-unitree-sdk2-python",
+      "gh-unitreerobotics-unitree-sim-isaaclab"
+    ]
   },
   {
     "id": "gh-nvidia-soma-retargeter",
@@ -3170,6 +4262,11 @@
       "humanoid-robots",
       "humanoids",
       "retargeting-motion"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-nvlabs-protomotions"
     ]
   },
   {
@@ -3196,7 +4293,12 @@
       "robotics",
       "vision-language-action",
       "weight-space-programming"
-    ]
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2611.09376"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-unitreerobotics-unitree-rl-mjlab",
@@ -3217,7 +4319,14 @@
     "stars": 776,
     "forks": 260,
     "pushed_at": "2026-12-10",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "isaac-lab",
+      "gh-google-deepmind-mujoco-warp",
+      "gh-eclipse-cyclonedds-cyclonedds"
+    ]
   },
   {
     "id": "gh-nvlabs-hover",
@@ -3238,7 +4347,19 @@
     "stars": 774,
     "forks": 91,
     "pushed_at": "2025-07-30",
-    "topics": []
+    "topics": [],
+    "paper_urls": [
+      "https://arxiv.org/abs/2406.08858",
+      "https://arxiv.org/abs/2410.21229"
+    ],
+    "linked_paper_ids": [
+      "curated-omnih2o-2024"
+    ],
+    "related_repo_ids": [
+      "gh-leggedrobotics-rsl-rl",
+      "omnih2o",
+      "gh-unitreerobotics-unitree-sdk2-python"
+    ]
   },
   {
     "id": "gh-anjiecheng-navila",
@@ -3259,7 +4380,14 @@
     "stars": 746,
     "forks": 76,
     "pushed_at": "2025-08-20",
-    "topics": []
+    "topics": [],
+    "paper_urls": [
+      "https://arxiv.org/abs/2412.04453"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-facebookresearch-habitat-lab"
+    ]
   },
   {
     "id": "gh-skylark0924-rofunc",
@@ -3289,6 +4417,16 @@
       "isaac-gym",
       "humanoid-robots",
       "reinforcement-learning-algorithms"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2205.05960",
+      "https://arxiv.org/abs/2306.12677",
+      "https://arxiv.org/abs/2307.05933",
+      "https://arxiv.org/abs/2412.15166"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-toni-sm-skrl"
     ]
   },
   {
@@ -3310,7 +4448,21 @@
     "stars": 702,
     "forks": 133,
     "pushed_at": "2026-12-29",
-    "topics": []
+    "topics": [],
+    "paper_urls": [
+      "https://arxiv.org/abs/2511.04831",
+      "https://arxiv.org/abs/2603.01229",
+      "https://arxiv.org/abs/2604.09860"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "isaac-lab",
+      "gh-robotwin-platform-robotwin",
+      "gh-isaac-sim-isaac-launchable",
+      "gh-isaac-sim-sim-to-real-so-101-workshop",
+      "gh-isaac-sim-isaaclabtutorial",
+      "gh-isaac-sim-isaaclabevaltasks"
+    ]
   },
   {
     "id": "gh-pauldanielml-mujoco-rl-ur5",
@@ -3338,7 +4490,10 @@
       "robotics",
       "pick-and-place",
       "gym-environment"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-robotis-git-open-manipulator",
@@ -3368,6 +4523,11 @@
       "ros",
       "package",
       "gazebo"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "dynamixel-sdk"
     ]
   },
   {
@@ -3389,7 +4549,12 @@
     "stars": 661,
     "forks": 84,
     "pushed_at": "2025-09-28",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "lerobot"
+    ]
   },
   {
     "id": "gh-google-deepmind-robotics-antigravity-plugin",
@@ -3416,6 +4581,11 @@
       "gemini",
       "mujoco",
       "robotics"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "mujoco"
     ]
   },
   {
@@ -3446,7 +4616,21 @@
       "rsi",
       "vla",
       "recursive-self-improvement"
-    ]
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2610.01939",
+      "https://arxiv.org/abs/2611.05320",
+      "https://arxiv.org/abs/2611.05320v1",
+      "https://arxiv.org/abs/2611.06768",
+      "https://arxiv.org/abs/2611.08318",
+      "https://arxiv.org/abs/2611.33144",
+      "https://arxiv.org/abs/2612.17172"
+    ],
+    "linked_paper_ids": [
+      "arxiv-2611.05320",
+      "arxiv-2611.33144"
+    ],
+    "related_repo_ids": []
   },
   {
     "id": "gh-teddy-liao-walk-these-ways-go2",
@@ -3474,6 +4658,13 @@
       "robotics",
       "sim2real",
       "unitree"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-unitreerobotics-unitree-sdk2",
+      "gh-improbable-ai-walk-these-ways",
+      "gh-abizovnuralem-go2-omniverse"
     ]
   },
   {
@@ -3507,6 +4698,12 @@
       "arduino",
       "ros",
       "package"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "lerobot",
+      "gh-robotis-git-open-manipulator"
     ]
   },
   {
@@ -3536,6 +4733,11 @@
       "lidar",
       "ros2-humble",
       "unitree-go2"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-abizovnuralem-go2-omniverse"
     ]
   },
   {
@@ -3566,6 +4768,13 @@
       "actor-critic",
       "mujoco",
       "gym"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/1812.05905"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-ikostrikov-pytorch-a2c-ppo-acktr-gail"
     ]
   },
   {
@@ -3596,6 +4805,13 @@
       "xiaomi",
       "deep-robotics",
       "gazebo"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-qiayuanl-legged-control",
+      "gh-fan-ziqi-rl-sar",
+      "gh-unitreerobotics-unitree-ros2"
     ]
   },
   {
@@ -3617,7 +4833,16 @@
     "stars": 590,
     "forks": 175,
     "pushed_at": "2026-12-23",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "isaac-lab",
+      "gh-unitreerobotics-xr-teleoperate",
+      "gh-unitreerobotics-unitree-sdk2",
+      "gh-unitreerobotics-unitree-sdk2-python",
+      "gh-unitreerobotics-unitree-lerobot"
+    ]
   },
   {
     "id": "gh-jizhang-cmu-autonomy-stack-go2",
@@ -3638,7 +4863,12 @@
     "stars": 590,
     "forks": 92,
     "pushed_at": "2026-02-18",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-abizovnuralem-go2-omniverse"
+    ]
   },
   {
     "id": "gh-telehuman-textop",
@@ -3659,7 +4889,10 @@
     "stars": 556,
     "forks": 55,
     "pushed_at": "2026-02-07",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-zeonsunlightyu-locomotionwithnp3o",
@@ -3680,7 +4913,12 @@
     "stars": 552,
     "forks": 53,
     "pushed_at": "2024-09-27",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-abizovnuralem-go2-omniverse"
+    ]
   },
   {
     "id": "gh-iit-dlslab-quadruped-pympc",
@@ -3710,6 +4948,11 @@
       "acados",
       "ros2",
       "sampling"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-iit-dlslab-dwmpc"
     ]
   },
   {
@@ -3731,7 +4974,10 @@
     "stars": 543,
     "forks": 101,
     "pushed_at": "2025-06-05",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-microsoft-vitra",
@@ -3752,7 +4998,12 @@
     "stars": 521,
     "forks": 41,
     "pushed_at": "2026-06-12",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-microsoft-cogact"
+    ]
   },
   {
     "id": "gh-hku-mars-liv-handhold-2",
@@ -3781,7 +5032,10 @@
       "lidar-slam",
       "sensor-fusion",
       "slam"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-chengxuxin-expressive-humanoid",
@@ -3807,6 +5061,15 @@
       "imitation-learning",
       "reinforcement-learning",
       "sim-to-real"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2402.16796"
+    ],
+    "linked_paper_ids": [
+      "curated-exbody-2024"
+    ],
+    "related_repo_ids": [
+      "gh-dexsuite-dex-retargeting"
     ]
   },
   {
@@ -3830,7 +5093,23 @@
     "stars": 492,
     "forks": 38,
     "pushed_at": "2024-09-26",
-    "topics": []
+    "topics": [],
+    "paper_urls": [
+      "https://arxiv.org/abs/2103.01948",
+      "https://arxiv.org/abs/2104.08212",
+      "https://arxiv.org/abs/2105.12034",
+      "https://arxiv.org/abs/2106.00672",
+      "https://arxiv.org/abs/2106.06431",
+      "https://arxiv.org/abs/2110.10149",
+      "https://arxiv.org/abs/2111.02767"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "openvla",
+      "gh-google-brax",
+      "agibot-world",
+      "open-x-embodiment"
+    ]
   },
   {
     "id": "gh-arpitg1304-robotics-agent-skills",
@@ -3860,7 +5139,10 @@
       "claude-code",
       "claude-code-plugin",
       "imitation-learning"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "open-rmf",
@@ -3882,7 +5164,12 @@
     "stars": 481,
     "forks": 95,
     "pushed_at": "2026-11-12",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "ros2"
+    ]
   },
   {
     "id": "gh-mavproxyuser-yushutechunitreego1",
@@ -3903,7 +5190,10 @@
     "stars": 480,
     "forks": 93,
     "pushed_at": "2025-04-01",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-linden713-humanoid-amp",
@@ -3924,7 +5214,10 @@
     "stars": 471,
     "forks": 39,
     "pushed_at": "2025-10-18",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-roboninecom-so-arm102",
@@ -3954,7 +5247,10 @@
       "so-arm",
       "imitation-learning",
       "robot-learning"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-nvlabs-gr00t-visualsim2real",
@@ -3975,7 +5271,12 @@
     "stars": 466,
     "forks": 47,
     "pushed_at": "2026-04-20",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-nvlabs-alpamayo2-edge-robotics"
+    ]
   },
   {
     "id": "gh-legion1581-unitree-webrtc-connect",
@@ -4004,6 +5305,12 @@
       "unitree-g1",
       "unitree-go2",
       "webrtc"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-abizovnuralem-go2-ros2-sdk",
+      "gh-legion1581-unitree-firmware-tools"
     ]
   },
   {
@@ -4034,7 +5341,10 @@
       "python",
       "clawmetry",
       "agent-monitoring"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-zitongbai-legged-lab",
@@ -4055,7 +5365,10 @@
     "stars": 444,
     "forks": 55,
     "pushed_at": "2026-12-25",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-sage-physicalai-internvla-m1",
@@ -4080,6 +5393,11 @@
       "robotics",
       "vision-language-action-model",
       "vision-language-model"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-sage-physicalai-internnav"
     ]
   },
   {
@@ -4103,6 +5421,11 @@
     "pushed_at": "2025-10-30",
     "topics": [
       "embodied-ai"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-microsoft-vitra"
     ]
   },
   {
@@ -4125,7 +5448,12 @@
     "stars": 429,
     "forks": 38,
     "pushed_at": "2024-10-10",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-markfzp-mobile-aloha"
+    ]
   },
   {
     "id": "gh-keivalya-mini-vla",
@@ -4152,7 +5480,10 @@
       "ai",
       "diffusion-models",
       "imitation-learning"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "kbot",
@@ -4173,7 +5504,10 @@
     "stars": 417,
     "forks": 74,
     "pushed_at": "2025-11-07",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-botbotrobotics-botbrain",
@@ -4203,7 +5537,10 @@
       "robotics",
       "ros2",
       "slam"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "openloong-dyn-control",
@@ -4224,7 +5561,13 @@
     "stars": 399,
     "forks": 78,
     "pushed_at": "2025-05-27",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "mujoco",
+      "pinocchio"
+    ]
   },
   {
     "id": "gh-agentexams-olympicbench",
@@ -4254,7 +5597,10 @@
       "olympics",
       "physics-simulation",
       "robotics"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-plenprojectcompany-plen2",
@@ -4281,7 +5627,10 @@
       "humanoid",
       "arduino",
       "printable"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-unitreerobotics-unitree-robotskills",
@@ -4302,7 +5651,10 @@
     "stars": 388,
     "forks": 49,
     "pushed_at": "2026-12-29",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-shihao1895-memoryvla",
@@ -4327,7 +5679,10 @@
       "memory",
       "robotics",
       "vla"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-fuyichen0725-blinkmimic",
@@ -4357,7 +5712,14 @@
       "supermimic",
       "unitree-g1",
       "world-model"
-    ]
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2611.16422v1"
+    ],
+    "linked_paper_ids": [
+      "arxiv-2611.16422"
+    ],
+    "related_repo_ids": []
   },
   {
     "id": "bunny-visionpro",
@@ -4378,7 +5740,12 @@
     "stars": 358,
     "forks": 21,
     "pushed_at": "2024-09-18",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-mani-skill-maniskill"
+    ]
   },
   {
     "id": "gh-icube-robotics-ethercat-driver-ros2",
@@ -4410,6 +5777,12 @@
       "ros",
       "ros2",
       "ros2-control"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-openethercatsociety-soem",
+      "gh-ros-controls-ros2-control"
     ]
   },
   {
@@ -4440,7 +5813,10 @@
       "infernece",
       "robotics",
       "agilex-piper"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-zengweishuai-scalebfm",
@@ -4461,7 +5837,10 @@
     "stars": 332,
     "forks": 24,
     "pushed_at": "2026-07-25",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-ihmcrobotics-ihmc-open-robotics-software",
@@ -4490,7 +5869,10 @@
       "humanoid-robot",
       "walking",
       "whole-body-control"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-muammerbay-isaac-so-arm101",
@@ -4520,7 +5902,10 @@
       "omniverse",
       "reinforcement-learning",
       "robotics"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-boosterrobotics-booster-gym",
@@ -4548,6 +5933,12 @@
       "isaac-gym",
       "locomotion",
       "reinforcement-learning"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-boosterrobotics-booster-robotics-sdk",
+      "gh-boosterrobotics-booster-train"
     ]
   },
   {
@@ -4569,7 +5960,10 @@
     "stars": 309,
     "forks": 30,
     "pushed_at": "2025-04-22",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-architjain19-unitree-go2-ros2",
@@ -4597,7 +5991,10 @@
       "ros2",
       "unitree",
       "unitree-go2"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-npclei-kungfuathletebot",
@@ -4618,7 +6015,10 @@
     "stars": 304,
     "forks": 27,
     "pushed_at": "2026-09-16",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-nico-bohlinger-xmimic",
@@ -4640,7 +6040,10 @@
     "stars": 302,
     "forks": 19,
     "pushed_at": "2026-12-27",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "berkeley-humanoid-isaac",
@@ -4661,7 +6064,12 @@
     "stars": 301,
     "forks": 33,
     "pushed_at": "2024-10-12",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "berkeley-humanoid-lite"
+    ]
   },
   {
     "id": "gh-rail-berkeley-bridge-data-v2",
@@ -4682,7 +6090,10 @@
     "stars": 295,
     "forks": 35,
     "pushed_at": "2024-03-17",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-hucebot-g1pilot",
@@ -4711,7 +6122,10 @@
       "teleoperation",
       "unitree",
       "navigation"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-embodied-dobot-dobot-nexus",
@@ -4737,7 +6151,10 @@
       "pytorch",
       "robotics",
       "vision-language-action"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-zengxiong111-foundation-of-embodied-ai",
@@ -4758,7 +6175,10 @@
     "stars": 287,
     "forks": 19,
     "pushed_at": "2026-12-11",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-stephane-caron-lipm-walking-controller",
@@ -4786,7 +6206,10 @@
       "humanoid-robot",
       "walking-controller",
       "mc-rtc"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-opendrivelab-egohumanoid",
@@ -4812,6 +6235,11 @@
       "embodied-ai",
       "humanoid-robot",
       "loco-manipulation"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-sage-physicalai-internnav"
     ]
   },
   {
@@ -4833,7 +6261,10 @@
     "stars": 260,
     "forks": 13,
     "pushed_at": "2026-12-07",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-mekion-the-bimo-project",
@@ -4854,7 +6285,10 @@
     "stars": 258,
     "forks": 20,
     "pushed_at": "2026-12-21",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-mujocolab-g1-spinkick-example",
@@ -4881,7 +6315,10 @@
       "mujoco-warp",
       "sim2real",
       "unitree-g1"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-alexhuge1-alexbot",
@@ -4902,7 +6339,10 @@
     "stars": 244,
     "forks": 37,
     "pushed_at": "2025-03-18",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-gbionics-bipedal-locomotion-framework",
@@ -4923,7 +6363,12 @@
     "stars": 242,
     "forks": 49,
     "pushed_at": "2026-12-10",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-gbionics-walking-controllers"
+    ]
   },
   {
     "id": "gh-huy-quang-dao-instanttrack",
@@ -4949,7 +6394,10 @@
       "robot-learning",
       "supermimic",
       "world-model"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-runpeidong-humanup",
@@ -4970,7 +6418,10 @@
     "stars": 240,
     "forks": 16,
     "pushed_at": "2025-04-14",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-flagopen-robocoin",
@@ -4994,7 +6445,10 @@
     "topics": [
       "dataset",
       "robotics"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-tengyu-liu-gendexgrasp",
@@ -5015,7 +6469,10 @@
     "stars": 213,
     "forks": 20,
     "pushed_at": "2025-09-03",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-tianxingchen-roboscholar",
@@ -5040,6 +6497,11 @@
       "embodied-ai",
       "paperlist",
       "robotics"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-tianxingchen-embodied-ai-guide"
     ]
   },
   {
@@ -5061,7 +6523,12 @@
     "stars": 204,
     "forks": 33,
     "pushed_at": "2026-12-27",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-legion1581-unitree-webrtc-connect"
+    ]
   },
   {
     "id": "gh-jrl-umi3218-mc-rtc",
@@ -5086,7 +6553,10 @@
     "topics": [
       "mc-rtc-core",
       "robotics"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-openmoss-from-w1",
@@ -5116,6 +6586,11 @@
       "g1",
       "h1",
       "unitree"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-openmoss-roboomni"
     ]
   },
   {
@@ -5137,7 +6612,10 @@
     "stars": 199,
     "forks": 19,
     "pushed_at": "2025-03-06",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-jrapudg-rtwholebodymppi",
@@ -5162,7 +6640,10 @@
       "legged-robots",
       "mppi",
       "whole-body-control"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-jdgalviss-jetbot-ros2",
@@ -5190,7 +6671,10 @@
       "cartographer",
       "teleoperation",
       "webrtc"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-tfoldi-go2-webrtc",
@@ -5216,6 +6700,11 @@
       "unitree",
       "webrtc",
       "unitree-go2"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-abizovnuralem-go2-ros2-sdk"
     ]
   },
   {
@@ -5237,7 +6726,12 @@
     "stars": 194,
     "forks": 50,
     "pushed_at": "2026-12-03",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-isaac-sim-isaaclab-arena"
+    ]
   },
   {
     "id": "gh-rigbetellabs-tortoisebot",
@@ -5267,7 +6761,10 @@
       "turtlebot",
       "turtlebot3",
       "ros2"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-improbable-ai-learning-compliance",
@@ -5288,7 +6785,10 @@
     "stars": 192,
     "forks": 19,
     "pushed_at": "2024-09-27",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-renforce-dynamics-multimodalwbc",
@@ -5315,7 +6815,10 @@
       "reinforcement-learning",
       "robotics",
       "simulations"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-jerome-graves-yertle",
@@ -5345,7 +6848,10 @@
       "cpp",
       "esp32",
       "spotmicro"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-sailab-ai-nablaengine",
@@ -5375,7 +6881,10 @@
       "jax",
       "mujoco",
       "physics-engine"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-andy-zhuo-02-go2-ros2-toolbox",
@@ -5396,7 +6905,10 @@
     "stars": 186,
     "forks": 19,
     "pushed_at": "2026-12-18",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-khaledgabr77-unitree-go2-ros2",
@@ -5421,7 +6933,10 @@
       "harmonic",
       "jazzy",
       "unitree-go2"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-ustcwhy-bitvla",
@@ -5449,7 +6964,10 @@
       "robotics",
       "bitvla",
       "multimodal-large-language-models"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-gepetto-constraints-as-terminations",
@@ -5475,7 +6993,10 @@
       "quadruped-robot",
       "renforcement-learning",
       "solo"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-dh-ng-tacex",
@@ -5496,7 +7017,10 @@
     "stars": 175,
     "forks": 20,
     "pushed_at": "2026-12-23",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-jiachengliu3-openwbc",
@@ -5517,7 +7041,10 @@
     "stars": 175,
     "forks": 9,
     "pushed_at": "2026-02-17",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-open-x-humanoid-xr-1",
@@ -5545,6 +7072,16 @@
       "foundation-models",
       "vision-language-action",
       "vla-model"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2511.02776"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "lerobot",
+      "openpi",
+      "gh-open-x-humanoid-tienkung-lab",
+      "gh-open-x-humanoid-tienkung-urdf"
     ]
   },
   {
@@ -5575,7 +7112,10 @@
       "kotlin",
       "robotics",
       "xiao-robot-kit"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-zhaozijie2022-locowheeledlegged",
@@ -5596,7 +7136,10 @@
     "stars": 168,
     "forks": 13,
     "pushed_at": "2026-07-09",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-fftai-teleoperation",
@@ -5622,7 +7165,10 @@
       "retargeting",
       "robot-teleoperation",
       "robotics"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-dragolone-robot-charging-station-miniprogram",
@@ -5643,7 +7189,10 @@
     "stars": 166,
     "forks": 17,
     "pushed_at": "2026-10-28",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-qzhou711-robodaily",
@@ -5669,7 +7218,10 @@
       "embodied-ai",
       "robot",
       "robotics"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-gbionics-walking-controllers",
@@ -5690,7 +7242,12 @@
     "stars": 163,
     "forks": 51,
     "pushed_at": "2026-02-24",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-gbionics-bipedal-locomotion-framework"
+    ]
   },
   {
     "id": "gh-robotology-whole-body-controllers",
@@ -5720,7 +7277,10 @@
       "torque-control",
       "position-control",
       "gazebo-simulator"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-google-research-x-as-policies",
@@ -5750,6 +7310,11 @@
       "robotics",
       "vision-language-action",
       "vla"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-google-brax"
     ]
   },
   {
@@ -5776,7 +7341,10 @@
       "robotics",
       "teleoperation",
       "vr"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-mayankm96-isaac-spinning-up",
@@ -5797,7 +7365,10 @@
     "stars": 139,
     "forks": 6,
     "pushed_at": "2026-03-08",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-loongopen-openloong-hardware",
@@ -5819,7 +7390,13 @@
     "stars": 137,
     "forks": 43,
     "pushed_at": "2025-09-05",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-loongopen-openloong-gymloong",
+      "gh-loongopen-openloong-framework"
+    ]
   },
   {
     "id": "gh-sharpa-robotics-sharpa-rl-lab",
@@ -5840,7 +7417,12 @@
     "stars": 132,
     "forks": 22,
     "pushed_at": "2026-06-15",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-sharpa-robotics-sharpa-tacmap"
+    ]
   },
   {
     "id": "gh-limxdynamics-tron1-rl-isaacgym",
@@ -5870,7 +7452,10 @@
       "sim-to-real",
       "limx",
       "tron1"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-markusgrotz-peract-bimanual",
@@ -5899,7 +7484,10 @@
       "robots",
       "embodied-ai",
       "robotic-manipulation"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-amazon-far-forget-me-not",
@@ -5920,7 +7508,10 @@
     "stars": 128,
     "forks": 9,
     "pushed_at": "2026-12-09",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-openmoss-roboomni",
@@ -5947,6 +7538,11 @@
       "robot-manipulation",
       "robotics",
       "vision-language-action"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-openmoss-from-w1"
     ]
   },
   {
@@ -5969,7 +7565,10 @@
     "stars": 127,
     "forks": 30,
     "pushed_at": "2024-08-13",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-abmorobotics-rlroverlab",
@@ -5990,7 +7589,10 @@
     "stars": 126,
     "forks": 9,
     "pushed_at": "2026-12-22",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-arclab-mit-beavr-bot",
@@ -6011,7 +7613,10 @@
     "stars": 126,
     "forks": 16,
     "pushed_at": "2026-01-22",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-enactic-openarm-isaac-lab",
@@ -6032,7 +7637,12 @@
     "stars": 125,
     "forks": 59,
     "pushed_at": "2026-12-17",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-enactic-openarm"
+    ]
   },
   {
     "id": "icub-main",
@@ -6060,7 +7670,10 @@
       "humanoids",
       "icub",
       "robotics-libraries"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-boosterrobotics-booster-robotics-sdk",
@@ -6089,6 +7702,11 @@
       "humanoid-robot",
       "python",
       "robotics-sdk"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-boosterrobotics-booster-gym"
     ]
   },
   {
@@ -6110,7 +7728,10 @@
     "stars": 110,
     "forks": 5,
     "pushed_at": "2026-10-21",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-liuyisen-bin-transformer-sru-lys",
@@ -6131,7 +7752,10 @@
     "stars": 109,
     "forks": 0,
     "pushed_at": "2026-10-14",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-trzy-robot-arm",
@@ -6160,7 +7784,10 @@
       "pytorch",
       "robotics",
       "teleoperation"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-douglaslafortune7668-virtual-card-usdt-world-models-embodied-ai-sim-vcc",
@@ -6181,7 +7808,10 @@
     "stars": 104,
     "forks": 0,
     "pushed_at": "2026-11-13",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-luccachiang-robots-pretrain-robots",
@@ -6207,7 +7837,10 @@
       "imitation-learning",
       "robot-learning",
       "robotics"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-umich-bipedlab-cassie-alip-mpc",
@@ -6228,7 +7861,10 @@
     "stars": 98,
     "forks": 16,
     "pushed_at": "2023-03-27",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-anybotics-anymal-b-simple-description",
@@ -6249,7 +7885,12 @@
     "stars": 96,
     "forks": 44,
     "pushed_at": "2020-11-11",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-leggedrobotics-legged-gym"
+    ]
   },
   {
     "id": "gh-purdue-tracelab-pace-icra2026",
@@ -6276,7 +7917,10 @@
       "athletic-ai",
       "humanoid-table-tennis",
       "whole-body-control"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-isaac-sim-sim-to-real-so-101-workshop",
@@ -6297,7 +7941,12 @@
     "stars": 93,
     "forks": 45,
     "pushed_at": "2026-07-20",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-isaac-sim-isaaclab-arena"
+    ]
   },
   {
     "id": "gh-iit-dlslab-dwmpc",
@@ -6324,6 +7973,11 @@
       "mujoco",
       "optimization",
       "whole-body-control"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-iit-dlslab-quadruped-pympc"
     ]
   },
   {
@@ -6345,7 +7999,10 @@
     "stars": 91,
     "forks": 15,
     "pushed_at": "2026-03-26",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-loongopen-openloong-gymloong",
@@ -6368,7 +8025,12 @@
     "stars": 90,
     "forks": 7,
     "pushed_at": "2024-08-28",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-loongopen-openloong-hardware"
+    ]
   },
   {
     "id": "gh-roverrobotics-roverrobotics-ros2",
@@ -6398,7 +8060,10 @@
       "robotics",
       "ros2",
       "ros2-humble"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-facebookresearch-rolt",
@@ -6425,6 +8090,11 @@
       "robotics",
       "vision-language-action",
       "vision-language-model"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-facebookresearch-habitat-sim"
     ]
   },
   {
@@ -6452,7 +8122,10 @@
       "retargeting",
       "robot-learning",
       "umi"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-isaac-sim-isaaclabtutorial",
@@ -6473,7 +8146,12 @@
     "stars": 85,
     "forks": 36,
     "pushed_at": "2026-12-22",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-isaac-sim-isaaclab-arena"
+    ]
   },
   {
     "id": "gh-aryia-behroziuan-references",
@@ -6494,7 +8172,10 @@
     "stars": 82,
     "forks": 11,
     "pushed_at": "2022-09-02",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-isaac-sim-isaaclabevaltasks",
@@ -6515,7 +8196,12 @@
     "stars": 82,
     "forks": 17,
     "pushed_at": "2025-10-22",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-isaac-sim-isaaclab-arena"
+    ]
   },
   {
     "id": "gh-open-x-humanoid-x-humanoid-training-toolchain",
@@ -6545,6 +8231,11 @@
       "robomind",
       "robotics-pipeline",
       "toolchain"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-open-x-humanoid-tienkung-lab"
     ]
   },
   {
@@ -6566,7 +8257,10 @@
     "stars": 80,
     "forks": 9,
     "pushed_at": "2026-10-02",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-isaaczh-himloco-lab",
@@ -6592,7 +8286,10 @@
       "reinforcement-learning",
       "robotics",
       "unitree-go2"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-beingbeyond-bumblebee",
@@ -6613,7 +8310,10 @@
     "stars": 78,
     "forks": 2,
     "pushed_at": "2025-09-28",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-kuriharamio-rc2026-sim",
@@ -6634,7 +8334,10 @@
     "stars": 77,
     "forks": 7,
     "pushed_at": "2025-11-25",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-engineai-robotics-engineai-rl-lab",
@@ -6655,7 +8358,10 @@
     "stars": 77,
     "forks": 20,
     "pushed_at": "2026-09-29",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-3587jjh-huro",
@@ -6683,7 +8389,10 @@
       "robotization",
       "vision-language-action",
       "vla"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-x-square-robot-xrzero-g0",
@@ -6704,7 +8413,10 @@
     "stars": 74,
     "forks": 1,
     "pushed_at": "2026-12-05",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-pal-robotics-tiago-robot",
@@ -6734,6 +8446,11 @@
       "robots",
       "ros",
       "ros-melodic"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-pal-robotics-talos-robot"
     ]
   },
   {
@@ -6762,6 +8479,11 @@
       "isaac-lab",
       "motion-tracking",
       "reinforcement-learning"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-boosterrobotics-booster-gym"
     ]
   },
   {
@@ -6792,7 +8514,10 @@
       "ros2",
       "star-arm-102",
       "teleoperation"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-royzry98-mole-vla-pytorch",
@@ -6817,7 +8542,10 @@
       "knowledge-distillation",
       "vision-language-action-model",
       "mixture-of-experts"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-chrisyrniu-isaaclab-decoupled-wbc",
@@ -6838,7 +8566,10 @@
     "stars": 69,
     "forks": 6,
     "pushed_at": "2026-12-04",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-hooraydaydayup-skydive2robot",
@@ -6859,7 +8590,10 @@
     "stars": 68,
     "forks": 0,
     "pushed_at": "2026-12-15",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-bigai-ai-pp-tac",
@@ -6880,7 +8614,10 @@
     "stars": 68,
     "forks": 8,
     "pushed_at": "2026-07-10",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-liorbenhorin-lerobot-so101-teleop",
@@ -6901,7 +8638,10 @@
     "stars": 66,
     "forks": 8,
     "pushed_at": "2025-12-30",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-kyegomez-hlt",
@@ -6931,7 +8671,10 @@
       "multi-modal",
       "robotics",
       "transformers"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-zhourui9813-dextelegym",
@@ -6952,7 +8695,10 @@
     "stars": 64,
     "forks": 3,
     "pushed_at": "2026-03-03",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-open-x-humanoid-tienkung-urdf",
@@ -6975,7 +8721,13 @@
     "stars": 63,
     "forks": 15,
     "pushed_at": "2026-12-29",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-open-x-humanoid-tienkung-lab",
+      "gh-open-x-humanoid-xr-1"
+    ]
   },
   {
     "id": "gh-changhongheya-embodied-ai-simulator-notes",
@@ -7001,7 +8753,10 @@
       "isaac-sim",
       "mujoco",
       "robotics-simulation"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-mingrui-yu-retargeting",
@@ -7022,7 +8777,10 @@
     "stars": 61,
     "forks": 8,
     "pushed_at": "2026-07-18",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-felipemohr-isaaclab-quadruped-tasks",
@@ -7043,7 +8801,10 @@
     "stars": 61,
     "forks": 1,
     "pushed_at": "2026-02-23",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-iotdesignshop-dexhand-mechanical-build",
@@ -7064,7 +8825,10 @@
     "stars": 61,
     "forks": 19,
     "pushed_at": "2024-09-02",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-leggedrobotics-radiance-field-ros",
@@ -7091,6 +8855,11 @@
       "robotics",
       "ros",
       "teleoperation"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-leggedrobotics-rsl-rl"
     ]
   },
   {
@@ -7112,7 +8881,12 @@
     "stars": 59,
     "forks": 9,
     "pushed_at": "2026-12-10",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-sharpa-robotics-sharpa-rl-lab"
+    ]
   },
   {
     "id": "gh-sysu-roboticslab-rapid-hand",
@@ -7133,7 +8907,10 @@
     "stars": 59,
     "forks": 2,
     "pushed_at": "2026-04-21",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-evronix-quadruped-sim2sim",
@@ -7161,7 +8938,10 @@
       "gazebo-ros",
       "go1",
       "robotics"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-facebookresearch-sparsh-multisensory-touch",
@@ -7182,7 +8962,12 @@
     "stars": 58,
     "forks": 9,
     "pushed_at": "2025-08-20",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-facebookresearch-habitat-sim"
+    ]
   },
   {
     "id": "gh-scheiklp-movement-primitive-diffusion",
@@ -7209,7 +8994,10 @@
       "imitation-learning",
       "robotics",
       "visuomotor-control"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-tsinghua-rll-visual-tactile-dataset",
@@ -7230,7 +9018,10 @@
     "stars": 54,
     "forks": 15,
     "pushed_at": "2019-08-25",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-openrobokit-graspkit",
@@ -7259,7 +9050,10 @@
       "robotics",
       "sim-to-real",
       "openrobokit"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-telekinesis-ai-telekinesis-rlbotics",
@@ -7289,7 +9083,10 @@
       "ppo-pytorch",
       "reinforcement-learning",
       "reinforcement-learning-algorithms"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-j3soon-ros2-essentials",
@@ -7319,7 +9116,10 @@
       "ros2",
       "ros2-humble",
       "nav2"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-huajian-zeng-flowhoi",
@@ -7344,7 +9144,10 @@
       "dexterous-manipulation",
       "hand-object-interaction",
       "neurips-2026"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-anashoussaini-dexsuite",
@@ -7372,7 +9175,10 @@
       "robotics",
       "robotics-simulation",
       "simulation"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-nvlabs-alpamayo2-edge-robotics",
@@ -7402,6 +9208,11 @@
       "nvidia",
       "physical-ai",
       "robot-navigation"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-nvlabs-gr00t-visualsim2real"
     ]
   },
   {
@@ -7423,7 +9234,10 @@
     "stars": 40,
     "forks": 35,
     "pushed_at": "2026-11-23",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-darshmenon-quadruped-robotics-stack",
@@ -7453,7 +9267,10 @@
       "unitree-go2",
       "legged-robots",
       "deep-reinforcement-learning"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-algvr-maple",
@@ -7474,7 +9291,10 @@
     "stars": 35,
     "forks": 0,
     "pushed_at": "2025-12-09",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-loongopen-openloong-framework",
@@ -7497,7 +9317,13 @@
     "stars": 33,
     "forks": 8,
     "pushed_at": "2025-05-28",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-openethercatsociety-soem",
+      "gh-loongopen-openloong-hardware"
+    ]
   },
   {
     "id": "gh-poftwaresatent-stanford-wbc",
@@ -7518,7 +9344,10 @@
     "stars": 31,
     "forks": 7,
     "pushed_at": "2014-03-03",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-kbhujbal-probabilistic-slam-quadruped-robot",
@@ -7548,7 +9377,10 @@
       "point-cloud",
       "robotics",
       "ros2"
-    ]
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "gh-pal-robotics-talos-robot",
@@ -7578,6 +9410,11 @@
       "biped",
       "mpc-control",
       "grasping"
+    ],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-pal-robotics-tiago-robot"
     ]
   },
   {
@@ -7601,7 +9438,12 @@
     "stars": 20,
     "forks": 0,
     "pushed_at": "2026-03-26",
-    "topics": []
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-open-x-humanoid-tienkung-lab"
+    ]
   },
   {
     "id": "reachy2-sdk",
@@ -7618,7 +9460,10 @@
     "platforms": [
       "Reachy 2"
     ],
-    "summary": "Open-source expressive mobile dual-arm humanoid SDK integrated into the Hugging Face / LeRobot ecosystem."
+    "summary": "Open-source expressive mobile dual-arm humanoid SDK integrated into the Hugging Face / LeRobot ecosystem.",
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   },
   {
     "id": "inmoov",
@@ -7635,6 +9480,9 @@
     "platforms": [
       "InMoov"
     ],
-    "summary": "Pioneer life-size 3D-printable open-source humanoid widely adopted in education and maker communities."
+    "summary": "Pioneer life-size 3D-printable open-source humanoid widely adopted in education and maker communities.",
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": []
   }
 ]

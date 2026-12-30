@@ -138,6 +138,39 @@ def main() -> None:
         else:
             timeline_snaps = len(snaps)
 
+    # 1d. OSS Relationship Graph validation
+    oss_graph_path = DATA_DIR / "oss_graph.json"
+    oss_graph_nodes = 0
+    oss_graph_edges = 0
+    if not oss_graph_path.exists():
+        errors.append("Missing required data file: data/oss_graph.json")
+    else:
+        og = load_json(oss_graph_path)
+        gnodes = og.get("nodes") if isinstance(og, dict) else None
+        gedges = og.get("edges") if isinstance(og, dict) else None
+        if not isinstance(gnodes, list) or len(gnodes) < 40:
+            errors.append("data/oss_graph.json: expected 'nodes' list with >= 40 entries")
+        if not isinstance(gedges, list) or len(gedges) < 60:
+            errors.append("data/oss_graph.json: expected 'edges' list with >= 60 entries")
+        if isinstance(gnodes, list) and isinstance(gedges, list):
+            oss_graph_nodes = len(gnodes)
+            oss_graph_edges = len(gedges)
+            node_ids = set()
+            for n in gnodes:
+                nid = n.get("id")
+                if not nid or nid in node_ids:
+                    errors.append(f"oss_graph: invalid/duplicate node id '{nid}'")
+                node_ids.add(nid)
+                x, y = n.get("x"), n.get("y")
+                if not isinstance(x, (int, float)) or not isinstance(y, (int, float)) or not (math.isfinite(x) and math.isfinite(y)):
+                    errors.append(f"oss_graph:{nid}: invalid x/y coordinates ({x}, {y})")
+            for e in gedges:
+                s, t = e.get("source"), e.get("target")
+                if s == t:
+                    errors.append(f"oss_graph: self-loop on '{s}'")
+                if s not in node_ids or t not in node_ids:
+                    errors.append(f"oss_graph: dangling edge ({s} -> {t})")
+
     # 2. Country codes & coordinates
     country_codes: set[str] = set()
     centroids: dict[str, tuple[float, float]] = {}
@@ -318,6 +351,7 @@ def main() -> None:
         print(f"  data/{fname:<24} : {len(loaded.get(fname, [])):>5} records")
     print(f"  data/trends.json              : {trends_years:>5} years")
     print(f"  data/timeline.json            : {timeline_events:>5} events ({timeline_snaps} years)")
+    print(f"  data/oss_graph.json           : {oss_graph_nodes:>5} nodes, {oss_graph_edges} edges")
     print(f"  TOTAL STRUCTURED RECORDS      : {total_records:>5}")
     print(f"  papers by source              : {dict(paper_sources)}")
     print(f"  papers linked to mapped insts : {linked_papers}")
