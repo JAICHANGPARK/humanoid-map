@@ -33,10 +33,11 @@ def main() -> None:
     errors: list[str] = []
     warnings: list[str] = []
 
-    # 1. Load & verify core JSON files
+    # 1. Load & verify core JSON array files
     core_files = [
         "countries.json",
         "robots.json",
+        "supply_chain.json",
         "institutions.json",
         "papers.json",
         "opensource.json",
@@ -61,6 +62,19 @@ def main() -> None:
             continue
         loaded[fname] = obj
 
+    # 1b. Trends object validation
+    trends_path = DATA_DIR / "trends.json"
+    trends_years = 0
+    if not trends_path.exists():
+        errors.append("Missing required data file: data/trends.json")
+    else:
+        trends = load_json(trends_path)
+        yearly = trends.get("yearly") if isinstance(trends, dict) else None
+        if not isinstance(yearly, list) or len(yearly) < 10:
+            errors.append("data/trends.json: expected 'yearly' list with >= 10 entries")
+        else:
+            trends_years = len(yearly)
+
     # 2. Country codes & coordinates
     country_codes: set[str] = set()
     for c in loaded.get("countries.json", []):
@@ -70,13 +84,13 @@ def main() -> None:
         country_codes.add(cc)
         check_lat_lng(c.get("lat"), c.get("lng"), f"countries:{cc}", errors)
 
-    for fname in ["robots.json", "institutions.json", "opensource.json", "investments.json", "policies.json"]:
+    for fname in ["robots.json", "supply_chain.json", "institutions.json", "opensource.json", "investments.json", "policies.json"]:
         for rec in loaded.get(fname, []):
             label = f"{fname}:{rec.get('id') or rec.get('openalex_id')}"
             cc = rec.get("country_code", "")
             if len(cc) != 2 or not cc.isupper():
                 errors.append(f"{label}: invalid country_code '{cc}'")
-            elif cc not in country_codes and fname != "institutions.json":
+            elif cc not in country_codes:
                 warnings.append(f"{label}: country_code '{cc}' not in countries.json")
             check_lat_lng(rec.get("lat"), rec.get("lng"), label, errors)
 
@@ -92,6 +106,7 @@ def main() -> None:
         "institutions.geojson",
         "countries.geojson",
         "robots_and_companies.geojson",
+        "supply_chain.geojson",
         "global_all_layers.geojson",
     ]
     geo_counts: dict[str, int] = {}
@@ -115,7 +130,6 @@ def main() -> None:
                 continue
             lng, lat = coords[0], coords[1]
             check_lat_lng(lat, lng, f"{gname}[{idx}]", errors)
-            # Detect accidental [lat, lng] swap when explicit lat/lng exist in properties
             if "lat" in props and "lng" in props:
                 if abs(lng - props["lng"]) > 1e-4 or abs(lat - props["lat"]) > 1e-4:
                     errors.append(f"{gname}[{idx}]: coordinate order mismatch vs properties lat/lng")
@@ -163,13 +177,16 @@ def main() -> None:
                 errors.append(f"i18n:ui-messages.{key} missing locales: {missing}")
 
     # 6. Summary report
+    total_records = sum(len(loaded.get(fn, [])) for fn in core_files) + trends_years
     print("=== HUMANOID-MAP DATA VALIDATION SUMMARY ===")
     for fname in core_files:
-        print(f"  data/{fname:<24} : {len(loaded.get(fname, [])):>4} records")
+        print(f"  data/{fname:<24} : {len(loaded.get(fname, [])):>5} records")
+    print(f"  data/trends.json              : {trends_years:>5} years")
+    print(f"  TOTAL STRUCTURED RECORDS      : {total_records:>5}")
     print(f"  papers by source              : {dict(paper_sources)}")
     print(f"  papers linked to mapped insts : {linked_papers}")
     for gname, cnt in geo_counts.items():
-        print(f"  data/geo/{gname:<29} : {cnt:>4} features")
+        print(f"  data/geo/{gname:<29} : {cnt:>5} features")
     print(f"  i18n locales                  : {len(locale_codes)} unique")
     print(f"  i18n ui_labels x 30 locales   : {len(gl30.get('ui_labels', {}))} keys")
     print(f"  i18n terms x 30 locales       : {len(gl30.get('terms', {}))} keys")
@@ -182,12 +199,14 @@ def main() -> None:
 
     if warnings:
         print(f"\nWARNINGS ({len(warnings)}):")
-        for w in warnings:
+        for w in warnings[:25]:
             print(f"  ! {w}")
+        if len(warnings) > 25:
+            print(f"  ... and {len(warnings) - 25} more warnings")
 
     if errors:
         print(f"\nERRORS ({len(errors)}):", file=sys.stderr)
-        for e in errors:
+        for e in errors[:40]:
             print(f"  X {e}", file=sys.stderr)
         sys.exit(1)
 

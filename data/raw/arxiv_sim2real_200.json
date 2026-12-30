@@ -1,0 +1,1026 @@
+{
+  "status": "success",
+  "results_count": 61,
+  "papers": [
+    {
+      "id": "2612.33252v1",
+      "title": "Certified Exciting Trajectories to Identify the Limbs of a Full-Size Humanoid for Sim-to-Real Imitation",
+      "pdf_url": "https://arxiv.org/pdf/2612.33252v1",
+      "summary": "Humanoid policies are often trained with the manufacturer's (CAD) model, which differs from the robot. Classical exciting trajectories fix the duration and optimize a global criterion. We instead bound the accuracy and the coupling of each parameter, and the duration becomes the result. We minimize it by column generation over brief collision-free minimum-time motions. The certificate is checked before the experiment, for a rigid model and a reference noise. On a simulated Unitree H1-2, certified trajectories last 74 s for an arm and 24 s for the legs, at most half as long as literature designs, even with the same prior on the products of inertia of the legs. On the robot, a leg design that misses the coupling bound gives a model about 20% worse, while one that meets the certificate predicts as well as ours from a longer motion. Our identified model, with flexible joints and load-dependent friction, divides the torque error of the CAD model by four on the arm and two on the legs on exciting motions. Over 60 robot runs, imitation policies trained with a model identified this way rather than the CAD one drift less, track the base velocity better and use less mechanical work. Their joint angle errors grow by at most 0.2 degrees. Under the same generic randomization, the effort and base velocity gains remain. For each of the 14 measures, the identified simulator is closer to the robot in at least two thirds of the runs. Model and code: https://gepetto.github.io/robot-motion/certified-sysid/",
+      "published": "2026-12-20T13:36:16Z",
+      "comment": "https://gepetto.github.io/robot-motion/certified-sysid/",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Constant Roux",
+        "Mathias Gatineau",
+        "Vincent Bonnet",
+        "Thomas Flayols",
+        "Olivier Stasse",
+        "Philippe Sou\u00e8res"
+      ]
+    },
+    {
+      "id": "2612.28140v1",
+      "title": "DAS-Sim2Real: A Decoupled Actuator--Spring Sim2Real Framework for Reinforcement Learning with High-Reduction-Ratio, Low-Stiffness Series Elastic Actuators",
+      "pdf_url": "https://arxiv.org/pdf/2612.28140v1",
+      "summary": "Reinforcement learning has significantly improved the locomotion capability of legged robots, but Sim2Real transfer remains challenging for robots equipped with low-stiffness series elastic actuators (SEAs), where large spring deformation causes substantial discrepancies between actuator- and joint-side motions. In this paper, we propose DAS-Sim2Real, a decoupled actuator--spring Sim2Real framework for low-stiffness SEAs that integrates high-gain actuator-space control, decoupled actuator--spring modeling, and corresponding policy action and observation design. In the decoupled representation, the closed-loop actuator dynamics are modeled as a second-order system with time delay, while the spring torque is computed from spring deflection using Hooke's law. An applicability assessment across all three SEAs showed normalized RMS differences of 0.76--2.63% between the actuator responses under the foot-contact and foot-suspended conditions, and a model identified from a single SEA was reused unchanged across all three identical SEA units. A policy trained entirely in simulation maintained continuous hopping throughout all three 5-s hardware trials on a 3-DoF single-legged robot, with mean flight times of 151, 153, and 156 ms. In contrast, an ideal-actuator ablation that neglected the identified closed-loop actuator dynamics failed to maintain continuous hopping throughout any of the three 5-s hardware trials. These results demonstrate zero-shot Sim2Real transfer with DAS-Sim2Real on the tested low-stiffness SEA platform.",
+      "published": "2026-12-17T08:07:52Z",
+      "comment": "8 pages, 9 figures",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Manabu Endo",
+        "Yuta Koda",
+        "Norio Nagatsuka"
+      ]
+    },
+    {
+      "id": "2612.26114v1",
+      "title": "Narcissus: Any-Video, Any-Robot Real-to-Sim for Sim-to-Real Agent Evolution",
+      "pdf_url": "https://arxiv.org/pdf/2612.26114v1",
+      "summary": "A visually convincing real-to-sim replay does not guarantee a controller will survive on physical hardware. For embodied agents, a digital twin pays off when it serves real-to-sim for sim-to-real--letting agents practice under realistic hardware quirks, deploy to the robot, and use real logs to refine the twin. We present Narcissus, an open-source framework for any-video, any-robot real-to-sim built for sim-to-real agent evolution. From ordinary robot video and known robot geometry (with joint or depth logs when available), Narcissus decouples fast physics from offline path-traced camera optics, unifies rigid bodies with elastic plush, cables, and thin sheets in one weld-free friction solver, and pairs a configurable hardware stress suite and autonomous recovery with real-feedback calibration. Across diverse tabletop, bimanual, mobile, and humanoid robots, Narcissus builds faithful twins where blind vision-language judges classify real and rendered frames near chance, an unmodified $\u03c0_{0.5}$ policy runs zero-shot, and a harness-equipped coding agent passes physics and visual checks that the base model fails unaided. On our bimanual YAM workstation, failure-driven rule evolution solves full-board tile assembly in simulation without weight updates, and calibrating once on a single physical mosaic transfers unmodified to five unseen layouts with zero safety halts or human resets, while zero-shot and one-shot real-to-sim baselines fail on hardware.",
+      "published": "2026-12-16T08:09:37Z",
+      "comment": "Project page and code: https://jin-cao-tma.github.io/narcissus/",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Jin Cao",
+        "Wenkun He",
+        "Shixun Huang",
+        "Haonan Ge",
+        "Yunze Liu",
+        "Jing Wang",
+        "Yunong Liu",
+        "Peter Yichen Chen",
+        "Zhen Dong",
+        "Yuke Zhu",
+        "Linxi \"Jim\" Fan",
+        "Song Han",
+        "Han Cai"
+      ]
+    },
+    {
+      "id": "2612.12589v3",
+      "title": "RoboRAS: A Unified Calibration and Domain Randomization System for Zero-Shot Sim-to-Real",
+      "pdf_url": "https://arxiv.org/pdf/2612.12589v3",
+      "summary": "Collecting real-world interaction data is expensive, limiting the scalability of robotic manipulation policies; synthesizing data at scale in simulation for zero-shot real-world transfer is a key path to overcoming this bottleneck. However, real robots and simulators suffer from simultaneous kinematic, sensing, and control mismatches, and existing work lacks an end-to-end Real-to-Sim-to-Real (R2S2R) pipeline connecting calibration with domain randomization (DR). To address this gap, we present RoboRAS (Robot Reality-Alignment System), a unified cross-embodiment R2S2R calibration and posterior-driven DR system requiring no external metrology -- relying solely on onboard sensors and low-cost calibration boards. In calibration, RoboRAS performs robust MAP estimation on a product manifold with second-moment covariance calibration to eliminate posterior collapse. In transfer, we introduce Sim-Admissible Equivalent Projection (SAEP) to optimally map the high-dimensional calibrated posterior onto simulator-tunable parameters, yielding a tuning-free joint DR distribution and theoretical bounds linking calibration error to real-world transfer success. Across dual-arm, wheeled-arm, and humanoid platforms, RoboRAS cuts reprojection error by up to 84% over open-source tools, reduces closed-loop 3D tracking error by nearly an order of magnitude, and restores 90% confidence coverage from <2% to 93.3% overall. The resulting DR achieves 88% zero-shot manipulation success, outperforming hand-tuned DR and other baselines.",
+      "published": "2026-12-08T07:00:28Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Zengxiang Huang",
+        "Zhexiong Wang",
+        "Zhengyi Fang",
+        "Yuchen Bian",
+        "Hanbing Zhang",
+        "Qimai Yan",
+        "Guangxin Yang",
+        "Shengze Xu",
+        "Jianjie Chen",
+        "Haoyang Luo",
+        "Mingzhe Liu",
+        "Haifeng Zhang",
+        "Qiaozhi Wang"
+      ]
+    },
+    {
+      "id": "2612.07016v1",
+      "title": "EleNav: Sim-to-Real Social Navigation in Dynamic Elevator Scenes with a Code World Model",
+      "pdf_url": "https://arxiv.org/pdf/2612.07016v1",
+      "summary": "Embodied agents are moving from the laboratory into the open human world, making courteous navigation among people a defining requirement for human-robot coexistence. Elevators, which robots must share with people to serve multi-floor buildings, pose this requirement at its most demanding: within a narrow doorway and a fleeting time window, a robot must resolve right-of-way conflicts with exiting, entering, and crossing pedestrians. We present EleNav, which learns such courtesy entirely in simulation and transfers it zero-shot to a real robot. A code world model generates the worlds in which an interaction-aware action-chunk policy learns to reason jointly about pedestrians, doors, and scene geometry from camera and LiDAR, and at deployment predicts pedestrian motion to correct unsafe actions before execution. Across 480 simulated test worlds, EleNav achieves a 94.6 +/- 1.0% success rate and a 94.7 +/- 0.8% social compliance rate, outperforming ACT, Diffusion Policy, and Flow Matching; in 480 real-trajectory replays, its success rate is 91.7% versus 77.1-85.4%. On a wheeled-legged Unitree A2-W among people in a real elevator lobby, it succeeds in 56 of 60 trials (93.3%).",
+      "published": "2026-12-04T07:45:31Z",
+      "comment": "8 pages, 6 figures. Project page: https://li-yitong.github.io/EleNav/",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Yitong Li",
+        "Zhen Luo",
+        "Luyang Mei",
+        "Jinchuan Zhang",
+        "Ziquan Lan",
+        "Wanyu Li",
+        "Xincheng Tang",
+        "Wenkang Hu",
+        "Lai Jiang",
+        "Zhengjie Shu",
+        "Ruigang Yang"
+      ]
+    },
+    {
+      "id": "2612.03747v1",
+      "title": "What Matters for Sim-to-Real Locomotion on Your Newly Built Humanoid",
+      "pdf_url": "https://arxiv.org/pdf/2612.03747v1",
+      "summary": "Humanoid locomotion policies trained with reinforcement learning in simulation are increasingly deployed on real robots, supported by sim-to-real techniques such as domain randomization and actuator modeling. Most such deployments use commercial humanoids that ship with firmware and reference training code, so the interface and training choices that decide transfer are already made. On new humanoids, these choices must be made from scratch, yet how to make them is rarely documented. We address this on Asimov 1, an open-source humanoid for which we build the firmware and training pipeline ourselves. We describe how each choice is made and matched to simulation, and identify which mismatches must be modeled explicitly rather than randomized. With these layers matched, a single policy transfers to three independently assembled units without per-robot tuning, achieving omnidirectional walking that withstands kicks and remains stable on four floor surfaces. We release our training code at https://github.com/menloresearch/cyclotron.",
+      "published": "2026-12-02T12:36:19Z",
+      "comment": "8 pages, 7 figures, 3 tables. Submitted to IEEE Robotics and Automation Letters (RA-L)",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Ariel Bowen Hu",
+        "Ishneet Sukhvinder Singh",
+        "Jasshan Kumeresh",
+        "Zhi Yoong Lim",
+        "Alejandro Elias Garcia",
+        "Jia Qi Yip",
+        "Selim Arguel"
+      ]
+    },
+    {
+      "id": "2611.39105v2",
+      "title": "ViSiR-Parkour: Visual Sim-to-Real Locomotion for Scalable and Generalizable Legged Robot In-the-Wild Parkour",
+      "pdf_url": "https://arxiv.org/pdf/2611.39105v2",
+      "summary": "Visual locomotion methods for legged robot parkour face challenges in transferring policies from simulations to real-world environments as well as generalizing to unseen terrain geometries and layouts. In this paper, we introduce Visual Sim-to-Real Parkour (ViSiR-Parkour), a novel architecture for generalizable legged robot parkour in the wild. ViSiR-Parkour trains a single teacher policy with privileged observations on a scaled-up distribution of diverse primitive and combination terrains. A unique progress-aware terrain reallocation (PATR) curriculum learning approach uses traversal success rates to reallocate training robots to terrain types requiring further learning. A visual student policy is then trained using hybrid policy learning with teacher supervision to acquire locomotion skills and task reward optimization to improve terrain traversal beyond imitating teacher actions. Our visual sim-to-real method is the first to apply learning-based stereo matching to legged robot parkour, transforming onboard stereo observations into clean metric depth images consistent with the simulated visual inputs obtained during training. ViSiR-Parkour enables direct policy transfer without depth-noise augmentation or real-world policy fine-tuning. Simulated and real-world experiments demonstrate the performance and generalizability of ViSiR-Parkour across diverse challenging indoor and outdoor terrains. A scalability study shows generalizability to unseen out-of-distribution terrains improves as the number of training terrain types increases. An ablation study validates the main design choices of the architecture. Project page: https://visir-parkour.github.io.",
+      "published": "2026-11-28T21:16:25Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Haitong Wang",
+        "Souren Pashangpour",
+        "Matthew Lisondra",
+        "Yaseen Rehman",
+        "Goldie Nejat"
+      ]
+    },
+    {
+      "id": "2611.34569v2",
+      "title": "Riding the Wave: Sim-to-Real Humanoid Control on Elastic Terrain",
+      "pdf_url": "https://arxiv.org/pdf/2611.34569v2",
+      "summary": "Humanoid robots on deformable elastic terrains face a surface whose position and motion are coupled in space and time: deflection and rebound persist between contacts, and load at one foothold alters the support at others, so training must capture how each contact changes the support that follows. We present RIPPLE (Robust Interaction via Proprioceptive Policies on Large-deformation Elastic terrain), a simulation-to-real learning framework for humanoid control on such terrains. RIPPLE integrates ElasticMembrane, a pretensioned mass-spring mesh that models spatially coupled deflection, energy storage, and rebound, together with deformable contact into MJLab for GPU-parallel policy learning. Staged training then transfers rigid-ground skills to balance and jumping on these terrains using only proprioception, without vision or force sensing. Deployed zero-shot, the policies enable a MagicBot Z1 humanoid to balance, jump consecutively, and enter a trampoline from a rigid platform. In simulation, ElasticMembrane training holds standing success of at least 98.7% (mean over three seeds) on ElasticMembrane, IndependentSprings, and BouncyPlate under 0.3 m/s perturbations, whereas rigid-ground or contact-compliance training transfers poorly to the first two. A fixed policy tolerates stiffness from 0.35 to 2.8 times the training value, beds up to 7 m wide, and seven further simulated support scenarios, so transfer needs no calibration to the trampoline's stiffness. We plan to release the code soon. The interactive browser demo, videos, and scene configurations are available on the project page: https://fly-pigTH.github.io/wave_rider/",
+      "published": "2026-11-25T15:36:13Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Yinglei Zhu",
+        "Qin Li",
+        "Hong Hao Phang",
+        "Bozhao Wang",
+        "Binghui Xu",
+        "Jie Lu",
+        "Wentao Song",
+        "Xiyu Wang",
+        "Xinyu Zhu",
+        "Wei Liu",
+        "Xinjun Liu",
+        "Kai Lu",
+        "Huichan Zhao"
+      ]
+    },
+    {
+      "id": "2611.18976v1",
+      "title": "TMA: Sim-to-Real Forceful Humanoid Manipulation via Tactile-Driven Motor Adaptation",
+      "pdf_url": "https://arxiv.org/pdf/2611.18976v1",
+      "summary": "Recent humanoid loco-manipulation in articulated environments has largely focused on geometry-dominant interactions, where success is primarily determined by geometric alignment and motion execution. In contrast, forceful multi-finger manipulation requires the robot to adapt to real-world uncertainties in contact and interaction dynamics. We present Tactile-Driven Motor Adaptation (TMA) and an integrated whole-body system for zero-shot sim-to-real forceful humanoid manipulation, and study round-doorknob opening as a challenging benchmark requiring stable multi-finger frictional grasping, sufficient torque generation without slip, force-regulated pushing, and whole-body stability. TMA structures policy learning around interactions observable through tactile feedback, uses cone geometry as an inductive bias for multi-finger contact representation, and adapts motor behavior online from tactile history. An upper-body manipulation policy is trained alongside a pretrained general locomotion controller to coordinate dexterous interaction and whole-body stabilization. Trained entirely in simulation, TMA transfers zero-shot to a Unitree G1 humanoid with BrainCo Revo2 multi-fingered hands and substantially outperforms standard Rapid Motor Adaptation (RMA) and reactive tactile policy baselines across four commercial round doorknobs in the real world.",
+      "published": "2026-11-13T22:13:04Z",
+      "comment": "Project page: humanoid-tma.github.io",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Yiting Chen",
+        "Kelin Yu",
+        "Sarthak Kaingade",
+        "Bryan Trinh",
+        "Kaiyu Hang",
+        "Roberto Martin-martin",
+        "Nima Fazeli",
+        "X. Alice Wu"
+      ]
+    },
+    {
+      "id": "2611.15524v1",
+      "title": "Reading the Table: Sim-to-Real Game State Detection for the Chef's Hat Card Game",
+      "pdf_url": "https://arxiv.org/pdf/2611.15524v1",
+      "summary": "Tabletop games offer a compelling scenario to study the interaction between artificial and human agents, combining social interaction with game state tracking and physical manipulation. To assess the game state, a robot needs to precisely detect closely related game objects, such as different card designs, requiring dedicated training data that is costly to annotate in the real world. Instead, we develop a fully automated synthetic data collection pipeline, using re-projection of known 3D coordinates to generate labels automatically and domain randomization to bridge the reality gap. This approach is used to collect a dataset of 25413 samples to finetune an object detection and a segmentation model, which are combined to assign detected cards to game-relevant zones and infer the game state. When evaluated on a real NICO humanoid robot, our pipeline achieves an F1-score of 0.906 for card-to-zone assignment, thus providing the perceptual foundation for a robot that can autonomously play Chef's Hat against human players.",
+      "published": "2026-11-11T14:14:19Z",
+      "comment": "Presented at the Dungeons, Neurons, and Dialogues workshop (DnD-SIDC 2026) at ICANN 2026, https://dnd-sidc.github.io/",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Connor G\u00e4de",
+        "Matthias Kerzel",
+        "Hauke B\u00fcnning",
+        "Jan-Gerrit Habekost",
+        "Mariana Barros",
+        "Stefan Wermter"
+      ]
+    },
+    {
+      "id": "2611.11127v2",
+      "title": "From Festival Video to the Stage: A Sim-to-Real Ladder for Long-Horizon Expressive Whole-Body Dance on a Commercial Humanoid",
+      "pdf_url": "https://arxiv.org/pdf/2611.11127v2",
+      "summary": "We present a pipeline for transferring Awa Odori, a traditional Japanese festival dance, from monocular video to a commercial Unitree G1 EDU humanoid. The pipeline combines human mesh recovery, kinematic retargeting, reinforcement learning for motion tracking in simulation, and onboard deployment via ONNX. Training ran on a single RTX 5070 GPU. An eleven-version deployment ladder evaluated on hardware examines three interventions. We detect and repair silent corruption of deployment artifacts, model state-estimator drift during training, and edit the reference motion to support stable execution and a controlled ending. The final policies achieved three consecutive rope-free completions of a 43-second routine, a 46-second performance with automatic handoff, and a continuous 9.7-minute rope-free performance composed from the captured motion. In a live handover, a single remote request let the robot start from and return to the manufacturer's walking controller on stage, with a measured torque-free window of 45-140 ms. We report the training dynamics and hardware outcomes and discuss failure boundaries involving compliant flooring and occlusion in monocular capture.",
+      "published": "2026-11-08T04:30:08Z",
+      "comment": "The author requests withdrawal pending an internal review of the manuscript for public disclosure",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Hesham Shehata"
+      ]
+    },
+    {
+      "id": "2610.28432v3",
+      "title": "Physical AI for Intralogistics: Benchmarking the NVIDIA Sim-to-Real Ecosystem for Cosmos-Enhanced COMPASS Navigation on Industrial Mobile Robots",
+      "pdf_url": "https://arxiv.org/pdf/2610.28432v3",
+      "summary": "Classical robot navigation stacks are reliable but often require re-engineering for each new robot type and site. Learning-based navigation shifts this effort from hand-tuned parameters to data generation and training, where a policy adapts to each new embodiment or facility by fine-tuning in simulation. Whether policies adapted this way stay reliable on real industrial robots has seen little systematic testing. We study this for NVIDIA's X-Mobility and COMPASS workflow for training learned navigation policies on Idealworks robots. In simulation, we extend the COMPASS benchmark with two embodiments, the differential-drive iw$\\mkern-1.5mu.\\mkern-1.5mu$hub and an omnidirectional Humanoid Mobile Platform (HMP), and with a digital twin of the Idealworks R&D center. For the real world, we fine-tune X-Mobility on data from this digital twin, with and without sim-to-real variants generated by NVIDIA Cosmos, train COMPASS on top of it from scratch in the digital twin, deploy the resulting policies on the iw$\\mkern-1.5mu.\\mkern-1.5mu$hub's onboard Jetson AGX Xavier, and benchmark them in the Idealworks R&D center against COMPASS trained only on NVIDIA's environments and the existing Idealworks navigation stack on task success, efficiency, safety, smoothness and onboard compute. Running every static scenario both in a digital-twin replica and in the real facility measures the sim-to-real gap and how far Cosmos-augmented data closes it. Training in the digital twin with Cosmos sim-to-real augmentation raises the real-world success rate of learned navigation from 65.3% to 91.7% across four scenarios and nearly halves its weighted travel time compared with simulation-only training, bringing it within 8.3 points of the production navigation stack, fully onboard; with an integrated global planner, it also reaches far, occluded goals in every trial.",
+      "published": "2026-10-20T15:59:27Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Charbel Abi Hana",
+        "Rayan Zaitouni",
+        "Kameel Amareen",
+        "Mohamad Mostafa",
+        "Hasan Sayour",
+        "Wei Liu",
+        "Yan Chang",
+        "Mihir Acharya",
+        "Anthony Rizk"
+      ]
+    },
+    {
+      "id": "2610.23849v1",
+      "title": "Blind Precise Assembly: Proprioceptive Sim-to-Real Peg-in-Hole for Diverse Parts",
+      "pdf_url": "https://arxiv.org/pdf/2610.23849v1",
+      "summary": "Every robot already carries high-resolution contact sensors: its own joints. Legged robots and humanoids exploit them to walk, run, and track whole-body motions without vision, but there the contacts are large and forceful. Is joint sensing also enough for precise, contact-rich assembly, where the robot must find a millimeter-scale opening, mesh gear teeth, or catch a thread through light contact? We study this question by training blind assembly policies that observe only a short history of joint positions, velocities, and their own actions, without visual, force, torque, or tactile sensing. The poses of both the fixture and the part are unknown to the policy, and the grasp is randomized substantially. The policy must therefore assemble the parts through contact, sensed exclusively through its own proprioception. Trained with reinforcement learning entirely in simulation over randomized parts, grasps, and contacts, such policies learn peg insertion, gear meshing, and nut threading. The peg insertion policy transfers zero-shot to the real world and inserts pegs of different shapes and sizes in 73% of trials. Controlled comparisons with matched visual policies in simulation show that blind policies generalize far better to unseen part shapes and sizes, though they can be slower. Training such policies needs thousands of different assemblies, each simulated with its clearance intact, so we also release an open-source generator that builds them procedurally from exact convex pieces for MuJoCo; it is more accurate and faster than convex decomposition or MuJoCo's signed-distance collision. Videos and interactive simulations are at https://younghyopark.me/blind-proprioceptive-assembly/.",
+      "published": "2026-10-16T17:58:48Z",
+      "comment": "21 pages, 15 figures, 7 tables. Antonia Bronars and Younghyo Park contributed equally. Project page: https://younghyopark.me/blind-proprioceptive-assembly/",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Antonia Bronars",
+        "Younghyo Park",
+        "Kushal Kedia",
+        "Pulkit Agrawal"
+      ]
+    },
+    {
+      "id": "2610.10905v2",
+      "title": "Informationally Decoupled Trajectory Design for Sim-to-Real System Identification",
+      "pdf_url": "https://arxiv.org/pdf/2610.10905v2",
+      "summary": "Sampling-based system identification estimates physically meaningful parameters by tuning a simulator to reproduce the target system dynamics, providing an interpretable approach to improving sim-to-real transfer. Yet when the collected trajectories do not distinguish the effects of different parameters, multiple parameter combinations can reproduce those trajectories, leading to unreliable parameter estimates. To address this challenge, we introduce an Informationally Decoupled Trajectory Design framework (IDTD), which formulates the objective for the exploration policy built on the Schur complement score derived from the Fisher information matrix. To faithfully reflect parameter separability in the exploration objective, IDTD normalizes the score against the per-parameter information, selects the most favorable trajectory segment for each parameter, and aggregates the resulting scores logarithmically. The optimized trajectory is therefore composed of complementary intervals, each exposing a distinct subset of parameters whose contribution to the motion over that interval can be attributed unambiguously. Across diverse simulation environments, ranging from a linear-dynamics system to the Go2 quadruped, G1 humanoid, and Crazyflie quadrotor, IDTD reduces the parameter identification error by 39.6% on average relative to the strongest prior active-exploration baseline and attains improved downstream policy transfer. Furthermore, we validate the proposed trajectory design on a real K1 humanoid, demonstrating that the resulting identified parameters accurately capture the real-system dynamics. Code is available at https://github.com/jsw7460/IDTD.",
+      "published": "2026-10-07T21:02:51Z",
+      "comment": "arxiv_r2",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Sangwoo Shin",
+        "Ashvin Anilkumar",
+        "Ryan Gao",
+        "Josiah P. Hanna"
+      ]
+    },
+    {
+      "id": "2609.28878v1",
+      "title": "Online Sim-to-Real Adaptation via Closed-Loop System Modeling",
+      "pdf_url": "https://arxiv.org/pdf/2609.28878v1",
+      "summary": "Sim-to-real transfer has made substantial progress, but can still produce controllers that remain stable and functional on hardware while suffering from degraded tracking accuracy due to residual dynamics mismatch. Correcting these errors typically requires identifying the underlying system dynamics, adapting the control policy, or returning to simulation for additional training and finetuning, all of which can require substantial data and computation. We propose OSRAM (Online Sim-to-Real Adaptation via Closed-Loop System Modeling), a framework that instead adapts the reference commands provided to an existing controller. OSRAM treats the deployed robot and its policy as a unified closed-loop dynamical system and learns its task-level command-response behavior directly from tracking observations. A closed-loop dynamics model is meta-trained across randomized dynamics in simulation and rapidly finetuned after deployment using limited real-world interaction. The adapted model is then used to optimize future reference commands while leaving the underlying control policy unchanged. We evaluate OSRAM on bipedal velocity tracking and loco-manipulation in simulation and on hardware. Results show that closed-loop modeling improves prediction and tracking accuracy under unseen dynamics, while online reference adaptation reduces residual sim-to-real tracking errors across different control objectives and hardware configurations. These results demonstrate that adapting the behavior of the robot-policy closed loop provides a practical alternative to finetuning the policy or identifying the full physical dynamics for sim-to-real transfer. More information can be found at http://generalroboticslab.com/OSRAM.",
+      "published": "2026-09-24T00:54:55Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Yuhao Huang",
+        "Samuel A. Moore",
+        "Boyuan Chen"
+      ]
+    },
+    {
+      "id": "2608.01697v2",
+      "title": "Bridging the Sim-to-Real Gap in Parallel-Link Leg Mechanisms via Simulator-Side Dynamics Normalization",
+      "pdf_url": "https://arxiv.org/pdf/2608.01697v2",
+      "summary": "This paper addresses the sim-to-real gap in dynamics arising when a parallel-link mechanism is represented by a serial-tree surrogate in simulation. Conventional Jacobian-based state and torque mappings preserve consistency with the kinematic and virtual-work relations but do not account for the coordinate-induced redistribution of actuator inertia and damping and the linkage inertia omitted during serial-tree reduction. To address this gap, Simulator-Side System Normalization (S3N) is proposed to normalize the serial-tree simulator's effective dynamics while preserving its tree topology. S3N-Act incorporates actuator inertia and damping into the serial-coordinate dynamics through coordinate transformation, whereas S3N-Full restores residual linkage inertia by separately identifying actuator- and leg-level frequency responses. In the 2-DoF validation, S3N-Full reduced the joint-position and torque RMSEs by 80.9% and 82.1%, respectively, relative to the Jacobian-mapping baseline. During pitch-in-place motion, S3N-Act and S3N-Full reduced the RMSE of the ground reaction force norm by 65.1% and 62.4%, respectively. During circular locomotion, S3N-Full reduced the phase-averaged, command-normalized sim-to-real gap from 17.3% to 9.9%. These results show that simulator-side normalization improves motion- and force-level sim-to-real consistency. It enables policy training in a serial-tree framework with hardware-consistent dynamics that better represent the physical parallel-link mechanism.",
+      "published": "2026-08-03T04:49:49Z",
+      "comment": "10 pages, 12 figures",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Jinsong Hong",
+        "Jangho Kim",
+        "Jihwan Lee",
+        "Donghyun Kim",
+        "Sehoon Oh"
+      ]
+    },
+    {
+      "id": "2607.18210v1",
+      "title": "Optimization of sim-to-real transfer in the humanoid robot NICO",
+      "pdf_url": "https://arxiv.org/pdf/2607.18210v1",
+      "summary": "Robotic grasping requires accurate coordination between visual perception, object localization, inverse kinematics, and hand control. However, when movements planned in simulation are executed on a physical robot, the sim-to-real gap can cause small positioning errors that prevent successful grasping. In our previous work, we introduced a low-cost haptic calibration method that improved 2D reaching accuracy of the humanoid robot NICO. In this paper, we extend this approach from reaching to tabletop object grasping by adding YOLO-based object and hand detection, stereo vision-based localization using the robot's built-in low-resolution fisheye cameras, and task-specific corrections for grasp execution. Together, these components form a novel calibration-based grasping pipeline that does not require RGB-D cameras, motion capture, or external tracking systems. We also implemented a visual feedback model that aligns the robot hand with the detected object before grasping. Our results show that the fully nonlinear calibration model achieved the best performance inside the calibrated area, while the visual feedback model achieved the highest overall grasping success across the full tabletop workspace.",
+      "published": "2026-07-20T17:45:04Z",
+      "comment": "12 pages, 8 figures, accepted to International Conference on Artificial Neural Networks 2026, Neurorobotics workshop",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Juraj Gavura",
+        "Igor Farka\u0161"
+      ]
+    },
+    {
+      "id": "2607.18154v1",
+      "title": "World Translation: Minimizing Sim-to-Real Gap with Backward Dynamics Extraction and Unpaired Domain Translation",
+      "pdf_url": "https://arxiv.org/pdf/2607.18154v1",
+      "summary": "The gap between simulation and reality remains a fundamental challenge in deploying simulation-trained robotic policies in the real world. Real-to-sim methods narrow this gap from the real side, learning transition dynamics from real data to build a more realistic digital world. Learned dynamics models are their dominant instance. Such methods, however, face a partial observability problem: the same observation may branch to different transitions due to unobservable factors. Existing methods assume these factors can be recovered from observation history. However, this may fail whenever observation history is uninformative, such as a sudden contact event with no prior warning. To address this limitation, we propose \\textit{World Translation}, which exploits a complementary strength of simulators and learned dynamics. Simulators are deterministic but physically imperfect, while learned models are accurate but underdetermined under partial observability. Rather than predicting transitions forward from history, we extract the unobservable dynamics information backward from an observed transition, then translate this feature across simulation and reality as an unpaired domain-translation problem that preserves dynamics content while transferring domain style. Experiments across humanoid, quadruped, and manipulator platforms show that our method achieves more accurate dynamics modeling than baselines, with the largest gains when unobservable factors cannot be recovered from observation history. Real-robot deployment on Go2 quadruped confirms improved policy transfer.",
+      "published": "2026-07-20T16:52:58Z",
+      "comment": "8 pages, 8 figures",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Xinchen Yao",
+        "Leixin Chang",
+        "Hua Chen"
+      ]
+    },
+    {
+      "id": "2607.18135v1",
+      "title": "Isaac Sim-to-Real: Reinforcement Learning based Locomotion for Quadrupeds",
+      "pdf_url": "https://arxiv.org/pdf/2607.18135v1",
+      "summary": "Learning-based approaches to locomotion have risen in popularity in recent years, showing the capability for complex legged locomotion and whole-body control. Reinforcement learning (RL), the primary learning-based approach for locomotion, often utilizes a high-performance simulation tool, providing a controlled and efficient training and development environment. However, policies that perform well in simulation frequently encounter unexpected challenges when deployed on a physical system, known as the sim-to-real gap. This work presents a robust RL locomotion framework capable of whole-body control. The proposed RL framework utilizes Nvidia's new set of simulation tools, Isaac Sim, and its companion RL framework, Isaac Lab, for training, achieving a zero-shot sim-to-real policy. The performance of our policy is validated on physical hardware using the Unitree Go1, with experimental results showing similar velocity tracking performance to the quadruped's integrated controller, with a greater ability to recover from large disturbances, and achieve linear velocities of 2.0 m/s and angular velocities of 1.8 rad/s.",
+      "published": "2026-07-20T16:27:56Z",
+      "comment": "6 pages, 5 figures. Accepted manuscript. Published in the 2025 IEEE 21st International Conference on Automation Science and Engineering (CASE), pp. 2194-2199",
+      "primary_category": "cs.RO",
+      "journal_ref": "2025 IEEE 21st International Conference on Automation Science and Engineering (CASE), pp. 2194-2199 (2025)",
+      "doi": "10.1109/CASE58245.2025.11163761",
+      "authors": [
+        "Jordan Dowdy",
+        "Jean Chagas Vaz"
+      ]
+    },
+    {
+      "id": "2607.02205v2",
+      "title": "Actuator Reality Shaping for Zero-Shot Sim-to-Real Robot Learning",
+      "pdf_url": "https://arxiv.org/pdf/2607.02205v2",
+      "summary": "Sim-to-real transfer in robot learning is often limited by discrepancies between the ideal actuator dynamics assumed during policy training and the nonlinear, hardware-dependent behavior of physical motors. While conventional approaches attempt to bridge this gap by increasing simulator fidelity through system identification, domain randomization, or learned actuator models, we introduce an alternative paradigm: actuator reality shaping. Instead of modifying the simulator to match the real world, our method shapes the closed-loop behavior of physical actuators to match the idealized second-order reference dynamics used in simulation. By equipping each joint with a two-degree-of-freedom feedforward--feedback controller, we decouple reference-response shaping from robust stabilization, thereby providing a standardized actuator interface for reinforcement learning policies. As a result, policies trained only with the prescribed reference model can be deployed zero-shot on real hardware without task-level fine-tuning or learned actuator models. We validate the approach on a single-joint high-gear-ratio servo under external loads and a 7-DOF robotic arm reaching task, where actuator reality shaping substantially reduces sim-to-real tracking error and improves zero-shot task performance compared with standard servo-control and representative real-to-sim-to-real baselines. We further demonstrate zero-shot transfer on a wheeled-legged robot driving over a slope and a humanoid robot walking, suggesting that actuator reality shaping can serve as a reusable interface for robot learning across diverse hardware platforms. Project page: https://syamamori.github.io/ActuatorRealityShaping.github.io/",
+      "published": "2026-07-02T14:12:41Z",
+      "comment": "15 pages, 6 figures",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Satoshi Yamamori",
+        "Koji Ishihara",
+        "Kenjiro Minamikawa",
+        "Ryosei Ohmori",
+        "Taiyo Yasaki",
+        "Norikazu Sugimoto",
+        "Jun Morimoto"
+      ]
+    },
+    {
+      "id": "2605.19293v1",
+      "title": "Domain-Adaptive Communication-Rate Optimization for Sim-to-Real Humanoid-Robot Wireless XR Teleoperation",
+      "pdf_url": "https://arxiv.org/pdf/2605.19293v1",
+      "summary": "Wireless extended reality (XR) teleoperation provides embodied interaction capability for collecting humanoid robot demonstrations, but the large-scale adoption is restricted by the overhead of high-frequency motion transmission. This paper develops a system framework that integrates sampling, transmission, interpolation, and reconstruction and formulates a communication-rate optimization that aims to minimize the communication energy while maintaining the reconstruction accuracy of robot motion trajectories through dimension-wise sampling-rate control. Since acquiring real-time feedback from physical robots is limited by hardware costs, it is necessary to solve the problem through simulator interaction with offline real-domain data correction. To guide sim-to-real adaptation, we provide a PAC-Bayes generalization characterization that reveals the effects of latent density-ratio estimation, finite-sample deviation, and encoder bias. Building on this analysis, we propose a proximal policy optimization (PPO) method with density-ratio weighting and trust-region regularization. Experiments on public humanoid teleoperation dataset show that the proposed method improves the tradeoff between reconstruction error and communication energy consumption under sim-to-real distribution shift. We further analyze the effectiveness of the proposed algorithm across various wireless channels and dynamic motion trajectories.",
+      "published": "2026-05-19T03:13:09Z",
+      "comment": "submitted to IEEE journal",
+      "primary_category": "cs.IT",
+      "authors": [
+        "Caolu Xu",
+        "Zhiyong Chen",
+        "Meixia Tao",
+        "Li Song",
+        "Feng Yang",
+        "Wenjun Zhang"
+      ]
+    },
+    {
+      "id": "2605.15559v1",
+      "title": "NavRL++: A System-Level Framework for Improving Sim-to-Real Transfer in Reinforcement Learning-Based Robot Navigation",
+      "pdf_url": "https://arxiv.org/pdf/2605.15559v1",
+      "summary": "Recent years have witnessed significant progress in autonomous navigation using reinforcement learning. However, existing approaches largely emphasize reinforcement learning framework design, such as input representations, action spaces, and reward functions, while providing limited analysis of sim-to-real transfer and insufficient insight into how training strategies affect real-world deployment performance. To bridge this gap, we not only introduce an effective RL framework but also present a complete training and deployment pipeline, along with a systematic empirical study that disentangles the key factors affecting sim-to-real transfer in reinforcement learning-based navigation, including sensor noise, perception failures, system latency, and control response. Building on insights from this analysis, we introduce perturbation-aware fine-tuning, a post-training adaptation strategy that improves transfer robustness by explicitly accounting for empirically identified domain discrepancies. To further mitigate perception degradation and enhance control smoothness in real-world deployment, we propose a Transformer-based temporal reasoning policy that leverages short-horizon observation for navigation control. We quantitatively evaluate how individual sim-to-real perturbations and training design choices impact navigation performance across environments. Experimental results demonstrate that the proposed training strategy and policy architecture outperform learning-based baselines in both static and dynamic environments, while achieving performance comparable to optimization-based planners in static settings. We validate our approach through real-world deployment on multiple robotic platforms, including aerial and legged robots, across navigation-centric tasks such as exploration and inspection, demonstrating zero-shot sim-to-real transfer.",
+      "published": "2026-05-15T02:58:25Z",
+      "comment": "18 pages, 18 figures, 6 tables",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Zhefan Xu",
+        "Hanyu Jin",
+        "Kenji Shimada"
+      ]
+    },
+    {
+      "id": "2605.12347v1",
+      "title": "Real-Time Whole-Body Teleoperation of a Humanoid Robot Using IMU-Based Motion Capture with Sim2Sim and Sim2Real Validation",
+      "pdf_url": "https://arxiv.org/pdf/2605.12347v1",
+      "summary": "Stable, low-latency whole-body teleoperation of humanoid robots is an open research challenge, complicated by kinematic mismatches between human and robot morphologies, accumulated inertial sensor noise, non-trivial control latency, and persistent sim-to-real transfer gaps. This paper presents a complete real-time whole-body teleoperation system that maps human motion, recorded with a Virdyn IMU-based full-body motion capture suit, directly onto a Unitree G1 humanoid robot. We introduce a custom motion-processing, kinematic retargeting, and control pipeline engineered for continuous, low-latency operation without any offline buffering or learning-based components. The system is first validated in simulation using the MuJoCo physics model of the Unitree G1 (sim2sim), and then deployed without modification on the physical platform (sim2real). Experimental results demonstrate stable, synchronized reproduction of a broad motion repertoire, including walking, standing, sitting, turning, bowing, and coordinated expressive full-body gestures. This work establishes a practical, scalable framework for whole-body humanoid teleoperation using commodity wearable motion capture hardware.",
+      "published": "2026-05-12T16:22:17Z",
+      "comment": "8 pages, 4 figures",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Hamza Ahmed Durrani",
+        "Suleman Khan"
+      ]
+    },
+    {
+      "id": "2604.24916v2",
+      "title": "asRoBallet: Closing the Sim2Real Gap via Friction-Aware Reinforcement Learning for Underactuated Spherical Dynamics",
+      "pdf_url": "https://arxiv.org/pdf/2604.24916v2",
+      "summary": "We introduce asRoBallet, to the best of our knowledge, the first end-to-end reinforcement learning (RL) locomotion policy deployed on a humanoid ballbot hardware platform. Historically, ballbots have served as a canonical benchmark for underactuated and nonholonomic control, which are characterized by a reality gap in complex friction models for wheel-ball-floor interactions. While current literature demonstrates successful handling of 3D balancing with LQR and MPC, transitioning to actual hardware for a humanoid ballbot using RL is currently hindered by critical gaps in contact modeling, actuator latency & jitter, and safe hardware exploration. This study proposes a high-fidelity MuJoCo simulation that explicitly models the discrete roller mechanics of ETH-type omni-wheels, thereby capturing parasitic vibrations and contact discontinuities that have previously been ignored. We also developed a Friction-Aware Reinforcement Learning framework that achieves zero-shot Sim2Real transfer by mastering the coupled rolling, lateral, and torsional friction channels at the wheel-ball and ball-floor interfaces. We designed asRoBallet through subtractive reconfiguration, repurposing key components from an overconstrained quadruped and integrating them into a newly designed structural frame to achieve a robust research platform at low cost. We also developed a generalized iOS ecosystem that transforms consumer electronics into a low-latency interface, enabling a single operator to orchestrate expressive humanoid maneuvers via intuitive natural motion.",
+      "published": "2026-04-27T18:51:01Z",
+      "comment": "10 pages, 9 figure, accepted for RSS2026. For Supplementary Videos, see https://bionicdl.ancorasir.com/?p=2238",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Fang Wan",
+        "Guangyi Huang",
+        "Tianyu Wu",
+        "Zishang Zhang",
+        "Bangchao Huang",
+        "Haoran Sun",
+        "Mingdong Chen",
+        "Chaoyang Song"
+      ]
+    },
+    {
+      "id": "2604.11090v1",
+      "title": "Simulator Adaptation for Sim-to-Real Learning of Legged Locomotion via Proprioceptive Distribution Matching",
+      "pdf_url": "https://arxiv.org/pdf/2604.11090v1",
+      "summary": "Simulation trained legged locomotion policies often exhibit performance loss on hardware due to dynamics discrepancies between the simulator and the real world, highlighting the need for approaches that adapt the simulator itself to better match hardware behavior. Prior work typically quantify these discrepancies through precise, time-aligned matching of joint and base trajectories. This process requires motion capture, privileged sensing, and carefully controlled initial conditions. We introduce a practical alternative based on proprioceptive distribution matching, which compares hardware and simulation rollouts as distributions of joint observations and actions, eliminating the need for time alignment or external sensing. Using this metric as a black-box objective, we explore adapting simulator dynamics through parameter identification, action-delta models, and residual actuator models. Our approach matches the parameter recovery and policy-performance gains of privileged state-matching baselines across extensive sim-to-sim ablations on the Go2 quadruped. Real-world experiments demonstrate substantial drift reduction using less than five minutes of hardware data, even for a challenging two-legged walking behavior. These results demonstrate that proprioceptive distribution matching provides a practical and effective route to simulator adaptation for sim-to-real transfer of learned legged locomotion.",
+      "published": "2026-04-13T07:10:52Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Jeremy Dao",
+        "Alan Fern"
+      ]
+    },
+    {
+      "id": "2603.21853v2",
+      "title": "Sim-to-Real of Humanoid Locomotion Policies via Joint Torque Space Perturbation Injection",
+      "pdf_url": "https://arxiv.org/pdf/2603.21853v2",
+      "summary": "This paper proposes a novel alternative to existing sim-to-real methods for training control policies with simulated experiences. Unlike prior methods that typically rely on domain randomization over a fixed finite set of parameters, the proposed approach injects state-dependent perturbations into the input joint torque during forward simulation. These perturbations are designed to simulate a broader spectrum of reality gaps than standard parameter randomization without requiring additional training. By using neural networks as flexible perturbation generators, the proposed method can represent complex, state-dependent uncertainties, such as nonlinear actuator dynamics and contact compliance, that parametric randomization cannot capture. Experimental results demonstrate that the proposed approach enables humanoid locomotion policies to achieve superior robustness against complex, unseen reality gaps in both simulation and real-world deployment.",
+      "published": "2026-03-23T11:43:16Z",
+      "comment": "Duplication, resubmission of our previous paper arXiv:2504.06585",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Junhyeok Rui Cha",
+        "Woohyun Cha",
+        "Jaeyong Shin",
+        "Donghyeon Kim",
+        "Jaeheung Park"
+      ]
+    },
+    {
+      "id": "2603.15084v1",
+      "title": "HALO:Closing Sim-to-Real Gap for Heavy-loaded Humanoid Agile Motion Skills via Differentiable Simulation",
+      "pdf_url": "https://arxiv.org/pdf/2603.15084v1",
+      "summary": "Humanoid robots deployed in real-world scenarios often need to carry unknown payloads, which introduce significant mismatch and degrade the effectiveness of simulation-to-reality reinforcement learning methods. To address this challenge, we propose a two-stage gradient-based system identification framework built on the differentiable simulator MuJoCo XLA. The first stage calibrates the nominal robot model using real-world data to reduce intrinsic sim-to-real discrepancies, while the second stage further identifies the mass distribution of the unknown payload. By explicitly reducing structured model bias prior to policy training, our approach enables zero-shot transfer of reinforcement learning policies to hardware under heavy-load conditions. Extensive simulation and real-world experiments demonstrate more precise parameter identification, improved motion tracking accuracy, and substantially enhanced agility and robustness compared to existing baselines. Project Page: https://mwondering.github.io/halo-humanoid/",
+      "published": "2026-03-16T10:38:05Z",
+      "comment": "9 pages, 5 figures, conference",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Xingyi Wang",
+        "Chenyun Zhang",
+        "Weiji Xie",
+        "Chao Yu",
+        "Wei Song",
+        "Chenjia Bai",
+        "Shiqiang Zhu"
+      ]
+    },
+    {
+      "id": "2602.08594v2",
+      "title": "MOSAIC: Bridging the Sim-to-Real Gap in Generalist Humanoid Motion Tracking and Teleoperation with Rapid Residual Adaptation",
+      "pdf_url": "https://arxiv.org/pdf/2602.08594v2",
+      "summary": "Generalist humanoid motion trackers have recently achieved strong simulation metrics by scaling data and training, yet often remain brittle on hardware during sustained teleoperation due to interface- and dynamics-induced errors. We present MOSAIC, an open-source, full-stack system for humanoid motion tracking and whole-body teleoperation across multiple interfaces. MOSAIC first learns a teleoperation-oriented general motion tracker via RL on a multi-source motion bank with adaptive resampling and rewards that emphasize world-frame motion consistency, which is critical for mobile teleoperation. To bridge the sim-to-real interface gap without sacrificing generality, MOSAIC then performs rapid residual adaptation: an interface-specific policy is trained using minimal interface-specific data, and then distilled into the general tracker through an additive residual module, outperforming naive fine-tuning or continual learning. We validate MOSAIC with systematic ablations, out-of-distribution benchmarking, and real-robot experiments demonstrating robust offline motion replay and online long-horizon teleoperation under realistic latency and noise. Project page: baai-humanoid.github.io/MOSAIC.",
+      "published": "2026-02-09T12:35:01Z",
+      "comment": "add project page: training codes and data are open sourced",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Zhenguo Sun",
+        "Bo-Sheng Huang",
+        "Yibo Peng",
+        "Xukun Li",
+        "Jingyu Ma",
+        "Yu Sun",
+        "Zhe Li",
+        "Haojun Jiang",
+        "Biao Gao",
+        "Zhenshan Bing",
+        "Xinlong Wang",
+        "Alois Knoll"
+      ]
+    },
+    {
+      "id": "2512.12437v1",
+      "title": "Sim2Real Reinforcement Learning for Soccer skills",
+      "pdf_url": "https://arxiv.org/pdf/2512.12437v1",
+      "summary": "This thesis work presents a more efficient and effective approach to training control-related tasks for humanoid robots using Reinforcement Learning (RL). The traditional RL methods are limited in adapting to real-world environments, complexity, and natural motions, but the proposed approach overcomes these limitations by using curriculum training and Adversarial Motion Priors (AMP) technique. The results show that the developed RL policies for kicking, walking, and jumping are more dynamic, and adaptive, and outperformed previous methods. However, the transfer of the learned policy from simulation to the real world was unsuccessful, highlighting the limitations of current RL methods in fully adapting to real-world scenarios.",
+      "published": "2025-12-13T19:29:35Z",
+      "comment": "Undergrad Thesis",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Jonathan Spraggett"
+      ]
+    },
+    {
+      "id": "2512.01996v1",
+      "title": "Learning Sim-to-Real Humanoid Locomotion in 15 Minutes",
+      "pdf_url": "https://arxiv.org/pdf/2512.01996v1",
+      "summary": "Massively parallel simulation has reduced reinforcement learning (RL) training time for robots from days to minutes. However, achieving fast and reliable sim-to-real RL for humanoid control remains difficult due to the challenges introduced by factors such as high dimensionality and domain randomization. In this work, we introduce a simple and practical recipe based on off-policy RL algorithms, i.e., FastSAC and FastTD3, that enables rapid training of humanoid locomotion policies in just 15 minutes with a single RTX 4090 GPU. Our simple recipe stabilizes off-policy RL algorithms at massive scale with thousands of parallel environments through carefully tuned design choices and minimalist reward functions. We demonstrate rapid end-to-end learning of humanoid locomotion controllers on Unitree G1 and Booster T1 robots under strong domain randomization, e.g., randomized dynamics, rough terrain, and push perturbations, as well as fast training of whole-body human-motion tracking policies. We provide videos and open-source implementation at: https://younggyo.me/fastsac-humanoid.",
+      "published": "2025-12-01T18:55:17Z",
+      "comment": "Project website: https://younggyo.me/fastsac-humanoid",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Younggyo Seo",
+        "Carmelo Sferrazza",
+        "Juyue Chen",
+        "Guanya Shi",
+        "Rocky Duan",
+        "Pieter Abbeel"
+      ]
+    },
+    {
+      "id": "2512.01061v1",
+      "title": "Opening the Sim-to-Real Door for Humanoid Pixel-to-Action Policy Transfer",
+      "pdf_url": "https://arxiv.org/pdf/2512.01061v1",
+      "summary": "Recent progress in GPU-accelerated, photorealistic simulation has opened a scalable data-generation path for robot learning, where massive physics and visual randomization allow policies to generalize beyond curated environments. Building on these advances, we develop a teacher-student-bootstrap learning framework for vision-based humanoid loco-manipulation, using articulated-object interaction as a representative high-difficulty benchmark. Our approach introduces a staged-reset exploration strategy that stabilizes long-horizon privileged-policy training, and a GRPO-based fine-tuning procedure that mitigates partial observability and improves closed-loop consistency in sim-to-real RL. Trained entirely on simulation data, the resulting policy achieves robust zero-shot performance across diverse door types and outperforms human teleoperators by up to 31.7% in task completion time under the same whole-body control stack. This represents the first humanoid sim-to-real policy capable of diverse articulated loco-manipulation using pure RGB perception.",
+      "published": "2025-11-30T20:07:13Z",
+      "comment": "https://doorman-humanoid.github.io/",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Haoru Xue",
+        "Tairan He",
+        "Zi Wang",
+        "Qingwei Ben",
+        "Wenli Xiao",
+        "Zhengyi Luo",
+        "Xingye Da",
+        "Fernando Casta\u00f1eda",
+        "Guanya Shi",
+        "Shankar Sastry",
+        "Linxi \"Jim\" Fan",
+        "Yuke Zhu"
+      ]
+    },
+    {
+      "id": "2511.15200v2",
+      "title": "VIRAL: Visual Sim-to-Real at Scale for Humanoid Loco-Manipulation",
+      "pdf_url": "https://arxiv.org/pdf/2511.15200v2",
+      "summary": "A key barrier to the real-world deployment of humanoid robots is the lack of autonomous loco-manipulation skills. We introduce VIRAL, a visual sim-to-real framework that learns humanoid loco-manipulation entirely in simulation and deploys it zero-shot to real hardware. VIRAL follows a teacher-student design: a privileged RL teacher, operating on full state, learns long-horizon loco-manipulation using a delta action space and reference state initialization. A vision-based student policy is then distilled from the teacher via large-scale simulation with tiled rendering, trained with a mixture of online DAgger and behavior cloning. We find that compute scale is critical: scaling simulation to tens of GPUs (up to 64) makes both teacher and student training reliable, while low-compute regimes often fail. To bridge the sim-to-real gap, VIRAL combines large-scale visual domain randomization over lighting, materials, camera parameters, image quality, and sensor delays--with real-to-sim alignment of the dexterous hands and cameras. Deployed on a Unitree G1 humanoid, the resulting RGB-based policy performs continuous loco-manipulation for up to 54 cycles, generalizing to diverse spatial and appearance variations without any real-world fine-tuning, and approaching expert-level teleoperation performance. Extensive ablations dissect the key design choices required to make RGB-based humanoid loco-manipulation work in practice.",
+      "published": "2025-11-19T07:39:29Z",
+      "comment": "Project website: https://viral-humanoid.github.io/",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Tairan He",
+        "Zi Wang",
+        "Haoru Xue",
+        "Qingwei Ben",
+        "Zhengyi Luo",
+        "Wenli Xiao",
+        "Ye Yuan",
+        "Xingye Da",
+        "Fernando Casta\u00f1eda",
+        "Shankar Sastry",
+        "Changliu Liu",
+        "Guanya Shi",
+        "Linxi Fan",
+        "Yuke Zhu"
+      ]
+    },
+    {
+      "id": "2511.06465v1",
+      "title": "Sim-to-Real Transfer in Deep Reinforcement Learning for Bipedal Locomotion",
+      "pdf_url": "https://arxiv.org/pdf/2511.06465v1",
+      "summary": "This chapter addresses the critical challenge of simulation-to-reality (sim-to-real) transfer for deep reinforcement learning (DRL) in bipedal locomotion. After contextualizing the problem within various control architectures, we dissect the ``curse of simulation'' by analyzing the primary sources of sim-to-real gap: robot dynamics, contact modeling, state estimation, and numerical solvers. Building on this diagnosis, we structure the solutions around two complementary philosophies. The first is to shrink the gap through model-centric strategies that systematically improve the simulator's physical fidelity. The second is to harden the policy, a complementary approach that uses in-simulation robustness training and post-deployment adaptation to make the policy inherently resilient to model inaccuracies. The chapter concludes by synthesizing these philosophies into a strategic framework, providing a clear roadmap for developing and evaluating robust sim-to-real solutions.",
+      "published": "2025-11-09T17:20:04Z",
+      "comment": "Sim-to-real for bipedal locomotion chapter",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Lingfan Bao",
+        "Tianhu Peng",
+        "Chengxu Zhou"
+      ]
+    },
+    {
+      "id": "2510.01708v3",
+      "title": "PolySim: Bridging the Sim-to-Real Gap for Humanoid Control via Multi-Simulator Dynamics Randomization",
+      "pdf_url": "https://arxiv.org/pdf/2510.01708v3",
+      "summary": "Humanoid whole-body control (WBC) policies trained in simulation often suffer from the sim-to-real gap, which fundamentally arises from simulator inductive bias, the inherent assumptions and limitations of any single simulator. These biases lead to nontrivial discrepancies both across simulators and between simulation and the real world. To mitigate the effect of simulator inductive bias, the key idea is to train policies jointly across multiple simulators, encouraging the learned controller to capture dynamics that generalize beyond any single simulator's assumptions. We thus introduce PolySim, a WBC training platform that integrates multiple heterogeneous simulators. PolySim can launch parallel environments from different engines simultaneously within a single training run, thereby realizing dynamics-level domain randomization. Theoretically, we show that PolySim yields a tighter upper bound on simulator inductive bias than single-simulator training. In experiments, PolySim substantially reduces motion-tracking error in sim-to-sim evaluations; for example, on MuJoCo, it improves execution success by 52.8 over an IsaacSim baseline. PolySim further enables zero-shot deployment on a real Unitree G1 without additional fine-tuning, showing effective transfer from simulation to the real world. We will release the PolySim code upon acceptance of this work.",
+      "published": "2025-10-02T06:31:42Z",
+      "comment": "8 pages, 5 figures",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Zixing Lei",
+        "Zibo Zhou",
+        "Sheng Yin",
+        "Yueru Chen",
+        "Qingyao Xu",
+        "Weixin Li",
+        "Yunhong Wang",
+        "Bowei Tang",
+        "Wei Jing",
+        "Siheng Chen"
+      ]
+    },
+    {
+      "id": "2509.12858v1",
+      "title": "Contrastive Representation Learning for Robust Sim-to-Real Transfer of Adaptive Humanoid Locomotion",
+      "pdf_url": "https://arxiv.org/pdf/2509.12858v1",
+      "summary": "Reinforcement learning has produced remarkable advances in humanoid locomotion, yet a fundamental dilemma persists for real-world deployment: policies must choose between the robustness of reactive proprioceptive control or the proactivity of complex, fragile perception-driven systems. This paper resolves this dilemma by introducing a paradigm that imbues a purely proprioceptive policy with proactive capabilities, achieving the foresight of perception without its deployment-time costs. Our core contribution is a contrastive learning framework that compels the actor's latent state to encode privileged environmental information from simulation. Crucially, this ``distilled awareness\" empowers an adaptive gait clock, allowing the policy to proactively adjust its rhythm based on an inferred understanding of the terrain. This synergy resolves the classic trade-off between rigid, clocked gaits and unstable clock-free policies. We validate our approach with zero-shot sim-to-real transfer to a full-sized humanoid, demonstrating highly robust locomotion over challenging terrains, including 30 cm high steps and 26.5\u00b0 slopes, proving the effectiveness of our method. Website: https://lu-yidan.github.io/cra-loco.",
+      "published": "2025-09-16T09:15:52Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Yidan Lu",
+        "Rurui Yang",
+        "Qiran Kou",
+        "Mengting Chen",
+        "Tao Fan",
+        "Peter Cui",
+        "Yinzhao Dong",
+        "Peng Lu"
+      ]
+    },
+    {
+      "id": "2509.06342v2",
+      "title": "Towards bridging the gap: Systematic sim-to-real transfer for diverse legged robots",
+      "pdf_url": "https://arxiv.org/pdf/2509.06342v2",
+      "summary": "Legged robots must achieve both robust locomotion and energy efficiency to be practical in real-world environments. Yet controllers trained in simulation often fail to transfer reliably, and most existing approaches neglect actuator-specific energy losses or depend on complex, hand-tuned reward formulations. We propose a framework that integrates sim-to-real reinforcement learning with a physics-grounded energy model for permanent magnet synchronous motors. The framework requires a minimal parameter set to capture the simulation-to-reality gap and employs a compact four-term reward with a first-principle-based energetic loss formulation that balances electrical and mechanical dissipation. We evaluate and validate the approach through a bottom-up dynamic parameter identification study, spanning actuators, full-robot in-air trajectories and on-ground locomotion. The framework is tested on three primary platforms and deployed on ten additional robots, demonstrating reliable policy transfer without randomization of dynamic parameters. Our method improves energetic efficiency over state-of-the-art methods, achieving a 32 percent reduction in the full Cost of Transport of ANYmal (value 1.27). All code, models, and datasets are publicly available.",
+      "published": "2025-09-08T05:32:28Z",
+      "comment": "Published in The International Journal of Robotics Research (IJRR). 25 Figures, 7 Tables. Open-source software and data available",
+      "primary_category": "cs.RO",
+      "journal_ref": "The International Journal of Robotics Research, 2026",
+      "doi": "10.1177/02783649261459628",
+      "authors": [
+        "Filip Bjelonic",
+        "Fabian Tischhauser",
+        "Marco Hutter"
+      ]
+    },
+    {
+      "id": "2506.01141v3",
+      "title": "Standing Tall: Sim to Real Fall Classification and Lead Time Prediction for Bipedal Robots",
+      "pdf_url": "https://arxiv.org/pdf/2506.01141v3",
+      "summary": "This paper extends a previously proposed fall prediction algorithm to a real-time (online) setting, with implementations in both hardware and simulation. The system is validated on the full-sized bipedal robot Digit, where the real-time version achieves performance comparable to the offline implementation while maintaining a zero false positive rate, an average lead time (defined as the difference between the true and predicted fall time) of 1.1s (well above the required minimum of 0.2s), and a maximum lead time error of just 0.03s. It also achieves a high recovery rate of 0.97, demonstrating its effectiveness in real-world deployment. In addition to the real-time implementation, this work identifies key limitations of the original algorithm, particularly under omnidirectional faults, and introduces a fine-tuned strategy to improve robustness. The enhanced algorithm shows measurable improvements across all evaluated metrics, including a 0.05 reduction in average false positive rate and a 1.19s decrease in the maximum error of the average predicted lead time.",
+      "published": "2025-06-01T19:51:05Z",
+      "comment": "This work has been submitted to the IEEE for possible publication",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Gokul Prabhakaran",
+        "Jessy W. Grizzle",
+        "M. Eva Mungai"
+      ]
+    },
+    {
+      "id": "2505.14266v1",
+      "title": "Sampling-Based System Identification with Active Exploration for Legged Robot Sim2Real Learning",
+      "pdf_url": "https://arxiv.org/pdf/2505.14266v1",
+      "summary": "Sim-to-real discrepancies hinder learning-based policies from achieving high-precision tasks in the real world. While Domain Randomization (DR) is commonly used to bridge this gap, it often relies on heuristics and can lead to overly conservative policies with degrading performance when not properly tuned. System Identification (Sys-ID) offers a targeted approach, but standard techniques rely on differentiable dynamics and/or direct torque measurement, assumptions that rarely hold for contact-rich legged systems. To this end, we present SPI-Active (Sampling-based Parameter Identification with Active Exploration), a two-stage framework that estimates physical parameters of legged robots to minimize the sim-to-real gap. SPI-Active robustly identifies key physical parameters through massive parallel sampling, minimizing state prediction errors between simulated and real-world trajectories. To further improve the informativeness of collected data, we introduce an active exploration strategy that maximizes the Fisher Information of the collected real-world trajectories via optimizing the input commands of an exploration policy. This targeted exploration leads to accurate identification and better generalization across diverse tasks. Experiments demonstrate that SPI-Active enables precise sim-to-real transfer of learned policies to the real world, outperforming baselines by 42-63% in various locomotion tasks.",
+      "published": "2025-05-20T12:16:26Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Nikhil Sobanbabu",
+        "Guanqi He",
+        "Tairan He",
+        "Yuxiang Yang",
+        "Guanya Shi"
+      ]
+    },
+    {
+      "id": "2505.12222v3",
+      "title": "Learning Impact-Rich Rotational Maneuvers via Centroidal Velocity Rewards and Sim-to-Real Techniques: A One-Leg Hopper Flip Case Study",
+      "pdf_url": "https://arxiv.org/pdf/2505.12222v3",
+      "summary": "Dynamic rotational maneuvers, such as front flips, inherently involve large angular momentum generation and intense impact forces, presenting major challenges for reinforcement learning and sim-to-real transfer. In this work, we propose a general framework for learning and deploying impact-rich, rotation-intensive behaviors through centroidal velocity-based rewards and actuator-aware sim-to-real techniques. We identify that conventional link-level reward formulations fail to induce true whole-body rotation and introduce a centroidal angular velocity reward that accurately captures system-wide rotational dynamics. To bridge the sim-to-real gap under extreme conditions, we model motor operating regions (MOR) and apply transmission load regularization to ensure realistic torque commands and mechanical robustness. Using the one-leg hopper front flip as a representative case study, we demonstrate the first successful hardware realization of a full front flip. Our results highlight that incorporating centroidal dynamics and actuator constraints is critical for reliably executing highly dynamic motions. A supplementary video is available at: https://youtu.be/atMAVI4s1RY",
+      "published": "2025-05-18T03:46:47Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Dongyun Kang",
+        "Gijeong Kim",
+        "JongHun Choe",
+        "Hajun Kim",
+        "Hae-Won Park"
+      ]
+    },
+    {
+      "id": "2504.15414v1",
+      "title": "Post-Convergence Sim-to-Real Policy Transfer: A Principled Alternative to Cherry-Picking",
+      "pdf_url": "https://arxiv.org/pdf/2504.15414v1",
+      "summary": "Learning-based approaches, particularly reinforcement learning (RL), have become widely used for developing control policies for autonomous agents, such as locomotion policies for legged robots. RL training typically maximizes a predefined reward (or minimizes a corresponding cost/loss) by iteratively optimizing policies within a simulator. Starting from a randomly initialized policy, the empirical expected reward follows a trajectory with an overall increasing trend. While some policies become temporarily stuck in local optima, a well-defined training process generally converges to a reward level with noisy oscillations. However, selecting a policy for real-world deployment is rarely an analytical decision (i.e., simply choosing the one with the highest reward) and is instead often performed through trial and error. To improve sim-to-real transfer, most research focuses on the pre-convergence stage, employing techniques such as domain randomization, multi-fidelity training, adversarial training, and architectural innovations. However, these methods do not eliminate the inevitable convergence trajectory and noisy oscillations of rewards, leading to heuristic policy selection or cherry-picking. This paper addresses the post-convergence sim-to-real transfer problem by introducing a worst-case performance transference optimization approach, formulated as a convex quadratic-constrained linear programming problem. Extensive experiments demonstrate its effectiveness in transferring RL-based locomotion policies from simulation to real-world laboratory tests.",
+      "published": "2025-04-21T19:48:05Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Dylan Khor",
+        "Bowen Weng"
+      ]
+    },
+    {
+      "id": "2504.06585v2",
+      "title": "Sim-to-Real of Humanoid Locomotion Policies via Joint Torque Space Perturbation Injection",
+      "pdf_url": "https://arxiv.org/pdf/2504.06585v2",
+      "summary": "This paper proposes a novel alternative to existing sim-to-real methods for training control policies with simulated experiences. Prior sim-to-real methods for legged robots mostly rely on the domain randomization approach, where a fixed finite set of simulation parameters is randomized during training. Instead, our method adds state-dependent perturbations to the input joint torque used for forward simulation during the training phase. These state-dependent perturbations are designed to simulate a broader range of reality gaps than those captured by randomizing a fixed set of simulation parameters. Experimental results show that our method enables humanoid locomotion policies that achieve greater robustness against complex reality gaps unseen in the training domain.",
+      "published": "2025-04-09T05:25:57Z",
+      "comment": "This work has been submitted to the IEEE for possible publication",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Junhyeok Rui Cha",
+        "Woohyun Cha",
+        "Jaeyong Shin",
+        "Donghyeon Kim",
+        "Jaeheung Park"
+      ]
+    },
+    {
+      "id": "2503.24361v2",
+      "title": "Sim-and-Real Co-Training: A Simple Recipe for Vision-Based Robotic Manipulation",
+      "pdf_url": "https://arxiv.org/pdf/2503.24361v2",
+      "summary": "Large real-world robot datasets hold great potential to train generalist robot models, but scaling real-world human data collection is time-consuming and resource-intensive. Simulation has great potential in supplementing large-scale data, especially with recent advances in generative AI and automated data generation tools that enable scalable creation of robot behavior datasets. However, training a policy solely in simulation and transferring it to the real world often demands substantial human effort to bridge the reality gap. A compelling alternative is to co-train the policy on a mixture of simulation and real-world datasets. Preliminary studies have recently shown this strategy to substantially improve the performance of a policy over one trained on a limited amount of real-world data. Nonetheless, the community lacks a systematic understanding of sim-and-real co-training and what it takes to reap the benefits of simulation data for real-robot learning. This work presents a simple yet effective recipe for utilizing simulation data to solve vision-based robotic manipulation tasks. We derive this recipe from comprehensive experiments that validate the co-training strategy on various simulation and real-world datasets. Using two domains--a robot arm and a humanoid--across diverse tasks, we demonstrate that simulation data can enhance real-world task performance by an average of 38%, even with notable differences between the simulation and real-world data. Videos and additional results can be found at https://co-training.github.io/",
+      "published": "2025-03-31T17:39:38Z",
+      "comment": "Project website: https://co-training.github.io/",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Abhiram Maddukuri",
+        "Zhenyu Jiang",
+        "Lawrence Yunliang Chen",
+        "Soroush Nasiriany",
+        "Yuqi Xie",
+        "Yu Fang",
+        "Wenqi Huang",
+        "Zu Wang",
+        "Zhenjia Xu",
+        "Nikita Chernyadev",
+        "Scott Reed",
+        "Ken Goldberg",
+        "Ajay Mandlekar",
+        "Linxi Fan",
+        "Yuke Zhu"
+      ]
+    },
+    {
+      "id": "2502.20396v2",
+      "title": "Sim-to-Real Reinforcement Learning for Vision-Based Dexterous Manipulation on Humanoids",
+      "pdf_url": "https://arxiv.org/pdf/2502.20396v2",
+      "summary": "Learning generalizable robot manipulation policies, especially for complex multi-fingered humanoids, remains a significant challenge. Existing approaches primarily rely on extensive data collection and imitation learning, which are expensive, labor-intensive, and difficult to scale. Sim-to-real reinforcement learning (RL) offers a promising alternative, but has mostly succeeded in simpler state-based or single-hand setups. How to effectively extend this to vision-based, contact-rich bimanual manipulation tasks remains an open question. In this paper, we introduce a practical sim-to-real RL recipe that trains a humanoid robot to perform three challenging dexterous manipulation tasks: grasp-and-reach, box lift and bimanual handover. Our method features an automated real-to-sim tuning module, a generalized reward formulation based on contact and object goals, a divide-and-conquer policy distillation framework, and a hybrid object representation strategy with modality-specific augmentation. We demonstrate high success rates on unseen objects and robust, adaptive policy behaviors -- highlighting that vision-based dexterous manipulation via sim-to-real RL is not only viable, but also scalable and broadly applicable to real-world humanoid manipulation tasks.",
+      "published": "2025-02-27T18:59:52Z",
+      "comment": "Published at CoRL 2025. Project page can be found at https://toruowo.github.io/recipe/",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Toru Lin",
+        "Kartik Sachdev",
+        "Linxi Fan",
+        "Jitendra Malik",
+        "Yuke Zhu"
+      ]
+    },
+    {
+      "id": "2502.01536v3",
+      "title": "VR-Robo: A Real-to-Sim-to-Real Framework for Visual Robot Navigation and Locomotion",
+      "pdf_url": "https://arxiv.org/pdf/2502.01536v3",
+      "summary": "Recent success in legged robot locomotion is attributed to the integration of reinforcement learning and physical simulators. However, these policies often encounter challenges when deployed in real-world environments due to sim-to-real gaps, as simulators typically fail to replicate visual realism and complex real-world geometry. Moreover, the lack of realistic visual rendering limits the ability of these policies to support high-level tasks requiring RGB-based perception like ego-centric navigation. This paper presents a Real-to-Sim-to-Real framework that generates photorealistic and physically interactive \"digital twin\" simulation environments for visual navigation and locomotion learning. Our approach leverages 3D Gaussian Splatting (3DGS) based scene reconstruction from multi-view images and integrates these environments into simulations that support ego-centric visual perception and mesh-based physical interactions. To demonstrate its effectiveness, we train a reinforcement learning policy within the simulator to perform a visual goal-tracking task. Extensive experiments show that our framework achieves RGB-only sim-to-real policy transfer. Additionally, our framework facilitates the rapid adaptation of robot policies with effective exploration capability in complex new environments, highlighting its potential for applications in households and factories.",
+      "published": "2025-02-03T17:15:05Z",
+      "comment": "Project Page: https://vr-robo.github.io/",
+      "primary_category": "cs.RO",
+      "doi": "10.1109/LRA.2025.3575648",
+      "authors": [
+        "Shaoting Zhu",
+        "Linzhan Mou",
+        "Derun Li",
+        "Baijun Ye",
+        "Runhan Huang",
+        "Hang Zhao"
+      ]
+    },
+    {
+      "id": "2501.09905v4",
+      "title": "SLIM: Sim-to-Real Legged Instructive Manipulation via Long-Horizon Visuomotor Learning",
+      "pdf_url": "https://arxiv.org/pdf/2501.09905v4",
+      "summary": "We present a low-cost legged mobile manipulation system that solves long-horizon real-world tasks, trained by reinforcement learning purely in simulation. This system is made possible by 1) a hierarchical design of a high-level policy for visual-mobile manipulation following task instructions, and a low-level quadruped locomotion policy, 2) a teacher and student training pipeline for the high level, which trains a teacher to tackle long-horizon tasks using privileged task decomposition and target object information, and further trains a student for visual-mobile manipulation via RL guided by the teacher's behavior, and 3) a suite of techniques for minimizing the sim-to-real gap.   In contrast to many previous works that use high-end equipments, our system demonstrates effective performance with more accessible hardware -- specifically, a Unitree Go1 quadruped, a WidowX-250S arm, and a single wrist-mounted RGB camera -- despite the increased challenges of sim-to-real transfer. Trained fully in simulation, a single policy autonomously solves long-horizon tasks involving search, move to, grasp, transport, and drop into, achieving nearly 80% real-world success. This performance is comparable to that of expert human teleoperation on the same tasks while the robot is more efficient, operating at about 1.5x the speed of the teleoperation. Finally, we perform extensive ablations on key techniques for efficient RL training and effective sim-to-real transfer, and demonstrate effective deployment across diverse indoor and outdoor scenes under various lighting conditions.",
+      "published": "2025-01-17T01:32:18Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Haichao Zhang",
+        "Haonan Yu",
+        "Le Zhao",
+        "Andrew Choi",
+        "Qinxun Bai",
+        "Break Yang",
+        "Wei Xu"
+      ]
+    },
+    {
+      "id": "2501.02902v1",
+      "title": "Sim-to-Real Transfer for Mobile Robots with Reinforcement Learning: from NVIDIA Isaac Sim to Gazebo and Real ROS 2 Robots",
+      "pdf_url": "https://arxiv.org/pdf/2501.02902v1",
+      "summary": "Unprecedented agility and dexterous manipulation have been demonstrated with controllers based on deep reinforcement learning (RL), with a significant impact on legged and humanoid robots. Modern tooling and simulation platforms, such as NVIDIA Isaac Sim, have been enabling such advances. This article focuses on demonstrating the applications of Isaac in local planning and obstacle avoidance as one of the most fundamental ways in which a mobile robot interacts with its environments. Although there is extensive research on proprioception-based RL policies, the article highlights less standardized and reproducible approaches to exteroception. At the same time, the article aims to provide a base framework for end-to-end local navigation policies and how a custom robot can be trained in such simulation environment. We benchmark end-to-end policies with the state-of-the-art Nav2, navigation stack in Robot Operating System (ROS). We also cover the sim-to-real transfer process by demonstrating zero-shot transferability of policies trained in the Isaac simulator to real-world robots. This is further evidenced by the tests with different simulated robots, which show the generalization of the learned policy. Finally, the benchmarks demonstrate comparable performance to Nav2, opening the door to quick deployment of state-of-the-art end-to-end local planners for custom robot platforms, but importantly furthering the possibilities by expanding the state and action spaces or task definitions for more complex missions. Overall, with this article we introduce the most important steps, and aspects to consider, in deploying RL policies for local path planning and obstacle avoidance with Isaac Sim training, Gazebo testing, and ROS 2 for real-time inference in real robots. The code is available at https://github.com/sahars93/RL-Navigation.",
+      "published": "2025-01-06T10:26:16Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Sahar Salimpour",
+        "Jorge Pe\u00f1a-Queralta",
+        "Diego Paez-Granados",
+        "Jukka Heikkonen",
+        "Tomi Westerlund"
+      ]
+    },
+    {
+      "id": "2409.17992v3",
+      "title": "LoopSR: Looping Sim-and-Real for Lifelong Policy Adaptation of Legged Robots",
+      "pdf_url": "https://arxiv.org/pdf/2409.17992v3",
+      "summary": "Reinforcement Learning (RL) has shown its remarkable and generalizable capability in legged locomotion through sim-to-real transfer. However, while adaptive methods like domain randomization are expected to enhance policy robustness across diverse environments, they potentially compromise the policy's performance in any specific environment, leading to suboptimal real-world deployment due to the No Free Lunch theorem. To address this, we propose LoopSR, a lifelong policy adaptation framework that continuously refines RL policies in the post-deployment stage. LoopSR employs a transformer-based encoder to map real-world trajectories into a latent space and reconstruct a digital twin of the real world for further improvement. Autoencoder architecture and contrastive learning methods are adopted to enhance feature extraction of real-world dynamics. Simulation parameters for continual training are derived by combining predicted values from the decoder with retrieved parameters from a pre-collected simulation trajectory dataset. By leveraging simulated continual training, LoopSR achieves superior data efficiency compared with strong baselines, yielding eminent performance with limited data in both sim-to-sim and sim-to-real experiments. Please refer to https://peilinwu.site/looping-sim-and-real.github.io/ for videos and code.",
+      "published": "2024-09-26T16:02:25Z",
+      "comment": "IROS 2025",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Peilin Wu",
+        "Weiji Xie",
+        "Jiahang Cao",
+        "Hang Lai",
+        "Weinan Zhang"
+      ]
+    },
+    {
+      "id": "2409.15710v1",
+      "title": "Autotuning Bipedal Locomotion MPC with GRFM-Net for Efficient Sim-to-Real Transfer",
+      "pdf_url": "https://arxiv.org/pdf/2409.15710v1",
+      "summary": "Bipedal locomotion control is essential for humanoid robots to navigate complex, human-centric environments. While optimization-based control designs are popular for integrating sophisticated models of humanoid robots, they often require labor-intensive manual tuning. In this work, we address the challenges of parameter selection in bipedal locomotion control using DiffTune, a model-based autotuning method that leverages differential programming for efficient parameter learning. A major difficulty lies in balancing model fidelity with differentiability. We address this difficulty using a low-fidelity model for differentiability, enhanced by a Ground Reaction Force-and-Moment Network (GRFM-Net) to capture discrepancies between MPC commands and actual control effects. We validate the parameters learned by DiffTune with GRFM-Net in hardware experiments, which demonstrates the parameters' optimality in a multi-objective setting compared with baseline parameters, reducing the total loss by up to 40.5$\\%$ compared with the expert-tuned parameters. The results confirm the GRFM-Net's effectiveness in mitigating the sim-to-real gap, improving the transferability of simulation-learned parameters to real hardware.",
+      "published": "2024-09-24T03:58:18Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Qianzhong Chen",
+        "Junheng Li",
+        "Sheng Cheng",
+        "Naira Hovakimyan",
+        "Quan Nguyen"
+      ]
+    },
+    {
+      "id": "2404.05695v2",
+      "title": "Humanoid-Gym: Reinforcement Learning for Humanoid Robot with Zero-Shot Sim2Real Transfer",
+      "pdf_url": "https://arxiv.org/pdf/2404.05695v2",
+      "summary": "Humanoid-Gym is an easy-to-use reinforcement learning (RL) framework based on Nvidia Isaac Gym, designed to train locomotion skills for humanoid robots, emphasizing zero-shot transfer from simulation to the real-world environment. Humanoid-Gym also integrates a sim-to-sim framework from Isaac Gym to Mujoco that allows users to verify the trained policies in different physical simulations to ensure the robustness and generalization of the policies. This framework is verified by RobotEra's XBot-S (1.2-meter tall humanoid robot) and XBot-L (1.65-meter tall humanoid robot) in a real-world environment with zero-shot sim-to-real transfer. The project website and source code can be found at: https://sites.google.com/view/humanoid-gym/.",
+      "published": "2024-04-08T17:26:28Z",
+      "primary_category": "cs.RO",
+      "journal_ref": "ICRA 2024 Workshop on Agile Robotics",
+      "authors": [
+        "Xinyang Gu",
+        "Yen-Jen Wang",
+        "Jianyu Chen"
+      ]
+    },
+    {
+      "id": "2310.03191v1",
+      "title": "Sim-to-Real Learning for Humanoid Box Loco-Manipulation",
+      "pdf_url": "https://arxiv.org/pdf/2310.03191v1",
+      "summary": "In this work we propose a learning-based approach to box loco-manipulation for a humanoid robot. This is a particularly challenging problem due to the need for whole-body coordination in order to lift boxes of varying weight, position, and orientation while maintaining balance. To address this challenge, we present a sim-to-real reinforcement learning approach for training general box pickup and carrying skills for the bipedal robot Digit. Our reward functions are designed to produce the desired interactions with the box while also valuing balance and gait quality. We combine the learned skills into a full system for box loco-manipulation to achieve the task of moving boxes from one table to another with a variety of sizes, weights, and initial configurations. In addition to quantitative simulation results, we demonstrate successful sim-to-real transfer on the humanoid r",
+      "published": "2023-10-04T22:32:35Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Jeremy Dao",
+        "Helei Duan",
+        "Alan Fern"
+      ]
+    },
+    {
+      "id": "2303.09597v1",
+      "title": "Residual Physics Learning and System Identification for Sim-to-real Transfer of Policies on Buoyancy Assisted Legged Robots",
+      "pdf_url": "https://arxiv.org/pdf/2303.09597v1",
+      "summary": "The light and soft characteristics of Buoyancy Assisted Lightweight Legged Unit (BALLU) robots have a great potential to provide intrinsically safe interactions in environments involving humans, unlike many heavy and rigid robots. However, their unique and sensitive dynamics impose challenges to obtaining robust control policies in the real world. In this work, we demonstrate robust sim-to-real transfer of control policies on the BALLU robots via system identification and our novel residual physics learning method, Environment Mimic (EnvMimic). First, we model the nonlinear dynamics of the actuators by collecting hardware data and optimizing the simulation parameters. Rather than relying on standard supervised learning formulations, we utilize deep reinforcement learning to train an external force policy to match real-world trajectories, which enables us to model residual physics with greater fidelity. We analyze the improved simulation fidelity by comparing the simulation trajectories against the real-world ones. We finally demonstrate that the improved simulator allows us to learn better walking and turning policies that can be successfully deployed on the hardware of BALLU.",
+      "published": "2023-03-16T18:49:05Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Nitish Sontakke",
+        "Hosik Chae",
+        "Sangjoon Lee",
+        "Tianle Huang",
+        "Dennis W. Hong",
+        "Sehoon Ha"
+      ]
+    },
+    {
+      "id": "2212.07740v2",
+      "title": "Sim-to-Real Transfer for Quadrupedal Locomotion via Terrain Transformer",
+      "pdf_url": "https://arxiv.org/pdf/2212.07740v2",
+      "summary": "Deep reinforcement learning has recently emerged as an appealing alternative for legged locomotion over multiple terrains by training a policy in physical simulation and then transferring it to the real world (i.e., sim-to-real transfer). Despite considerable progress, the capacity and scalability of traditional neural networks are still limited, which may hinder their applications in more complex environments. In contrast, the Transformer architecture has shown its superiority in a wide range of large-scale sequence modeling tasks, including natural language processing and decision-making problems. In this paper, we propose Terrain Transformer (TERT), a high-capacity Transformer model for quadrupedal locomotion control on various terrains. Furthermore, to better leverage Transformer in sim-to-real scenarios, we present a novel two-stage training framework consisting of an offline pretraining stage and an online correction stage, which can naturally integrate Transformer with privileged training. Extensive experiments in simulation demonstrate that TERT outperforms state-of-the-art baselines on different terrains in terms of return, energy consumption and control smoothness. In further real-world validation, TERT successfully traverses nine challenging terrains, including sand pit and stair down, which can not be accomplished by strong baselines.",
+      "published": "2022-12-15T11:44:11Z",
+      "comment": "Accepted by ICRA2023",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Hang Lai",
+        "Weinan Zhang",
+        "Xialin He",
+        "Chen Yu",
+        "Zheng Tian",
+        "Yong Yu",
+        "Jun Wang"
+      ]
+    },
+    {
+      "id": "2210.04932v1",
+      "title": "NeRF2Real: Sim2real Transfer of Vision-guided Bipedal Motion Skills using Neural Radiance Fields",
+      "pdf_url": "https://arxiv.org/pdf/2210.04932v1",
+      "summary": "We present a system for applying sim2real approaches to \"in the wild\" scenes with realistic visuals, and to policies which rely on active perception using RGB cameras. Given a short video of a static scene collected using a generic phone, we learn the scene's contact geometry and a function for novel view synthesis using a Neural Radiance Field (NeRF). We augment the NeRF rendering of the static scene by overlaying the rendering of other dynamic objects (e.g. the robot's own body, a ball). A simulation is then created using the rendering engine in a physics simulator which computes contact dynamics from the static scene geometry (estimated from the NeRF volume density) and the dynamic objects' geometry and physical properties (assumed known). We demonstrate that we can use this simulation to learn vision-based whole body navigation and ball pushing policies for a 20 degrees of freedom humanoid robot with an actuated head-mounted RGB camera, and we successfully transfer these policies to a real robot. Project video is available at https://sites.google.com/view/nerf2real/home",
+      "published": "2022-10-10T18:06:30Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Arunkumar Byravan",
+        "Jan Humplik",
+        "Leonard Hasenclever",
+        "Arthur Brussee",
+        "Francesco Nori",
+        "Tuomas Haarnoja",
+        "Ben Moran",
+        "Steven Bohez",
+        "Fereshteh Sadeghi",
+        "Bojan Vujatovic",
+        "Nicolas Heess"
+      ]
+    },
+    {
+      "id": "2207.07835v1",
+      "title": "Dynamic Bipedal Maneuvers through Sim-to-Real Reinforcement Learning",
+      "pdf_url": "https://arxiv.org/pdf/2207.07835v1",
+      "summary": "For legged robots to match the athletic capabilities of humans and animals, they must not only produce robust periodic walking and running, but also seamlessly switch between nominal locomotion gaits and more specialized transient maneuvers. Despite recent advancements in controls of bipedal robots, there has been little focus on producing highly dynamic behaviors. Recent work utilizing reinforcement learning to produce policies for control of legged robots have demonstrated success in producing robust walking behaviors. However, these learned policies have difficulty expressing a multitude of different behaviors on a single network. Inspired by conventional optimization-based control techniques for legged robots, this work applies a recurrent policy to execute four-step, 90 degree turns trained using reference data generated from optimized single rigid body model trajectories. We present a novel training framework using epilogue terminal rewards for learning specific behaviors from pre-computed trajectory data and demonstrate a successful transfer to hardware on the bipedal robot Cassie.",
+      "published": "2022-07-16T04:57:59Z",
+      "comment": "In review for the 2022 IEEE-RAS International Conference on Humanoid Robots. 8 pages, 8 figures, 3 tables",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Fangzhou Yu",
+        "Ryan Batke",
+        "Jeremy Dao",
+        "Jonathan Hurst",
+        "Kevin Green",
+        "Alan Fern"
+      ]
+    },
+    {
+      "id": "2204.04340v1",
+      "title": "Sim-to-Real Learning for Bipedal Locomotion Under Unsensed Dynamic Loads",
+      "pdf_url": "https://arxiv.org/pdf/2204.04340v1",
+      "summary": "Recent work on sim-to-real learning for bipedal locomotion has demonstrated new levels of robustness and agility over a variety of terrains. However, that work, and most prior bipedal locomotion work, have not considered locomotion under a variety of external loads that can significantly influence the overall system dynamics. In many applications, robots will need to maintain robust locomotion under a wide range of potential dynamic loads, such as pulling a cart or carrying a large container of sloshing liquid, ideally without requiring additional load-sensing capabilities. In this work, we explore the capabilities of reinforcement learning (RL) and sim-to-real transfer for bipedal locomotion under dynamic loads using only proprioceptive feedback. We show that prior RL policies trained for unloaded locomotion fail for some loads and that simply training in the context of loads is enough to result in successful and improved policies. We also compare training specialized policies for each load versus a single policy for all considered loads and analyze how the resulting gaits change to accommodate different loads. Finally, we demonstrate sim-to-real transfer, which is successful but shows a wider sim-to-real gap than prior unloaded work, which points to interesting future research.",
+      "published": "2022-04-09T00:41:55Z",
+      "comment": "Accepted to ICRA 2022. Video attachment: https://youtu.be/IeSUM_ej8wE",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Jeremy Dao",
+        "Kevin Green",
+        "Helei Duan",
+        "Alan Fern",
+        "Jonathan Hurst"
+      ]
+    },
+    {
+      "id": "2204.03897v4",
+      "title": "Sim-to-Real Transfer of Compliant Bipedal Locomotion on Torque Sensor-Less Gear-Driven Humanoid",
+      "pdf_url": "https://arxiv.org/pdf/2204.03897v4",
+      "summary": "Sim-to-real is a mainstream method to cope with the large number of trials needed by typical deep reinforcement learning methods. However, transferring a policy trained in simulation to actual hardware remains an open challenge due to the reality gap. In particular, the characteristics of actuators in legged robots have a considerable influence on sim-to-real transfer. There are two challenges: 1) High reduction ratio gears are widely used in actuators, and the reality gap issue becomes especially pronounced when backdrivability is considered in controlling joints compliantly. 2) The difficulty in achieving stable bipedal locomotion causes typical system identification methods to fail to sufficiently transfer the policy. For these two challenges, we propose 1) a new simulation model of gears and 2) a method for system identification that can utilize failed attempts. The method's effectiveness is verified using a biped robot, the ROBOTIS-OP3, and the sim-to-real transferred policy can stabilize the robot under severe disturbances and walk on uneven surfaces without using force and torque sensors.",
+      "published": "2022-04-08T07:50:51Z",
+      "comment": "An accompanying video is available at the following link: https://www.youtube.com/watch?v=-QHx5V9oZDc",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Shimpei Masuda",
+        "Kuniyuki Takahashi"
+      ]
+    },
+    {
+      "id": "2203.07589v2",
+      "title": "Sim-to-Real Learning of Footstep-Constrained Bipedal Dynamic Walking",
+      "pdf_url": "https://arxiv.org/pdf/2203.07589v2",
+      "summary": "Recently, work on reinforcement learning (RL) for bipedal robots has successfully learned controllers for a variety of dynamic gaits with robust sim-to-real demonstrations. In order to maintain balance, the learned controllers have full freedom of where to place the feet, resulting in highly robust gaits. In the real world however, the environment will often impose constraints on the feasible footstep locations, typically identified by perception systems. Unfortunately, most demonstrated RL controllers on bipedal robots do not allow for specifying and responding to such constraints. This missing control interface greatly limits the real-world application of current RL controllers. In this paper, we aim to maintain the robust and dynamic nature of learned gaits while also respecting footstep constraints imposed externally. We develop an RL formulation for training dynamic gait controllers that can respond to specified touchdown locations. We then successfully demonstrate simulation and sim-to-real performance on the bipedal robot Cassie. In addition, we use supervised learning to induce a transition model for accurately predicting the next touchdown locations that the controller can achieve given the robot's proprioceptive observations. This model paves the way for integrating the learned controller into a full-order robot locomotion planner that robustly satisfies both balance and environmental constraints.",
+      "published": "2022-03-15T01:28:14Z",
+      "comment": "Accepted at ICRA 2022. Video at https://www.youtube.com/watch?v=-zim1QQgA2s",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Helei Duan",
+        "Ashish Malik",
+        "Jeremy Dao",
+        "Aseem Saxena",
+        "Kevin Green",
+        "Jonah Siekmann",
+        "Alan Fern",
+        "Jonathan Hurst"
+      ]
+    },
+    {
+      "id": "2202.04575v1",
+      "title": "Soft Robots Learn to Crawl: Jointly Optimizing Design and Control with Sim-to-Real Transfer",
+      "pdf_url": "https://arxiv.org/pdf/2202.04575v1",
+      "summary": "This work provides a complete framework for the simulation, co-optimization, and sim-to-real transfer of the design and control of soft legged robots. The compliance of soft robots provides a form of \"mechanical intelligence\" -- the ability to passively exhibit behaviors that would otherwise be difficult to program. Exploiting this capacity requires careful consideration of the coupling between mechanical design and control. Co-optimization provides a promising means to generate sophisticated soft robots by reasoning over this coupling. However, the complex nature of soft robot dynamics makes it difficult to provide a simulation environment that is both sufficiently accurate to allow for sim-to-real transfer, while also being fast enough for contemporary co-optimization algorithms. In this work, we show that finite element simulation combined with recent model order reduction techniques provide both the efficiency and the accuracy required to successfully learn effective soft robot design-control pairs that transfer to reality. We propose a reinforcement learning-based framework for co-optimization and demonstrate successful optimization, construction, and zero-shot sim-to-real transfer of several soft crawling robots. Our learned robot outperforms an expert-designed crawling robot, showing that our approach can generate novel, high-performing designs even in well-understood domains.",
+      "published": "2022-02-09T17:14:44Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Charles Schaff",
+        "Audrey Sedal",
+        "Matthew R. Walter"
+      ]
+    },
+    {
+      "id": "2105.08328v1",
+      "title": "Blind Bipedal Stair Traversal via Sim-to-Real Reinforcement Learning",
+      "pdf_url": "https://arxiv.org/pdf/2105.08328v1",
+      "summary": "Accurate and precise terrain estimation is a difficult problem for robot locomotion in real-world environments. Thus, it is useful to have systems that do not depend on accurate estimation to the point of fragility. In this paper, we explore the limits of such an approach by investigating the problem of traversing stair-like terrain without any external perception or terrain models on a bipedal robot. For such blind bipedal platforms, the problem appears difficult (even for humans) due to the surprise elevation changes. Our main contribution is to show that sim-to-real reinforcement learning (RL) can achieve robust locomotion over stair-like terrain on the bipedal robot Cassie using only proprioceptive feedback. Importantly, this only requires modifying an existing flat-terrain training RL framework to include stair-like terrain randomization, without any changes in reward function. To our knowledge, this is the first controller for a bipedal, human-scale robot capable of reliably traversing a variety of real-world stairs and other stair-like disturbances using only proprioception.",
+      "published": "2021-05-18T07:49:15Z",
+      "comment": "Accepted to RSS 2021. Submission video available at https://youtu.be/MPhEmC6b6XU and video of a supplemental robustness test at https://youtu.be/nuhHiKEtaZQ",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Jonah Siekmann",
+        "Kevin Green",
+        "John Warila",
+        "Alan Fern",
+        "Jonathan Hurst"
+      ]
+    },
+    {
+      "id": "2011.01387v2",
+      "title": "Sim-to-Real Learning of All Common Bipedal Gaits via Periodic Reward Composition",
+      "pdf_url": "https://arxiv.org/pdf/2011.01387v2",
+      "summary": "We study the problem of realizing the full spectrum of bipedal locomotion on a real robot with sim-to-real reinforcement learning (RL). A key challenge of learning legged locomotion is describing different gaits, via reward functions, in a way that is intuitive for the designer and specific enough to reliably learn the gait across different initial random seeds or hyperparameters. A common approach is to use reference motions (e.g. trajectories of joint positions) to guide learning. However, finding high-quality reference motions can be difficult and the trajectories themselves narrowly constrain the space of learned motion. At the other extreme, reference-free reward functions are often underspecified (e.g. move forward) leading to massive variance in policy behavior, or are the product of significant reward-shaping via trial-and-error, making them exclusive to specific gaits. In this work, we propose a reward-specification framework based on composing simple probabilistic periodic costs on basic forces and velocities. We instantiate this framework to define a parametric reward function with intuitive settings for all common bipedal gaits - standing, walking, hopping, running, and skipping. Using this function we demonstrate successful sim-to-real transfer of the learned gaits to the bipedal robot Cassie, as well as a generic policy that can transition between all of the two-beat gaits.",
+      "published": "2020-11-02T23:54:43Z",
+      "comment": "Accepted for presentation at ICRA 2021. The first two authors contributed equally to this work",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Jonah Siekmann",
+        "Yesh Godse",
+        "Alan Fern",
+        "Jonathan Hurst"
+      ]
+    },
+    {
+      "id": "2010.12070v1",
+      "title": "Dynamics and Domain Randomized Gait Modulation with Bezier Curves for Sim-to-Real Legged Locomotion",
+      "pdf_url": "https://arxiv.org/pdf/2010.12070v1",
+      "summary": "We present a sim-to-real framework that uses dynamics and domain randomized offline reinforcement learning to enhance open-loop gaits for legged robots, allowing them to traverse uneven terrain without sensing foot impacts. Our approach, D$^2$-Randomized Gait Modulation with Bezier Curves (D$^2$-GMBC), uses augmented random search with randomized dynamics and terrain to train, in simulation, a policy that modifies the parameters and output of an open-loop Bezier curve gait generator for quadrupedal robots. The policy, using only inertial measurements, enables the robot to traverse unknown rough terrain, even when the robot's physical parameters do not match the open-loop model.   We compare the resulting policy to hand-tuned Bezier Curve gaits and to policies trained without randomization, both in simulation and on a real quadrupedal robot. With D$^2$-GMBC, across a variety of experiments on unobserved and unknown uneven terrain, the robot walks significantly farther than with either hand-tuned gaits or gaits learned without domain randomization. Additionally, using D$^2$-GMBC, the robot can walk laterally and rotate while on the rough terrain, even though it was trained only for forward walking.",
+      "published": "2020-10-22T21:09:55Z",
+      "primary_category": "cs.RO",
+      "authors": [
+        "Maurice Rahme",
+        "Ian Abraham",
+        "Matthew L. Elwin",
+        "Todd D. Murphey"
+      ]
+    }
+  ]
+}

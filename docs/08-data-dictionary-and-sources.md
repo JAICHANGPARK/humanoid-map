@@ -6,26 +6,32 @@
 
 - **일반 JSON (`data/*.json`)**: 명시적 숫자 필드 `lat` (`-90..90`), `lng` (`-180..180`), WGS84 기준
 - **GeoJSON (`data/geo/*.geojson`)**: RFC 7946 규격 엄수 — `geometry.coordinates`는 반드시 **`[lng, lat]`** 순서
-- **국가 코드**: ISO 3166-1 alpha-2 대문자 (`US`, `CN`, `KR`, `JP`, `DE`, `GB`, `FR`, `IT`, `CH`, `NO`, `ES`, `NL`, `PL`, `SE`, `FI`, `BE`, `CA`, `SG`, `TW`, `HK`, `IN`, `AU`, `IL`, `SA`, `AE`, `TR`, `BR`, `MX`)
+- **국가 코드**: ISO 3166-1 alpha-2 대문자 — 전 세계 **92개국** (`countries.json` 수록, 참조 무결성 경고 0건)
 - **출처 및 추정치 표기**: 모든 시장/투자/정책 레코드는 `source_url` 또는 `sources[]`를 포함하며, 조건부 목표액·추정 가격은 문자열/노트로 명시
 
 ## 2. 컬렉션별 필드 사전
 
 | 파일 | 필수/핵심 필드 | 비고 |
 | :--- | :--- | :--- |
-| `countries.json` | `country_code`, `iso3`, `name_en`, `native_name`, `region`, `lat`, `lng`, `market_tier`, `policy_maturity`, `humanoid_works_2020_2026`, `locomotion_works_2020_2026`, `manipulation_works_2020_2026`, `mapped_institutions_count`, `tracked_robots_count`, `tracked_funding_usd_m` | `build_research_datasets.py`가 OpenAlex 집계와 타 컬렉션을 자동 합산 |
-| `institutions.json` | `openalex_id`, `ror`, `name`, `country_code`, `city`, `lat`, `lng`, `type`, `humanoid_works_2020_2026`, `locomotion_works_2020_2026`, `total_works_count`, `total_cited_by_count`, `notable_labs`, `notable_researchers`, `homepage_url` | OpenAlex `institutions` API 배치 조회 결과 |
-| `papers.json` | `id`, `title`, `year`, `published_date`, `citations`, `url`, `doi`, `arxiv_id`, `category`, `authors`, `institution_ids`, `country_codes`, `source` | `source`: `curated_landmark` / `openalex` / `arxiv` |
-| `robots.json` | `id`, `name`, `company`, `country_code`, `city`, `lat`, `lng`, `form_factor`, `dof`, `height_cm`, `weight_kg`, `payload_kg`, `estimated_price_usd`, `commercialization_stage`, `official_url`, `video_url` | `form_factor`: `bipedal_humanoid`, `wheeled_humanoid`, `upper_body_humanoid`, `android`, `quadruped_cheetahroid` |
-| `opensource.json` | `id`, `name`, `repo_url`, `category`, `license`, `org`, `country_code`, `city`, `lat`, `lng`, `language`, `platforms`, `summary` | `category`: `open_hardware`, `simulation_rl`, `wbc_control`, `vla_models`, `datasets`, `teleoperation` |
+| `countries.json` | `country_code`, `iso3`, `name_en`, `native_name`, `region`, `lat`, `lng`, `market_tier`, `policy_maturity`, `humanoid_works_2020_2026`, `locomotion_works_2020_2026`, `manipulation_works_2020_2026`, `vla_works_2020_2026`, `mapped_institutions_count`, `tracked_robots_count`, `tracked_supply_chain_count`, `tracked_funding_usd_m` | `build_research_datasets.py`가 OpenAlex 4트랙 집계와 타 컬렉션을 자동 합산 (92개국) |
+| `institutions.json` | `openalex_id`, `ror`, `name`, `country_code`, `city`, `lat`, `lng`, `type`, `humanoid_works_2020_2026`, `locomotion_works_2020_2026`, `manipulation_works_2020_2026`, `vla_works_2020_2026`, `total_works_count`, `total_cited_by_count`, `notable_labs`, `notable_researchers`, `homepage_url` | OpenAlex `institutions` API 배치 조회 결과 (500개 기관) |
+| `papers.json` | `id`, `title`, `year`, `published_date`, `citations`, `url`, `doi`, `arxiv_id`, `category`, `venue`, `authors`, `institution_ids`, `country_codes`, `source` | `source`: `curated_landmark`(31) / `openalex`(982) / `arxiv`(1,946) — 총 2,959편, compact JSON |
+| `trends.json` | `as_of_date`, `source`, `totals`, `yearly[]` | 2010–2026 OpenAlex 연도별 출판 집계 (4트랙: humanoid/locomotion/manipulation/vla) |
+| `robots.json` | `id`, `name`, `company`, `country_code`, `city`, `lat`, `lng`, `form_factor`, `dof`, `height_cm`, `weight_kg`, `payload_kg`, `estimated_price_usd`, `commercialization_stage`, `release_year`, `actuator_type`, `official_url` | 145종 (`commercial`, `pilot`, `rd`, `historical`) |
+| `supply_chain.json` | `id`, `company`, `country_code`, `city`, `lat`, `lng`, `category`, `tier`, `flagship_products[]`, `used_by[]`, `official_url`, `notes` | 91개 글로벌 핵심 부품/반도체/센서 공급사 |
+| `opensource.json` | `id`, `name`, `repo_url`, `category`, `license`, `org`, `country_code`, `city`, `lat`, `lng`, `language`, `platforms`, `summary`, `stars`, `forks`, `pushed_at`, `topics[]` | 286개 GitHub GraphQL 라이브 검증 저장소 (`scripts/harvest_github_repos.py`) |
 | `investments.json` | `id`, `entity`, `country_code`, `city`, `lat`, `lng`, `round_type`, `amount_usd_m`, `valuation_usd_m`, `date`, `lead_investors`, `source_url` | 금액 미공개(IPO 등)는 `null`로 유지 |
 | `policies.json` | `id`, `title`, `country_code`, `lat`, `lng`, `policy_type`, `year`, `status`, `summary`, `source_url` | `policy_type`: `national_strategy`, `safety_ethics_regulation`, `international_standard`, `trade_export_control`, `public_private_consortium`, `national_rd_network`, `industrial_policy` |
 | `media_channels.json` | `id`, `name`, `platform`, `category`, `country_code`, `language`, `url`, `notes` (+ 학회는 `city`, `lat`, `lng`) | YouTube, 팟캐스트, 뉴스레터, 커뮤니티, 학회 |
 | `glossary.json` | `id`, `i18n_key`, `term_en`, `term_ko`, `category`, `is_standard_iso`, `iso_ref`, `regional_note`, `definition_en`, `definition_ko`, `related_terms` | ISO 표준 용어와 지역/계보 용어(`cheetaroid`) 구분 |
 
-## 3. OpenAlex & arXiv 수집 쿼리 및 이용약관
+## 3. OpenAlex, arXiv & GitHub 빅데이터 수집 파이프라인
 
-재현 스크립트: `scripts/refresh_papers.py`
+재현 스크립트:
+- `scripts/refresh_papers.py` (OpenAlex 연도별 추이·국가/기관 집계·16개 토픽 페이지·500기관 + arXiv `cs.RO` 12개 쿼리)
+- `scripts/harvest_github_repos.py` (GitHub Search API 16개 쿼리 + GraphQL 배치 메타데이터/스타/포크/위치 보강)
+- `scripts/expand_curated_datasets.py` (국가·로봇·공급망·투자·정책·미디어·용어사전 멱등 확장)
+- `scripts/build_research_datasets.py` (전체 JSON/GeoJSON 재생성)
 
 ### OpenAlex Topic IDs
 - `T10879` — Robotic Locomotion and Control

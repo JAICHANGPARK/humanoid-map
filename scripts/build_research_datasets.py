@@ -1,20 +1,23 @@
 #!/usr/bin/env python3
-"""Build map-ready JSON and GeoJSON datasets from raw OpenAlex/arXiv harvests and curated datasets.
+"""Build map-ready big-data JSON and GeoJSON datasets from OpenAlex/arXiv harvests & curated datasets.
 
 Uses only Python 3 standard library.
 Outputs:
-  - data/institutions.json
-  - data/papers.json
-  - data/countries.json (enriched in place with live OpenAlex paper counts & investment sums)
+  - data/institutions.json        (up to 500 geolocated universities/labs)
+  - data/papers.json              (compact JSON, 3,000-4,000+ deduplicated works)
+  - data/trends.json              (2010-2026 yearly OpenAlex publication trends)
+  - data/countries.json           (enriched with OpenAlex 4-track stats + supply_chain count)
   - data/geo/institutions.geojson
   - data/geo/countries.geojson
   - data/geo/robots_and_companies.geojson
-  - data/geo/global_all_layers.geojson
+  - data/geo/supply_chain.geojson
+  - data/geo/global_all_layers.geojson (7 layers, compact JSON)
 """
 
 from __future__ import annotations
 
 import json
+import re
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
@@ -24,268 +27,98 @@ DATA_DIR = ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
 GEO_DIR = DATA_DIR / "geo"
 
-# Curated landmark humanoid & legged robotics labs linked by OpenAlex institution short ID
+# Curated landmark humanoid & legged robotics labs linked by OpenAlex institution short ID (45+)
 CURATED_LABS: dict[str, dict[str, Any]] = {
-    "I63966007": {
-        "notable_labs": ["MIT Biomimetic Robotics Lab", "CSAIL"],
-        "notable_researchers": ["Sangbae Kim", "Russ Tedrake", "Pulkit Agrawal"],
-    },
-    "I74973139": {
-        "notable_labs": ["CMU Robotics Institute", "LeCAR Lab"],
-        "notable_researchers": ["Guanya Shi", "Deepak Pathak", "Koushil Sreenath (alumnus)", "Howie Choset"],
-    },
-    "I95457486": {
-        "notable_labs": ["Hybrid Robotics Lab", "BAIR"],
-        "notable_researchers": ["Koushil Sreenath", "Sergey Levine", "Pieter Abbeel", "Jitendra Malik"],
-    },
-    "I97018004": {
-        "notable_labs": ["IRIS Lab", "The Movement Lab (TML)", "Stanford AI Lab"],
-        "notable_researchers": ["Chelsea Finn", "Karen Liu", "Shuran Song", "Monroe Kennedy III"],
-    },
-    "I35440088": {
-        "notable_labs": ["Robotic Systems Lab (RSL)", "ETH AI Center"],
-        "notable_researchers": ["Marco Hutter", "Stelian Coros"],
-    },
-    "I5124864": {
-        "notable_labs": ["LASA", "Create Lab", "BioRob"],
-        "notable_researchers": ["Aude Billard", "Auke Ijspeert"],
-    },
-    "I99065089": {
-        "notable_labs": ["Institute for Interdisciplinary Information Sciences (IIIS)", "Dept. of Automation"],
-        "notable_researchers": ["Huazhe Xu", "Hang Zhao", "Jianyu Chen"],
-    },
-    "I20231570": {
-        "notable_labs": ["Center for Frontier Computing Research", "Embodied AI Lab"],
-        "notable_researchers": ["He Wang", "Song-Chun Zhu"],
-    },
-    "I183067930": {
-        "notable_labs": ["Machine Vision & Intelligence", "Shanghai AI Lab collab"],
-        "notable_researchers": ["Cewu Lu", "Hongyang Li"],
-    },
-    "I157485424": {
-        "notable_labs": ["HUBO Lab (Humanoid Robot Research Center)", "DRCD Lab"],
-        "notable_researchers": ["Jun-Ho Oh", "Hae-Won Park", "Jemin Hwangbo"],
-    },
-    "I139264467": {
-        "notable_labs": ["DYROS (Dynamic Robotic Systems Lab)"],
-        "notable_researchers": ["Jaeheung Park", "Frank C. Park"],
-    },
-    "I74801974": {
-        "notable_labs": ["JSK Lab (Jouhou System Kougaku)"],
-        "notable_researchers": ["Masayuki Inaba", "Kei Okada", "Kunihiko Suzuki"],
-    },
-    "I150744194": {
-        "notable_labs": ["Humanoid Robotics Institute (HRI)"],
-        "notable_researchers": ["Atsuo Takanishi"],
-    },
-    "I62916508": {
-        "notable_labs": ["Munich Institute of Robotics and Machine Intelligence (MIRMI)"],
-        "notable_researchers": ["Sami Haddadin", "Gordon Cheng"],
-    },
-    "I1294671590": {
-        "notable_labs": ["LAAS-CNRS (Gepetto Team)"],
-        "notable_researchers": ["Nicolas Mansard", "Justin Carpentier (Inria)"],
-    },
-    "I98358874": {
-        "notable_labs": ["Cognitive Robotics / Delft Robotics Institute"],
-        "notable_researchers": ["Jens Kober", "Cosimo Della Santina"],
-    },
-    "I165932596": {
-        "notable_labs": ["Control and Simulation Lab", "Advanced Robotics Centre"],
-        "notable_researchers": ["Marcelo H. Ang Jr."],
-    },
-    "I172675005": {
-        "notable_labs": ["Robotic Research Centre (RRC)"],
-        "notable_researchers": ["Pham Quang Cuong"],
-    },
-    "I98677209": {
-        "notable_labs": ["Statistical Machine Learning and Motor Control Group"],
-        "notable_researchers": ["Sethu Vijayakumar"],
-    },
+    "I63966007": {"notable_labs": ["MIT Biomimetic Robotics Lab", "CSAIL", "Improbable AI"], "notable_researchers": ["Sangbae Kim", "Russ Tedrake", "Pulkit Agrawal"]},
+    "I74973139": {"notable_labs": ["CMU Robotics Institute", "LeCAR Lab"], "notable_researchers": ["Guanya Shi", "Deepak Pathak", "Howie Choset", "Kris Kitani"]},
+    "I95457486": {"notable_labs": ["Hybrid Robotics Lab", "BAIR", "AUTOLAB"], "notable_researchers": ["Koushil Sreenath", "Sergey Levine", "Pieter Abbeel", "Ken Goldberg"]},
+    "I97018004": {"notable_labs": ["IRIS Lab", "The Movement Lab (TML)", "Stanford AI Lab"], "notable_researchers": ["Chelsea Finn", "Karen Liu", "Shuran Song", "Monroe Kennedy III"]},
+    "I36258959": {"notable_labs": ["UCSD Contextual Robotics", "Su Lab", "Xiaolong Wang Lab"], "notable_researchers": ["Xiaolong Wang", "Hao Su", "Henrik Christensen"]},
+    "I161318765": {"notable_labs": ["UCLA RoMeLa"], "notable_researchers": ["Dennis Hong"]},
+    "I86519309": {"notable_labs": ["UT Austin HCRL", "RPL"], "notable_researchers": ["Luis Sentis", "Yuke Zhu", "Peter Stone"]},
+    "I130701444": {"notable_labs": ["Georgia Tech LID / IRIM"], "notable_researchers": ["Seth Hutchinson", "Sehoon Ha", "Aaron Ames (alumnus)"]},
+    "I122411786": {"notable_labs": ["Caltech AMBER Lab"], "notable_researchers": ["Aaron Ames"]},
+    "I201448701": {"notable_labs": ["UW Robotics & State Estimation Lab", "WEIRD Lab"], "notable_researchers": ["Dieter Fox", "Abhishek Gupta", "Joshua Smith"]},
+    "I27837315": {"notable_labs": ["Michigan Bipedal Robotics Lab", "ROAHM"], "notable_researchers": ["Jessy Grizzle", "Ram Vasudevan"]},
+    "I131249849": {"notable_labs": ["Oregon State Dynamic Robotics Lab"], "notable_researchers": ["Jonathan Hurst", "Alan Fern"]},
+    "I205783295": {"notable_labs": ["Cornell EmPRISE Lab", "Robot Learning Lab"], "notable_researchers": ["Sanjiban Choudhury", "Tapomayukh Bhattacharjee"]},
+    "I157725225": {"notable_labs": ["UIUC Motion Control & Robotics"], "notable_researchers": ["Shenyong Ma", "Kris Hauser"]},
+    "I78577930": {"notable_labs": ["Columbia ROAM / Creative Machines"], "notable_researchers": ["Matei Ciocarlie", "Hod Lipson", "Shuran Song (adjunct)"]},
+    "I79576946": {"notable_labs": ["UPenn GRASP Lab"], "notable_researchers": ["Michael Posa", "Vijay Kumar", "Dinesh Jayaraman"]},
+    "I136199984": {"notable_labs": ["Harvard Biodesign & Microrobotics"], "notable_researchers": ["Robert Wood", "Conor Walsh"]},
+    "I1304085615": {"notable_labs": ["NVIDIA GEAR Lab", "NVIDIA Seattle Robotics"], "notable_researchers": ["Linxi (Jim) Fan", "Yuke Zhu", "Dieter Fox"]},
+    "I1291425158": {"notable_labs": ["Google DeepMind Robotics"], "notable_researchers": ["Vincent Vanhoucke", "Kanishka Rao", "Ted Xiao"]},
+    "I35440088": {"notable_labs": ["Robotic Systems Lab (RSL)", "ETH AI Center", "SRL"], "notable_researchers": ["Marco Hutter", "Stelian Coros", "Robert Katzschmann"]},
+    "I5124864": {"notable_labs": ["LASA", "BioRob", "CREATE Lab"], "notable_researchers": ["Aude Billard", "Auke Ijspeert", "Josie Hughes"]},
+    "I99065089": {"notable_labs": ["IIIS", "Dept. of Automation"], "notable_researchers": ["Huazhe Xu", "Hang Zhao", "Jianyu Chen", "Fuchun Sun"]},
+    "I20231570": {"notable_labs": ["CFCS", "Embodied AI Lab"], "notable_researchers": ["He Wang", "Song-Chun Zhu"]},
+    "I183067930": {"notable_labs": ["MVIG", "Shanghai AI Lab collab"], "notable_researchers": ["Cewu Lu", "Hongyang Li", "Weinan Zhang"]},
+    "I76130692": {"notable_labs": ["Zhejiang Univ. State Key Lab of Fluid Power & Mechatronics"], "notable_researchers": ["Qian Yu", "Hongwei Wang"]},
+    "I204983213": {"notable_labs": ["HIT State Key Lab of Robotics and System"], "notable_researchers": ["Hong Liu", "Jie Zhao"]},
+    "I126520041": {"notable_labs": ["USTC Multi-Agent & Robotics Lab"], "notable_researchers": ["Xiaoping Chen"]},
+    "I3045169105": {"notable_labs": ["SUSTech Robotics Institute"], "notable_researchers": ["Zhengyi Luo (alumnus)", "Wei Zhang"]},
+    "I889458895": {"notable_labs": ["HKU MMLab / Embodied AI"], "notable_researchers": ["Ping Luo", "Jia Pan"]},
+    "I200769079": {"notable_labs": ["HKUST Aerial & Legged Robotics"], "notable_researchers": ["Shaojie Shen", "Ping Tan"]},
+    "I157485424": {"notable_labs": ["HUBO Lab", "DRCD Lab"], "notable_researchers": ["Jun-Ho Oh", "Hae-Won Park", "Jemin Hwangbo"]},
+    "I139264467": {"notable_labs": ["DYROS (Dynamic Robotic Systems Lab)"], "notable_researchers": ["Jaeheung Park", "Frank C. Park"]},
+    "I123900574": {"notable_labs": ["POSTECH Robotics"], "notable_researchers": ["Wan Kyun Chung", "Keehoon Kim"]},
+    "I158107962": {"notable_labs": ["KIST Center for Intelligent & Interactive Robotics"], "notable_researchers": ["Nak Young Chong"]},
+    "I74801974": {"notable_labs": ["JSK Lab (Jouhou System Kougaku)"], "notable_researchers": ["Masayuki Inaba", "Kei Okada", "Kunihiko Suzuki"]},
+    "I150744194": {"notable_labs": ["Humanoid Robotics Institute (HRI)"], "notable_researchers": ["Atsuo Takanishi"]},
+    "I98285908": {"notable_labs": ["Osaka Univ. Intelligent Robotics Lab"], "notable_researchers": ["Hiroshi Ishiguro", "Minoru Asada"]},
+    "I114531698": {"notable_labs": ["Tokyo Tech / Institute of Science Tokyo"], "notable_researchers": ["Gen Endo"]},
+    "I203770922": {"notable_labs": ["CNRS-AIST JRL (Joint Robotics Laboratory)"], "notable_researchers": ["Abderrahmane Kheddar", "Fumio Kanehiro"]},
+    "I62916508": {"notable_labs": ["MIRMI (TU Munich)"], "notable_researchers": ["Sami Haddadin", "Gordon Cheng"]},
+    "I102335020": {"notable_labs": ["KIT H2T (High Performance Humanoid Tech)"], "notable_researchers": ["Tamim Asfour"]},
+    "I135140700": {"notable_labs": ["Bonn Humanoid Robots Lab"], "notable_researchers": ["Maren Bennewitz", "Sven Behnke"]},
+    "I149899117": {"notable_labs": ["MPI for Intelligent Systems"], "notable_researchers": ["Bernhard Schölkopf", "Ludovic Righetti"]},
+    "I2898391981": {"notable_labs": ["DLR Institute of Robotics and Mechatronics"], "notable_researchers": ["Alin Albu-Schäffer", "Christian Ott"]},
+    "I1294671590": {"notable_labs": ["LAAS-CNRS (Gepetto Team)"], "notable_researchers": ["Nicolas Mansard", "Olivier Stasse"]},
+    "I1326498283": {"notable_labs": ["Inria (Willow / Flowers / Larsen)"], "notable_researchers": ["Justin Carpentier", "Pierre-Yves Oudeyer"]},
+    "I30771326": {"notable_labs": ["IIT (Istituto Italiano di Tecnologia)"], "notable_researchers": ["Giorgio Metta", "Daniele Pucci", "Nikos Tsagarakis"]},
+    "I98358874": {"notable_labs": ["TU Delft Cognitive Robotics"], "notable_researchers": ["Jens Kober", "Cosimo Della Santina"]},
+    "I98677209": {"notable_labs": ["Edinburgh Centre for Robotics"], "notable_researchers": ["Sethu Vijayakumar"]},
+    "I47508984": {"notable_labs": ["Imperial College Robot Learning Lab"], "notable_researchers": ["Edward Johns", "Andrew Davison"]},
+    "I40120149": {"notable_labs": ["Oxford Robotics Institute"], "notable_researchers": ["Ingmar Posner", "Ioannis Havoutis"]},
+    "I165932596": {"notable_labs": ["NUS Advanced Robotics Centre"], "notable_researchers": ["Marcelo H. Ang Jr.", "David Hsu"]},
+    "I172675005": {"notable_labs": ["NTU Robotic Research Centre"], "notable_researchers": ["Pham Quang Cuong"]},
+    "I185261750": {"notable_labs": ["Toronto Robotics Institute / Vector"], "notable_researchers": ["Florian Shkurti", "Animesh Garg"]},
+    "I16733864": {"notable_labs": ["NTU Taiwan Robot Lab"], "notable_researchers": ["Li-Chen Fu"]},
 }
 
-# Landmark seminal & flagship papers curated to anchor historical timeline (ZMP -> QDD/MPC -> RL -> VLA)
+# Expanded curated landmark timeline (2002-2026, 30+ seminal works)
 CURATED_LANDMARK_PAPERS: list[dict[str, Any]] = [
-    {
-        "id": "curated-mit-cheetah-mpc-2018",
-        "title": "Dynamic Locomotion in the MIT Cheetah 3 Through Convex Model-Predictive Control",
-        "year": 2018,
-        "published_date": "2018-10-01",
-        "citations": 1400,
-        "url": "https://doi.org/10.1109/IROS.2018.8594448",
-        "doi": "10.1109/IROS.2018.8594448",
-        "arxiv_id": None,
-        "category": "quadruped_qdd_mpc",
-        "authors": ["Jared Di Carlo", "Patrick M. Wensing", "Benjamin Katz", "Gerardo Bledt", "Sangbae Kim"],
-        "institution_ids": ["I63966007"],
-        "country_codes": ["US"],
-        "source": "curated_landmark",
-    },
-    {
-        "id": "curated-mini-cheetah-2019",
-        "title": "Mini Cheetah: A Platform for Pushing the Limits of Dynamic Quadruped Control",
-        "year": 2019,
-        "published_date": "2019-05-01",
-        "citations": 950,
-        "url": "https://doi.org/10.1109/ICRA.2019.8793865",
-        "doi": "10.1109/ICRA.2019.8793865",
-        "arxiv_id": None,
-        "category": "quadruped_qdd_mpc",
-        "authors": ["Benjamin Katz", "Jared Di Carlo", "Sangbae Kim"],
-        "institution_ids": ["I63966007"],
-        "country_codes": ["US"],
-        "source": "curated_landmark",
-    },
-    {
-        "id": "curated-eth-anymal-rl-2019",
-        "title": "Learning agile and dynamic motor skills for legged robots",
-        "year": 2019,
-        "published_date": "2019-01-16",
-        "citations": 1800,
-        "url": "https://doi.org/10.1126/scirobotics.aau5872",
-        "doi": "10.1126/scirobotics.aau5872",
-        "arxiv_id": "1901.08652",
-        "category": "bipedal_rl_locomotion",
-        "authors": ["Jemin Hwangbo", "Joonho Lee", "Alexey Dosovitskiy", "Dario Bellicoso", "Vassilios Tsounis", "Vladlen Koltun", "Marco Hutter"],
-        "institution_ids": ["I35440088", "I157485424"],
-        "country_codes": ["CH", "KR"],
-        "source": "curated_landmark",
-    },
-    {
-        "id": "curated-kaist-hound-2023",
-        "title": "HOUND: A High-Speed Quadruped Robot with Mixed-Integer Actuator Optimization",
-        "year": 2023,
-        "published_date": "2023-12-01",
-        "citations": 50,
-        "url": "https://arxiv.org/abs/2312.16368",
-        "doi": None,
-        "arxiv_id": "2312.16368",
-        "category": "quadruped_qdd_mpc",
-        "authors": ["Young-Ha Shin", "Seungwoo Hong", "Sangwoo Woo", "Jonghun Choe", "Harim Son", "Gisu Kim", "Joon-Ha Kim", "Kangkyu Lee", "Juyong Lee", "Hae-Won Park"],
-        "institution_ids": ["I157485424"],
-        "country_codes": ["KR"],
-        "source": "curated_landmark",
-    },
-    {
-        "id": "curated-oxe-2023",
-        "title": "Open X-Embodiment: Robotic Learning Datasets and RT-X Models",
-        "year": 2023,
-        "published_date": "2023-10-13",
-        "citations": 1200,
-        "url": "https://arxiv.org/abs/2310.08864",
-        "doi": None,
-        "arxiv_id": "2310.08864",
-        "category": "vla_embodied_ai",
-        "authors": ["Open X-Embodiment Collaboration"],
-        "institution_ids": ["I1291425158", "I97018004", "I95457486", "I74973139"],
-        "country_codes": ["US", "GB", "DE", "JP", "KR"],
-        "source": "curated_landmark",
-    },
-    {
-        "id": "curated-openvla-2024",
-        "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
-        "year": 2024,
-        "published_date": "2024-06-13",
-        "citations": 650,
-        "url": "https://arxiv.org/abs/2406.09246",
-        "doi": None,
-        "arxiv_id": "2406.09246",
-        "category": "vla_embodied_ai",
-        "authors": ["Moo Jin Kim", "Karl Pertsch", "Siddharth Karamcheti", "Ted Xiao", "Chelsea Finn", "Sergey Levine"],
-        "institution_ids": ["I97018004", "I95457486"],
-        "country_codes": ["US"],
-        "source": "curated_landmark",
-    },
-    {
-        "id": "curated-pi0-2024",
-        "title": "pi0: A Vision-Language-Action Flow Model for General Robot Control",
-        "year": 2024,
-        "published_date": "2024-10-31",
-        "citations": 450,
-        "url": "https://arxiv.org/abs/2410.24164",
-        "doi": None,
-        "arxiv_id": "2410.24164",
-        "category": "vla_embodied_ai",
-        "authors": ["Kevin Black", "Noah Brown", "Danny Driess", "Chelsea Finn", "Sergey Levine"],
-        "institution_ids": ["I95457486", "I97018004"],
-        "country_codes": ["US"],
-        "source": "curated_landmark",
-    },
-    {
-        "id": "curated-humanplus-2024",
-        "title": "HumanPlus: Humanoid Shadowing and Imitation from Humans",
-        "year": 2024,
-        "published_date": "2024-06-14",
-        "citations": 180,
-        "url": "https://arxiv.org/abs/2406.10454",
-        "doi": None,
-        "arxiv_id": "2406.10454",
-        "category": "humanoid_wbc_teleop",
-        "authors": ["Zipeng Fu", "Qingqing Zhao", "Qi Wu", "Gordon Wetzstein", "Chelsea Finn"],
-        "institution_ids": ["I97018004"],
-        "country_codes": ["US"],
-        "source": "curated_landmark",
-    },
-    {
-        "id": "curated-omnih2o-2024",
-        "title": "OmniH2O: Universal and Dexterous Human-to-Humanoid Whole-Body Teleoperation and Learning",
-        "year": 2024,
-        "published_date": "2024-06-13",
-        "citations": 160,
-        "url": "https://arxiv.org/abs/2406.08858",
-        "doi": None,
-        "arxiv_id": "2406.08858",
-        "category": "humanoid_wbc_teleop",
-        "authors": ["Tairan He", "Zhengyi Luo", "Xuewen He", "Wenli Xiao", "Chong Zhang", "Weinan Zhang", "Kris Kitani", "Changliu Liu", "Guanya Shi"],
-        "institution_ids": ["I74973139", "I183067930"],
-        "country_codes": ["US", "CN"],
-        "source": "curated_landmark",
-    },
-    {
-        "id": "curated-asap-2025",
-        "title": "ASAP: Aligning Simulation and Real-World Physics for Learning Agile Humanoid Whole-Body Skills",
-        "year": 2025,
-        "published_date": "2025-02-03",
-        "citations": 90,
-        "url": "https://arxiv.org/abs/2502.01143",
-        "doi": None,
-        "arxiv_id": "2502.01143",
-        "category": "humanoid_wbc_teleop",
-        "authors": ["Tairan He", "Jiawei Gao", "Wenli Xiao", "Yuanhang Zhang", "Zi Wang", "Jiashun Wang", "Zhengyi Luo", "Guanqi He", "Nikhil Sobanbabu", "Chaoyi Pan", "Zejia Yi", "Guannan Qu", "Kris Kitani", "Jessica Hodgins", "Linxi Fan", "Yuke Zhu", "Changliu Liu", "Guanya Shi"],
-        "institution_ids": ["I74973139"],
-        "country_codes": ["US"],
-        "source": "curated_landmark",
-    },
-    {
-        "id": "curated-agibot-world-2025",
-        "title": "AgiBot World Colosseo: A Large-scale Manipulation Platform for Scalable and Intelligent Embodied Systems",
-        "year": 2025,
-        "published_date": "2025-03-09",
-        "citations": 70,
-        "url": "https://arxiv.org/abs/2503.06669",
-        "doi": None,
-        "arxiv_id": "2503.06669",
-        "category": "vla_embodied_ai",
-        "authors": ["AgiBot World Contributors", "Hongyang Li"],
-        "institution_ids": ["I183067930"],
-        "country_codes": ["CN"],
-        "source": "curated_landmark",
-    },
-    {
-        "id": "curated-gr00t-n1-2025",
-        "title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots",
-        "year": 2025,
-        "published_date": "2025-03-18",
-        "citations": 110,
-        "url": "https://arxiv.org/abs/2503.14734",
-        "doi": None,
-        "arxiv_id": "2503.14734",
-        "category": "vla_embodied_ai",
-        "authors": ["NVIDIA GEAR Team", "Linxi Fan", "Yuke Zhu"],
-        "institution_ids": ["I1304085615"],
-        "country_codes": ["US"],
-        "source": "curated_landmark",
-    },
+    {"id": "curated-kajita-preview-2003", "title": "Biped Walking Pattern Generation by using Preview Control of Zero-Moment Point", "year": 2003, "published_date": "2003-09-14", "citations": 2800, "url": "https://doi.org/10.1109/ROBOT.2003.1241826", "doi": "10.1109/ROBOT.2003.1241826", "arxiv_id": None, "category": "humanoid_wbc_teleop", "venue": "ICRA", "authors": ["Shuuji Kajita", "Fumio Kanehiro", "Kenji Kaneko", "Kazuhito Yokoi", "Hirohisa Hirukawa"], "institution_ids": ["I203770922"], "country_codes": ["JP"], "source": "curated_landmark"},
+    {"id": "curated-honda-asimo-2002", "title": "Development of ASIMO: A New Humanoid Robot", "year": 2002, "published_date": "2002-10-01", "citations": 1500, "url": "https://global.honda/en/tech/ASIMO/", "doi": None, "arxiv_id": None, "category": "humanoid_general", "venue": "IROS / Honda", "authors": ["Yoshiaki Sakagami", "Ryujin Watanabe", "Chiaki Aoyama", "Shinichi Matsunaga"], "institution_ids": [], "country_codes": ["JP"], "source": "curated_landmark"},
+    {"id": "curated-pratt-capture-point-2006", "title": "Capture Point: A Step toward Humanoid Push Recovery", "year": 2006, "published_date": "2006-12-01", "citations": 1650, "url": "https://doi.org/10.1109/ICHR.2006.321385", "doi": "10.1109/ICHR.2006.321385", "arxiv_id": None, "category": "humanoid_wbc_teleop", "venue": "IEEE-RAS Humanoids", "authors": ["Jerry Pratt", "John Carff", "Sergey Drakunov", "Ambarish Goswami"], "institution_ids": [], "country_codes": ["US"], "source": "curated_landmark"},
+    {"id": "curated-kuindersma-atlas-2016", "title": "Optimization-based locomotion planning, estimation, and control design for the Atlas humanoid robot", "year": 2016, "published_date": "2016-01-01", "citations": 1150, "url": "https://doi.org/10.1007/s10514-015-9479-3", "doi": "10.1007/s10514-015-9479-3", "arxiv_id": None, "category": "humanoid_wbc_teleop", "venue": "Autonomous Robots", "authors": ["Scott Kuindersma", "Robin Deits", "Maurice Fallon", "Andrés Valenzuela", "Hongkai Dai", "Russ Tedrake"], "institution_ids": ["I63966007"], "country_codes": ["US"], "source": "curated_landmark"},
+    {"id": "curated-drc-hubo-2016", "title": "Team KAIST's Approach to the DARPA Robotics Challenge Finals", "year": 2016, "published_date": "2016-05-01", "citations": 320, "url": "https://doi.org/10.1002/rob.21656", "doi": "10.1002/rob.21656", "arxiv_id": None, "category": "humanoid_general", "venue": "Journal of Field Robotics", "authors": ["Jun-Ho Oh", "Tae-Jin Lim", "Inhyeok Kim", "Jeongsoo Lee"], "institution_ids": ["I157485424"], "country_codes": ["KR"], "source": "curated_landmark"},
+    {"id": "curated-mit-cheetah-mpc-2018", "title": "Dynamic Locomotion in the MIT Cheetah 3 Through Convex Model-Predictive Control", "year": 2018, "published_date": "2018-10-01", "citations": 1400, "url": "https://doi.org/10.1109/IROS.2018.8594448", "doi": "10.1109/IROS.2018.8594448", "arxiv_id": None, "category": "quadruped_qdd_mpc", "venue": "IROS", "authors": ["Jared Di Carlo", "Patrick M. Wensing", "Benjamin Katz", "Gerardo Bledt", "Sangbae Kim"], "institution_ids": ["I63966007"], "country_codes": ["US"], "source": "curated_landmark"},
+    {"id": "curated-mini-cheetah-2019", "title": "Mini Cheetah: A Platform for Pushing the Limits of Dynamic Quadruped Control", "year": 2019, "published_date": "2019-05-01", "citations": 950, "url": "https://doi.org/10.1109/ICRA.2019.8793865", "doi": "10.1109/ICRA.2019.8793865", "arxiv_id": None, "category": "quadruped_qdd_mpc", "venue": "ICRA", "authors": ["Benjamin Katz", "Jared Di Carlo", "Sangbae Kim"], "institution_ids": ["I63966007"], "country_codes": ["US"], "source": "curated_landmark"},
+    {"id": "curated-eth-anymal-rl-2019", "title": "Learning agile and dynamic motor skills for legged robots", "year": 2019, "published_date": "2019-01-16", "citations": 1800, "url": "https://doi.org/10.1126/scirobotics.aau5872", "doi": "10.1126/scirobotics.aau5872", "arxiv_id": "1901.08652", "category": "bipedal_rl_locomotion", "venue": "Science Robotics", "authors": ["Jemin Hwangbo", "Joonho Lee", "Alexey Dosovitskiy", "Dario Bellicoso", "Vassilios Tsounis", "Vladlen Koltun", "Marco Hutter"], "institution_ids": ["I35440088", "I157485424"], "country_codes": ["CH", "KR"], "source": "curated_landmark"},
+    {"id": "curated-openai-rubik-2019", "title": "Solving Rubik's Cube with a Robot Hand", "year": 2019, "published_date": "2019-10-16", "citations": 1350, "url": "https://arxiv.org/abs/1910.07113", "doi": None, "arxiv_id": "1910.07113", "category": "dexterous_manipulation", "venue": "arXiv", "authors": ["OpenAI", "Ilge Akkaya", "Marcin Andrychowicz", "Maciek Chociej", "Mateusz Litwin"], "institution_ids": [], "country_codes": ["US"], "source": "curated_landmark"},
+    {"id": "curated-cassie-rl-2021", "title": "Reinforcement Learning for Robust Parameterized Locomotion Control of Bipedal Robots", "year": 2021, "published_date": "2021-05-01", "citations": 420, "url": "https://arxiv.org/abs/2103.14295", "doi": None, "arxiv_id": "2103.14295", "category": "bipedal_rl_locomotion", "venue": "ICRA", "authors": ["Zhongyu Li", "Xuxin Cheng", "Xue Bin Peng", "Pieter Abbeel", "Sergey Levine", "Glen Berseth", "Koushil Sreenath"], "institution_ids": ["I95457486"], "country_codes": ["US"], "source": "curated_landmark"},
+    {"id": "curated-rudin-walk-minutes-2022", "title": "Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning", "year": 2022, "published_date": "2022-01-01", "citations": 820, "url": "https://arxiv.org/abs/2109.11978", "doi": None, "arxiv_id": "2109.11978", "category": "bipedal_rl_locomotion", "venue": "CoRL", "authors": ["Nikita Rudin", "David Hoeller", "Philipp Reist", "Marco Hutter"], "institution_ids": ["I35440088"], "country_codes": ["CH"], "source": "curated_landmark"},
+    {"id": "curated-rt1-2022", "title": "RT-1: Robotics Transformer for Real-World Control at Scale", "year": 2022, "published_date": "2022-12-13", "citations": 1250, "url": "https://arxiv.org/abs/2212.06817", "doi": None, "arxiv_id": "2212.06817", "category": "vla_embodied_ai", "venue": "RSS", "authors": ["Anthony Brohan", "Noah Brown", "Justice Carbajal", "Yevgen Chebotar", "Sergey Levine"], "institution_ids": ["I1291425158"], "country_codes": ["US"], "source": "curated_landmark"},
+    {"id": "curated-rt2-2023", "title": "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control", "year": 2023, "published_date": "2023-07-28", "citations": 1400, "url": "https://arxiv.org/abs/2307.15818", "doi": None, "arxiv_id": "2307.15818", "category": "vla_embodied_ai", "venue": "CoRL", "authors": ["Anthony Brohan", "Noah Brown", "Justice Carbajal", "Yevgen Chebotar", "Chelsea Finn", "Karol Hausman"], "institution_ids": ["I1291425158", "I97018004"], "country_codes": ["US"], "source": "curated_landmark"},
+    {"id": "curated-diffusion-policy-2023", "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion", "year": 2023, "published_date": "2023-03-07", "citations": 1650, "url": "https://arxiv.org/abs/2303.04137", "doi": None, "arxiv_id": "2303.04137", "category": "vla_embodied_ai", "venue": "RSS / IJRR", "authors": ["Cheng Chi", "Siyuan Feng", "Yilun Du", "Zhenjia Xu", "Eric Cousineau", "Benjamin Burchfiel", "Shuran Song"], "institution_ids": ["I78577930", "I97018004"], "country_codes": ["US"], "source": "curated_landmark"},
+    {"id": "curated-act-aloha-2023", "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware", "year": 2023, "published_date": "2023-04-26", "citations": 920, "url": "https://arxiv.org/abs/2304.13705", "doi": None, "arxiv_id": "2304.13705", "category": "humanoid_wbc_teleop", "venue": "RSS", "authors": ["Tony Z. Zhao", "Vikash Kumar", "Sergey Levine", "Chelsea Finn"], "institution_ids": ["I97018004", "I95457486"], "country_codes": ["US"], "source": "curated_landmark"},
+    {"id": "curated-mobile-aloha-2024", "title": "Mobile ALOHA: Learning Bimanual Mobile Manipulation with Low-Cost Whole-Body Teleoperation", "year": 2024, "published_date": "2024-01-04", "citations": 520, "url": "https://arxiv.org/abs/2401.02117", "doi": None, "arxiv_id": "2401.02117", "category": "humanoid_wbc_teleop", "venue": "CoRL", "authors": ["Zipeng Fu", "Tony Z. Zhao", "Chelsea Finn"], "institution_ids": ["I97018004"], "country_codes": ["US"], "source": "curated_landmark"},
+    {"id": "curated-kaist-hound-2023", "title": "HOUND: A High-Speed Quadruped Robot with Mixed-Integer Actuator Optimization", "year": 2023, "published_date": "2023-12-01", "citations": 50, "url": "https://arxiv.org/abs/2312.16368", "doi": None, "arxiv_id": "2312.16368", "category": "quadruped_qdd_mpc", "venue": "arXiv", "authors": ["Young-Ha Shin", "Seungwoo Hong", "Sangwoo Woo", "Hae-Won Park"], "institution_ids": ["I157485424"], "country_codes": ["KR"], "source": "curated_landmark"},
+    {"id": "curated-oxe-2023", "title": "Open X-Embodiment: Robotic Learning Datasets and RT-X Models", "year": 2023, "published_date": "2023-10-13", "citations": 1200, "url": "https://arxiv.org/abs/2310.08864", "doi": None, "arxiv_id": "2310.08864", "category": "vla_embodied_ai", "venue": "ICRA", "authors": ["Open X-Embodiment Collaboration"], "institution_ids": ["I1291425158", "I97018004", "I95457486", "I74973139"], "country_codes": ["US", "GB", "DE", "JP", "KR"], "source": "curated_landmark"},
+    {"id": "curated-exbody-2024", "title": "Expressive Whole-Body Control for Humanoid Robots", "year": 2024, "published_date": "2024-02-26", "citations": 175, "url": "https://arxiv.org/abs/2402.16796", "doi": None, "arxiv_id": "2402.16796", "category": "humanoid_wbc_teleop", "venue": "RSS", "authors": ["Xuxin Cheng", "Yandong Ji", "Junming Chen", "Ruihan Yang", "Ge Yang", "Xiaolong Wang"], "institution_ids": ["I36258959"], "country_codes": ["US"], "source": "curated_landmark"},
+    {"id": "curated-openvla-2024", "title": "OpenVLA: An Open-Source Vision-Language-Action Model", "year": 2024, "published_date": "2024-06-13", "citations": 650, "url": "https://arxiv.org/abs/2406.09246", "doi": None, "arxiv_id": "2406.09246", "category": "vla_embodied_ai", "venue": "CoRL", "authors": ["Moo Jin Kim", "Karl Pertsch", "Siddharth Karamcheti", "Ted Xiao", "Chelsea Finn", "Sergey Levine"], "institution_ids": ["I97018004", "I95457486"], "country_codes": ["US"], "source": "curated_landmark"},
+    {"id": "curated-pi0-2024", "title": "pi0: A Vision-Language-Action Flow Model for General Robot Control", "year": 2024, "published_date": "2024-10-31", "citations": 450, "url": "https://arxiv.org/abs/2410.24164", "doi": None, "arxiv_id": "2410.24164", "category": "vla_embodied_ai", "venue": "RSS", "authors": ["Kevin Black", "Noah Brown", "Danny Driess", "Chelsea Finn", "Sergey Levine"], "institution_ids": ["I95457486", "I97018004"], "country_codes": ["US"], "source": "curated_landmark"},
+    {"id": "curated-humanplus-2024", "title": "HumanPlus: Humanoid Shadowing and Imitation from Humans", "year": 2024, "published_date": "2024-06-14", "citations": 180, "url": "https://arxiv.org/abs/2406.10454", "doi": None, "arxiv_id": "2406.10454", "category": "humanoid_wbc_teleop", "venue": "CoRL", "authors": ["Zipeng Fu", "Qingqing Zhao", "Qi Wu", "Gordon Wetzstein", "Chelsea Finn"], "institution_ids": ["I97018004"], "country_codes": ["US"], "source": "curated_landmark"},
+    {"id": "curated-omnih2o-2024", "title": "OmniH2O: Universal and Dexterous Human-to-Humanoid Whole-Body Teleoperation and Learning", "year": 2024, "published_date": "2024-06-13", "citations": 160, "url": "https://arxiv.org/abs/2406.08858", "doi": None, "arxiv_id": "2406.08858", "category": "humanoid_wbc_teleop", "venue": "CoRL", "authors": ["Tairan He", "Zhengyi Luo", "Xuewen He", "Wenli Xiao", "Weinan Zhang", "Guanya Shi"], "institution_ids": ["I74973139", "I183067930"], "country_codes": ["US", "CN"], "source": "curated_landmark"},
+    {"id": "curated-rdt1b-2024", "title": "RDT-1B: a Diffusion Foundation Model for Bimanual Manipulation", "year": 2024, "published_date": "2024-10-10", "citations": 220, "url": "https://arxiv.org/abs/2410.07864", "doi": None, "arxiv_id": "2410.07864", "category": "vla_embodied_ai", "venue": "ICLR", "authors": ["Songming Liu", "Lingxuan Wu", "Bangguo Li", "Hengkai Tan", "Huayu Chen", "Jun Zhu"], "institution_ids": ["I99065089"], "country_codes": ["CN"], "source": "curated_landmark"},
+    {"id": "curated-cosmos-2025", "title": "Cosmos World Foundation Model Platform for Physical AI", "year": 2025, "published_date": "2025-01-07", "citations": 180, "url": "https://arxiv.org/abs/2501.03575", "doi": None, "arxiv_id": "2501.03575", "category": "vla_embodied_ai", "venue": "NVIDIA", "authors": ["NVIDIA", "Niket Agarwal", "Arslan Ali", "Maciej Bala", "Ming-Yu Liu"], "institution_ids": ["I1304085615"], "country_codes": ["US"], "source": "curated_landmark"},
+    {"id": "curated-asap-2025", "title": "ASAP: Aligning Simulation and Real-World Physics for Learning Agile Humanoid Whole-Body Skills", "year": 2025, "published_date": "2025-02-03", "citations": 90, "url": "https://arxiv.org/abs/2502.01143", "doi": None, "arxiv_id": "2502.01143", "category": "humanoid_wbc_teleop", "venue": "RSS", "authors": ["Tairan He", "Jiawei Gao", "Wenli Xiao", "Yuanhang Zhang", "Linxi Fan", "Yuke Zhu", "Guanya Shi"], "institution_ids": ["I74973139"], "country_codes": ["US"], "source": "curated_landmark"},
+    {"id": "curated-agibot-world-2025", "title": "AgiBot World Colosseo: A Large-scale Manipulation Platform for Scalable and Intelligent Embodied Systems", "year": 2025, "published_date": "2025-03-09", "citations": 70, "url": "https://arxiv.org/abs/2503.06669", "doi": None, "arxiv_id": "2503.06669", "category": "vla_embodied_ai", "venue": "IROS", "authors": ["AgiBot World Contributors", "Hongyang Li"], "institution_ids": ["I183067930"], "country_codes": ["CN"], "source": "curated_landmark"},
+    {"id": "curated-gr00t-n1-2025", "title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots", "year": 2025, "published_date": "2025-03-18", "citations": 110, "url": "https://arxiv.org/abs/2503.14734", "doi": None, "arxiv_id": "2503.14734", "category": "vla_embodied_ai", "venue": "NVIDIA GEAR", "authors": ["NVIDIA GEAR Team", "Linxi Fan", "Yuke Zhu"], "institution_ids": ["I1304085615"], "country_codes": ["US"], "source": "curated_landmark"},
+    {"id": "curated-pi05-2025", "title": "pi0.5: a Vision-Language-Action Model with Open-World Generalization", "year": 2025, "published_date": "2025-04-22", "citations": 65, "url": "https://arxiv.org/abs/2504.16054", "doi": None, "arxiv_id": "2504.16054", "category": "vla_embodied_ai", "venue": "Physical Intelligence", "authors": ["Physical Intelligence Team", "Chelsea Finn", "Sergey Levine"], "institution_ids": ["I95457486", "I97018004"], "country_codes": ["US"], "source": "curated_landmark"},
+    {"id": "curated-helix-2025", "title": "Helix: A Vision-Language-Action Model for Generalist Humanoid Control", "year": 2025, "published_date": "2025-02-20", "citations": 45, "url": "https://www.figure.ai/news/helix", "doi": None, "arxiv_id": None, "category": "vla_embodied_ai", "venue": "Figure AI", "authors": ["Figure AI Team"], "institution_ids": [], "country_codes": ["US"], "source": "curated_landmark"},
+    {"id": "curated-twist-2025", "title": "TWIST: Teleoperated Whole-Body Imitation System", "year": 2025, "published_date": "2025-05-05", "citations": 30, "url": "https://arxiv.org/abs/2505.02833", "doi": None, "arxiv_id": "2505.02833", "category": "humanoid_wbc_teleop", "venue": "arXiv", "authors": ["Yanjie Ze", "Zixuan Chen", "João Pedro Araújo", "Zi-ang Cao", "Xue Bin Peng", "Jiajun Wu", "C. Karen Liu"], "institution_ids": ["I97018004"], "country_codes": ["US"], "source": "curated_landmark"},
 ]
 
 
@@ -293,15 +126,26 @@ def load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def save_json(path: Path, data: Any) -> None:
+def save_json(path: Path, data: Any, compact: bool = False) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if compact:
+        path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    else:
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def short_id(openalex_url: str | None) -> str | None:
     if not openalex_url:
         return None
     return openalex_url.rstrip("/").split("/")[-1]
+
+
+def norm_title(t: str) -> str:
+    return re.sub(r"\W+", " ", t.lower()).strip()
+
+
+def strip_arxiv_ver(aid: str) -> str:
+    return re.sub(r"v\d+$", "", aid.strip())
 
 
 def parse_country_group_by(path: Path) -> dict[str, int]:
@@ -329,17 +173,64 @@ def parse_inst_group_by(path: Path) -> dict[str, int]:
     return out
 
 
+def parse_year_group_by(path: Path) -> dict[int, int]:
+    if not path.exists():
+        return {}
+    data = load_json(path)
+    out: dict[int, int] = {}
+    for row in data.get("group_by", []):
+        k = str(row.get("key") or "").strip()
+        if k.isdigit():
+            out[int(k)] = int(row.get("count", 0))
+    return out
+
+
+def build_trends() -> dict[str, Any]:
+    hum = parse_year_group_by(RAW_DIR / "openalex_trend_humanoid.json")
+    loco = parse_year_group_by(RAW_DIR / "openalex_trend_locomotion.json")
+    manip = parse_year_group_by(RAW_DIR / "openalex_trend_manipulation.json")
+    vla = parse_year_group_by(RAW_DIR / "openalex_trend_vla.json")
+    years = sorted(set(hum) | set(loco) | set(manip) | set(vla) | set(range(2010, 2027)))
+    yearly = [
+        {
+            "year": y,
+            "humanoid": hum.get(y, 0),
+            "locomotion": loco.get(y, 0),
+            "manipulation": manip.get(y, 0),
+            "vla": vla.get(y, 0),
+        }
+        for y in years
+        if 2010 <= y <= 2026
+    ]
+    payload = {
+        "as_of_date": "2026-12-30",
+        "source": "OpenAlex publication_year aggregations (2010-2026)",
+        "totals": {
+            "humanoid": sum(r["humanoid"] for r in yearly),
+            "locomotion": sum(r["locomotion"] for r in yearly),
+            "manipulation": sum(r["manipulation"] for r in yearly),
+            "vla": sum(r["vla"] for r in yearly),
+        },
+        "yearly": yearly,
+    }
+    save_json(DATA_DIR / "trends.json", payload)
+    return payload
+
+
 def build_institutions() -> tuple[list[dict[str, Any]], set[str]]:
     humanoid_counts = parse_inst_group_by(RAW_DIR / "openalex_humanoid_top_institutions.json")
     loco_counts = parse_inst_group_by(RAW_DIR / "openalex_locomotion_top_institutions.json")
+    manip_counts = parse_inst_group_by(RAW_DIR / "openalex_manipulation_top_institutions.json")
+    vla_counts = parse_inst_group_by(RAW_DIR / "openalex_vla_top_institutions.json")
 
     institutions: list[dict[str, Any]] = []
     seen_ids: set[str] = set()
 
-    for batch_name in ["openalex_institutions_batch1.json", "openalex_institutions_batch2.json"]:
-        p = RAW_DIR / batch_name
-        if not p.exists():
-            continue
+    batch_files = sorted(
+        RAW_DIR.glob("openalex_institutions_batch*.json"),
+        key=lambda p: int(re.search(r"batch(\d+)", p.name).group(1)) if re.search(r"batch(\d+)", p.name) else 999,
+    )
+    for p in batch_files:
         batch = load_json(p)
         for inst in batch.get("results", []):
             iid = short_id(inst.get("id"))
@@ -366,6 +257,8 @@ def build_institutions() -> tuple[list[dict[str, Any]], set[str]]:
                 "type": inst.get("type") or "education",
                 "humanoid_works_2020_2026": humanoid_counts.get(iid, 0),
                 "locomotion_works_2020_2026": loco_counts.get(iid, 0),
+                "manipulation_works_2020_2026": manip_counts.get(iid, 0),
+                "vla_works_2020_2026": vla_counts.get(iid, 0),
                 "total_works_count": int(inst.get("works_count") or 0),
                 "total_cited_by_count": int(inst.get("cited_by_count") or 0),
                 "notable_labs": curated.get("notable_labs", []),
@@ -375,47 +268,86 @@ def build_institutions() -> tuple[list[dict[str, Any]], set[str]]:
             seen_ids.add(iid)
 
     institutions.sort(
-        key=lambda x: (x["humanoid_works_2020_2026"], x["locomotion_works_2020_2026"], x["total_cited_by_count"]),
+        key=lambda x: (
+            x["humanoid_works_2020_2026"],
+            x["locomotion_works_2020_2026"] + x["manipulation_works_2020_2026"],
+            x["total_cited_by_count"],
+        ),
         reverse=True,
     )
-    save_json(DATA_DIR / "institutions.json", institutions)
+    save_json(DATA_DIR / "institutions.json", institutions, compact=True)
     return institutions, seen_ids
+
+
+def infer_oa_category(fname: str) -> str:
+    n = fname.lower()
+    if "bipedal" in n or "sim2real" in n:
+        return "bipedal_rl_locomotion"
+    if "vla" in n or "world_model" in n:
+        return "vla_embodied_ai"
+    if "wbc" in n or "teleop" in n:
+        return "humanoid_wbc_teleop"
+    if "dexterous" in n:
+        return "dexterous_manipulation"
+    if "qdd" in n:
+        return "quadruped_qdd_mpc"
+    if "safety" in n:
+        return "safety_hri"
+    return "humanoid_general"
+
+
+def infer_arxiv_category(fname: str) -> str:
+    n = fname.lower()
+    if "bipedal" in n or "quadruped" in n or "sim2real" in n:
+        return "bipedal_rl_locomotion"
+    if "vla" in n or "embodied" in n:
+        return "vla_embodied_ai"
+    if "dexterous" in n or "tactile" in n:
+        return "dexterous_manipulation"
+    if "wbc" in n or "teleop" in n:
+        return "humanoid_wbc_teleop"
+    return "humanoid_arxiv_recent"
 
 
 def build_papers(known_inst_ids: set[str]) -> list[dict[str, Any]]:
     papers: list[dict[str, Any]] = []
     seen_urls: set[str] = set()
     seen_titles: set[str] = set()
+    seen_arxiv: set[str] = set()
 
     # 1) Curated landmarks first
     for p in CURATED_LANDMARK_PAPERS:
-        t_norm = p["title"].strip().lower()
-        seen_titles.add(t_norm)
+        tn = norm_title(p["title"])
+        seen_titles.add(tn)
         seen_urls.add(p["url"])
+        if p.get("arxiv_id"):
+            seen_arxiv.add(strip_arxiv_ver(p["arxiv_id"]))
         papers.append(p)
 
-    # 2) OpenAlex top-cited works
-    openalex_files = [
-        ("openalex_humanoid_top_cited.json", "humanoid_general"),
-        ("openalex_bipedal_rl_top.json", "bipedal_rl_locomotion"),
-        ("openalex_vla_top.json", "vla_embodied_ai"),
-    ]
-    for fname, category in openalex_files:
-        fpath = RAW_DIR / fname
-        if not fpath.exists():
-            continue
+    # 2) All OpenAlex paper harvest files
+    oa_files = sorted(
+        p for p in RAW_DIR.glob("openalex_*.json")
+        if "by_country" not in p.name
+        and "top_institutions" not in p.name
+        and "institutions_batch" not in p.name
+        and "trend_" not in p.name
+    )
+    for fpath in oa_files:
         payload = load_json(fpath)
+        category = infer_oa_category(fpath.name)
         for w in payload.get("results", []):
             wid = short_id(w.get("id"))
-            title = (w.get("display_name") or "").strip()
-            if not title:
+            title = re.sub(r"\s+", " ", (w.get("display_name") or "").strip())
+            if not title or len(title) < 6:
                 continue
-            t_norm = title.lower()
-            if t_norm in seen_titles:
+            tn = norm_title(title)
+            if tn in seen_titles:
                 continue
             doi = w.get("doi")
             oa_url = (w.get("open_access") or {}).get("oa_url")
-            loc_url = ((w.get("primary_location") or {}).get("landing_page_url"))
+            loc = w.get("primary_location") or {}
+            loc_url = loc.get("landing_page_url")
+            venue = ((loc.get("source") or {}).get("display_name") or "").strip() or None
             url = doi or oa_url or loc_url or f"https://openalex.org/{wid}"
             if url in seen_urls:
                 continue
@@ -425,7 +357,7 @@ def build_papers(known_inst_ids: set[str]) -> list[dict[str, Any]]:
             country_codes: list[str] = []
             for auth in w.get("authorships", []):
                 aname = ((auth.get("author") or {}).get("display_name") or "").strip()
-                if aname and len(authors) < 12:
+                if aname and len(authors) < 8:
                     authors.append(aname)
                 for inst in auth.get("institutions", []):
                     iid = short_id(inst.get("id"))
@@ -439,7 +371,7 @@ def build_papers(known_inst_ids: set[str]) -> list[dict[str, Any]]:
                     if len(cc) == 2 and cc not in country_codes:
                         country_codes.append(cc)
 
-            seen_titles.add(t_norm)
+            seen_titles.add(tn)
             seen_urls.add(url)
             papers.append({
                 "id": f"openalex-{wid}",
@@ -451,36 +383,38 @@ def build_papers(known_inst_ids: set[str]) -> list[dict[str, Any]]:
                 "doi": doi.replace("https://doi.org/", "") if doi else None,
                 "arxiv_id": None,
                 "category": category,
+                "venue": venue,
                 "authors": authors,
-                "institution_ids": [i for i in inst_ids if i in known_inst_ids] or inst_ids[:5],
-                "country_codes": country_codes,
+                "institution_ids": [i for i in inst_ids if i in known_inst_ids][:8],
+                "country_codes": country_codes[:8],
                 "source": "openalex",
             })
 
-    # 3) arXiv cutting-edge preprints
-    arxiv_files = [
-        ("arxiv_humanoid_recent.json", "humanoid_arxiv_recent"),
-        ("arxiv_wbc_vla_recent.json", "wbc_vla_arxiv_recent"),
-    ]
-    for fname, category in arxiv_files:
-        fpath = RAW_DIR / fname
-        if not fpath.exists():
-            continue
+    # 3) All arXiv harvest files
+    arxiv_files = sorted(RAW_DIR.glob("arxiv_*.json"))
+    for fpath in arxiv_files:
         payload = load_json(fpath)
+        category = infer_arxiv_category(fpath.name)
         for p in payload.get("papers", []):
-            title = (p.get("title") or "").strip().replace("\n", " ")
-            if not title or title.lower() in seen_titles:
+            title = re.sub(r"\s+", " ", (p.get("title") or "").strip())
+            if not title or len(title) < 6:
                 continue
+            tn = norm_title(title)
             aid = (p.get("id") or "").strip()
+            aid_base = strip_arxiv_ver(aid) if aid else ""
+            if tn in seen_titles or (aid_base and aid_base in seen_arxiv):
+                continue
             url = f"https://arxiv.org/abs/{aid}" if aid else p.get("pdf_url")
             if not url or url in seen_urls:
                 continue
             pub = p.get("published") or ""
             year = int(pub[:4]) if len(pub) >= 4 and pub[:4].isdigit() else None
-            seen_titles.add(title.lower())
+            seen_titles.add(tn)
             seen_urls.add(url)
+            if aid_base:
+                seen_arxiv.add(aid_base)
             papers.append({
-                "id": f"arxiv-{aid}",
+                "id": f"arxiv-{aid_base or aid}",
                 "title": title,
                 "year": year,
                 "published_date": pub[:10] if len(pub) >= 10 else pub,
@@ -489,19 +423,30 @@ def build_papers(known_inst_ids: set[str]) -> list[dict[str, Any]]:
                 "doi": p.get("doi"),
                 "arxiv_id": aid,
                 "category": category,
-                "authors": (p.get("authors") or [])[:12],
+                "venue": "arXiv cs.RO",
+                "authors": (p.get("authors") or [])[:8],
                 "institution_ids": [],
                 "country_codes": [],
                 "source": "arxiv",
             })
 
-    save_json(DATA_DIR / "papers.json", papers)
+    # Sort: landmarks & highest cited first, then newest arXiv
+    papers.sort(
+        key=lambda x: (
+            2 if x["source"] == "curated_landmark" else (1 if x["source"] == "openalex" else 0),
+            x["citations"] if isinstance(x["citations"], int) else -1,
+            x["published_date"] or "",
+        ),
+        reverse=True,
+    )
+    save_json(DATA_DIR / "papers.json", papers, compact=True)
     return papers
 
 
 def enrich_countries(
     institutions: list[dict[str, Any]],
     robots: list[dict[str, Any]],
+    supply_chain: list[dict[str, Any]],
     investments: list[dict[str, Any]],
     opensource: list[dict[str, Any]],
     policies: list[dict[str, Any]],
@@ -510,6 +455,7 @@ def enrich_countries(
     hum_cc = parse_country_group_by(RAW_DIR / "openalex_humanoid_by_country.json")
     loco_cc = parse_country_group_by(RAW_DIR / "openalex_locomotion_by_country.json")
     manip_cc = parse_country_group_by(RAW_DIR / "openalex_manipulation_by_country.json")
+    vla_cc = parse_country_group_by(RAW_DIR / "openalex_vla_by_country.json")
 
     inst_by_cc = defaultdict(int)
     for x in institutions:
@@ -520,6 +466,10 @@ def enrich_countries(
     for r in robots:
         robots_by_cc[r["country_code"]] += 1
         companies_by_cc[r["country_code"]].add(r["company"])
+
+    sc_by_cc = defaultdict(int)
+    for s in supply_chain:
+        sc_by_cc[s["country_code"]] += 1
 
     inv_usd_by_cc = defaultdict(float)
     inv_cnt_by_cc = defaultdict(int)
@@ -543,9 +493,11 @@ def enrich_countries(
         c["humanoid_works_2020_2026"] = hum_cc.get(cc, 0)
         c["locomotion_works_2020_2026"] = loco_cc.get(cc, 0)
         c["manipulation_works_2020_2026"] = manip_cc.get(cc, 0)
+        c["vla_works_2020_2026"] = vla_cc.get(cc, 0)
         c["mapped_institutions_count"] = inst_by_cc.get(cc, 0)
         c["tracked_robots_count"] = robots_by_cc.get(cc, 0)
         c["tracked_companies_count"] = len(companies_by_cc.get(cc, set()))
+        c["tracked_supply_chain_count"] = sc_by_cc.get(cc, 0)
         c["tracked_opensource_count"] = os_by_cc.get(cc, 0)
         c["tracked_policies_count"] = pol_by_cc.get(cc, 0)
         c["tracked_funding_rounds_count"] = inv_cnt_by_cc.get(cc, 0)
@@ -558,10 +510,7 @@ def enrich_countries(
 def pt_feature(lng: float, lat: float, props: dict[str, Any]) -> dict[str, Any]:
     return {
         "type": "Feature",
-        "geometry": {
-            "type": "Point",
-            "coordinates": [float(lng), float(lat)],
-        },
+        "geometry": {"type": "Point", "coordinates": [float(lng), float(lat)]},
         "properties": props,
     }
 
@@ -570,64 +519,67 @@ def build_geojsons(
     countries: list[dict[str, Any]],
     institutions: list[dict[str, Any]],
     robots: list[dict[str, Any]],
+    supply_chain: list[dict[str, Any]],
     opensource: list[dict[str, Any]],
     investments: list[dict[str, Any]],
     policies: list[dict[str, Any]],
 ) -> None:
-    inst_features = [
-        pt_feature(i["lng"], i["lat"], {**i, "layer": "institution"})
-        for i in institutions
-    ]
-    save_json(GEO_DIR / "institutions.geojson", {"type": "FeatureCollection", "features": inst_features})
+    inst_features = [pt_feature(i["lng"], i["lat"], {**i, "layer": "institution"}) for i in institutions]
+    save_json(GEO_DIR / "institutions.geojson", {"type": "FeatureCollection", "features": inst_features}, compact=True)
 
-    country_features = [
-        pt_feature(c["lng"], c["lat"], {**c, "layer": "country"})
-        for c in countries
-    ]
-    save_json(GEO_DIR / "countries.geojson", {"type": "FeatureCollection", "features": country_features})
+    country_features = [pt_feature(c["lng"], c["lat"], {**c, "layer": "country"}) for c in countries]
+    save_json(GEO_DIR / "countries.geojson", {"type": "FeatureCollection", "features": country_features}, compact=True)
 
-    robot_features = [
-        pt_feature(r["lng"], r["lat"], {**r, "layer": "robot_oem"})
-        for r in robots
-    ]
-    save_json(GEO_DIR / "robots_and_companies.geojson", {"type": "FeatureCollection", "features": robot_features})
+    robot_features = [pt_feature(r["lng"], r["lat"], {**r, "layer": "robot_oem"}) for r in robots]
+    save_json(GEO_DIR / "robots_and_companies.geojson", {"type": "FeatureCollection", "features": robot_features}, compact=True)
 
-    os_features = [
-        pt_feature(o["lng"], o["lat"], {**o, "layer": "opensource"})
-        for o in opensource
-    ]
-    inv_features = [
-        pt_feature(x["lng"], x["lat"], {**x, "layer": "investment"})
-        for x in investments
-    ]
-    pol_features = [
-        pt_feature(p["lng"], p["lat"], {**p, "layer": "policy"})
-        for p in policies
-    ]
+    sc_features = [pt_feature(s["lng"], s["lat"], {**s, "name": s["company"], "layer": "supply_chain"}) for s in supply_chain]
+    save_json(GEO_DIR / "supply_chain.geojson", {"type": "FeatureCollection", "features": sc_features}, compact=True)
 
-    all_features = country_features + robot_features + inst_features + os_features + inv_features + pol_features
-    save_json(GEO_DIR / "global_all_layers.geojson", {"type": "FeatureCollection", "features": all_features})
+    os_features = [pt_feature(o["lng"], o["lat"], {**o, "layer": "opensource"}) for o in opensource]
+    inv_features = [pt_feature(x["lng"], x["lat"], {**x, "layer": "investment"}) for x in investments]
+    pol_features = [pt_feature(p["lng"], p["lat"], {**p, "layer": "policy"}) for p in policies]
+
+    all_features = (
+        country_features
+        + robot_features
+        + sc_features
+        + inst_features
+        + os_features
+        + inv_features
+        + pol_features
+    )
+    save_json(GEO_DIR / "global_all_layers.geojson", {"type": "FeatureCollection", "features": all_features}, compact=True)
 
 
 def main() -> None:
     GEO_DIR.mkdir(parents=True, exist_ok=True)
+    trends = build_trends()
     institutions, known_ids = build_institutions()
     papers = build_papers(known_ids)
     robots = load_json(DATA_DIR / "robots.json")
+    supply_chain = load_json(DATA_DIR / "supply_chain.json") if (DATA_DIR / "supply_chain.json").exists() else []
     opensource = load_json(DATA_DIR / "opensource.json")
     investments = load_json(DATA_DIR / "investments.json")
     policies = load_json(DATA_DIR / "policies.json")
-    countries = enrich_countries(institutions, robots, investments, opensource, policies)
-    build_geojsons(countries, institutions, robots, opensource, investments, policies)
+    countries = enrich_countries(institutions, robots, supply_chain, investments, opensource, policies)
+    build_geojsons(countries, institutions, robots, supply_chain, opensource, investments, policies)
 
+    total_geo = (
+        len(countries) + len(robots) + len(supply_chain)
+        + len(institutions) + len(opensource) + len(investments) + len(policies)
+    )
     print("Build complete:")
+    print(f"  trends.json       : {len(trends['yearly'])} years (totals={trends['totals']})")
     print(f"  institutions.json : {len(institutions)}")
     print(f"  papers.json       : {len(papers)}")
     print(f"  countries.json    : {len(countries)}")
     print(f"  robots.json       : {len(robots)}")
+    print(f"  supply_chain.json : {len(supply_chain)}")
     print(f"  opensource.json   : {len(opensource)}")
     print(f"  investments.json  : {len(investments)}")
     print(f"  policies.json     : {len(policies)}")
+    print(f"  total map points  : {total_geo}")
 
 
 if __name__ == "__main__":

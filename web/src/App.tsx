@@ -90,6 +90,7 @@ export function App() {
         {activeTab === 'robots' && (
           <RobotsMarketView
             robots={data.robots}
+            supplyChain={data.supplyChain}
             onLocate={(r) =>
               jumpToMap({
                 layer: 'robot_oem',
@@ -97,6 +98,15 @@ export function App() {
                 lat: r.lat,
                 lng: r.lng,
                 country_code: r.country_code,
+              })
+            }
+            onLocateSupplyChain={(s) =>
+              jumpToMap({
+                layer: 'supply_chain',
+                id: s.id,
+                lat: s.lat,
+                lng: s.lng,
+                country_code: s.country_code,
               })
             }
             t={t}
@@ -111,6 +121,7 @@ export function App() {
             countries={data.countries}
             institutions={data.institutions}
             papers={data.papers}
+            trends={data.trends}
             onLocateInstitution={(inst) =>
               jumpToMap({
                 layer: 'institution',

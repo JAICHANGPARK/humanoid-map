@@ -1,38 +1,1716 @@
 [
-  { "id": "inv-figure-b", "entity": "Figure AI", "country_code": "US", "city": "San Jose, CA", "lat": 37.3382, "lng": -121.8863, "round_type": "Series B", "amount_usd_m": 675, "valuation_usd_m": 2600, "date": "2024-02-29", "lead_investors": ["OpenAI", "Microsoft", "NVIDIA", "Bezos Expeditions"], "source_url": "https://www.figure.ai/" },
-  { "id": "inv-figure-c", "entity": "Figure AI", "country_code": "US", "city": "San Jose, CA", "lat": 37.3382, "lng": -121.8863, "round_type": "Series C", "amount_usd_m": 1000, "valuation_usd_m": 39000, "date": "2025-09-15", "lead_investors": ["Parkway Venture Capital", "Brookfield", "NVIDIA", "Intel Capital"], "source_url": "https://aifundingtracker.com/" },
-  { "id": "inv-pi-a", "entity": "Physical Intelligence", "country_code": "US", "city": "San Francisco, CA", "lat": 37.7749, "lng": -122.4194, "round_type": "Series A", "amount_usd_m": 400, "valuation_usd_m": 2400, "date": "2024-11-04", "lead_investors": ["Thrive Capital", "Lux Capital", "Jeff Bezos", "OpenAI"], "source_url": "https://www.physicalintelligence.company/" },
-  { "id": "inv-pi-b", "entity": "Physical Intelligence", "country_code": "US", "city": "San Francisco, CA", "lat": 37.7749, "lng": -122.4194, "round_type": "Series B", "amount_usd_m": 600, "valuation_usd_m": 5600, "date": "2025-11-17", "lead_investors": ["CapitalG", "Lux Capital", "Thrive Capital"], "source_url": "https://www.physicalintelligence.company/" },
-  { "id": "inv-pi-c", "entity": "Physical Intelligence", "country_code": "US", "city": "San Francisco, CA", "lat": 37.7749, "lng": -122.4194, "round_type": "Growth", "amount_usd_m": 1500, "valuation_usd_m": 20600, "date": "2026-12-01", "lead_investors": ["Avenir", "Lux Capital"], "source_url": "https://www.physicalintelligence.company/" },
-  { "id": "inv-skild-a", "entity": "Skild AI", "country_code": "US", "city": "Pittsburgh, PA", "lat": 40.4406, "lng": -79.9959, "round_type": "Series A", "amount_usd_m": 300, "valuation_usd_m": 1500, "date": "2024-07-09", "lead_investors": ["Lightspeed", "Coatue", "SoftBank", "Bezos Expeditions"], "source_url": "https://www.skild.ai/" },
-  { "id": "inv-skild-c", "entity": "Skild AI", "country_code": "US", "city": "Pittsburgh, PA", "lat": 40.4406, "lng": -79.9959, "round_type": "Series C", "amount_usd_m": 1400, "valuation_usd_m": 14000, "date": "2026-01-14", "lead_investors": ["SoftBank Group", "NVIDIA NVentures", "Bezos Expeditions"], "source_url": "https://www.humanoidsdaily.com/" },
-  { "id": "inv-apptronik-a-ext", "entity": "Apptronik", "country_code": "US", "city": "Austin, TX", "lat": 30.2672, "lng": -97.7431, "round_type": "Series A Extension", "amount_usd_m": 520, "valuation_usd_m": 5500, "date": "2026-02-11", "lead_investors": ["Google", "Mercedes-Benz", "ARK Invest"], "source_url": "https://aifundingtracker.com/" },
-  { "id": "inv-apptronik-a", "entity": "Apptronik", "country_code": "US", "city": "Austin, TX", "lat": 30.2672, "lng": -97.7431, "round_type": "Series A", "amount_usd_m": 415, "valuation_usd_m": null, "date": "2025-02-13", "lead_investors": ["B Capital", "Capital Factory", "Google"], "source_url": "https://apptronik.com/" },
-  { "id": "inv-xpeng-iron", "entity": "XPeng Robotics (IRON)", "country_code": "CN", "city": "Guangzhou", "lat": 23.1291, "lng": 113.2644, "round_type": "External Spin-out", "amount_usd_m": 900, "valuation_usd_m": 6300, "date": "2026-06-01", "lead_investors": ["IDG Capital", "Gaorong Ventures", "Alibaba", "Tencent"], "source_url": "https://www.humanoidsdaily.com/" },
-  { "id": "inv-galbot-2025", "entity": "Galbot (Galaxy General Robot)", "country_code": "CN", "city": "Beijing", "lat": 39.9840, "lng": 116.3168, "round_type": "Strategic", "amount_usd_m": 300, "valuation_usd_m": 3000, "date": "2025-12-01", "lead_investors": ["China Mobile Fund"], "source_url": "https://www.galbot.com/" },
-  { "id": "inv-galbot-2026", "entity": "Galbot (Galaxy General Robot)", "country_code": "CN", "city": "Beijing", "lat": 39.9840, "lng": 116.3168, "round_type": "Growth", "amount_usd_m": 350, "valuation_usd_m": 2800, "date": "2026-03-01", "lead_investors": ["Chinese Industrial Funds"], "source_url": "https://www.galbot.com/" },
-  { "id": "inv-robotera-a", "entity": "RobotEra", "country_code": "CN", "city": "Beijing", "lat": 40.0003, "lng": 116.3264, "round_type": "Series A/A+", "amount_usd_m": 140, "valuation_usd_m": null, "date": "2025-11-01", "lead_investors": ["Geely Capital", "BAIC Capital", "Alibaba", "Haier"], "source_url": "https://www.humanoidroboticstechnology.com/" },
-  { "id": "inv-robotera-2026", "entity": "RobotEra", "country_code": "CN", "city": "Beijing", "lat": 40.0003, "lng": 116.3264, "round_type": "Series B", "amount_usd_m": 200, "valuation_usd_m": 1400, "date": "2026-05-01", "lead_investors": ["SF Group"], "source_url": "https://www.therobotreport.com/" },
-  { "id": "inv-limx-b", "entity": "LimX Dynamics", "country_code": "CN", "city": "Shenzhen", "lat": 22.5830, "lng": 113.9720, "round_type": "Series B", "amount_usd_m": 200, "valuation_usd_m": null, "date": "2026-02-01", "lead_investors": ["Strategic EV/Tech Funds"], "source_url": "https://www.limxdynamics.com/" },
-  { "id": "inv-limx-preipo", "entity": "LimX Dynamics", "country_code": "CN", "city": "Shenzhen", "lat": 22.5830, "lng": 113.9720, "round_type": "Pre-IPO", "amount_usd_m": 200, "valuation_usd_m": 2100, "date": "2026-07-01", "lead_investors": ["IDG Capital", "Lens Technology"], "source_url": "https://www.limxdynamics.com/" },
-  { "id": "inv-engineai-b", "entity": "EngineAI", "country_code": "CN", "city": "Shenzhen", "lat": 22.5333, "lng": 113.9304, "round_type": "Series B", "amount_usd_m": 200, "valuation_usd_m": 1450, "date": "2026-04-01", "lead_investors": ["Henan Investment Group", "Luxshare Precision"], "source_url": "https://www.humanoidsdaily.com/" },
-  { "id": "inv-booster-2026", "entity": "Booster Robotics", "country_code": "CN", "city": "Beijing", "lat": 39.9912, "lng": 116.3320, "round_type": "Series A/B", "amount_usd_m": 150, "valuation_usd_m": null, "date": "2026-04-01", "lead_investors": ["Beijing High-Precision Industry Fund", "Huakong Fund"], "source_url": "https://www.boosterobotics.com/" },
-  { "id": "inv-unitree-c", "entity": "Unitree Robotics", "country_code": "CN", "city": "Hangzhou", "lat": 30.1869, "lng": 120.1931, "round_type": "Series C", "amount_usd_m": 96, "valuation_usd_m": 1400, "date": "2025-06-01", "lead_investors": ["Shunwei Capital", "Source Code Capital"], "source_url": "https://www.unitree.com/" },
-  { "id": "inv-unitree-ipo", "entity": "Unitree Robotics", "country_code": "CN", "city": "Hangzhou", "lat": 30.1869, "lng": 120.1931, "round_type": "IPO (Shanghai)", "amount_usd_m": null, "valuation_usd_m": null, "date": "2026-08-01", "lead_investors": ["Public Market Listing"], "source_url": "https://www.newmarketpitch.com/" },
-  { "id": "inv-fourier-e", "entity": "Fourier Intelligence", "country_code": "CN", "city": "Shanghai", "lat": 31.2015, "lng": 121.5920, "round_type": "Series E", "amount_usd_m": 109, "valuation_usd_m": null, "date": "2025-01-07", "lead_investors": ["Prosperity7 Ventures (Aramco)", "Guoxin Investment"], "source_url": "https://www.fftai.com/" },
-  { "id": "inv-agibot-b", "entity": "AgiBot (Zhiyuan Robotics)", "country_code": "CN", "city": "Shanghai", "lat": 31.2304, "lng": 121.4737, "round_type": "Series B", "amount_usd_m": 83, "valuation_usd_m": 1000, "date": "2024-09-01", "lead_investors": ["CATL", "Chinese Strategic Funds"], "source_url": "https://www.agibot.com/" },
-  { "id": "inv-neura-c", "entity": "NEURA Robotics", "country_code": "DE", "city": "Metzingen", "lat": 48.5382, "lng": 9.2869, "round_type": "Series C (Conditional Target)", "amount_usd_m": 1400, "valuation_usd_m": 7000, "date": "2026-06-01", "lead_investors": ["Tether Investments", "NVIDIA", "Amazon", "Qualcomm Ventures"], "source_url": "https://robotico.market/" },
-  { "id": "inv-1x-b", "entity": "1X Technologies", "country_code": "NO", "city": "Moss", "lat": 59.4340, "lng": 10.6577, "round_type": "Series B", "amount_usd_m": 100, "valuation_usd_m": 500, "date": "2024-01-11", "lead_investors": ["EQT Ventures", "OpenAI Startup Fund", "Samsung NEXT"], "source_url": "https://www.1x.tech/" },
-  { "id": "inv-mentee-acq", "entity": "Mentee Robotics (acquired by Mobileye)", "country_code": "IL", "city": "Tel Aviv", "lat": 32.0853, "lng": 34.7818, "round_type": "M&A Acquisition", "amount_usd_m": 900, "valuation_usd_m": 900, "date": "2026-01-06", "lead_investors": ["Mobileye"], "source_url": "https://www.menteebotics.com/" },
-  { "id": "inv-rainbow-samsung", "entity": "Rainbow Robotics", "country_code": "KR", "city": "Daejeon", "lat": 36.3736, "lng": 127.3629, "round_type": "Strategic Stake (35%)", "amount_usd_m": 182, "valuation_usd_m": 5800, "date": "2024-12-31", "lead_investors": ["Samsung Electronics"], "source_url": "https://news.samsung.com/" },
-  { "id": "inv-holiday-a", "entity": "Holiday Robotics", "country_code": "KR", "city": "Seoul", "lat": 37.5046, "lng": 127.0490, "round_type": "Series A", "amount_usd_m": 103, "valuation_usd_m": null, "date": "2026-03-01", "lead_investors": ["Korean Institutional VCs"], "source_url": "https://www.holiday-robotics.com/" },
-  { "id": "inv-k-humanoid-fund", "entity": "K-Humanoid Alliance Public-Private Plan", "country_code": "KR", "city": "Sejong / Seoul", "lat": 37.5665, "lng": 126.9780, "round_type": "National Consortium (by 2030)", "amount_usd_m": 720, "valuation_usd_m": null, "date": "2025-04-10", "lead_investors": ["MOTIE South Korea", "Hyundai", "Samsung", "LG"], "source_url": "https://www.korea.net/" },
-  { "id": "inv-sanctuary-a-ext", "entity": "Sanctuary AI", "country_code": "CA", "city": "Vancouver", "lat": 49.2827, "lng": -123.1207, "round_type": "Series A Extension", "amount_usd_m": 58.5, "valuation_usd_m": null, "date": "2024-04-16", "lead_investors": ["BDC Capital", "InBC", "Magna International", "Accenture"], "source_url": "https://www.sanctuary.ai/" },
-  { "id": "inv-germany-rig", "entity": "Robotics Institute Germany (RIG)", "country_code": "DE", "city": "Munich", "lat": 48.1351, "lng": 11.5820, "round_type": "Public R&D Grant", "amount_usd_m": 22, "valuation_usd_m": null, "date": "2024-07-01", "lead_investors": ["BMBF Germany"], "source_url": "https://www.uni-bonn.de/" },
-  { "id": "inv-uk-aria", "entity": "ARIA Robot Dexterity & Locomotion", "country_code": "GB", "city": "London", "lat": 51.5074, "lng": -0.1278, "round_type": "Public R&D Program", "amount_usd_m": 50, "valuation_usd_m": null, "date": "2025-03-01", "lead_investors": ["UK ARIA"], "source_url": "https://www.aria.org.uk/" },
-  { "id": "inv-france-pepr", "entity": "France 2030 / PEPR Robotics", "country_code": "FR", "city": "Paris", "lat": 48.8566, "lng": 2.3522, "round_type": "Public R&D Program", "amount_usd_m": 37, "valuation_usd_m": null, "date": "2024-06-01", "lead_investors": ["France 2030", "CNRS", "Inria", "CEA"], "source_url": "https://www.cnrs.fr/" },
-  { "id": "inv-japan-moonshot", "entity": "Japan Moonshot Goal 3 (AI Robots)", "country_code": "JP", "city": "Tokyo", "lat": 35.6762, "lng": 139.6503, "round_type": "Public R&D Program", "amount_usd_m": 200, "valuation_usd_m": null, "date": "2024-04-01", "lead_investors": ["Cabinet Office Japan", "JST", "NEDO"], "source_url": "https://www.jst.go.jp/moonshot/" },
-  { "id": "inv-sg-nrp", "entity": "Singapore National Robotics Programme", "country_code": "SG", "city": "Singapore", "lat": 1.3521, "lng": 103.8198, "round_type": "Public R&D Program", "amount_usd_m": 300, "valuation_usd_m": null, "date": "2024-01-01", "lead_investors": ["NRF Singapore", "A*STAR"], "source_url": "https://www.nrp.gov.sg/" },
-  { "id": "inv-saudi-prosperity7", "entity": "Saudi Aramco Prosperity7 (Robotics Allocation)", "country_code": "SA", "city": "Dhahran / Riyadh", "lat": 26.3071, "lng": 50.1459, "round_type": "Sovereign / CVC Fund", "amount_usd_m": 1000, "valuation_usd_m": null, "date": "2024-05-01", "lead_investors": ["Aramco Ventures / Prosperity7"], "source_url": "https://www.fftai.com/" },
-  { "id": "inv-india-meity", "entity": "India National Robotics Strategy & IndiaAI", "country_code": "IN", "city": "New Delhi", "lat": 28.6139, "lng": 77.2090, "round_type": "Public Policy Program", "amount_usd_m": 1200, "valuation_usd_m": null, "date": "2025-01-01", "lead_investors": ["MeitY India (IndiaAI Mission broader envelope)"], "source_url": "https://www.meity.gov.in/" }
+  {
+    "id": "inv-figure-b",
+    "entity": "Figure AI",
+    "country_code": "US",
+    "city": "San Jose, CA",
+    "lat": 37.3382,
+    "lng": -121.8863,
+    "round_type": "Series B",
+    "amount_usd_m": 675,
+    "valuation_usd_m": 2600,
+    "date": "2024-02-29",
+    "lead_investors": [
+      "OpenAI",
+      "Microsoft",
+      "NVIDIA",
+      "Bezos Expeditions"
+    ],
+    "source_url": "https://www.figure.ai/"
+  },
+  {
+    "id": "inv-figure-c",
+    "entity": "Figure AI",
+    "country_code": "US",
+    "city": "San Jose, CA",
+    "lat": 37.3382,
+    "lng": -121.8863,
+    "round_type": "Series C",
+    "amount_usd_m": 1000,
+    "valuation_usd_m": 39000,
+    "date": "2025-09-15",
+    "lead_investors": [
+      "Parkway Venture Capital",
+      "Brookfield",
+      "NVIDIA",
+      "Intel Capital"
+    ],
+    "source_url": "https://aifundingtracker.com/"
+  },
+  {
+    "id": "inv-pi-a",
+    "entity": "Physical Intelligence",
+    "country_code": "US",
+    "city": "San Francisco, CA",
+    "lat": 37.7749,
+    "lng": -122.4194,
+    "round_type": "Series A",
+    "amount_usd_m": 400,
+    "valuation_usd_m": 2400,
+    "date": "2024-11-04",
+    "lead_investors": [
+      "Thrive Capital",
+      "Lux Capital",
+      "Jeff Bezos",
+      "OpenAI"
+    ],
+    "source_url": "https://www.physicalintelligence.company/"
+  },
+  {
+    "id": "inv-pi-b",
+    "entity": "Physical Intelligence",
+    "country_code": "US",
+    "city": "San Francisco, CA",
+    "lat": 37.7749,
+    "lng": -122.4194,
+    "round_type": "Series B",
+    "amount_usd_m": 600,
+    "valuation_usd_m": 5600,
+    "date": "2025-11-17",
+    "lead_investors": [
+      "CapitalG",
+      "Lux Capital",
+      "Thrive Capital"
+    ],
+    "source_url": "https://www.physicalintelligence.company/"
+  },
+  {
+    "id": "inv-pi-c",
+    "entity": "Physical Intelligence",
+    "country_code": "US",
+    "city": "San Francisco, CA",
+    "lat": 37.7749,
+    "lng": -122.4194,
+    "round_type": "Growth",
+    "amount_usd_m": 1500,
+    "valuation_usd_m": 20600,
+    "date": "2026-12-01",
+    "lead_investors": [
+      "Avenir",
+      "Lux Capital"
+    ],
+    "source_url": "https://www.physicalintelligence.company/"
+  },
+  {
+    "id": "inv-skild-a",
+    "entity": "Skild AI",
+    "country_code": "US",
+    "city": "Pittsburgh, PA",
+    "lat": 40.4406,
+    "lng": -79.9959,
+    "round_type": "Series A",
+    "amount_usd_m": 300,
+    "valuation_usd_m": 1500,
+    "date": "2024-07-09",
+    "lead_investors": [
+      "Lightspeed",
+      "Coatue",
+      "SoftBank",
+      "Bezos Expeditions"
+    ],
+    "source_url": "https://www.skild.ai/"
+  },
+  {
+    "id": "inv-skild-c",
+    "entity": "Skild AI",
+    "country_code": "US",
+    "city": "Pittsburgh, PA",
+    "lat": 40.4406,
+    "lng": -79.9959,
+    "round_type": "Series C",
+    "amount_usd_m": 1400,
+    "valuation_usd_m": 14000,
+    "date": "2026-01-14",
+    "lead_investors": [
+      "SoftBank Group",
+      "NVIDIA NVentures",
+      "Bezos Expeditions"
+    ],
+    "source_url": "https://www.humanoidsdaily.com/"
+  },
+  {
+    "id": "inv-apptronik-a-ext",
+    "entity": "Apptronik",
+    "country_code": "US",
+    "city": "Austin, TX",
+    "lat": 30.2672,
+    "lng": -97.7431,
+    "round_type": "Series A Extension",
+    "amount_usd_m": 520,
+    "valuation_usd_m": 5500,
+    "date": "2026-02-11",
+    "lead_investors": [
+      "Google",
+      "Mercedes-Benz",
+      "ARK Invest"
+    ],
+    "source_url": "https://aifundingtracker.com/"
+  },
+  {
+    "id": "inv-apptronik-a",
+    "entity": "Apptronik",
+    "country_code": "US",
+    "city": "Austin, TX",
+    "lat": 30.2672,
+    "lng": -97.7431,
+    "round_type": "Series A",
+    "amount_usd_m": 415,
+    "valuation_usd_m": null,
+    "date": "2025-02-13",
+    "lead_investors": [
+      "B Capital",
+      "Capital Factory",
+      "Google"
+    ],
+    "source_url": "https://apptronik.com/"
+  },
+  {
+    "id": "inv-xpeng-iron",
+    "entity": "XPeng Robotics (IRON)",
+    "country_code": "CN",
+    "city": "Guangzhou",
+    "lat": 23.1291,
+    "lng": 113.2644,
+    "round_type": "External Spin-out",
+    "amount_usd_m": 900,
+    "valuation_usd_m": 6300,
+    "date": "2026-06-01",
+    "lead_investors": [
+      "IDG Capital",
+      "Gaorong Ventures",
+      "Alibaba",
+      "Tencent"
+    ],
+    "source_url": "https://www.humanoidsdaily.com/"
+  },
+  {
+    "id": "inv-galbot-2025",
+    "entity": "Galbot (Galaxy General Robot)",
+    "country_code": "CN",
+    "city": "Beijing",
+    "lat": 39.984,
+    "lng": 116.3168,
+    "round_type": "Strategic",
+    "amount_usd_m": 300,
+    "valuation_usd_m": 3000,
+    "date": "2025-12-01",
+    "lead_investors": [
+      "China Mobile Fund"
+    ],
+    "source_url": "https://www.galbot.com/"
+  },
+  {
+    "id": "inv-galbot-2026",
+    "entity": "Galbot (Galaxy General Robot)",
+    "country_code": "CN",
+    "city": "Beijing",
+    "lat": 39.984,
+    "lng": 116.3168,
+    "round_type": "Growth",
+    "amount_usd_m": 350,
+    "valuation_usd_m": 2800,
+    "date": "2026-03-01",
+    "lead_investors": [
+      "Chinese Industrial Funds"
+    ],
+    "source_url": "https://www.galbot.com/"
+  },
+  {
+    "id": "inv-robotera-a",
+    "entity": "RobotEra",
+    "country_code": "CN",
+    "city": "Beijing",
+    "lat": 40.0003,
+    "lng": 116.3264,
+    "round_type": "Series A/A+",
+    "amount_usd_m": 140,
+    "valuation_usd_m": null,
+    "date": "2025-11-01",
+    "lead_investors": [
+      "Geely Capital",
+      "BAIC Capital",
+      "Alibaba",
+      "Haier"
+    ],
+    "source_url": "https://www.humanoidroboticstechnology.com/"
+  },
+  {
+    "id": "inv-robotera-2026",
+    "entity": "RobotEra",
+    "country_code": "CN",
+    "city": "Beijing",
+    "lat": 40.0003,
+    "lng": 116.3264,
+    "round_type": "Series B",
+    "amount_usd_m": 200,
+    "valuation_usd_m": 1400,
+    "date": "2026-05-01",
+    "lead_investors": [
+      "SF Group"
+    ],
+    "source_url": "https://www.therobotreport.com/"
+  },
+  {
+    "id": "inv-limx-b",
+    "entity": "LimX Dynamics",
+    "country_code": "CN",
+    "city": "Shenzhen",
+    "lat": 22.583,
+    "lng": 113.972,
+    "round_type": "Series B",
+    "amount_usd_m": 200,
+    "valuation_usd_m": null,
+    "date": "2026-02-01",
+    "lead_investors": [
+      "Strategic EV/Tech Funds"
+    ],
+    "source_url": "https://www.limxdynamics.com/"
+  },
+  {
+    "id": "inv-limx-preipo",
+    "entity": "LimX Dynamics",
+    "country_code": "CN",
+    "city": "Shenzhen",
+    "lat": 22.583,
+    "lng": 113.972,
+    "round_type": "Pre-IPO",
+    "amount_usd_m": 200,
+    "valuation_usd_m": 2100,
+    "date": "2026-07-01",
+    "lead_investors": [
+      "IDG Capital",
+      "Lens Technology"
+    ],
+    "source_url": "https://www.limxdynamics.com/"
+  },
+  {
+    "id": "inv-engineai-b",
+    "entity": "EngineAI",
+    "country_code": "CN",
+    "city": "Shenzhen",
+    "lat": 22.5333,
+    "lng": 113.9304,
+    "round_type": "Series B",
+    "amount_usd_m": 200,
+    "valuation_usd_m": 1450,
+    "date": "2026-04-01",
+    "lead_investors": [
+      "Henan Investment Group",
+      "Luxshare Precision"
+    ],
+    "source_url": "https://www.humanoidsdaily.com/"
+  },
+  {
+    "id": "inv-booster-2026",
+    "entity": "Booster Robotics",
+    "country_code": "CN",
+    "city": "Beijing",
+    "lat": 39.9912,
+    "lng": 116.332,
+    "round_type": "Series A/B",
+    "amount_usd_m": 150,
+    "valuation_usd_m": null,
+    "date": "2026-04-01",
+    "lead_investors": [
+      "Beijing High-Precision Industry Fund",
+      "Huakong Fund"
+    ],
+    "source_url": "https://www.boosterobotics.com/"
+  },
+  {
+    "id": "inv-unitree-c",
+    "entity": "Unitree Robotics",
+    "country_code": "CN",
+    "city": "Hangzhou",
+    "lat": 30.1869,
+    "lng": 120.1931,
+    "round_type": "Series C",
+    "amount_usd_m": 96,
+    "valuation_usd_m": 1400,
+    "date": "2025-06-01",
+    "lead_investors": [
+      "Shunwei Capital",
+      "Source Code Capital"
+    ],
+    "source_url": "https://www.unitree.com/"
+  },
+  {
+    "id": "inv-unitree-ipo",
+    "entity": "Unitree Robotics",
+    "country_code": "CN",
+    "city": "Hangzhou",
+    "lat": 30.1869,
+    "lng": 120.1931,
+    "round_type": "IPO (Shanghai)",
+    "amount_usd_m": null,
+    "valuation_usd_m": null,
+    "date": "2026-08-01",
+    "lead_investors": [
+      "Public Market Listing"
+    ],
+    "source_url": "https://www.newmarketpitch.com/"
+  },
+  {
+    "id": "inv-fourier-e",
+    "entity": "Fourier Intelligence",
+    "country_code": "CN",
+    "city": "Shanghai",
+    "lat": 31.2015,
+    "lng": 121.592,
+    "round_type": "Series E",
+    "amount_usd_m": 109,
+    "valuation_usd_m": null,
+    "date": "2025-01-07",
+    "lead_investors": [
+      "Prosperity7 Ventures (Aramco)",
+      "Guoxin Investment"
+    ],
+    "source_url": "https://www.fftai.com/"
+  },
+  {
+    "id": "inv-agibot-b",
+    "entity": "AgiBot (Zhiyuan Robotics)",
+    "country_code": "CN",
+    "city": "Shanghai",
+    "lat": 31.2304,
+    "lng": 121.4737,
+    "round_type": "Series B",
+    "amount_usd_m": 83,
+    "valuation_usd_m": 1000,
+    "date": "2024-09-01",
+    "lead_investors": [
+      "CATL",
+      "Chinese Strategic Funds"
+    ],
+    "source_url": "https://www.agibot.com/"
+  },
+  {
+    "id": "inv-neura-c",
+    "entity": "NEURA Robotics",
+    "country_code": "DE",
+    "city": "Metzingen",
+    "lat": 48.5382,
+    "lng": 9.2869,
+    "round_type": "Series C (Conditional Target)",
+    "amount_usd_m": 1400,
+    "valuation_usd_m": 7000,
+    "date": "2026-06-01",
+    "lead_investors": [
+      "Tether Investments",
+      "NVIDIA",
+      "Amazon",
+      "Qualcomm Ventures"
+    ],
+    "source_url": "https://robotico.market/"
+  },
+  {
+    "id": "inv-1x-b",
+    "entity": "1X Technologies",
+    "country_code": "NO",
+    "city": "Moss",
+    "lat": 59.434,
+    "lng": 10.6577,
+    "round_type": "Series B",
+    "amount_usd_m": 100,
+    "valuation_usd_m": 500,
+    "date": "2024-01-11",
+    "lead_investors": [
+      "EQT Ventures",
+      "OpenAI Startup Fund",
+      "Samsung NEXT"
+    ],
+    "source_url": "https://www.1x.tech/"
+  },
+  {
+    "id": "inv-mentee-acq",
+    "entity": "Mentee Robotics (acquired by Mobileye)",
+    "country_code": "IL",
+    "city": "Tel Aviv",
+    "lat": 32.0853,
+    "lng": 34.7818,
+    "round_type": "M&A Acquisition",
+    "amount_usd_m": 900,
+    "valuation_usd_m": 900,
+    "date": "2026-01-06",
+    "lead_investors": [
+      "Mobileye"
+    ],
+    "source_url": "https://www.menteebotics.com/"
+  },
+  {
+    "id": "inv-rainbow-samsung",
+    "entity": "Rainbow Robotics",
+    "country_code": "KR",
+    "city": "Daejeon",
+    "lat": 36.3736,
+    "lng": 127.3629,
+    "round_type": "Strategic Stake (35%)",
+    "amount_usd_m": 182,
+    "valuation_usd_m": 5800,
+    "date": "2024-12-31",
+    "lead_investors": [
+      "Samsung Electronics"
+    ],
+    "source_url": "https://news.samsung.com/"
+  },
+  {
+    "id": "inv-holiday-a",
+    "entity": "Holiday Robotics",
+    "country_code": "KR",
+    "city": "Seoul",
+    "lat": 37.5046,
+    "lng": 127.049,
+    "round_type": "Series A",
+    "amount_usd_m": 103,
+    "valuation_usd_m": null,
+    "date": "2026-03-01",
+    "lead_investors": [
+      "Korean Institutional VCs"
+    ],
+    "source_url": "https://www.holiday-robotics.com/"
+  },
+  {
+    "id": "inv-k-humanoid-fund",
+    "entity": "K-Humanoid Alliance Public-Private Plan",
+    "country_code": "KR",
+    "city": "Sejong / Seoul",
+    "lat": 37.5665,
+    "lng": 126.978,
+    "round_type": "National Consortium (by 2030)",
+    "amount_usd_m": 720,
+    "valuation_usd_m": null,
+    "date": "2025-04-10",
+    "lead_investors": [
+      "MOTIE South Korea",
+      "Hyundai",
+      "Samsung",
+      "LG"
+    ],
+    "source_url": "https://www.korea.net/"
+  },
+  {
+    "id": "inv-sanctuary-a-ext",
+    "entity": "Sanctuary AI",
+    "country_code": "CA",
+    "city": "Vancouver",
+    "lat": 49.2827,
+    "lng": -123.1207,
+    "round_type": "Series A Extension",
+    "amount_usd_m": 58.5,
+    "valuation_usd_m": null,
+    "date": "2024-04-16",
+    "lead_investors": [
+      "BDC Capital",
+      "InBC",
+      "Magna International",
+      "Accenture"
+    ],
+    "source_url": "https://www.sanctuary.ai/"
+  },
+  {
+    "id": "inv-germany-rig",
+    "entity": "Robotics Institute Germany (RIG)",
+    "country_code": "DE",
+    "city": "Munich",
+    "lat": 48.1351,
+    "lng": 11.582,
+    "round_type": "Public R&D Grant",
+    "amount_usd_m": 22,
+    "valuation_usd_m": null,
+    "date": "2024-07-01",
+    "lead_investors": [
+      "BMBF Germany"
+    ],
+    "source_url": "https://www.uni-bonn.de/"
+  },
+  {
+    "id": "inv-uk-aria",
+    "entity": "ARIA Robot Dexterity & Locomotion",
+    "country_code": "GB",
+    "city": "London",
+    "lat": 51.5074,
+    "lng": -0.1278,
+    "round_type": "Public R&D Program",
+    "amount_usd_m": 50,
+    "valuation_usd_m": null,
+    "date": "2025-03-01",
+    "lead_investors": [
+      "UK ARIA"
+    ],
+    "source_url": "https://www.aria.org.uk/"
+  },
+  {
+    "id": "inv-france-pepr",
+    "entity": "France 2030 / PEPR Robotics",
+    "country_code": "FR",
+    "city": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522,
+    "round_type": "Public R&D Program",
+    "amount_usd_m": 37,
+    "valuation_usd_m": null,
+    "date": "2024-06-01",
+    "lead_investors": [
+      "France 2030",
+      "CNRS",
+      "Inria",
+      "CEA"
+    ],
+    "source_url": "https://www.cnrs.fr/"
+  },
+  {
+    "id": "inv-japan-moonshot",
+    "entity": "Japan Moonshot Goal 3 (AI Robots)",
+    "country_code": "JP",
+    "city": "Tokyo",
+    "lat": 35.6762,
+    "lng": 139.6503,
+    "round_type": "Public R&D Program",
+    "amount_usd_m": 200,
+    "valuation_usd_m": null,
+    "date": "2024-04-01",
+    "lead_investors": [
+      "Cabinet Office Japan",
+      "JST",
+      "NEDO"
+    ],
+    "source_url": "https://www.jst.go.jp/moonshot/"
+  },
+  {
+    "id": "inv-sg-nrp",
+    "entity": "Singapore National Robotics Programme",
+    "country_code": "SG",
+    "city": "Singapore",
+    "lat": 1.3521,
+    "lng": 103.8198,
+    "round_type": "Public R&D Program",
+    "amount_usd_m": 300,
+    "valuation_usd_m": null,
+    "date": "2024-01-01",
+    "lead_investors": [
+      "NRF Singapore",
+      "A*STAR"
+    ],
+    "source_url": "https://www.nrp.gov.sg/"
+  },
+  {
+    "id": "inv-saudi-prosperity7",
+    "entity": "Saudi Aramco Prosperity7 (Robotics Allocation)",
+    "country_code": "SA",
+    "city": "Dhahran / Riyadh",
+    "lat": 26.3071,
+    "lng": 50.1459,
+    "round_type": "Sovereign / CVC Fund",
+    "amount_usd_m": 1000,
+    "valuation_usd_m": null,
+    "date": "2024-05-01",
+    "lead_investors": [
+      "Aramco Ventures / Prosperity7"
+    ],
+    "source_url": "https://www.fftai.com/"
+  },
+  {
+    "id": "inv-india-meity",
+    "entity": "India National Robotics Strategy & IndiaAI",
+    "country_code": "IN",
+    "city": "New Delhi",
+    "lat": 28.6139,
+    "lng": 77.209,
+    "round_type": "Public Policy Program",
+    "amount_usd_m": 1200,
+    "valuation_usd_m": null,
+    "date": "2025-01-01",
+    "lead_investors": [
+      "MeitY India (IndiaAI Mission broader envelope)"
+    ],
+    "source_url": "https://www.meity.gov.in/"
+  },
+  {
+    "id": "inv-figure-a-2023",
+    "entity": "Figure AI",
+    "country_code": "US",
+    "city": "Sunnyvale, CA",
+    "lat": 37.3688,
+    "lng": -122.0363,
+    "round_type": "Series A",
+    "amount_usd_m": 70.0,
+    "valuation_usd_m": null,
+    "date": "2023-05-24",
+    "lead_investors": [
+      "Parkway Venture Capital"
+    ],
+    "source_url": "https://www.figure.ai/"
+  },
+  {
+    "id": "inv-agility-b-2022",
+    "entity": "Agility Robotics",
+    "country_code": "US",
+    "city": "Tangent, OR",
+    "lat": 44.5418,
+    "lng": -123.1059,
+    "round_type": "Series B",
+    "amount_usd_m": 150.0,
+    "valuation_usd_m": null,
+    "date": "2022-04-21",
+    "lead_investors": [
+      "DCVC",
+      "Playground Global",
+      "Amazon Industrial Innovation Fund"
+    ],
+    "source_url": "https://agilityrobotics.com/"
+  },
+  {
+    "id": "inv-agility-c-2025",
+    "entity": "Agility Robotics",
+    "country_code": "US",
+    "city": "Salem, OR",
+    "lat": 44.9429,
+    "lng": -123.0351,
+    "round_type": "Series C",
+    "amount_usd_m": 400.0,
+    "valuation_usd_m": 1750.0,
+    "date": "2025-03-26",
+    "lead_investors": [
+      "WP Global",
+      "SoftBank"
+    ],
+    "source_url": "https://agilityrobotics.com/"
+  },
+  {
+    "id": "inv-skild-b-2025",
+    "entity": "Skild AI",
+    "country_code": "US",
+    "city": "Pittsburgh, PA",
+    "lat": 40.4406,
+    "lng": -79.9959,
+    "round_type": "Series B",
+    "amount_usd_m": 500.0,
+    "valuation_usd_m": 4500.0,
+    "date": "2025-06-12",
+    "lead_investors": [
+      "SoftBank",
+      "NVIDIA",
+      "LG Technology Ventures"
+    ],
+    "source_url": "https://www.skild.ai/"
+  },
+  {
+    "id": "inv-fieldai-2025",
+    "entity": "FieldAI",
+    "country_code": "US",
+    "city": "Mission Viejo, CA",
+    "lat": 33.6,
+    "lng": -117.672,
+    "round_type": "Series A",
+    "amount_usd_m": 405.0,
+    "valuation_usd_m": 2000.0,
+    "date": "2025-08-20",
+    "lead_investors": [
+      "Bezos Expeditions",
+      "Khosla Ventures",
+      "NVIDIA"
+    ],
+    "source_url": "https://www.fieldai.com/"
+  },
+  {
+    "id": "inv-dyna-2025",
+    "entity": "Dyna Robotics",
+    "country_code": "US",
+    "city": "Redwood City, CA",
+    "lat": 37.4852,
+    "lng": -122.2364,
+    "round_type": "Series A",
+    "amount_usd_m": 120.0,
+    "valuation_usd_m": 600.0,
+    "date": "2025-09-15",
+    "lead_investors": [
+      "Robostrategy",
+      "CRV",
+      "First Round"
+    ],
+    "source_url": "https://www.dyna.co/"
+  },
+  {
+    "id": "inv-generalist-2025",
+    "entity": "Generalist AI",
+    "country_code": "US",
+    "city": "San Francisco, CA",
+    "lat": 37.7749,
+    "lng": -122.4194,
+    "round_type": "Series A",
+    "amount_usd_m": 150.0,
+    "valuation_usd_m": null,
+    "date": "2025-11-01",
+    "lead_investors": [
+      "Venture Syndicate"
+    ],
+    "source_url": "https://www.generalistai.com/"
+  },
+  {
+    "id": "inv-dexterity-2025",
+    "entity": "Dexterity",
+    "country_code": "US",
+    "city": "Redwood City, CA",
+    "lat": 37.4852,
+    "lng": -122.2364,
+    "round_type": "Series C",
+    "amount_usd_m": 95.0,
+    "valuation_usd_m": 1650.0,
+    "date": "2025-03-11",
+    "lead_investors": [
+      "Lightspeed",
+      "Sumitomo"
+    ],
+    "source_url": "https://www.dexterity.ai/"
+  },
+  {
+    "id": "inv-bedrock-2025",
+    "entity": "Bedrock Robotics",
+    "country_code": "US",
+    "city": "San Francisco, CA",
+    "lat": 37.7749,
+    "lng": -122.4194,
+    "round_type": "Series A",
+    "amount_usd_m": 80.0,
+    "valuation_usd_m": null,
+    "date": "2025-07-10",
+    "lead_investors": [
+      "Eclipse",
+      "8VC"
+    ],
+    "source_url": "https://www.bedrockrobotics.com/"
+  },
+  {
+    "id": "inv-foundation-2024",
+    "entity": "Foundation Robotics",
+    "country_code": "US",
+    "city": "San Francisco, CA",
+    "lat": 37.7749,
+    "lng": -122.4194,
+    "round_type": "Seed",
+    "amount_usd_m": 11.0,
+    "valuation_usd_m": null,
+    "date": "2024-05-01",
+    "lead_investors": [
+      "Tribe Capital"
+    ],
+    "source_url": "https://www.foundation.bot/"
+  },
+  {
+    "id": "inv-kscale-2024",
+    "entity": "K-Scale Labs",
+    "country_code": "US",
+    "city": "Palo Alto, CA",
+    "lat": 37.4419,
+    "lng": -122.143,
+    "round_type": "Seed",
+    "amount_usd_m": 4.0,
+    "valuation_usd_m": null,
+    "date": "2024-08-01",
+    "lead_investors": [
+      "Fellows Fund",
+      "Y Combinator"
+    ],
+    "source_url": "https://www.kscale.dev/"
+  },
+  {
+    "id": "inv-sunday-2025",
+    "entity": "Sunday Robotics",
+    "country_code": "US",
+    "city": "Mountain View, CA",
+    "lat": 37.3861,
+    "lng": -122.0839,
+    "round_type": "Seed/A",
+    "amount_usd_m": 35.0,
+    "valuation_usd_m": null,
+    "date": "2025-11-19",
+    "lead_investors": [
+      "Benchmark",
+      "Conviction"
+    ],
+    "source_url": "https://www.sunday.ai/"
+  },
+  {
+    "id": "inv-reflex-2024",
+    "entity": "Reflex Robotics",
+    "country_code": "US",
+    "city": "New York, NY",
+    "lat": 40.7128,
+    "lng": -74.006,
+    "round_type": "Seed",
+    "amount_usd_m": 7.0,
+    "valuation_usd_m": null,
+    "date": "2024-09-01",
+    "lead_investors": [
+      "Khosla Ventures"
+    ],
+    "source_url": "https://www.reflexrobotics.com/"
+  },
+  {
+    "id": "inv-genesis-ai-2025",
+    "entity": "Genesis AI",
+    "country_code": "US",
+    "city": "Pittsburgh, PA",
+    "lat": 40.4432,
+    "lng": -79.9428,
+    "round_type": "Seed",
+    "amount_usd_m": 105.0,
+    "valuation_usd_m": null,
+    "date": "2025-07-01",
+    "lead_investors": [
+      "Eclipse",
+      "Khosla Ventures"
+    ],
+    "source_url": "https://genesis-ai.company/"
+  },
+  {
+    "id": "inv-collaborative-2024",
+    "entity": "Collaborative Robotics (Cobot)",
+    "country_code": "US",
+    "city": "Santa Clara, CA",
+    "lat": 37.3541,
+    "lng": -121.9552,
+    "round_type": "Series B",
+    "amount_usd_m": 100.0,
+    "valuation_usd_m": 500.0,
+    "date": "2024-04-09",
+    "lead_investors": [
+      "General Catalyst",
+      "Sequoia"
+    ],
+    "source_url": "https://www.co.bot/"
+  },
+  {
+    "id": "inv-covariant-amazon-2024",
+    "entity": "Covariant (Amazon Licensing Deal)",
+    "country_code": "US",
+    "city": "Emeryville, CA",
+    "lat": 37.8313,
+    "lng": -122.2852,
+    "round_type": "M&A / Acquihire",
+    "amount_usd_m": null,
+    "valuation_usd_m": null,
+    "date": "2024-08-30",
+    "lead_investors": [
+      "Amazon"
+    ],
+    "source_url": "https://www.aboutamazon.com/"
+  },
+  {
+    "id": "inv-bd-hyundai-2021",
+    "entity": "Boston Dynamics (Hyundai Acquisition)",
+    "country_code": "US",
+    "city": "Waltham, MA",
+    "lat": 42.3912,
+    "lng": -71.2584,
+    "round_type": "M&A Acquisition",
+    "amount_usd_m": 880.0,
+    "valuation_usd_m": 1100.0,
+    "date": "2021-06-21",
+    "lead_investors": [
+      "Hyundai Motor Group"
+    ],
+    "source_url": "https://www.hyundai.com/"
+  },
+  {
+    "id": "inv-hyundai-metaplant-robotics",
+    "entity": "Hyundai Motor Group (Atlas CapEx)",
+    "country_code": "KR",
+    "city": "Seoul",
+    "lat": 37.464,
+    "lng": 127.042,
+    "round_type": "Corporate Strategic",
+    "amount_usd_m": 2100.0,
+    "valuation_usd_m": null,
+    "date": "2025-03-24",
+    "lead_investors": [
+      "Hyundai Motor Group",
+      "Boston Dynamics"
+    ],
+    "source_url": "https://www.hyundai.com/"
+  },
+  {
+    "id": "inv-agility-toyota-2025",
+    "entity": "Agility Robotics (Strategic)",
+    "country_code": "US",
+    "city": "Salem, OR",
+    "lat": 44.9429,
+    "lng": -123.0351,
+    "round_type": "Corporate Strategic",
+    "amount_usd_m": null,
+    "valuation_usd_m": null,
+    "date": "2025-05-01",
+    "lead_investors": [
+      "Toyota Ventures",
+      "DCVC"
+    ],
+    "source_url": "https://agilityrobotics.com/"
+  },
+  {
+    "id": "inv-the-bot-company-2024",
+    "entity": "The Bot Company",
+    "country_code": "US",
+    "city": "San Francisco, CA",
+    "lat": 37.7749,
+    "lng": -122.4194,
+    "round_type": "Series A",
+    "amount_usd_m": 150.0,
+    "valuation_usd_m": 2000.0,
+    "date": "2025-03-01",
+    "lead_investors": [
+      "Greenoaks",
+      "Spark Capital"
+    ],
+    "source_url": "https://www.thebotcompany.com/"
+  },
+  {
+    "id": "inv-persona-ai-2025",
+    "entity": "Persona AI",
+    "country_code": "US",
+    "city": "Houston, TX",
+    "lat": 29.7604,
+    "lng": -95.3698,
+    "round_type": "Pre-Seed",
+    "amount_usd_m": 27.0,
+    "valuation_usd_m": null,
+    "date": "2025-04-29",
+    "lead_investors": [
+      "Unity Growth",
+      "Toba Capital"
+    ],
+    "source_url": "https://www.persona.ai/"
+  },
+  {
+    "id": "inv-unitree-b2-2024",
+    "entity": "Unitree Robotics",
+    "country_code": "CN",
+    "city": "Hangzhou",
+    "lat": 30.2084,
+    "lng": 120.212,
+    "round_type": "Series B2",
+    "amount_usd_m": 140.0,
+    "valuation_usd_m": 1100.0,
+    "date": "2024-02-20",
+    "lead_investors": [
+      "Meituan",
+      "Source Code Capital",
+      "CITIC"
+    ],
+    "source_url": "https://www.unitree.com/"
+  },
+  {
+    "id": "inv-agibot-2025-a",
+    "entity": "AgiBot (Zhiyuan Robotics)",
+    "country_code": "CN",
+    "city": "Shanghai",
+    "lat": 31.1869,
+    "lng": 121.608,
+    "round_type": "Series B+",
+    "amount_usd_m": 200.0,
+    "valuation_usd_m": 2000.0,
+    "date": "2025-03-01",
+    "lead_investors": [
+      "Tencent",
+      "LG Electronics",
+      "Longling"
+    ],
+    "source_url": "https://www.agibot.com/"
+  },
+  {
+    "id": "inv-galbot-2024-a",
+    "entity": "Galbot (Galaxy General)",
+    "country_code": "CN",
+    "city": "Beijing",
+    "lat": 39.9929,
+    "lng": 116.3103,
+    "round_type": "Angel+",
+    "amount_usd_m": 96.0,
+    "valuation_usd_m": null,
+    "date": "2024-06-25",
+    "lead_investors": [
+      "Meituan",
+      "BAIC Capital",
+      "Qiming"
+    ],
+    "source_url": "https://www.galbot.com/"
+  },
+  {
+    "id": "inv-ubtech-ipo-2023",
+    "entity": "UBTECH Robotics",
+    "country_code": "CN",
+    "city": "Shenzhen",
+    "lat": 22.5871,
+    "lng": 113.972,
+    "round_type": "IPO (HKEX: 9880)",
+    "amount_usd_m": 130.0,
+    "valuation_usd_m": 4800.0,
+    "date": "2023-12-29",
+    "lead_investors": [
+      "HKEX Public Markets"
+    ],
+    "source_url": "https://www.ubtrobot.com/"
+  },
+  {
+    "id": "inv-fourier-d-2022",
+    "entity": "Fourier Intelligence",
+    "country_code": "CN",
+    "city": "Shanghai",
+    "lat": 31.1869,
+    "lng": 121.608,
+    "round_type": "Series D",
+    "amount_usd_m": 63.0,
+    "valuation_usd_m": null,
+    "date": "2022-01-27",
+    "lead_investors": [
+      "SoftBank Vision Fund 2",
+      "Prosperity7"
+    ],
+    "source_url": "https://www.fftai.com/"
+  },
+  {
+    "id": "inv-limx-a-2024",
+    "entity": "LimX Dynamics",
+    "country_code": "CN",
+    "city": "Shenzhen",
+    "lat": 22.5871,
+    "lng": 113.972,
+    "round_type": "Series A",
+    "amount_usd_m": 28.0,
+    "valuation_usd_m": null,
+    "date": "2024-07-10",
+    "lead_investors": [
+      "Zhaoshang Venture",
+      "Shangqi Capital"
+    ],
+    "source_url": "https://www.limxdynamics.com/"
+  },
+  {
+    "id": "inv-spirit-ai-2025",
+    "entity": "Spirit AI (千寻智能)",
+    "country_code": "CN",
+    "city": "Beijing",
+    "lat": 39.9929,
+    "lng": 116.3103,
+    "round_type": "Pre-A+",
+    "amount_usd_m": 73.0,
+    "valuation_usd_m": null,
+    "date": "2025-03-31",
+    "lead_investors": [
+      "Prosperity7",
+      "Zhaoshang"
+    ],
+    "source_url": "https://www.spirit-ai.com/"
+  },
+  {
+    "id": "inv-astribot-2025",
+    "entity": "Stardust Intelligence (Astribot)",
+    "country_code": "CN",
+    "city": "Shenzhen",
+    "lat": 22.5431,
+    "lng": 114.0579,
+    "round_type": "Series A+",
+    "amount_usd_m": 100.0,
+    "valuation_usd_m": null,
+    "date": "2025-02-01",
+    "lead_investors": [
+      "Ant Group",
+      "Jingwei"
+    ],
+    "source_url": "https://www.astribot.com/"
+  },
+  {
+    "id": "inv-galaxea-2025",
+    "entity": "Galaxea AI (星海图)",
+    "country_code": "CN",
+    "city": "Beijing",
+    "lat": 39.9929,
+    "lng": 116.3103,
+    "round_type": "Series A",
+    "amount_usd_m": 40.0,
+    "valuation_usd_m": null,
+    "date": "2025-02-14",
+    "lead_investors": [
+      "Ant Group",
+      "IDG Capital"
+    ],
+    "source_url": "https://galaxea-ai.com/"
+  },
+  {
+    "id": "inv-leju-2025",
+    "entity": "Leju Robotics",
+    "country_code": "CN",
+    "city": "Shenzhen",
+    "lat": 22.5431,
+    "lng": 114.0579,
+    "round_type": "Pre-IPO",
+    "amount_usd_m": 200.0,
+    "valuation_usd_m": null,
+    "date": "2025-10-22",
+    "lead_investors": [
+      "Shenzhen Innovation",
+      "CITIC"
+    ],
+    "source_url": "https://www.lejurobot.com/"
+  },
+  {
+    "id": "inv-magiclab-2025",
+    "entity": "MagicLab (魔法原子)",
+    "country_code": "CN",
+    "city": "Suzhou",
+    "lat": 31.299,
+    "lng": 120.5853,
+    "round_type": "Angel",
+    "amount_usd_m": 21.0,
+    "valuation_usd_m": null,
+    "date": "2024-12-01",
+    "lead_investors": [
+      "Zhuichuang Capital"
+    ],
+    "source_url": "https://www.magiclab.top/"
+  },
+  {
+    "id": "inv-noetix-2025",
+    "entity": "Noetix Robotics (松延动力)",
+    "country_code": "CN",
+    "city": "Beijing",
+    "lat": 39.9929,
+    "lng": 116.3103,
+    "round_type": "Series A+",
+    "amount_usd_m": 42.0,
+    "valuation_usd_m": null,
+    "date": "2025-10-01",
+    "lead_investors": [
+      "Fangguang Capital"
+    ],
+    "source_url": "https://www.noetixrobotics.com/"
+  },
+  {
+    "id": "inv-engineai-a-2025",
+    "entity": "EngineAI",
+    "country_code": "CN",
+    "city": "Shenzhen",
+    "lat": 22.5871,
+    "lng": 113.972,
+    "round_type": "Pre-A",
+    "amount_usd_m": 28.0,
+    "valuation_usd_m": null,
+    "date": "2025-02-24",
+    "lead_investors": [
+      "Stone Venture"
+    ],
+    "source_url": "https://www.engineai.com.cn/"
+  },
+  {
+    "id": "inv-deep-robotics-2024",
+    "entity": "DEEP Robotics (云深处)",
+    "country_code": "CN",
+    "city": "Hangzhou",
+    "lat": 30.2741,
+    "lng": 120.1551,
+    "round_type": "Series B+",
+    "amount_usd_m": 30.0,
+    "valuation_usd_m": null,
+    "date": "2024-08-01",
+    "lead_investors": [
+      "Zhejiang Financial",
+      "CICC"
+    ],
+    "source_url": "https://www.deeprobotics.cn/"
+  },
+  {
+    "id": "inv-dobot-ipo-2024",
+    "entity": "Dobot Robotics",
+    "country_code": "CN",
+    "city": "Shenzhen",
+    "lat": 22.5431,
+    "lng": 114.0579,
+    "round_type": "IPO (HKEX: 2432)",
+    "amount_usd_m": 97.0,
+    "valuation_usd_m": 1000.0,
+    "date": "2024-12-23",
+    "lead_investors": [
+      "HKEX Public Markets"
+    ],
+    "source_url": "https://www.dobot-robots.com/"
+  },
+  {
+    "id": "inv-robosense-ipo-2024",
+    "entity": "RoboSense",
+    "country_code": "CN",
+    "city": "Shenzhen",
+    "lat": 22.596,
+    "lng": 113.998,
+    "round_type": "IPO (HKEX: 2498)",
+    "amount_usd_m": 126.0,
+    "valuation_usd_m": 2400.0,
+    "date": "2024-01-05",
+    "lead_investors": [
+      "HKEX Public Markets"
+    ],
+    "source_url": "https://www.robosense.ai/"
+  },
+  {
+    "id": "inv-paxini-2025",
+    "entity": "PaXini Tech",
+    "country_code": "CN",
+    "city": "Shenzhen",
+    "lat": 22.5431,
+    "lng": 114.0579,
+    "round_type": "Series A",
+    "amount_usd_m": 15.0,
+    "valuation_usd_m": null,
+    "date": "2025-01-15",
+    "lead_investors": [
+      "BYD",
+      "Junding"
+    ],
+    "source_url": "https://www.paxini.com/"
+  },
+  {
+    "id": "inv-beijing-robot-fund",
+    "entity": "Beijing Robotics Industry Fund",
+    "country_code": "CN",
+    "city": "Beijing",
+    "lat": 39.7918,
+    "lng": 116.511,
+    "round_type": "Government Fund",
+    "amount_usd_m": 1400.0,
+    "valuation_usd_m": null,
+    "date": "2024-01-01",
+    "lead_investors": [
+      "Beijing Municipal Gov."
+    ],
+    "source_url": "https://www.beijing.gov.cn/"
+  },
+  {
+    "id": "inv-shanghai-embodied-fund",
+    "entity": "Shanghai Embodied AI Fund",
+    "country_code": "CN",
+    "city": "Shanghai",
+    "lat": 31.1869,
+    "lng": 121.608,
+    "round_type": "Government Fund",
+    "amount_usd_m": 140.0,
+    "valuation_usd_m": null,
+    "date": "2025-03-01",
+    "lead_investors": [
+      "Shanghai State-Owned Capital"
+    ],
+    "source_url": "https://www.shanghai.gov.cn/"
+  },
+  {
+    "id": "inv-shenzhen-ai-robot-fund",
+    "entity": "Shenzhen AI & Robotics Fund",
+    "country_code": "CN",
+    "city": "Shenzhen",
+    "lat": 22.5431,
+    "lng": 114.0579,
+    "round_type": "Government Fund",
+    "amount_usd_m": 1400.0,
+    "valuation_usd_m": null,
+    "date": "2025-03-03",
+    "lead_investors": [
+      "Shenzhen Municipal Gov."
+    ],
+    "source_url": "https://www.sz.gov.cn/"
+  },
+  {
+    "id": "inv-1x-c-2025",
+    "entity": "1X Technologies",
+    "country_code": "NO",
+    "city": "Moss",
+    "lat": 59.434,
+    "lng": 10.6577,
+    "round_type": "Series C (Reported Target)",
+    "amount_usd_m": null,
+    "valuation_usd_m": null,
+    "date": "2025-09-01",
+    "lead_investors": [
+      "EQT Ventures",
+      "OpenAI"
+    ],
+    "source_url": "https://www.1x.tech/"
+  },
+  {
+    "id": "inv-neura-b-2025",
+    "entity": "NEURA Robotics",
+    "country_code": "DE",
+    "city": "Metzingen",
+    "lat": 48.5364,
+    "lng": 9.2856,
+    "round_type": "Series B",
+    "amount_usd_m": 123.0,
+    "valuation_usd_m": null,
+    "date": "2025-01-15",
+    "lead_investors": [
+      "Lingotto",
+      "BlueCrest",
+      "C4 Ventures"
+    ],
+    "source_url": "https://neura-robotics.com/"
+  },
+  {
+    "id": "inv-agile-robots-2021",
+    "entity": "Agile Robots",
+    "country_code": "DE",
+    "city": "Munich",
+    "lat": 48.1351,
+    "lng": 11.582,
+    "round_type": "Series C",
+    "amount_usd_m": 220.0,
+    "valuation_usd_m": 1000.0,
+    "date": "2021-09-13",
+    "lead_investors": [
+      "SoftBank Vision Fund 2",
+      "Foxconn"
+    ],
+    "source_url": "https://www.agile-robots.com/"
+  },
+  {
+    "id": "inv-humanoid-uk-2025",
+    "entity": "Humanoid (HMND)",
+    "country_code": "GB",
+    "city": "London",
+    "lat": 51.5072,
+    "lng": -0.1276,
+    "round_type": "Series A",
+    "amount_usd_m": 50.0,
+    "valuation_usd_m": null,
+    "date": "2025-02-01",
+    "lead_investors": [
+      "Artem Capital"
+    ],
+    "source_url": "https://thehumanoid.ai/"
+  },
+  {
+    "id": "inv-enchanted-2023",
+    "entity": "Enchanted Tools",
+    "country_code": "FR",
+    "city": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522,
+    "round_type": "Seed",
+    "amount_usd_m": 16.0,
+    "valuation_usd_m": null,
+    "date": "2023-03-01",
+    "lead_investors": [
+      "BPifrance",
+      "XAnge"
+    ],
+    "source_url": "https://enchanted.tools/"
+  },
+  {
+    "id": "inv-wandercraft-2025",
+    "entity": "Wandercraft",
+    "country_code": "FR",
+    "city": "Paris",
+    "lat": 48.8566,
+    "lng": 2.3522,
+    "round_type": "Series D",
+    "amount_usd_m": 75.0,
+    "valuation_usd_m": null,
+    "date": "2025-06-12",
+    "lead_investors": [
+      "Renault Group",
+      "PSB Industries"
+    ],
+    "source_url": "https://www.wandercraft.eu/"
+  },
+  {
+    "id": "inv-pollen-hf-2025",
+    "entity": "Pollen Robotics (Acquired by Hugging Face)",
+    "country_code": "FR",
+    "city": "Bordeaux",
+    "lat": 44.8378,
+    "lng": -0.5792,
+    "round_type": "M&A Acquisition",
+    "amount_usd_m": null,
+    "valuation_usd_m": null,
+    "date": "2025-04-14",
+    "lead_investors": [
+      "Hugging Face"
+    ],
+    "source_url": "https://huggingface.co/"
+  },
+  {
+    "id": "inv-anybotics-b-2023",
+    "entity": "ANYbotics",
+    "country_code": "CH",
+    "city": "Zurich",
+    "lat": 47.3769,
+    "lng": 8.5417,
+    "round_type": "Series B+",
+    "amount_usd_m": 110.0,
+    "valuation_usd_m": null,
+    "date": "2024-12-12",
+    "lead_investors": [
+      "Qualcomm Ventures",
+      "Supernova"
+    ],
+    "source_url": "https://www.anybotics.com/"
+  },
+  {
+    "id": "inv-mimic-2025",
+    "entity": "mimic Robotics",
+    "country_code": "CH",
+    "city": "Zurich",
+    "lat": 47.3769,
+    "lng": 8.5417,
+    "round_type": "Seed",
+    "amount_usd_m": 16.0,
+    "valuation_usd_m": null,
+    "date": "2025-11-01",
+    "lead_investors": [
+      "Elaia",
+      "Speedinvest"
+    ],
+    "source_url": "https://www.mimicrobotics.com/"
+  },
+  {
+    "id": "inv-softbank-abb-2025",
+    "entity": "ABB Robotics (SoftBank Deal)",
+    "country_code": "CH",
+    "city": "Zurich",
+    "lat": 47.3769,
+    "lng": 8.5417,
+    "round_type": "M&A Announcement",
+    "amount_usd_m": 5375.0,
+    "valuation_usd_m": null,
+    "date": "2025-10-08",
+    "lead_investors": [
+      "SoftBank Group"
+    ],
+    "source_url": "https://group.softbank/"
+  },
+  {
+    "id": "inv-oversonic-2024",
+    "entity": "Oversonic Robotics",
+    "country_code": "IT",
+    "city": "Carate Brianza",
+    "lat": 45.6766,
+    "lng": 9.2367,
+    "round_type": "Growth Equity",
+    "amount_usd_m": 30.0,
+    "valuation_usd_m": null,
+    "date": "2024-06-01",
+    "lead_investors": [
+      "Italian Private Investors"
+    ],
+    "source_url": "https://oversonicrobotics.com/"
+  },
+  {
+    "id": "inv-clone-2025",
+    "entity": "Clone Robotics",
+    "country_code": "PL",
+    "city": "Wrocław",
+    "lat": 51.1079,
+    "lng": 17.0385,
+    "round_type": "Seed",
+    "amount_usd_m": null,
+    "valuation_usd_m": null,
+    "date": "2024-11-01",
+    "lead_investors": [
+      "Undisclosed VCs"
+    ],
+    "source_url": "https://clonerobotics.com/"
+  },
+  {
+    "id": "inv-physical-eu-horizon",
+    "entity": "EU Horizon Europe (AI, Data & Robotics)",
+    "country_code": "BE",
+    "city": "Brussels",
+    "lat": 50.8503,
+    "lng": 4.3517,
+    "round_type": "Public R&D Program",
+    "amount_usd_m": 1200.0,
+    "valuation_usd_m": null,
+    "date": "2024-01-01",
+    "lead_investors": [
+      "European Commission"
+    ],
+    "source_url": "https://research-and-innovation.ec.europa.eu/"
+  },
+  {
+    "id": "inv-wirobotics-2025",
+    "entity": "WIRobotics",
+    "country_code": "KR",
+    "city": "Cheonan",
+    "lat": 36.8151,
+    "lng": 127.1139,
+    "round_type": "Series A",
+    "amount_usd_m": 10.0,
+    "valuation_usd_m": null,
+    "date": "2025-03-01",
+    "lead_investors": [
+      "InterVest",
+      "FuturePlay"
+    ],
+    "source_url": "https://www.wirobotics.com/"
+  },
+  {
+    "id": "inv-aeirobot-2024",
+    "entity": "AeiRobot",
+    "country_code": "KR",
+    "city": "Seoul",
+    "lat": 37.5575,
+    "lng": 127.0453,
+    "round_type": "Pre-A",
+    "amount_usd_m": 4.0,
+    "valuation_usd_m": null,
+    "date": "2024-09-01",
+    "lead_investors": [
+      "Korean VCs"
+    ],
+    "source_url": "https://www.aeirobot.com/"
+  },
+  {
+    "id": "inv-raion-2024",
+    "entity": "Raion Robotics",
+    "country_code": "KR",
+    "city": "Daejeon",
+    "lat": 36.3721,
+    "lng": 127.3604,
+    "round_type": "Seed",
+    "amount_usd_m": 16.0,
+    "valuation_usd_m": null,
+    "date": "2024-09-01",
+    "lead_investors": [
+      "SBVA",
+      "Korea Investment"
+    ],
+    "source_url": "https://raionrobotics.com/"
+  },
+  {
+    "id": "inv-aidin-2024",
+    "entity": "AidIN Robotics",
+    "country_code": "KR",
+    "city": "Suwon",
+    "lat": 37.294,
+    "lng": 126.975,
+    "round_type": "Series B",
+    "amount_usd_m": 11.0,
+    "valuation_usd_m": null,
+    "date": "2024-11-01",
+    "lead_investors": [
+      "GS Ventures",
+      "KDB"
+    ],
+    "source_url": "https://www.aidinrobotics.co.kr/"
+  },
+  {
+    "id": "inv-telexistence-b-2023",
+    "entity": "Telexistence",
+    "country_code": "JP",
+    "city": "Tokyo",
+    "lat": 35.662,
+    "lng": 139.731,
+    "round_type": "Series B",
+    "amount_usd_m": 170.0,
+    "valuation_usd_m": null,
+    "date": "2023-07-06",
+    "lead_investors": [
+      "SoftBank",
+      "Airbus Ventures",
+      "Foxconn"
+    ],
+    "source_url": "https://tx-inc.com/"
+  },
+  {
+    "id": "inv-gitai-2023",
+    "entity": "GITAI",
+    "country_code": "JP",
+    "city": "Tokyo",
+    "lat": 35.6895,
+    "lng": 139.6917,
+    "round_type": "Series B Ext",
+    "amount_usd_m": 45.0,
+    "valuation_usd_m": null,
+    "date": "2023-05-24",
+    "lead_investors": [
+      "Global Brain",
+      "SPARX"
+    ],
+    "source_url": "https://gitai.tech/"
+  },
+  {
+    "id": "inv-mujina-2023",
+    "entity": "Mujin",
+    "country_code": "JP",
+    "city": "Tokyo",
+    "lat": 35.682,
+    "lng": 139.818,
+    "round_type": "Series C",
+    "amount_usd_m": 85.0,
+    "valuation_usd_m": null,
+    "date": "2023-09-12",
+    "lead_investors": [
+      "SBI Investment",
+      "Accenture"
+    ],
+    "source_url": "https://www.mujin.co.jp/"
+  },
+  {
+    "id": "inv-mentee-a-2024",
+    "entity": "Mentee Robotics",
+    "country_code": "IL",
+    "city": "Pardes Hanna",
+    "lat": 32.473,
+    "lng": 34.97,
+    "round_type": "Series A",
+    "amount_usd_m": 17.0,
+    "valuation_usd_m": null,
+    "date": "2024-04-01",
+    "lead_investors": [
+      "Ahren Innovation Capital"
+    ],
+    "source_url": "https://www.menteebot.com/"
+  },
+  {
+    "id": "inv-vinrobotics-2024",
+    "entity": "VinRobotics",
+    "country_code": "VN",
+    "city": "Hanoi",
+    "lat": 21.0285,
+    "lng": 105.8542,
+    "round_type": "Corporate Spin-out",
+    "amount_usd_m": 40.0,
+    "valuation_usd_m": null,
+    "date": "2024-11-20",
+    "lead_investors": [
+      "Vingroup"
+    ],
+    "source_url": "https://vingroup.net/"
+  },
+  {
+    "id": "inv-addverb-2022",
+    "entity": "Addverb Technologies",
+    "country_code": "IN",
+    "city": "Noida",
+    "lat": 28.5355,
+    "lng": 77.391,
+    "round_type": "Series B",
+    "amount_usd_m": 132.0,
+    "valuation_usd_m": null,
+    "date": "2022-01-20",
+    "lead_investors": [
+      "Reliance Industries"
+    ],
+    "source_url": "https://addverb.com/"
+  },
+  {
+    "id": "inv-ubtech-foxconn-2025",
+    "entity": "UBTECH / Foxconn Partnership",
+    "country_code": "CN",
+    "city": "Shenzhen",
+    "lat": 22.5871,
+    "lng": 113.972,
+    "round_type": "Corporate Strategic",
+    "amount_usd_m": null,
+    "valuation_usd_m": null,
+    "date": "2025-01-15",
+    "lead_investors": [
+      "Foxconn"
+    ],
+    "source_url": "https://www.ubtrobot.com/"
+  }
 ]

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
-import { ExternalLink, MapPin, Search } from 'lucide-react';
+import { Download, ExternalLink, MapPin, Search, Star } from 'lucide-react';
 import type { OpenSourceRecord } from '../types/data';
+import { downloadCsv } from '../utils/exportData';
 
 interface OpenSourceViewProps {
   repos: OpenSourceRecord[];
@@ -21,15 +22,24 @@ const CATEGORIES = [
 
 export function OpenSourceView({ repos, onLocate, countryName, t }: OpenSourceViewProps) {
   const [cat, setCat] = useState('ALL');
+  const [countryFilter, setCountryFilter] = useState('ALL');
+  const [sortBy, setSortBy] = useState<'stars' | 'updated' | 'name'>('stars');
   const [query, setQuery] = useState('');
+  const [limit, setLimit] = useState(48);
+
+  const countries = useMemo(
+    () => Array.from(new Set(repos.map((r) => r.country_code))).sort(),
+    [repos]
+  );
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return repos.filter((r) => {
+    const list = repos.filter((r) => {
       if (cat !== 'ALL' && r.category !== cat) return false;
+      if (countryFilter !== 'ALL' && r.country_code !== countryFilter) return false;
       if (
         q &&
-        !`${r.name} ${r.org} ${r.summary} ${r.platforms.join(' ')} ${countryName(r.country_code)}`
+        !`${r.name} ${r.org} ${r.summary} ${r.platforms.join(' ')} ${(r.topics || []).join(' ')} ${countryName(r.country_code)}`
           .toLowerCase()
           .includes(q)
       ) {
@@ -37,7 +47,12 @@ export function OpenSourceView({ repos, onLocate, countryName, t }: OpenSourceVi
       }
       return true;
     });
-  }, [repos, cat, query, countryName]);
+    return [...list].sort((a, b) => {
+      if (sortBy === 'updated') return (b.pushed_at || '').localeCompare(a.pushed_at || '');
+      if (sortBy === 'name') return a.name.localeCompare(b.name);
+      return (b.stars ?? 0) - (a.stars ?? 0);
+    });
+  }, [repos, cat, countryFilter, sortBy, query, countryName]);
 
   return (
     <div className="page-scroll">
@@ -55,7 +70,7 @@ export function OpenSourceView({ repos, onLocate, countryName, t }: OpenSourceVi
                 key={c.id}
                 type="button"
                 className={`seg-btn ${cat === c.id ? 'active' : ''}`}
-                onClick={() => setCat(c.id)}
+                onClick={() => { setCat(c.id); setLimit(48); }}
               >
                 {c.id === 'ALL' ? t('all', 'All') : c.label}
               </button>
@@ -63,29 +78,70 @@ export function OpenSourceView({ repos, onLocate, countryName, t }: OpenSourceVi
           </div>
         </div>
 
-        <div className="filter-bar">
-          <div className="search-wrap" style={{ minWidth: 260, maxWidth: 380, flex: '1 1 260px' }}>
-            <Search size={15} aria-hidden="true" />
-            <input
-              type="text"
-              className="text-input"
-              placeholder={t('search_placeholder', 'Search robots, labs, countries...')}
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
+        <div className="filter-bar" style={{ justifyContent: 'space-between' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', flex: '1 1 auto' }}>
+            <div className="search-wrap" style={{ minWidth: 240, maxWidth: 340, flex: '1 1 240px' }}>
+              <Search size={15} aria-hidden="true" />
+              <input
+                type="text"
+                className="text-input"
+                placeholder={t('search_placeholder', 'Search robots, labs, countries...')}
+                value={query}
+                onChange={(e) => { setQuery(e.target.value); setLimit(48); }}
+              />
+            </div>
+            <select
+              className="native-select"
+              style={{ width: 165 }}
+              value={countryFilter}
+              onChange={(e) => { setCountryFilter(e.target.value); setLimit(48); }}
+            >
+              <option value="ALL">{t('all_countries', 'All countries')}</option>
+              {countries.map((cc) => (
+                <option key={cc} value={cc}>{countryName(cc)}</option>
+              ))}
+            </select>
+            <select
+              className="native-select"
+              style={{ width: 145 }}
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as 'stars' | 'updated' | 'name')}
+              aria-label={t('sort_by', 'Sort by')}
+            >
+              <option value="stars">{t('stars', 'Stars')}</option>
+              <option value="updated">{t('date', 'Date')}</option>
+              <option value="name">A–Z</option>
+            </select>
           </div>
+          <button
+            type="button"
+            className="export-btn"
+            onClick={() => downloadCsv('humanoid-map-opensource.csv', filtered)}
+          >
+            <Download size={14} /> {t('export_csv', 'Export CSV')}
+          </button>
         </div>
 
         <div className="dir-grid">
-          {filtered.map((o) => (
+          {filtered.slice(0, limit).map((o) => (
             <article key={o.id} className="dir-item">
-              <h2 className="dir-item-title">{o.name}</h2>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 10 }}>
+                <h2 className="dir-item-title">{o.name}</h2>
+                {typeof o.stars === 'number' && o.stars > 0 && (
+                  <span className="star-pill num">
+                    <Star size={13} fill="currentColor" aria-hidden="true" />
+                    {o.stars.toLocaleString()}
+                  </span>
+                )}
+              </div>
               <div className="dir-item-meta">
                 {o.org}, {o.city}, {countryName(o.country_code)} · {o.license} · {o.language}
+                {o.pushed_at ? ` · ${o.pushed_at}` : ''}
               </div>
               <p className="dir-item-body">{o.summary}</p>
               <div className="dir-item-meta">
                 {t('supported_platforms', 'Supported platforms')}: {o.platforms.join(', ')}
+                {typeof o.forks === 'number' && o.forks > 0 ? ` · ${o.forks.toLocaleString()} forks` : ''}
               </div>
               <div className="inline-links" style={{ marginTop: 4 }}>
                 <a href={o.repo_url} target="_blank" rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
@@ -103,6 +159,15 @@ export function OpenSourceView({ repos, onLocate, countryName, t }: OpenSourceVi
             </article>
           ))}
         </div>
+
+        {filtered.length > limit && (
+          <div className="pagination-bar pagination-bar-flush">
+            <span>Showing {Math.min(limit, filtered.length)} of {filtered.length}</span>
+            <button type="button" className="export-btn" onClick={() => setLimit((n) => n + 48)}>
+              {t('show_more', 'Show more')} (+48)
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -159,6 +159,8 @@ export function useI18n(
           return t('stage_pilot', 'Pilot');
         case 'rd':
           return t('stage_rd', 'R&D');
+        case 'historical':
+          return t('stage_historical', 'Historical');
         default:
           return stage;
       }

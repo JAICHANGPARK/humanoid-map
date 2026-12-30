@@ -1,0 +1,1181 @@
+{
+  "meta": {
+    "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+    "count": 50,
+    "db_response_time_ms": 128,
+    "page": 1,
+    "per_page": 50,
+    "groups_count": null,
+    "x_query": {
+      "oql": "get institutions where OpenAlex ID is (I100066346 or I111979921 or I114017466 or I1290206253 or I129604602 or I1326498283 or I136199984 or I139759216 or I145311948 or I145847075 or I150229711 or I151746483 or I157773358 or I161318765 or I162868743 or I166825849 or I168719708 or I170215575 or I183935753 or I20089843 or I204778367 or I205783295 or I219193219 or I2250653659 or I28407311 or I31512782 or I33256026 or I36234482 or I37461747 or I4210100255 or I4210112150 or I4210113480 or I4210114444 or I4210116924 or I4210155236 or I4391012619 or I4405263052 or I4405279436 or I55732556 or I56590836 or I66946132 or I73613424 or I859038795 or I87445476 or I881766915 or I91045830 or I93860229 or I94624287 or I9927081 or I99464096)",
+      "x_new_oql": "get institutions where OpenAlex ID is (I100066346 or I111979921 or I114017466 or I1290206253 or I129604602 or I1326498283 or I136199984 or I139759216 or I145311948 or I145847075 or I150229711 or I151746483 or I157773358 or I161318765 or I162868743 or I166825849 or I168719708 or I170215575 or I183935753 or I20089843 or I204778367 or I205783295 or I219193219 or I2250653659 or I28407311 or I31512782 or I33256026 or I36234482 or I37461747 or I4210100255 or I4210112150 or I4210113480 or I4210114444 or I4210116924 or I4210155236 or I4391012619 or I4405263052 or I4405279436 or I55732556 or I56590836 or I66946132 or I73613424 or I859038795 or I87445476 or I881766915 or I91045830 or I93860229 or I94624287 or I9927081 or I99464096)",
+      "oqo": {
+        "get_rows": "institutions",
+        "filter_rows": [
+          {
+            "join": "or",
+            "filters": [
+              {
+                "column_id": "ids.openalex",
+                "value": "I100066346"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I111979921"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I114017466"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I1290206253"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I129604602"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I1326498283"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I136199984"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I139759216"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I145311948"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I145847075"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I150229711"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I151746483"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I157773358"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I161318765"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I162868743"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I166825849"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I168719708"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I170215575"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I183935753"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I20089843"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I204778367"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I205783295"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I219193219"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I2250653659"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I28407311"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I31512782"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I33256026"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I36234482"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I37461747"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I4210100255"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I4210112150"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I4210113480"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I4210114444"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I4210116924"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I4210155236"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I4391012619"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I4405263052"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I4405279436"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I55732556"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I56590836"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I66946132"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I73613424"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I859038795"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I87445476"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I881766915"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I91045830"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I93860229"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I94624287"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I9927081"
+              },
+              {
+                "column_id": "ids.openalex",
+                "value": "I99464096"
+              }
+            ]
+          }
+        ]
+      },
+      "url": "/institutions?filter=ids.openalex:I100066346|I111979921|I114017466|I1290206253|I129604602|I1326498283|I136199984|I139759216|I145311948|I145847075|I150229711|I151746483|I157773358|I161318765|I162868743|I166825849|I168719708|I170215575|I183935753|I20089843|I204778367|I205783295|I219193219|I2250653659|I28407311|I31512782|I33256026|I36234482|I37461747|I4210100255|I4210112150|I4210113480|I4210114444|I4210116924|I4210155236|I4391012619|I4405263052|I4405279436|I55732556|I56590836|I66946132|I73613424|I859038795|I87445476|I881766915|I91045830|I93860229|I94624287|I9927081|I99464096&per_page=50&page=1",
+      "order": "most works first",
+      "order_default": true
+    },
+    "cost_usd": 0.0001
+  },
+  "results": [
+    {
+      "id": "https://openalex.org/I136199984",
+      "ror": "https://ror.org/03vek6s52",
+      "display_name": "Harvard University",
+      "country_code": "US",
+      "type": "education",
+      "geo": {
+        "city": "Cambridge",
+        "geonames_city_id": "4931972",
+        "region": "Massachusetts",
+        "country_code": "US",
+        "country": "United States",
+        "latitude": 42.3751,
+        "longitude": -71.10561
+      },
+      "works_count": 957410,
+      "cited_by_count": 68181433,
+      "homepage_url": "https://www.harvard.edu"
+    },
+    {
+      "id": "https://openalex.org/I161318765",
+      "ror": "https://ror.org/046rm7j60",
+      "display_name": "University of California, Los Angeles",
+      "country_code": "US",
+      "type": "education",
+      "geo": {
+        "city": "Los Angeles",
+        "geonames_city_id": "5368361",
+        "region": "California",
+        "country_code": "US",
+        "country": "United States",
+        "latitude": 34.05223,
+        "longitude": -118.24368
+      },
+      "works_count": 503964,
+      "cited_by_count": 28577172,
+      "homepage_url": "https://www.ucla.edu"
+    },
+    {
+      "id": "https://openalex.org/I145311948",
+      "ror": "https://ror.org/00za53h95",
+      "display_name": "Johns Hopkins University",
+      "country_code": "US",
+      "type": "education",
+      "geo": {
+        "city": "Baltimore",
+        "geonames_city_id": "4347778",
+        "region": "Maryland",
+        "country_code": "US",
+        "country": "United States",
+        "latitude": 39.29038,
+        "longitude": -76.61219
+      },
+      "works_count": 462420,
+      "cited_by_count": 27362025,
+      "homepage_url": "https://www.jhu.edu/"
+    },
+    {
+      "id": "https://openalex.org/I205783295",
+      "ror": "https://ror.org/05bnh6r87",
+      "display_name": "Cornell University",
+      "country_code": "US",
+      "type": "education",
+      "geo": {
+        "city": "Ithaca",
+        "geonames_city_id": "5122432",
+        "region": "New York",
+        "country_code": "US",
+        "country": "United States",
+        "latitude": 42.44063,
+        "longitude": -76.49661
+      },
+      "works_count": 350989,
+      "cited_by_count": 19826292,
+      "homepage_url": "https://www.cornell.edu"
+    },
+    {
+      "id": "https://openalex.org/I129604602",
+      "ror": "https://ror.org/0384j8v12",
+      "display_name": "The University of Sydney",
+      "country_code": "AU",
+      "type": "education",
+      "geo": {
+        "city": "Sydney",
+        "geonames_city_id": "2147714",
+        "region": "New South Wales",
+        "country_code": "AU",
+        "country": "Australia",
+        "latitude": -33.86785,
+        "longitude": 151.20732
+      },
+      "works_count": 349699,
+      "cited_by_count": 14103217,
+      "homepage_url": "https://www.sydney.edu.au"
+    },
+    {
+      "id": "https://openalex.org/I219193219",
+      "ror": "https://ror.org/02dqehb95",
+      "display_name": "Purdue University West Lafayette",
+      "country_code": "US",
+      "type": "education",
+      "geo": {
+        "city": "West Lafayette",
+        "geonames_city_id": "4928096",
+        "region": "Indiana",
+        "country_code": "US",
+        "country": "United States",
+        "latitude": 40.42587,
+        "longitude": -86.90807
+      },
+      "works_count": 334757,
+      "cited_by_count": 10486196,
+      "homepage_url": "http://www.purdue.edu/"
+    },
+    {
+      "id": "https://openalex.org/I28407311",
+      "ror": "https://ror.org/027m9bs27",
+      "display_name": "University of Manchester",
+      "country_code": "GB",
+      "type": "education",
+      "geo": {
+        "city": "Manchester",
+        "geonames_city_id": "2643123",
+        "region": "England",
+        "country_code": "GB",
+        "country": "United Kingdom",
+        "latitude": 53.48095,
+        "longitude": -2.23743
+      },
+      "works_count": 333432,
+      "cited_by_count": 13896553,
+      "homepage_url": "https://www.manchester.ac.uk/"
+    },
+    {
+      "id": "https://openalex.org/I111979921",
+      "ror": "https://ror.org/000e0be47",
+      "display_name": "Northwestern University",
+      "country_code": "US",
+      "type": "education",
+      "geo": {
+        "city": "Evanston",
+        "geonames_city_id": "4891382",
+        "region": "Illinois",
+        "country_code": "US",
+        "country": "United States",
+        "latitude": 42.04114,
+        "longitude": -87.69006
+      },
+      "works_count": 327245,
+      "cited_by_count": 17523254,
+      "homepage_url": "https://www.northwestern.edu/"
+    },
+    {
+      "id": "https://openalex.org/I56590836",
+      "ror": "https://ror.org/02bfwt286",
+      "display_name": "Monash University",
+      "country_code": "AU",
+      "type": "education",
+      "geo": {
+        "city": "Melbourne",
+        "geonames_city_id": "2158177",
+        "region": "Victoria",
+        "country_code": "AU",
+        "country": "Australia",
+        "latitude": -37.814,
+        "longitude": 144.96332
+      },
+      "works_count": 308589,
+      "cited_by_count": 11560290,
+      "homepage_url": "https://www.monash.edu"
+    },
+    {
+      "id": "https://openalex.org/I91045830",
+      "ror": "https://ror.org/01f5ytq51",
+      "display_name": "Texas A&M University",
+      "country_code": "US",
+      "type": "education",
+      "geo": {
+        "city": "College Station",
+        "geonames_city_id": "4682464",
+        "region": "Texas",
+        "country_code": "US",
+        "country": "United States",
+        "latitude": 30.62798,
+        "longitude": -96.33441
+      },
+      "works_count": 306431,
+      "cited_by_count": 10621950,
+      "homepage_url": "https://www.tamu.edu/"
+    },
+    {
+      "id": "https://openalex.org/I99464096",
+      "ror": "https://ror.org/05f950310",
+      "display_name": "KU Leuven",
+      "country_code": "BE",
+      "type": "education",
+      "geo": {
+        "city": "Leuven",
+        "geonames_city_id": "2792482",
+        "region": "Flanders",
+        "country_code": "BE",
+        "country": "Belgium",
+        "latitude": 50.87959,
+        "longitude": 4.70093
+      },
+      "works_count": 292668,
+      "cited_by_count": 12555976,
+      "homepage_url": "https://www.kuleuven.be"
+    },
+    {
+      "id": "https://openalex.org/I66946132",
+      "ror": "https://ror.org/047s2c258",
+      "display_name": "University of Maryland, College Park",
+      "country_code": "US",
+      "type": "education",
+      "geo": {
+        "city": "College Park",
+        "geonames_city_id": "4351977",
+        "region": "Maryland",
+        "country_code": "US",
+        "country": "United States",
+        "latitude": 38.98067,
+        "longitude": -76.93692
+      },
+      "works_count": 267775,
+      "cited_by_count": 13290515,
+      "homepage_url": "https://umd.edu"
+    },
+    {
+      "id": "https://openalex.org/I183935753",
+      "ror": "https://ror.org/0220mzb33",
+      "display_name": "King's College London",
+      "country_code": "GB",
+      "type": "education",
+      "geo": {
+        "city": "London",
+        "geonames_city_id": "2643743",
+        "region": "England",
+        "country_code": "GB",
+        "country": "United Kingdom",
+        "latitude": 51.50853,
+        "longitude": -0.12574
+      },
+      "works_count": 260418,
+      "cited_by_count": 11831511,
+      "homepage_url": "https://www.kcl.ac.uk/"
+    },
+    {
+      "id": "https://openalex.org/I157773358",
+      "ror": "https://ror.org/0064kty71",
+      "display_name": "Sun Yat-sen University",
+      "country_code": "CN",
+      "type": "education",
+      "geo": {
+        "city": "Guangzhou",
+        "geonames_city_id": "1809858",
+        "region": "Guangdong",
+        "country_code": "CN",
+        "country": "China",
+        "latitude": 23.11667,
+        "longitude": 113.25
+      },
+      "works_count": 233298,
+      "cited_by_count": 6236516,
+      "homepage_url": "https://www.sysu.edu.cn"
+    },
+    {
+      "id": "https://openalex.org/I87445476",
+      "ror": "https://ror.org/017zhmm22",
+      "display_name": "Xi'an Jiaotong University",
+      "country_code": "CN",
+      "type": "education",
+      "geo": {
+        "city": "Xi'an",
+        "geonames_city_id": "1790630",
+        "region": "Shaanxi",
+        "country_code": "CN",
+        "country": "China",
+        "latitude": 34.25833,
+        "longitude": 108.92861
+      },
+      "works_count": 212462,
+      "cited_by_count": 4953152,
+      "homepage_url": "https://www.xjtu.edu.cn"
+    },
+    {
+      "id": "https://openalex.org/I859038795",
+      "ror": "https://ror.org/02smfhw86",
+      "display_name": "Virginia Tech",
+      "country_code": "US",
+      "type": "education",
+      "geo": {
+        "city": "Blacksburg",
+        "geonames_city_id": "4747845",
+        "region": "Virginia",
+        "country_code": "US",
+        "country": "United States",
+        "latitude": 37.22957,
+        "longitude": -80.41394
+      },
+      "works_count": 211707,
+      "cited_by_count": 6218353,
+      "homepage_url": "https://www.vt.edu"
+    },
+    {
+      "id": "https://openalex.org/I20089843",
+      "ror": "https://ror.org/00hx57361",
+      "display_name": "Princeton University",
+      "country_code": "US",
+      "type": "education",
+      "geo": {
+        "city": "Princeton",
+        "geonames_city_id": "5102922",
+        "region": "New Jersey",
+        "country_code": "US",
+        "country": "United States",
+        "latitude": 40.34872,
+        "longitude": -74.65905
+      },
+      "works_count": 207880,
+      "cited_by_count": 14517293,
+      "homepage_url": "https://www.princeton.edu"
+    },
+    {
+      "id": "https://openalex.org/I36234482",
+      "ror": "https://ror.org/0524sp257",
+      "display_name": "University of Bristol",
+      "country_code": "GB",
+      "type": "education",
+      "geo": {
+        "city": "Bristol",
+        "geonames_city_id": "2654675",
+        "region": "England",
+        "country_code": "GB",
+        "country": "United Kingdom",
+        "latitude": 51.45523,
+        "longitude": -2.59665
+      },
+      "works_count": 206616,
+      "cited_by_count": 10390531,
+      "homepage_url": "https://www.bristol.ac.uk/"
+    },
+    {
+      "id": "https://openalex.org/I881766915",
+      "ror": "https://ror.org/01rxvg760",
+      "display_name": "Nanjing University",
+      "country_code": "CN",
+      "type": "education",
+      "geo": {
+        "city": "Nanjing",
+        "geonames_city_id": "1799962",
+        "region": "Jiangsu",
+        "country_code": "CN",
+        "country": "China",
+        "latitude": 32.06167,
+        "longitude": 118.77778
+      },
+      "works_count": 203918,
+      "cited_by_count": 5935643,
+      "homepage_url": "http://www.nju.edu.cn/english/"
+    },
+    {
+      "id": "https://openalex.org/I55732556",
+      "ror": "https://ror.org/03efmqc40",
+      "display_name": "Arizona State University",
+      "country_code": "US",
+      "type": "education",
+      "geo": {
+        "city": "Tempe",
+        "geonames_city_id": "5317058",
+        "region": "Arizona",
+        "country_code": "US",
+        "country": "United States",
+        "latitude": 33.41477,
+        "longitude": -111.90931
+      },
+      "works_count": 198741,
+      "cited_by_count": 8696694,
+      "homepage_url": "https://www.asu.edu"
+    },
+    {
+      "id": "https://openalex.org/I204778367",
+      "ror": "https://ror.org/05xg72x27",
+      "display_name": "Norwegian University of Science and Technology",
+      "country_code": "NO",
+      "type": "education",
+      "geo": {
+        "city": "Trondheim",
+        "geonames_city_id": "3133880",
+        "region": "Tr\u00f8ndelag",
+        "country_code": "NO",
+        "country": "Norway",
+        "latitude": 63.43049,
+        "longitude": 10.39506
+      },
+      "works_count": 196395,
+      "cited_by_count": 4962210,
+      "homepage_url": "https://www.ntnu.edu"
+    },
+    {
+      "id": "https://openalex.org/I37461747",
+      "ror": "https://ror.org/033vjfk17",
+      "display_name": "Wuhan University",
+      "country_code": "CN",
+      "type": "education",
+      "geo": {
+        "city": "Wuhan",
+        "geonames_city_id": "1791247",
+        "region": "Hubei",
+        "country_code": "CN",
+        "country": "China",
+        "latitude": 30.58333,
+        "longitude": 114.26667
+      },
+      "works_count": 189216,
+      "cited_by_count": 4667732,
+      "homepage_url": "https://www.whu.edu.cn"
+    },
+    {
+      "id": "https://openalex.org/I4210155236",
+      "ror": "https://ror.org/04zaypm56",
+      "display_name": "National Research Council",
+      "country_code": "IT",
+      "type": "nonprofit",
+      "geo": {
+        "city": "Rome",
+        "geonames_city_id": "3169070",
+        "region": "Lazio",
+        "country_code": "IT",
+        "country": "Italy",
+        "latitude": 41.89193,
+        "longitude": 12.51133
+      },
+      "works_count": 184310,
+      "cited_by_count": 6251876,
+      "homepage_url": "https://www.cnr.it"
+    },
+    {
+      "id": "https://openalex.org/I162868743",
+      "ror": "https://ror.org/012tb2g32",
+      "display_name": "Tianjin University",
+      "country_code": "CN",
+      "type": "education",
+      "geo": {
+        "city": "Tianjin",
+        "geonames_city_id": "1792947",
+        "region": "Tianjin",
+        "country_code": "CN",
+        "country": "China",
+        "latitude": 39.14222,
+        "longitude": 117.17667
+      },
+      "works_count": 176965,
+      "cited_by_count": 4197226,
+      "homepage_url": "https://www.tju.edu.cn/"
+    },
+    {
+      "id": "https://openalex.org/I151746483",
+      "ror": "https://ror.org/01aff2v68",
+      "display_name": "University of Waterloo",
+      "country_code": "CA",
+      "type": "education",
+      "geo": {
+        "city": "Waterloo",
+        "geonames_city_id": "6176823",
+        "region": "Ontario",
+        "country_code": "CA",
+        "country": "Canada",
+        "latitude": 43.4668,
+        "longitude": -80.51639
+      },
+      "works_count": 171634,
+      "cited_by_count": 6076315,
+      "homepage_url": "https://uwaterloo.ca/"
+    },
+    {
+      "id": "https://openalex.org/I150229711",
+      "ror": "https://ror.org/04qr3zq92",
+      "display_name": "University of Electronic Science and Technology of China",
+      "country_code": "CN",
+      "type": "education",
+      "geo": {
+        "city": "Chengdu",
+        "geonames_city_id": "1815286",
+        "region": "Sichuan",
+        "country_code": "CN",
+        "country": "China",
+        "latitude": 30.66667,
+        "longitude": 104.06667
+      },
+      "works_count": 150788,
+      "cited_by_count": 2935755,
+      "homepage_url": "https://www.uestc.edu.cn"
+    },
+    {
+      "id": "https://openalex.org/I93860229",
+      "ror": "https://ror.org/01nffqt88",
+      "display_name": "Politecnico di Milano",
+      "country_code": "IT",
+      "type": "education",
+      "geo": {
+        "city": "Milan",
+        "geonames_city_id": "3173435",
+        "region": "Lombardy",
+        "country_code": "IT",
+        "country": "Italy",
+        "latitude": 45.46427,
+        "longitude": 9.18951
+      },
+      "works_count": 125736,
+      "cited_by_count": 3129479,
+      "homepage_url": "https://polimi.it"
+    },
+    {
+      "id": "https://openalex.org/I145847075",
+      "ror": "https://ror.org/04d836q62",
+      "display_name": "TU Wien",
+      "country_code": "AT",
+      "type": "education",
+      "geo": {
+        "city": "Vienna",
+        "geonames_city_id": "2761369",
+        "region": "State of Vienna",
+        "country_code": "AT",
+        "country": "Austria",
+        "latitude": 48.20849,
+        "longitude": 16.37208
+      },
+      "works_count": 125671,
+      "cited_by_count": 2990524,
+      "homepage_url": "https://www.tuwien.at"
+    },
+    {
+      "id": "https://openalex.org/I1326498283",
+      "ror": "https://ror.org/02kvxyf05",
+      "display_name": "Institut national de recherche en sciences et technologies du num\u00e9rique",
+      "country_code": "FR",
+      "type": "government",
+      "geo": {
+        "city": "Le Chesnay-Rocquencourt",
+        "geonames_city_id": "6455402",
+        "region": "\u00cele-de-France",
+        "country_code": "FR",
+        "country": "France",
+        "latitude": 48.8205,
+        "longitude": 2.1311
+      },
+      "works_count": 121194,
+      "cited_by_count": 3080802,
+      "homepage_url": "https://inria.fr"
+    },
+    {
+      "id": "https://openalex.org/I100066346",
+      "ror": "https://ror.org/04vnq7t77",
+      "display_name": "University of Stuttgart",
+      "country_code": "DE",
+      "type": "education",
+      "geo": {
+        "city": "Stuttgart",
+        "geonames_city_id": "2825297",
+        "region": "Baden-Wurttemberg",
+        "country_code": "DE",
+        "country": "Germany",
+        "latitude": 48.78232,
+        "longitude": 9.17702
+      },
+      "works_count": 117597,
+      "cited_by_count": 2931658,
+      "homepage_url": "https://www.uni-stuttgart.de/"
+    },
+    {
+      "id": "https://openalex.org/I168719708",
+      "ror": "https://ror.org/03q8dnn23",
+      "display_name": "City University of Hong Kong",
+      "country_code": "HK",
+      "type": "education",
+      "geo": {
+        "city": "Hong Kong",
+        "geonames_city_id": "1819729",
+        "region": null,
+        "country_code": "HK",
+        "country": "Hong Kong",
+        "latitude": 22.27832,
+        "longitude": 114.17469
+      },
+      "works_count": 116024,
+      "cited_by_count": 4410551,
+      "homepage_url": "https://www.cityu.edu.hk"
+    },
+    {
+      "id": "https://openalex.org/I9927081",
+      "ror": "https://ror.org/020hwjq30",
+      "display_name": "Aalto University",
+      "country_code": "FI",
+      "type": "education",
+      "geo": {
+        "city": "Espoo",
+        "geonames_city_id": "660158",
+        "region": "Uusimaa",
+        "country_code": "FI",
+        "country": "Finland",
+        "latitude": 60.2052,
+        "longitude": 24.6522
+      },
+      "works_count": 114050,
+      "cited_by_count": 2359478,
+      "homepage_url": "https://www.aalto.fi"
+    },
+    {
+      "id": "https://openalex.org/I73613424",
+      "ror": "https://ror.org/01703db54",
+      "display_name": "National Institute of Advanced Industrial Science and Technology",
+      "country_code": "JP",
+      "type": "government",
+      "geo": {
+        "city": "Tsukuba",
+        "geonames_city_id": "2110681",
+        "region": "Ibaraki",
+        "country_code": "JP",
+        "country": "Japan",
+        "latitude": 36.08333,
+        "longitude": 140.11667
+      },
+      "works_count": 109185,
+      "cited_by_count": 3050358,
+      "homepage_url": "https://www.aist.go.jp/index_en.html"
+    },
+    {
+      "id": "https://openalex.org/I31512782",
+      "ror": "https://ror.org/05n911h24",
+      "display_name": "Technische Universit\u00e4t Darmstadt",
+      "country_code": "DE",
+      "type": "education",
+      "geo": {
+        "city": "Darmstadt",
+        "geonames_city_id": "2938913",
+        "region": "Hesse",
+        "country_code": "DE",
+        "country": "Germany",
+        "latitude": 49.87167,
+        "longitude": 8.65027
+      },
+      "works_count": 105946,
+      "cited_by_count": 2637893,
+      "homepage_url": "https://www.tu-darmstadt.de"
+    },
+    {
+      "id": "https://openalex.org/I114017466",
+      "ror": "https://ror.org/03f0f6041",
+      "display_name": "University of Technology Sydney",
+      "country_code": "AU",
+      "type": "education",
+      "geo": {
+        "city": "Sydney",
+        "geonames_city_id": "2147714",
+        "region": "New South Wales",
+        "country_code": "AU",
+        "country": "Australia",
+        "latitude": -33.86785,
+        "longitude": 151.20732
+      },
+      "works_count": 97278,
+      "cited_by_count": 3383880,
+      "homepage_url": "https://www.uts.edu.au"
+    },
+    {
+      "id": "https://openalex.org/I170215575",
+      "ror": "https://ror.org/05d2yfz11",
+      "display_name": "National University of Defense Technology",
+      "country_code": "CN",
+      "type": "education",
+      "geo": {
+        "city": "Changsha",
+        "geonames_city_id": "1815577",
+        "region": "Hunan",
+        "country_code": "CN",
+        "country": "China",
+        "latitude": 28.19874,
+        "longitude": 112.97087
+      },
+      "works_count": 93555,
+      "cited_by_count": 1211163,
+      "homepage_url": "https://www.nudt.edu.cn/"
+    },
+    {
+      "id": "https://openalex.org/I94624287",
+      "ror": "https://ror.org/006hf6230",
+      "display_name": "University of Twente",
+      "country_code": "NL",
+      "type": "education",
+      "geo": {
+        "city": "Enschede",
+        "geonames_city_id": "2756071",
+        "region": "Overijssel",
+        "country_code": "NL",
+        "country": "The Netherlands",
+        "latitude": 52.21833,
+        "longitude": 6.89583
+      },
+      "works_count": 89418,
+      "cited_by_count": 3358315,
+      "homepage_url": "https://www.utwente.nl"
+    },
+    {
+      "id": "https://openalex.org/I139759216",
+      "ror": "https://ror.org/04w9fbh59",
+      "display_name": "Beijing University of Posts and Telecommunications",
+      "country_code": "CN",
+      "type": "education",
+      "geo": {
+        "city": "Beijing",
+        "geonames_city_id": "1816670",
+        "region": "Beijing",
+        "country_code": "CN",
+        "country": "China",
+        "latitude": 39.9075,
+        "longitude": 116.39723
+      },
+      "works_count": 85278,
+      "cited_by_count": 1304278,
+      "homepage_url": "https://www.bupt.edu.cn"
+    },
+    {
+      "id": "https://openalex.org/I166825849",
+      "ror": "https://ror.org/033003e23",
+      "display_name": "Tampere University",
+      "country_code": "FI",
+      "type": "education",
+      "geo": {
+        "city": "Tampere",
+        "geonames_city_id": "634963",
+        "region": "Pirkanmaa",
+        "country_code": "FI",
+        "country": "Finland",
+        "latitude": 61.49911,
+        "longitude": 23.78712
+      },
+      "works_count": 54960,
+      "cited_by_count": 795880,
+      "homepage_url": "https://www.tuni.fi/en"
+    },
+    {
+      "id": "https://openalex.org/I1290206253",
+      "ror": "https://ror.org/00d0nc645",
+      "display_name": "Microsoft (United States)",
+      "country_code": "US",
+      "type": "company",
+      "geo": {
+        "city": "Redmond",
+        "geonames_city_id": "5808079",
+        "region": "Washington",
+        "country_code": "US",
+        "country": "United States",
+        "latitude": 47.67399,
+        "longitude": -122.12151
+      },
+      "works_count": 39871,
+      "cited_by_count": 3698124,
+      "homepage_url": "https://www.microsoft.com/en-us"
+    },
+    {
+      "id": "https://openalex.org/I4210112150",
+      "ror": "https://ror.org/022c3hy66",
+      "display_name": "Institute of Automation",
+      "country_code": "CN",
+      "type": "facility",
+      "geo": {
+        "city": "Beijing",
+        "geonames_city_id": "1816670",
+        "region": "Beijing",
+        "country_code": "CN",
+        "country": "China",
+        "latitude": 39.9075,
+        "longitude": 116.39723
+      },
+      "works_count": 27673,
+      "cited_by_count": 983676,
+      "homepage_url": "http://english.ia.cas.cn/au"
+    },
+    {
+      "id": "https://openalex.org/I4210116924",
+      "ror": "https://ror.org/02d5ks197",
+      "display_name": "Chinese University of Hong Kong, Shenzhen",
+      "country_code": "CN",
+      "type": "education",
+      "geo": {
+        "city": "Shenzhen",
+        "geonames_city_id": "1795565",
+        "region": "Guangdong",
+        "country_code": "CN",
+        "country": "China",
+        "latitude": 22.54554,
+        "longitude": 114.0683
+      },
+      "works_count": 23788,
+      "cited_by_count": 708852,
+      "homepage_url": "https://www.cuhk.edu.cn/"
+    },
+    {
+      "id": "https://openalex.org/I4405263052",
+      "ror": "https://ror.org/01vceef04",
+      "display_name": "Tsinghua Shenzhen International Graduate School",
+      "country_code": "CN",
+      "type": "education",
+      "geo": {
+        "city": "Shenzhen",
+        "geonames_city_id": "1795565",
+        "region": "Guangdong",
+        "country_code": "CN",
+        "country": "China",
+        "latitude": 22.54554,
+        "longitude": 114.0683
+      },
+      "works_count": 22864,
+      "cited_by_count": 712224,
+      "homepage_url": "https://www.sigs.tsinghua.edu.cn"
+    },
+    {
+      "id": "https://openalex.org/I33256026",
+      "ror": "https://ror.org/01ayc5b57",
+      "display_name": "German Research Centre for Artificial Intelligence",
+      "country_code": "DE",
+      "type": "nonprofit",
+      "geo": {
+        "city": "Kaiserslautern",
+        "geonames_city_id": "2894003",
+        "region": "Rheinland-Pfalz",
+        "country_code": "DE",
+        "country": "Germany",
+        "latitude": 49.44300079345703,
+        "longitude": 7.771609783172607
+      },
+      "works_count": 13482,
+      "cited_by_count": 400924,
+      "homepage_url": "https://www.dfki.de/web"
+    },
+    {
+      "id": "https://openalex.org/I2250653659",
+      "ror": "https://ror.org/00hhjss72",
+      "display_name": "Tencent (China)",
+      "country_code": "CN",
+      "type": "company",
+      "geo": {
+        "city": "Shenzhen",
+        "geonames_city_id": "1795565",
+        "region": "Guangdong",
+        "country_code": "CN",
+        "country": "China",
+        "latitude": 22.54554,
+        "longitude": 114.0683
+      },
+      "works_count": 12374,
+      "cited_by_count": 627350,
+      "homepage_url": "https://www.tencent.com/"
+    },
+    {
+      "id": "https://openalex.org/I4210114444",
+      "ror": "https://ror.org/01zbnvs85",
+      "display_name": "Meta (United States)",
+      "country_code": "US",
+      "type": "company",
+      "geo": {
+        "city": "Menlo Park",
+        "geonames_city_id": "5372223",
+        "region": "California",
+        "country_code": "US",
+        "country": "United States",
+        "latitude": 37.45383,
+        "longitude": -122.18219
+      },
+      "works_count": 12373,
+      "cited_by_count": 2184923,
+      "homepage_url": "https://www.meta.com/"
+    },
+    {
+      "id": "https://openalex.org/I4391012619",
+      "ror": "https://ror.org/03wkvpx79",
+      "display_name": "Shanghai Artificial Intelligence Laboratory",
+      "country_code": "CN",
+      "type": "facility",
+      "geo": {
+        "city": "Shanghai",
+        "geonames_city_id": "1796236",
+        "region": "Shanghai",
+        "country_code": "CN",
+        "country": "China",
+        "latitude": 31.22222,
+        "longitude": 121.45806
+      },
+      "works_count": 7847,
+      "cited_by_count": 440111,
+      "homepage_url": "https://www.shlab.org.cn"
+    },
+    {
+      "id": "https://openalex.org/I4210113480",
+      "ror": "https://ror.org/0258gkt32",
+      "display_name": "Mohamed bin Zayed University of Artificial Intelligence",
+      "country_code": "AE",
+      "type": "education",
+      "geo": {
+        "city": "Abu Dhabi",
+        "geonames_city_id": "292968",
+        "region": "Abu Dhabi",
+        "country_code": "AE",
+        "country": "United Arab Emirates",
+        "latitude": 24.45118,
+        "longitude": 54.39696
+      },
+      "works_count": 7170,
+      "cited_by_count": 224128,
+      "homepage_url": "https://mbzuai.ac.ae/"
+    },
+    {
+      "id": "https://openalex.org/I4405279436",
+      "ror": "https://ror.org/01fatbw66",
+      "display_name": "Shanghai Innovation Institute",
+      "country_code": "CN",
+      "type": "education",
+      "geo": {
+        "city": "Shanghai",
+        "geonames_city_id": "1796236",
+        "region": "Shanghai",
+        "country_code": "CN",
+        "country": "China",
+        "latitude": 31.22222,
+        "longitude": 121.45806
+      },
+      "works_count": 2083,
+      "cited_by_count": 35602,
+      "homepage_url": "https://www.sii.edu.cn"
+    },
+    {
+      "id": "https://openalex.org/I4210100255",
+      "ror": "https://ror.org/016a74861",
+      "display_name": "Beijing Academy of Artificial Intelligence",
+      "country_code": "CN",
+      "type": "other",
+      "geo": {
+        "city": "Beijing",
+        "geonames_city_id": "1816670",
+        "region": "Beijing",
+        "country_code": "CN",
+        "country": "China",
+        "latitude": 39.9075,
+        "longitude": 116.39723
+      },
+      "works_count": 1596,
+      "cited_by_count": 89777,
+      "homepage_url": "https://www.baai.ac.cn/"
+    }
+  ],
+  "group_by": []
+}

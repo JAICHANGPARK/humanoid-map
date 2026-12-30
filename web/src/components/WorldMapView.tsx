@@ -3,11 +3,19 @@ import maplibregl from 'maplibre-gl';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
 import {
   LAYER_META,
+  type ChoroplethMetric,
   type GeoJsonFC,
   type HumanoidDatasetBundle,
   type LayerKey,
   type SelectedEntity,
 } from '../types/data';
+import {
+  buildCityHubs,
+  buildWorldChoroplethGeoJSON,
+  computeCountryActivityScores,
+  getRampPalette,
+  type CityHubRecord,
+} from '../utils/atlasMetrics';
 import { DetailDrawer } from './DetailDrawer';
 
 interface WorldMapViewProps {
@@ -25,16 +33,50 @@ interface WorldMapViewProps {
 }
 
 const ALL_LAYERS: LayerKey[] = [
-  'country',
+  'city_hub',
   'robot_oem',
+  'supply_chain',
   'institution',
   'opensource',
   'investment',
   'policy',
+  'country',
 ];
 
 const LIGHT_STYLE = 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json';
 const DARK_STYLE = 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json';
+
+type HoverState =
+  | {
+      kind: 'country';
+      x: number;
+      y: number;
+      name: string;
+      cc: string;
+      hasData: boolean;
+      score: number;
+      metricVal: number;
+      papers: number;
+      robots: number;
+      insts: number;
+      funding: number;
+      sampleRobots: string;
+    }
+  | {
+      kind: 'city';
+      x: number;
+      y: number;
+      hub: CityHubRecord;
+    }
+  | {
+      kind: 'pin';
+      x: number;
+      y: number;
+      title: string;
+      sub: string;
+      detail: string;
+      color: string;
+    };
 
 function featureId(props: Record<string, any>): string {
   const layer = props.layer as LayerKey;
@@ -43,8 +85,28 @@ function featureId(props: Record<string, any>): string {
   return props.id;
 }
 
-function featureLabel(props: Record<string, any>): string {
-  return props.localized_name || props.name_en || props.name || props.entity || props.title || props.id || '';
+function buildFillExpression(metric: ChoroplethMetric, theme: 'light' | 'dark'): any[] {
+  const ramp = getRampPalette(metric, theme);
+  const interp: any[] = ['interpolate', ['linear'], ['to-number', ['get', 'metric_value'], 0]];
+  for (const [stop, color] of ramp.stops) {
+    interp.push(stop, color);
+  }
+  return [
+    'case',
+    ['!', ['to-boolean', ['get', 'has_data']]],
+    ramp.base,
+    ['<=', ['to-number', ['get', 'metric_value'], 0], 0],
+    ramp.base,
+    interp,
+  ];
+}
+
+function firstSymbolLayerId(map: maplibregl.Map): string | undefined {
+  const layers = map.getStyle()?.layers || [];
+  for (const l of layers) {
+    if (l.type === 'symbol') return l.id;
+  }
+  return undefined;
 }
 
 export function WorldMapView({
@@ -61,12 +123,17 @@ export function WorldMapView({
   formatUSD,
 }: WorldMapViewProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
+  const hoveredCountryIdRef = useRef<number | string | null>(null);
   const [mapReady, setMapReady] = useState(false);
 
+  const [choroplethMetric, setChoroplethMetric] = useState<ChoroplethMetric>('activity');
   const [enabledLayers, setEnabledLayers] = useState<Record<LayerKey, boolean>>({
-    country: true,
+    country: false,
+    city_hub: true,
     robot_oem: true,
+    supply_chain: true,
     institution: true,
     opensource: true,
     investment: true,
@@ -77,7 +144,7 @@ export function WorldMapView({
   const [searchQuery, setSearchQuery] = useState('');
   const [isGlobe, setIsGlobe] = useState(false);
   const [mobileRailOpen, setMobileRailOpen] = useState(false);
-  const [tooltip, setTooltip] = useState<{ x: number; y: number; title: string; sub: string } | null>(null);
+  const [hover, setHover] = useState<HoverState | null>(null);
 
   const regions = useMemo(
     () => Array.from(new Set(data.countries.map((c) => c.region))).sort(),
@@ -90,10 +157,53 @@ export function WorldMapView({
     return m;
   }, [data.countries]);
 
-  const topCountries = useMemo(
-    () => [...data.countries].sort((a, b) => b.humanoid_works_2020_2026 - a.humanoid_works_2020_2026).slice(0, 10),
+  const activityScores = useMemo(
+    () => computeCountryActivityScores(data.countries),
     [data.countries]
   );
+
+  const cityHubs = useMemo(() => buildCityHubs(data), [data]);
+
+  const topCountries = useMemo(
+    () =>
+      [...data.countries]
+        .sort((a, b) => (activityScores.get(b.country_code) ?? 0) - (activityScores.get(a.country_code) ?? 0))
+        .slice(0, 10),
+    [data.countries, activityScores]
+  );
+
+  const choroplethGeo = useMemo(
+    () => buildWorldChoroplethGeoJSON(data, choroplethMetric, countryName),
+    [data, choroplethMetric, countryName]
+  );
+
+  const cityHubGeo = useMemo<GeoJsonFC>(() => {
+    const features = cityHubs
+      .filter(() => enabledLayers.city_hub)
+      .filter((h) => {
+        if (regionFilter === 'ALL') return true;
+        return (countryRegionMap.get(h.country_code) || '') === regionFilter;
+      })
+      .map((h) => ({
+        type: 'Feature' as const,
+        geometry: { type: 'Point' as const, coordinates: [h.lng, h.lat] as [number, number] },
+        properties: {
+          layer: 'city_hub',
+          id: h.id,
+          city: h.city,
+          country_code: h.country_code,
+          score: h.score,
+          robots_count: h.robots_count,
+          institutions_count: h.institutions_count,
+          opensource_count: h.opensource_count,
+          investments_count: h.investments_count,
+          humanoid_papers: h.humanoid_papers,
+          funding_usd_m: h.funding_usd_m,
+          top_entities: h.top_entities.join(', '),
+        },
+      }));
+    return { type: 'FeatureCollection', features };
+  }, [cityHubs, enabledLayers.city_hub, regionFilter, countryRegionMap]);
 
   const filteredGeo = useMemo<GeoJsonFC>(() => {
     const features = data.allLayersGeo.features
@@ -138,7 +248,9 @@ export function WorldMapView({
   const layerCounts = useMemo(() => {
     const counts: Record<LayerKey, number> = {
       country: 0,
+      city_hub: cityHubs.length,
       robot_oem: 0,
+      supply_chain: 0,
       institution: 0,
       opensource: 0,
       investment: 0,
@@ -149,12 +261,26 @@ export function WorldMapView({
       if (l in counts) counts[l] += 1;
     }
     return counts;
-  }, [data.allLayersGeo]);
+  }, [data.allLayersGeo, cityHubs.length]);
 
   const searchHits = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return [];
     const hits: { layer: LayerKey; id: string; label: string; sub: string; lat: number; lng: number; cc: string }[] = [];
+    for (const h of cityHubs) {
+      if (h.city.toLowerCase().includes(q) || countryName(h.country_code).toLowerCase().includes(q)) {
+        hits.push({
+          layer: 'city_hub',
+          id: h.id,
+          label: h.city,
+          sub: `${t('city_hub', 'City hub')} · ${countryName(h.country_code)}`,
+          lat: h.lat,
+          lng: h.lng,
+          cc: h.country_code,
+        });
+      }
+      if (hits.length >= 4) break;
+    }
     for (const f of data.allLayersGeo.features) {
       const p = f.properties || {};
       const layer = p.layer as LayerKey;
@@ -176,186 +302,246 @@ export function WorldMapView({
           cc: p.country_code || '',
         });
       }
-      if (hits.length >= 10) break;
+      if (hits.length >= 15) break;
     }
     return hits;
-  }, [searchQuery, data.allLayersGeo, countryName]);
+  }, [searchQuery, cityHubs, data.allLayersGeo, countryName, t]);
 
-  const attachDataLayers = (map: maplibregl.Map, geo: GeoJsonFC, currentTheme: 'dark' | 'light') => {
-    const cCountry = currentTheme === 'dark' ? '#60A5FA' : '#1D4ED8';
+  const attachLayers = (
+    map: maplibregl.Map,
+    polyGeo: any,
+    hubGeo: GeoJsonFC,
+    pinGeo: GeoJsonFC,
+    currentTheme: 'dark' | 'light',
+    currentMetric: ChoroplethMetric
+  ) => {
+    const beforeId = firstSymbolLayerId(map);
+    const ramp = getRampPalette(currentMetric, currentTheme);
+
     const cRobot = currentTheme === 'dark' ? '#FB923C' : '#C2410C';
+    const cSupply = currentTheme === 'dark' ? '#4ADE80' : '#15803D';
     const cInst = currentTheme === 'dark' ? '#2DD4BF' : '#0F766E';
     const cOs = currentTheme === 'dark' ? '#FBBF24' : '#B45309';
     const cInv = currentTheme === 'dark' ? '#FB7185' : '#BE123C';
     const cPol = currentTheme === 'dark' ? '#818CF8' : '#4338CA';
+    const cHub = currentTheme === 'dark' ? '#60A5FA' : '#1967D2';
     const stroke = currentTheme === 'dark' ? '#11151C' : '#FFFFFF';
     const textInk = currentTheme === 'dark' ? '#E8EDF5' : '#11161F';
-    const halo = currentTheme === 'dark' ? '#11151C' : '#FFFFFF';
 
-    if (map.getSource('humanoid-data')) {
-      (map.getSource('humanoid-data') as maplibregl.GeoJSONSource).setData(geo as any);
-      return;
+    // 1. World Choropleth Polygons (Google Trends style)
+    if (!map.getSource('world-choropleth')) {
+      map.addSource('world-choropleth', { type: 'geojson', data: polyGeo });
+
+      map.addLayer(
+        {
+          id: 'choropleth-fill',
+          type: 'fill',
+          source: 'world-choropleth',
+          paint: {
+            'fill-color': buildFillExpression(currentMetric, currentTheme) as any,
+            'fill-opacity': [
+              'case',
+              ['boolean', ['feature-state', 'hover'], false],
+              0.92,
+              ['get', 'has_data'],
+              0.78,
+              0.42,
+            ],
+          },
+        },
+        beforeId
+      );
+
+      map.addLayer(
+        {
+          id: 'choropleth-outline',
+          type: 'line',
+          source: 'world-choropleth',
+          paint: {
+            'line-color': [
+              'case',
+              ['boolean', ['feature-state', 'hover'], false],
+              ramp.hoverStroke,
+              ramp.stroke,
+            ],
+            'line-width': [
+              'case',
+              ['boolean', ['feature-state', 'hover'], false],
+              2,
+              0.6,
+            ],
+          },
+        },
+        beforeId
+      );
     }
 
-    map.addSource('humanoid-data', { type: 'geojson', data: geo as any });
+    // 2. Active City Hubs (concentric subtle pulse rings)
+    if (!map.getSource('city-hubs')) {
+      map.addSource('city-hubs', { type: 'geojson', data: hubGeo as any });
 
-    map.addLayer({
-      id: 'layer-country-halo',
-      type: 'circle',
-      source: 'humanoid-data',
-      filter: ['==', ['get', 'layer'], 'country'],
-      paint: {
-        'circle-color': cCountry,
-        'circle-opacity': currentTheme === 'dark' ? 0.14 : 0.09,
-        'circle-stroke-color': cCountry,
-        'circle-stroke-opacity': currentTheme === 'dark' ? 0.35 : 0.25,
-        'circle-stroke-width': 1,
-        'circle-radius': [
-          'interpolate',
-          ['linear'],
-          ['coalesce', ['get', 'humanoid_works_2020_2026'], 500],
-          100,
-          12,
-          2500,
-          20,
-          6000,
-          28,
-          13000,
-          38,
-        ],
-      },
-    });
-
-    map.addLayer({
-      id: 'layer-points',
-      type: 'circle',
-      source: 'humanoid-data',
-      paint: {
-        'circle-color': [
-          'match',
-          ['get', 'layer'],
-          'country',
-          cCountry,
-          'robot_oem',
-          cRobot,
-          'institution',
-          cInst,
-          'opensource',
-          cOs,
-          'investment',
-          cInv,
-          'policy',
-          cPol,
-          '#64748b',
-        ],
-        'circle-radius': [
-          'match',
-          ['get', 'layer'],
-          'country',
-          [
+      map.addLayer({
+        id: 'city-hub-ring',
+        type: 'circle',
+        source: 'city-hubs',
+        paint: {
+          'circle-color': cHub,
+          'circle-opacity': currentTheme === 'dark' ? 0.2 : 0.14,
+          'circle-stroke-color': cHub,
+          'circle-stroke-opacity': currentTheme === 'dark' ? 0.65 : 0.45,
+          'circle-stroke-width': 1.2,
+          'circle-radius': [
             'interpolate',
             ['linear'],
-            ['coalesce', ['get', 'humanoid_works_2020_2026'], 500],
-            100,
-            6,
-            5000,
+            ['coalesce', ['get', 'score'], 20],
             10,
-            13000,
-            13,
+            9,
+            50,
+            15,
+            100,
+            23,
           ],
-          'investment',
-          [
+        },
+      });
+
+      map.addLayer({
+        id: 'city-hub-core',
+        type: 'circle',
+        source: 'city-hubs',
+        paint: {
+          'circle-color': cHub,
+          'circle-opacity': 0.9,
+          'circle-stroke-color': stroke,
+          'circle-stroke-width': 1.5,
+          'circle-radius': [
             'interpolate',
             ['linear'],
-            ['coalesce', ['get', 'amount_usd_m'], 50],
-            20,
-            5,
-            500,
-            8,
-            1500,
-            11,
+            ['coalesce', ['get', 'score'], 20],
+            10,
+            4,
+            50,
+            6,
+            100,
+            8.5,
           ],
-          'robot_oem',
-          6.5,
-          'institution',
-          5.8,
-          'opensource',
-          5.5,
-          'policy',
-          6,
-          5.5,
-        ],
-        'circle-opacity': 0.92,
-        'circle-stroke-width': 1.5,
-        'circle-stroke-color': stroke,
-      },
-    });
-
-    map.addLayer({
-      id: 'layer-country-labels',
-      type: 'symbol',
-      source: 'humanoid-data',
-      filter: ['==', ['get', 'layer'], 'country'],
-      layout: {
-        'text-field': ['coalesce', ['get', 'map_label'], ['get', 'country_code']],
-        'text-size': 11,
-        'text-offset': [0, 1.4],
-        'text-anchor': 'top',
-        'text-font': ['Open Sans Regular', 'Arial Unicode MS Regular'],
-        'text-allow-overlap': false,
-      },
-      paint: {
-        'text-color': textInk,
-        'text-halo-color': halo,
-        'text-halo-width': 1.4,
-      },
-    });
-
-    map.on('mouseenter', 'layer-points', () => {
-      map.getCanvas().style.cursor = 'pointer';
-    });
-    map.on('mousemove', 'layer-points', (e) => {
-      const f = e.features?.[0];
-      if (!f) return;
-      const p = (f.properties || {}) as Record<string, any>;
-      setTooltip({
-        x: e.point.x,
-        y: e.point.y,
-        title: featureLabel(p),
-        sub: `${p.localized_layer || p.layer} · ${p.city || p.region || p.country_code || ''}`,
+        },
       });
-    });
-    map.on('mouseleave', 'layer-points', () => {
-      map.getCanvas().style.cursor = '';
-      setTooltip(null);
-    });
-    map.on('click', 'layer-points', (e) => {
-      const f = e.features?.[0];
-      if (!f || f.geometry.type !== 'Point') return;
-      const p = (f.properties || {}) as Record<string, any>;
-      const [lng, lat] = f.geometry.coordinates;
-      onSelect({
-        layer: p.layer as LayerKey,
-        id: featureId(p),
-        lat,
-        lng,
-        country_code: p.country_code || '',
+    }
+
+    // 3. Individual Entity Pins
+    if (!map.getSource('humanoid-data')) {
+      map.addSource('humanoid-data', { type: 'geojson', data: pinGeo as any });
+
+      map.addLayer({
+        id: 'layer-points',
+        type: 'circle',
+        source: 'humanoid-data',
+        paint: {
+          'circle-color': [
+            'match',
+            ['get', 'layer'],
+            'country',
+            cHub,
+            'robot_oem',
+            cRobot,
+            'supply_chain',
+            cSupply,
+            'institution',
+            cInst,
+            'opensource',
+            cOs,
+            'investment',
+            cInv,
+            'policy',
+            cPol,
+            '#64748b',
+          ],
+          'circle-radius': [
+            'interpolate',
+            ['linear'],
+            ['zoom'],
+            1,
+            [
+              'match',
+              ['get', 'layer'],
+              'country', 4.5,
+              'investment', 3.4,
+              'robot_oem', 3.4,
+              'supply_chain', 2.8,
+              'institution', 2.4,
+              'opensource', 2.2,
+              'policy', 2.8,
+              2.5,
+            ],
+            5,
+            [
+              'match',
+              ['get', 'layer'],
+              'country', 6.5,
+              'investment', 6.2,
+              'robot_oem', 6,
+              'supply_chain', 5.4,
+              'institution', 4.8,
+              'opensource', 4.4,
+              'policy', 5,
+              4.8,
+            ],
+            9,
+            [
+              'match',
+              ['get', 'layer'],
+              'country', 8,
+              'investment', 8,
+              'robot_oem', 7.5,
+              'supply_chain', 7,
+              'institution', 6.4,
+              'opensource', 6,
+              'policy', 6.5,
+              6,
+            ],
+          ],
+          'circle-opacity': 0.92,
+          'circle-stroke-width': 1.2,
+          'circle-stroke-color': stroke,
+        },
       });
-    });
+
+      map.addLayer({
+        id: 'layer-country-labels',
+        type: 'symbol',
+        source: 'humanoid-data',
+        filter: ['==', ['get', 'layer'], 'country'],
+        layout: {
+          'text-field': ['coalesce', ['get', 'map_label'], ['get', 'country_code']],
+          'text-size': 11,
+          'text-offset': [0, 1.3],
+          'text-anchor': 'top',
+          'text-font': ['Open Sans Regular', 'Arial Unicode MS Regular'],
+          'text-allow-overlap': false,
+        },
+        paint: {
+          'text-color': textInk,
+          'text-halo-color': stroke,
+          'text-halo-width': 1.4,
+        },
+      });
+    }
   };
 
+  // Initialize MapLibre once
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
     const map = new maplibregl.Map({
       container: containerRef.current,
       style: theme === 'dark' ? DARK_STYLE : LIGHT_STYLE,
-      center: [22, 24],
-      zoom: 1.55,
+      center: [18, 22],
+      zoom: 1.5,
       attributionControl: { compact: true },
     });
     map.addControl(new maplibregl.NavigationControl({ showCompass: true }), 'bottom-right');
+
     map.on('load', () => {
-      attachDataLayers(map, filteredGeo, theme);
+      attachLayers(map, choroplethGeo, cityHubGeo, filteredGeo, theme, choroplethMetric);
       setMapReady(true);
     });
     mapRef.current = map;
@@ -367,6 +553,7 @@ export function WorldMapView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Theme switch rebuilds style & reattaches layers
   const prevThemeRef = useRef(theme);
   useEffect(() => {
     const map = mapRef.current;
@@ -382,19 +569,197 @@ export function WorldMapView({
           // ignore
         }
       }
-      attachDataLayers(map, filteredGeo, theme);
+      attachLayers(map, choroplethGeo, cityHubGeo, filteredGeo, theme, choroplethMetric);
       setMapReady(true);
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [theme]);
 
+  // Keep GeoJSON sources and choropleth ramp reactive
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapReady) return;
-    const src = map.getSource('humanoid-data') as maplibregl.GeoJSONSource | undefined;
-    if (src) src.setData(filteredGeo as any);
-  }, [filteredGeo, mapReady, locale]);
+    const polySrc = map.getSource('world-choropleth') as maplibregl.GeoJSONSource | undefined;
+    if (polySrc) {
+      polySrc.setData(choroplethGeo as any);
+      const ramp = getRampPalette(choroplethMetric, theme);
+      map.setPaintProperty('choropleth-fill', 'fill-color', buildFillExpression(choroplethMetric, theme) as any);
+      map.setPaintProperty('choropleth-outline', 'line-color', [
+        'case',
+        ['boolean', ['feature-state', 'hover'], false],
+        ramp.hoverStroke,
+        ramp.stroke,
+      ] as any);
+    }
+    const hubSrc = map.getSource('city-hubs') as maplibregl.GeoJSONSource | undefined;
+    if (hubSrc) hubSrc.setData(cityHubGeo as any);
+    const pinSrc = map.getSource('humanoid-data') as maplibregl.GeoJSONSource | undefined;
+    if (pinSrc) pinSrc.setData(filteredGeo as any);
+  }, [choroplethGeo, cityHubGeo, filteredGeo, choroplethMetric, theme, mapReady, locale]);
 
+  // Attach unified hover & click handlers referencing fresh closures
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady) return;
+
+    const clearCountryHover = () => {
+      if (hoveredCountryIdRef.current !== null && map.getSource('world-choropleth')) {
+        map.setFeatureState(
+          { source: 'world-choropleth', id: hoveredCountryIdRef.current },
+          { hover: false }
+        );
+        hoveredCountryIdRef.current = null;
+      }
+    };
+
+    const handleMove = (e: maplibregl.MapMouseEvent) => {
+      // Priority 1: Individual entity pins
+      const pinHits = map.queryRenderedFeatures(e.point, { layers: ['layer-points'] });
+      if (pinHits.length > 0) {
+        clearCountryHover();
+        map.getCanvas().style.cursor = 'pointer';
+        const p = (pinHits[0].properties || {}) as Record<string, any>;
+        const layer = (p.layer as LayerKey) || 'robot_oem';
+        let detail = '';
+        if (layer === 'robot_oem') {
+          const parts = [p.company, p.dof ? `${p.dof} ${t('dof', 'DOF')}` : '', p.estimated_price_usd || ''].filter(Boolean);
+          detail = parts.join(' · ');
+        } else if (layer === 'supply_chain') {
+          detail = `${p.tier || ''} · ${String(p.category || '').replaceAll('_', ' ')}`;
+        } else if (layer === 'institution') {
+          detail = `${formatNumber(p.humanoid_works_2020_2026 || 0)} ${t('humanoid_papers', 'Humanoid papers')}`;
+        } else if (layer === 'investment') {
+          detail = `${p.round_type || ''} · ${formatUSD(typeof p.amount_usd_m === 'number' ? p.amount_usd_m : null)}`;
+        } else if (layer === 'opensource') {
+          detail = `${p.org || ''} · ${p.license || ''}`;
+        } else if (layer === 'policy') {
+          detail = `${p.year || ''} · ${p.status || ''}`;
+        }
+        setHover({
+          kind: 'pin',
+          x: e.point.x,
+          y: e.point.y,
+          title: p.localized_name || p.name || p.title || '',
+          sub: `${p.localized_layer || layer}${p.city ? ` · ${p.city}` : ''}`,
+          detail,
+          color: LAYER_META[layer]?.color || '#1D4ED8',
+        });
+        return;
+      }
+
+      // Priority 2: Active City Hubs
+      const hubHits = map.queryRenderedFeatures(e.point, { layers: ['city-hub-core', 'city-hub-ring'] });
+      if (hubHits.length > 0) {
+        clearCountryHover();
+        map.getCanvas().style.cursor = 'pointer';
+        const id = hubHits[0].properties?.id;
+        const hub = cityHubs.find((h) => h.id === id);
+        if (hub) {
+          setHover({ kind: 'city', x: e.point.x, y: e.point.y, hub });
+          return;
+        }
+      }
+
+      // Priority 3: Country Choropleth Polygon
+      const polyHits = map.queryRenderedFeatures(e.point, { layers: ['choropleth-fill'] });
+      if (polyHits.length > 0) {
+        const hit = polyHits[0];
+        const p = (hit.properties || {}) as Record<string, any>;
+        const fid = hit.id ?? null;
+        if (hoveredCountryIdRef.current !== fid) {
+          clearCountryHover();
+          if (fid !== null) {
+            hoveredCountryIdRef.current = fid;
+            map.setFeatureState({ source: 'world-choropleth', id: fid }, { hover: true });
+          }
+        }
+        map.getCanvas().style.cursor = p.has_data ? 'pointer' : 'default';
+        setHover({
+          kind: 'country',
+          x: e.point.x,
+          y: e.point.y,
+          name: p.localized_name || p.country_code || '',
+          cc: p.country_code || '',
+          hasData: Boolean(p.has_data),
+          score: Number(p.activity_index || 0),
+          metricVal: Number(p.metric_value || 0),
+          papers: Number(p.humanoid_papers || 0),
+          robots: Number(p.tracked_robots_count || 0),
+          insts: Number(p.mapped_institutions_count || 0),
+          funding: Number(p.tracked_funding_usd_m || 0),
+          sampleRobots: p.sample_robots || '',
+        });
+        return;
+      }
+
+      clearCountryHover();
+      map.getCanvas().style.cursor = '';
+      setHover(null);
+    };
+
+    const handleLeave = () => {
+      clearCountryHover();
+      setHover(null);
+    };
+
+    const handleClick = (e: maplibregl.MapMouseEvent) => {
+      const pinHits = map.queryRenderedFeatures(e.point, { layers: ['layer-points'] });
+      if (pinHits.length > 0 && pinHits[0].geometry.type === 'Point') {
+        const p = (pinHits[0].properties || {}) as Record<string, any>;
+        const [lng, lat] = pinHits[0].geometry.coordinates;
+        onSelect({
+          layer: p.layer as LayerKey,
+          id: featureId(p),
+          lat,
+          lng,
+          country_code: p.country_code || '',
+        });
+        return;
+      }
+
+      const hubHits = map.queryRenderedFeatures(e.point, { layers: ['city-hub-core', 'city-hub-ring'] });
+      if (hubHits.length > 0) {
+        const id = hubHits[0].properties?.id;
+        const hub = cityHubs.find((h) => h.id === id);
+        if (hub) {
+          onSelect({
+            layer: 'city_hub',
+            id: hub.id,
+            lat: hub.lat,
+            lng: hub.lng,
+            country_code: hub.country_code,
+          });
+          return;
+        }
+      }
+
+      const polyHits = map.queryRenderedFeatures(e.point, { layers: ['choropleth-fill'] });
+      if (polyHits.length > 0) {
+        const p = (polyHits[0].properties || {}) as Record<string, any>;
+        if (p.has_data && p.country_code) {
+          onSelect({
+            layer: 'country',
+            id: p.country_code,
+            lat: Number(p.lat),
+            lng: Number(p.lng),
+            country_code: p.country_code,
+          });
+        }
+      }
+    };
+
+    map.on('mousemove', handleMove);
+    map.on('mouseleave', handleLeave);
+    map.on('click', handleClick);
+
+    return () => {
+      map.off('mousemove', handleMove);
+      map.off('mouseleave', handleLeave);
+      map.off('click', handleClick);
+    };
+  }, [mapReady, cityHubs, onSelect, t, formatNumber, formatUSD]);
+
+  // Projection switch
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapReady) return;
@@ -405,12 +770,13 @@ export function WorldMapView({
     }
   }, [isGlobe, mapReady]);
 
+  // Fly to selected entity
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !selected) return;
     map.flyTo({
       center: [selected.lng, selected.lat],
-      zoom: selected.layer === 'country' ? 3.5 : 5.8,
+      zoom: selected.layer === 'country' ? 3.4 : selected.layer === 'city_hub' ? 5.6 : 6.2,
       speed: 1.2,
       essential: true,
     });
@@ -424,17 +790,41 @@ export function WorldMapView({
     setRegionFilter('ALL');
     setFormFactorFilter('ALL');
     setSearchQuery('');
+    setChoroplethMetric('activity');
     setEnabledLayers({
-      country: true,
+      country: false,
+      city_hub: true,
       robot_oem: true,
+      supply_chain: true,
       institution: true,
       opensource: true,
       investment: true,
       policy: true,
     });
     onSelect(null);
-    mapRef.current?.flyTo({ center: [22, 24], zoom: 1.55, speed: 1.1 });
+    mapRef.current?.flyTo({ center: [18, 22], zoom: 1.5, speed: 1.1 });
   };
+
+  // Clamp hover card position cleanly inside map stage
+  const getHoverStyle = (x: number, y: number): React.CSSProperties => {
+    const w = stageRef.current?.clientWidth || 1000;
+    const h = stageRef.current?.clientHeight || 600;
+    const cardW = 268;
+    const cardH = 190;
+    const left = x + 16 + cardW > w ? Math.max(12, x - cardW - 14) : x + 16;
+    const top = y + 16 + cardH > h ? Math.max(12, y - cardH - 12) : Math.max(12, y - 24);
+    return { left, top };
+  };
+
+  const activeRamp = getRampPalette(choroplethMetric, theme);
+  const activeMetricLabel =
+    choroplethMetric === 'activity'
+      ? t('metric_activity', 'Activity index')
+      : choroplethMetric === 'papers'
+        ? t('humanoid_papers', 'Humanoid papers')
+        : choroplethMetric === 'funding'
+          ? t('tracked_funding', 'Tracked funding')
+          : t('layer_robots', 'Robots');
 
   return (
     <div className="atlas-layout">
@@ -498,10 +888,31 @@ export function WorldMapView({
           )}
         </div>
 
+        <div className="rail-section">
+          <label className="rail-label" htmlFor="choropleth-metric">
+            {t('color_by', 'Map shading')}
+          </label>
+          <select
+            id="choropleth-metric"
+            className="native-select"
+            value={choroplethMetric}
+            onChange={(e) => setChoroplethMetric(e.target.value as ChoroplethMetric)}
+          >
+            <option value="activity">{t('metric_activity', 'Activity index')}</option>
+            <option value="papers">{t('humanoid_papers', 'Humanoid papers')}</option>
+            <option value="funding">{t('tracked_funding', 'Tracked funding')}</option>
+            <option value="robots">{t('layer_robots', 'Robots')}</option>
+          </select>
+        </div>
+
         <div className="summary-grid">
           <div className="summary-cell">
             <span className="summary-num num">{formatNumber(data.countries.length)}</span>
             <span className="summary-caption">{t('layer_countries', 'Countries')}</span>
+          </div>
+          <div className="summary-cell">
+            <span className="summary-num num">{formatNumber(cityHubs.length)}</span>
+            <span className="summary-caption">{t('layer_cities', 'Active cities')}</span>
           </div>
           <div className="summary-cell">
             <span className="summary-num num">{formatNumber(data.robots.length)}</span>
@@ -515,12 +926,16 @@ export function WorldMapView({
             <span className="summary-num num">{formatNumber(data.papers.length)}</span>
             <span className="summary-caption">{t('papers', 'Papers')}</span>
           </div>
+          <div className="summary-cell">
+            <span className="summary-num num">{formatNumber(data.supplyChain.length)}</span>
+            <span className="summary-caption">{t('layer_supply_chain', 'Supply chain')}</span>
+          </div>
         </div>
 
         <div className="rail-section">
           <div className="rail-controls-row">
             <span className="rail-label">{t('layers', 'Layers')}</span>
-            <span className="layer-total num">{formatNumber(filteredGeo.features.length)}</span>
+            <span className="layer-total num">{formatNumber(filteredGeo.features.length + cityHubGeo.features.length)}</span>
           </div>
           <div className="layer-list">
             {ALL_LAYERS.map((key) => {
@@ -623,14 +1038,14 @@ export function WorldMapView({
                 }}
               >
                 <span>{countryName(c.country_code, c.name_en)}</span>
-                <span className="layer-total num">{formatNumber(c.humanoid_works_2020_2026)}</span>
+                <span className="layer-total num">{activityScores.get(c.country_code) ?? 0}</span>
               </button>
             ))}
           </div>
         </div>
       </aside>
 
-      <div className="map-stage">
+      <div className="map-stage" ref={stageRef}>
         <button
           type="button"
           className="mobile-rail-trigger"
@@ -642,10 +1057,131 @@ export function WorldMapView({
 
         <div ref={containerRef} className="map-canvas" />
 
-        {tooltip && (
-          <div className="map-tooltip" style={{ left: tooltip.x, top: tooltip.y }}>
-            <strong>{tooltip.title}</strong>
-            <span>{tooltip.sub}</span>
+        {/* Google Trends-style Choropleth Legend */}
+        <div className="choropleth-legend" aria-label={t('color_by', 'Map shading')}>
+          <div className="legend-title">{activeMetricLabel}</div>
+          <div className="legend-bar" style={{ background: activeRamp.gradientCss }} />
+          <div className="legend-scale">
+            <span>{t('low', 'Low')} (0)</span>
+            <span>{t('high', 'High')} (100)</span>
+          </div>
+        </div>
+
+        {/* Rich Hover Card */}
+        {hover && hover.kind === 'country' && (
+          <div className="hover-card" style={getHoverStyle(hover.x, hover.y)}>
+            <div className="hover-card-head">
+              <div className="hover-card-title-row">
+                <h3 className="hover-card-title">{hover.name}</h3>
+                {hover.hasData && (
+                  <span className="hover-card-score num">{hover.metricVal} / 100</span>
+                )}
+              </div>
+              {hover.hasData ? (
+                <div className="hover-meter">
+                  <div
+                    className="hover-meter-fill"
+                    style={{
+                      width: `${Math.max(4, hover.metricVal)}%`,
+                      background: activeRamp.stops[activeRamp.stops.length - 2][1],
+                    }}
+                  />
+                </div>
+              ) : (
+                <div className="hover-card-sub">{t('no_data', 'No tracked data')}</div>
+              )}
+            </div>
+
+            {hover.hasData && (
+              <>
+                <div className="hover-grid">
+                  <div className="hover-stat">
+                    <strong className="num">{formatNumber(hover.papers)}</strong>
+                    <span>{t('humanoid_papers', 'Papers')}</span>
+                  </div>
+                  <div className="hover-stat">
+                    <strong className="num">{formatNumber(hover.robots)}</strong>
+                    <span>{t('layer_robots', 'Robots')}</span>
+                  </div>
+                  <div className="hover-stat">
+                    <strong className="num">{formatNumber(hover.insts)}</strong>
+                    <span>{t('layer_institutions', 'Universities')}</span>
+                  </div>
+                  <div className="hover-stat">
+                    <strong className="num">
+                      {hover.funding > 0 ? formatUSD(hover.funding) : '—'}
+                    </strong>
+                    <span>{t('tracked_funding', 'Funding')}</span>
+                  </div>
+                </div>
+                <div className="hover-card-foot">
+                  {hover.sampleRobots && <div>{hover.sampleRobots}</div>}
+                  <div className="hover-card-hint">{t('click_for_details', 'Click for full profile')}</div>
+                </div>
+              </>
+            )}
+          </div>
+        )}
+
+        {hover && hover.kind === 'city' && (
+          <div className="hover-card" style={getHoverStyle(hover.x, hover.y)}>
+            <div className="hover-card-head">
+              <div className="hover-card-title-row">
+                <h3 className="hover-card-title">{hover.hub.city}</h3>
+                <span className="hover-card-score num">{hover.hub.score} / 100</span>
+              </div>
+              <div className="hover-card-sub">
+                {t('city_hub', 'City hub')} · {countryName(hover.hub.country_code)}
+              </div>
+              <div className="hover-meter">
+                <div
+                  className="hover-meter-fill"
+                  style={{ width: `${Math.max(5, hover.hub.score)}%`, background: '#1967D2' }}
+                />
+              </div>
+            </div>
+            <div className="hover-grid">
+              <div className="hover-stat">
+                <strong className="num">{formatNumber(hover.hub.robots_count)}</strong>
+                <span>{t('layer_robots', 'Robots')}</span>
+              </div>
+              <div className="hover-stat">
+                <strong className="num">{formatNumber(hover.hub.institutions_count)}</strong>
+                <span>{t('layer_institutions', 'Universities')}</span>
+              </div>
+              <div className="hover-stat">
+                <strong className="num">{formatNumber(hover.hub.opensource_count)}</strong>
+                <span>{t('layer_opensource', 'Open source')}</span>
+              </div>
+              <div className="hover-stat">
+                <strong className="num">
+                  {hover.hub.funding_usd_m > 0 ? formatUSD(hover.hub.funding_usd_m) : '—'}
+                </strong>
+                <span>{t('tracked_funding', 'Funding')}</span>
+              </div>
+            </div>
+            <div className="hover-card-foot">
+              <div>{hover.hub.top_entities.join(', ')}</div>
+              <div className="hover-card-hint">{t('click_for_details', 'Click for full profile')}</div>
+            </div>
+          </div>
+        )}
+
+        {hover && hover.kind === 'pin' && (
+          <div className="hover-card" style={getHoverStyle(hover.x, hover.y)}>
+            <div className="hover-card-head" style={{ borderBottom: hover.detail ? undefined : 'none' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
+                <span className="series-dot" style={{ background: hover.color }} />
+                <h3 className="hover-card-title">{hover.title}</h3>
+              </div>
+              <div className="hover-card-sub">{hover.sub}</div>
+            </div>
+            {hover.detail && (
+              <div className="hover-card-foot">
+                <div className="num">{hover.detail}</div>
+                <div className="hover-card-hint">{t('click_for_details', 'Click for full profile')}</div>
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -653,6 +1189,7 @@ export function WorldMapView({
       <DetailDrawer
         selected={selected}
         data={data}
+        cityHubs={cityHubs}
         onClose={() => onSelect(null)}
         onSelect={onSelect}
         t={t}

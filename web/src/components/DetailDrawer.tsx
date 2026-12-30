@@ -1,9 +1,11 @@
 import { ExternalLink, X } from 'lucide-react';
 import type { HumanoidDatasetBundle, SelectedEntity } from '../types/data';
+import type { CityHubRecord } from '../utils/atlasMetrics';
 
 interface DetailDrawerProps {
   selected: SelectedEntity | null;
   data: HumanoidDatasetBundle;
+  cityHubs: CityHubRecord[];
   onClose: () => void;
   onSelect: (entity: SelectedEntity) => void;
   t: (key: string, fallback?: string) => string;
@@ -17,6 +19,7 @@ interface DetailDrawerProps {
 export function DetailDrawer({
   selected,
   data,
+  cityHubs,
   onClose,
   onSelect,
   t,
@@ -41,10 +44,157 @@ export function DetailDrawer({
     }
   };
 
+  if (selected.layer === 'city_hub') {
+    const hub = cityHubs.find((h) => h.id === selected.id);
+    if (!hub) return null;
+    const robots = data.robots.filter((r) => hub.robot_ids.includes(r.id));
+    const insts = data.institutions.filter((i) => hub.institution_ids.includes(i.openalex_id));
+    const repos = data.opensource.filter((o) => hub.opensource_ids.includes(o.id));
+    const invs = data.investments.filter((x) => hub.investment_ids.includes(x.id));
+
+    return (
+      <aside className="detail-sheet" aria-label={hub.city}>
+        <div className="sheet-header">
+          <div>
+            <h2 className="sheet-title">{hub.city}</h2>
+            <p className="sheet-meta">
+              {t('city_hub', 'City hub')} · {countryName(hub.country_code)}
+            </p>
+          </div>
+          <button type="button" className="icon-btn" onClick={onClose} aria-label={t('close', 'Close')}>
+            <X size={16} />
+          </button>
+        </div>
+
+        <div className="summary-grid" style={{ borderInlineStart: 'none' }}>
+          <div className="summary-cell">
+            <span className="summary-num num">{hub.score} / 100</span>
+            <span className="summary-caption">{t('activity_index', 'Activity index')}</span>
+          </div>
+          <div className="summary-cell">
+            <span className="summary-num num">{formatNumber(hub.humanoid_papers)}</span>
+            <span className="summary-caption">{t('humanoid_papers', 'Humanoid papers')}</span>
+          </div>
+          <div className="summary-cell">
+            <span className="summary-num num">{formatNumber(hub.robots_count)}</span>
+            <span className="summary-caption">{t('layer_robots', 'Robots')}</span>
+          </div>
+          <div className="summary-cell">
+            <span className="summary-num num">
+              {hub.funding_usd_m > 0 ? formatUSD(hub.funding_usd_m) : t('undisclosed', 'Undisclosed')}
+            </span>
+            <span className="summary-caption">{t('tracked_funding', 'Tracked funding')}</span>
+          </div>
+        </div>
+
+        <div className="sheet-body">
+          <div className="inline-links">
+            <button type="button" className="primary-btn" onClick={() => focusCountry(hub.country_code)}>
+              {t('country_dossier', 'Country profile')}
+            </button>
+          </div>
+
+          {robots.length > 0 && (
+            <section>
+              <h3 className="sheet-section-title">
+                {t('layer_robots', 'Robots')} ({robots.length})
+              </h3>
+              <div className="hairline-list">
+                {robots.map((r) => (
+                  <button
+                    key={r.id}
+                    type="button"
+                    className="hairline-row"
+                    onClick={() =>
+                      onSelect({ layer: 'robot_oem', id: r.id, lat: r.lat, lng: r.lng, country_code: r.country_code })
+                    }
+                  >
+                    <strong>{r.name}</strong>
+                    <span className="hairline-row-meta">
+                      {r.company}, {formFactorLabel(r.form_factor)}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {insts.length > 0 && (
+            <section>
+              <h3 className="sheet-section-title">
+                {t('layer_institutions', 'Universities')} ({insts.length})
+              </h3>
+              <div className="hairline-list">
+                {insts.map((i) => (
+                  <button
+                    key={i.openalex_id}
+                    type="button"
+                    className="hairline-row"
+                    onClick={() =>
+                      onSelect({
+                        layer: 'institution',
+                        id: i.openalex_id,
+                        lat: i.lat,
+                        lng: i.lng,
+                        country_code: i.country_code,
+                      })
+                    }
+                  >
+                    <strong>{i.name}</strong>
+                    <span className="hairline-row-meta num">
+                      {formatNumber(i.humanoid_works_2020_2026)} {t('papers', 'Papers')}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {repos.length > 0 && (
+            <section>
+              <h3 className="sheet-section-title">
+                {t('layer_opensource', 'Open source')} ({repos.length})
+              </h3>
+              <div className="hairline-list">
+                {repos.slice(0, 12).map((o) => (
+                  <a key={o.id} className="hairline-row" href={o.repo_url} target="_blank" rel="noreferrer">
+                    <strong>{o.name}</strong>
+                    <span className="hairline-row-meta">
+                      {o.org}, {o.license}
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {invs.length > 0 && (
+            <section>
+              <h3 className="sheet-section-title">
+                {t('layer_investments', 'Investments')} ({invs.length})
+              </h3>
+              <div className="hairline-list">
+                {invs.map((inv) => (
+                  <div key={inv.id} className="hairline-row">
+                    <strong>{inv.entity}</strong>
+                    <span className="hairline-row-meta num">
+                      {inv.round_type} · {formatUSD(inv.amount_usd_m)} · {inv.date}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+      </aside>
+    );
+  }
+
   if (selected.layer === 'country') {
     const c = data.countries.find((x) => x.country_code === selected.id);
     if (!c) return null;
     const robots = data.robots.filter((r) => r.country_code === c.country_code);
+    const suppliers = data.supplyChain.filter((s) => s.country_code === c.country_code);
     const insts = data.institutions.filter((i) => i.country_code === c.country_code);
     const repos = data.opensource.filter((o) => o.country_code === c.country_code);
     const invs = data.investments.filter((x) => x.country_code === c.country_code);
@@ -100,7 +250,7 @@ export function DetailDrawer({
                 {t('layer_robots', 'Robots')} ({formatNumber(robots.length)})
               </h3>
               <div className="hairline-list">
-                {robots.map((r) => (
+                {robots.slice(0, 15).map((r) => (
                   <button
                     key={r.id}
                     type="button"
@@ -125,13 +275,44 @@ export function DetailDrawer({
             </section>
           )}
 
+          {suppliers.length > 0 && (
+            <section>
+              <h3 className="sheet-section-title">
+                {t('layer_supply_chain', 'Supply chain')} ({formatNumber(suppliers.length)})
+              </h3>
+              <div className="hairline-list">
+                {suppliers.slice(0, 15).map((s) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    className="hairline-row"
+                    onClick={() =>
+                      onSelect({
+                        layer: 'supply_chain',
+                        id: s.id,
+                        lat: s.lat,
+                        lng: s.lng,
+                        country_code: s.country_code,
+                      })
+                    }
+                  >
+                    <strong>{s.company}</strong>
+                    <span className="hairline-row-meta">
+                      {s.city} · {s.tier} · {s.category.replaceAll('_', ' ')}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+
           {insts.length > 0 && (
             <section>
               <h3 className="sheet-section-title">
                 {t('layer_institutions', 'Universities')} ({formatNumber(insts.length)})
               </h3>
               <div className="hairline-list">
-                {insts.slice(0, 8).map((i) => (
+                {insts.slice(0, 15).map((i) => (
                   <button
                     key={i.openalex_id}
                     type="button"
@@ -162,7 +343,7 @@ export function DetailDrawer({
                 {t('layer_opensource', 'Open source')} ({formatNumber(repos.length)})
               </h3>
               <div className="hairline-list">
-                {repos.map((o) => (
+                {repos.slice(0, 15).map((o) => (
                   <a key={o.id} className="hairline-row" href={o.repo_url} target="_blank" rel="noreferrer">
                     <strong>{o.name}</strong>
                     <span className="hairline-row-meta">
@@ -288,7 +469,7 @@ export function DetailDrawer({
               {t('linked_papers', 'Linked papers')} ({formatNumber(linkedPapers.length)})
             </h3>
             <div className="hairline-list">
-              {linkedPapers.slice(0, 12).map((p) => (
+              {linkedPapers.slice(0, 25).map((p) => (
                 <a key={p.id} className="hairline-row" href={p.url} target="_blank" rel="noreferrer">
                   <strong>{p.title}</strong>
                   <span className="hairline-row-meta num">
@@ -454,6 +635,51 @@ export function DetailDrawer({
               {t('source', 'Source')} <ExternalLink size={13} />
             </a>
             <button type="button" className="text-action" onClick={() => focusCountry(inv.country_code)}>
+              {t('country_dossier', 'Country profile')}
+            </button>
+          </div>
+        </div>
+      </aside>
+    );
+  }
+
+  if (selected.layer === 'supply_chain') {
+    const s = data.supplyChain.find((x) => x.id === selected.id);
+    if (!s) return null;
+    return (
+      <aside className="detail-sheet" aria-label={s.company}>
+        <div className="sheet-header">
+          <div>
+            <h2 className="sheet-title">{s.company}</h2>
+            <p className="sheet-meta">
+              {s.tier} · {s.city}, {countryName(s.country_code)}
+            </p>
+          </div>
+          <button type="button" className="icon-btn" onClick={onClose} aria-label={t('close', 'Close')}>
+            <X size={16} />
+          </button>
+        </div>
+        <div className="sheet-body">
+          <div className="hairline-list">
+            <div className="hairline-row">
+              <span className="hairline-row-meta">{t('layer_supply_chain', 'Supply chain')}</span>
+              <strong>{s.category.replaceAll('_', ' ')}</strong>
+            </div>
+            <div className="hairline-row">
+              <span className="hairline-row-meta">Products</span>
+              <strong>{s.flagship_products.join(', ')}</strong>
+            </div>
+            <div className="hairline-row">
+              <span className="hairline-row-meta">Used by</span>
+              <strong>{s.used_by.join(', ')}</strong>
+            </div>
+          </div>
+          {s.notes && <p className="sheet-prose">{s.notes}</p>}
+          <div className="inline-links">
+            <a className="primary-btn" href={s.official_url} target="_blank" rel="noreferrer">
+              {t('official_site', 'Official site')} <ExternalLink size={13} />
+            </a>
+            <button type="button" className="text-action" onClick={() => focusCountry(s.country_code)}>
               {t('country_dossier', 'Country profile')}
             </button>
           </div>

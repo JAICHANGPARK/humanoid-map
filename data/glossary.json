@@ -9,7 +9,12 @@
     "iso_ref": "ISO 8373:2021",
     "definition_en": "Programmed actuated mechanism with a degree of autonomy to perform locomotion, manipulation, or positioning in the physical world.",
     "definition_ko": "물리적 세계에서 이동, 조작 또는 위치 결정을 수행하기 위해 일정 수준의 자율성을 갖춘 프로그래밍된 구동 메커니즘(ISO 8373:2021 정의).",
-    "related_terms": ["robotics", "humanoid", "cobot", "embodied_ai"]
+    "related_terms": [
+      "robotics",
+      "humanoid",
+      "cobot",
+      "embodied_ai"
+    ]
   },
   {
     "id": "robotics",
@@ -21,7 +26,12 @@
     "iso_ref": "ISO 8373:2021",
     "definition_en": "Science and practice of designing, manufacturing, controlling, and applying robots across mechanics, electronics, control theory, and AI.",
     "definition_ko": "기계, 전자, 제어이론, 인공지능을 통합하여 로봇을 설계·제조·제어·응용하는 학문 및 기술 분야.",
-    "related_terms": ["robot", "embodied_ai", "physical_ai", "whole_body_control"]
+    "related_terms": [
+      "robot",
+      "embodied_ai",
+      "physical_ai",
+      "whole_body_control"
+    ]
   },
   {
     "id": "embodied_ai",
@@ -33,7 +43,12 @@
     "iso_ref": null,
     "definition_en": "AI systems integrated into physical bodies that learn, perceive, reason, and act through continuous interaction with the real-world environment.",
     "definition_ko": "물리적 신체에 통합되어 실제 환경과의 지속적인 상호작용을 통해 지각·추론·행동을 학습하는 인공지능 패러다임(중국에서는 '具身智能'으로 국가 전략화).",
-    "related_terms": ["physical_ai", "vla", "humanoid", "sim2real"]
+    "related_terms": [
+      "physical_ai",
+      "vla",
+      "humanoid",
+      "sim2real"
+    ]
   },
   {
     "id": "physical_ai",
@@ -45,7 +60,12 @@
     "iso_ref": null,
     "definition_en": "AI models grounded in physics and real-world dynamics—such as world models, simulation engines, and robot foundation models—capable of understanding and manipulating physical space.",
     "definition_ko": "물리 법칙과 동역학을 이해하고 실제 공간을 조작할 수 있는 월드 모델, 시뮬레이션, 로봇 파운데이션 모델 중심의 차세대 AI 개념.",
-    "related_terms": ["embodied_ai", "world_model", "vla", "sim2real"]
+    "related_terms": [
+      "embodied_ai",
+      "world_model",
+      "vla",
+      "sim2real"
+    ]
   },
   {
     "id": "humanoid",
@@ -57,7 +77,13 @@
     "iso_ref": "ISO 8373 / ISO 25785-1 (CD)",
     "definition_en": "A robot whose overall form resembles the human body—typically a torso, head, two arms with hands, and either two legs or a wheeled mobile base—designed to operate in human-built environments.",
     "definition_ko": "인간이 만든 환경과 도구를 그대로 활용하기 위해 머리·몸통·양팔(손)·두 다리(또는 휠 베이스) 등 인체 유사 형태를 갖춘 범용 로봇.",
-    "related_terms": ["bipedal", "wheeled_humanoid", "android", "gynoid", "dexterous_hand"]
+    "related_terms": [
+      "bipedal",
+      "wheeled_humanoid",
+      "android",
+      "gynoid",
+      "dexterous_hand"
+    ]
   },
   {
     "id": "android",
@@ -69,7 +95,11 @@
     "iso_ref": null,
     "definition_en": "A specialized humanoid designed to look and express like a real human, featuring synthetic skin, facial actuators, and expressive social interaction (e.g., Ameca, Ishiguro Lab Geminoid).",
     "definition_ko": "합성 피부와 안면 액추에이터를 적용해 외모·표정까지 실제 인간과 매우 유사하게 구현한 휴머노이드의 하위 분류.",
-    "related_terms": ["humanoid", "gynoid", "social_robot"]
+    "related_terms": [
+      "humanoid",
+      "gynoid",
+      "social_robot"
+    ]
   },
   {
     "id": "gynoid",
@@ -81,7 +111,10 @@
     "iso_ref": null,
     "definition_en": "A feminine-appearing android or humanoid robot, often used in social robotics, hospitality, and HRI research.",
     "definition_ko": "여성형 외모를 지닌 안드로이드/휴머노이드 로봇을 가리키는 용어.",
-    "related_terms": ["android", "humanoid"]
+    "related_terms": [
+      "android",
+      "humanoid"
+    ]
   },
   {
     "id": "bipedal",
@@ -93,7 +126,12 @@
     "iso_ref": "ISO 25785-1 (CD)",
     "definition_en": "A legged robot that walks and balances on two legs, ranging from lower-body-only platforms to full-size humanoids.",
     "definition_ko": "두 개의 다리로 동적 균형을 유지하며 보행하는 로봇. 상체가 없는 하체 전용 연구 플랫폼부터 풀사이즈 휴머노이드까지 포함.",
-    "related_terms": ["humanoid", "zmp", "mpc", "whole_body_control"]
+    "related_terms": [
+      "humanoid",
+      "zmp",
+      "mpc",
+      "whole_body_control"
+    ]
   },
   {
     "id": "wheeled_humanoid",
@@ -105,7 +143,11 @@
     "iso_ref": null,
     "definition_en": "A humanoid upper body (dual arms, torso, head) mounted on a wheeled or omnidirectional mobile base, trading stair-climbing for higher payload, energy efficiency, and near-term factory reliability (e.g., Galbot G1, RB-Y1, HMND 01 Wheeled).",
     "definition_ko": "양팔·상체 휴머노이드 구조에 바퀴형(전방향/AMR) 하체를 결합한 형태. 계단 보행 대신 에너지 효율·안전성·적재량·상용화 속도를 극대화.",
-    "related_terms": ["humanoid", "mobile_manipulator", "centaur_robot"]
+    "related_terms": [
+      "humanoid",
+      "mobile_manipulator",
+      "centaur_robot"
+    ]
   },
   {
     "id": "centaur_robot",
@@ -117,7 +159,11 @@
     "iso_ref": null,
     "definition_en": "A hybrid robot combining a humanoid dual-arm upper torso with a four-legged quadruped lower body for high stability and rough-terrain manipulation (e.g., IIT Centauro).",
     "definition_ko": "상체는 인간형 양팔, 하체는 4족보행 구조를 결합하여 험지 주행 안정성과 양팔 조작성을 동시에 확보한 하이브리드 형태.",
-    "related_terms": ["humanoid", "quadruped", "mobile_manipulator"]
+    "related_terms": [
+      "humanoid",
+      "quadruped",
+      "mobile_manipulator"
+    ]
   },
   {
     "id": "quadruped",
@@ -129,7 +175,12 @@
     "iso_ref": "ISO 25785-1 (CD)",
     "definition_en": "A four-legged walking/running robot prized for rough-terrain stability, inspection, and dynamic locomotion R&D (e.g., Spot, ANYmal, Unitree Go2, MIT Cheetah, KAIST Hound).",
     "definition_ko": "네 다리로 걷고 달리며 험지 순찰·재난 대응·동적 보행 연구에 널리 쓰이는 보행 로봇.",
-    "related_terms": ["cheetaroid", "qdd", "bipedal", "mpc"]
+    "related_terms": [
+      "cheetaroid",
+      "qdd",
+      "bipedal",
+      "mpc"
+    ]
   },
   {
     "id": "cheetaroid",
@@ -142,7 +193,13 @@
     "regional_note": "Term popularized in Korea by Sogang University's disaster-response bio-inspired quadruped project 'Cheetaroid' (Prof. Kyung-Chul Kong), and also used colloquially to refer to high-speed cheetah-inspired quadruped lineages (e.g., MIT Cheetah, KAIST Hound). Not an ISO standard category.",
     "definition_en": "A bio-inspired, high-speed quadrupedal robot modeled on feline/cheetah musculoskeletal dynamics. In Korea specifically, 'Cheetaroid' names Sogang University's biomimetic disaster-response quadruped project; broadly, the cheetah-inspired lineage (notably MIT Cheetah) pioneered Quasi-Direct Drive (QDD) actuators and Convex MPC later adopted by modern electric humanoids.",
     "definition_ko": "치타 등 고양잇과 동물의 근골격·에너지 효율을 모방한 고속 4족보행 로봇을 가리키는 용어. 한국에서는 서강대 공경철 교수팀의 재난대응 생체모방 4족보행 프로젝트명으로 잘 알려져 있으며, MIT Cheetah·KAIST Hound 등 치타형 고속 4족보행 계보는 준직접구동(QDD) 액추에이터와 MPC/RL 제어 기술을 발전시켜 현대 전기식 휴머노이드 대중화의 기술적 토대가 됨. ISO 국제표준 용어는 아님.",
-    "related_terms": ["quadruped", "qdd", "mpc", "bipedal", "humanoid"]
+    "related_terms": [
+      "quadruped",
+      "qdd",
+      "mpc",
+      "bipedal",
+      "humanoid"
+    ]
   },
   {
     "id": "hexapod",
@@ -154,7 +211,9 @@
     "iso_ref": null,
     "definition_en": "A six-legged robot offering statically stable alternating-tripod gaits for extreme terrain, inspection, and space/forestry applications.",
     "definition_ko": "6개의 다리로 삼각 지지 보행(Tripod gait)을 수행해 높은 정적 안정성을 확보한 다족 로봇.",
-    "related_terms": ["quadruped"]
+    "related_terms": [
+      "quadruped"
+    ]
   },
   {
     "id": "cobot",
@@ -166,7 +225,11 @@
     "iso_ref": "ISO 10218:2025 (absorbed ISO/TS 15066)",
     "definition_en": "A robot designed for direct physical interaction and shared workspace operation alongside human workers with built-in force/torque limiting and safety monitoring.",
     "definition_ko": "안전 펜스 없이 작업자와 공간을 공유하며 물리적으로 협업하도록 힘·토크 제한 및 안전 기능을 내장한 로봇.",
-    "related_terms": ["humanoid", "mobile_manipulator", "actuator"]
+    "related_terms": [
+      "humanoid",
+      "mobile_manipulator",
+      "actuator"
+    ]
   },
   {
     "id": "mobile_manipulator",
@@ -178,7 +241,11 @@
     "iso_ref": "ISO 8373:2021 / ISO 3691-4",
     "definition_en": "A robotic arm (or dual arms) mounted on a mobile platform (AMR/AGV) for flexible material handling across factories and warehouses.",
     "definition_ko": "자율이동로봇(AMR/AGV) 위에 로봇 팔을 결합해 이동과 조작을 동시에 수행하는 산업용 플랫폼.",
-    "related_terms": ["wheeled_humanoid", "cobot", "humanoid"]
+    "related_terms": [
+      "wheeled_humanoid",
+      "cobot",
+      "humanoid"
+    ]
   },
   {
     "id": "soft_robot",
@@ -190,7 +257,11 @@
     "iso_ref": null,
     "definition_en": "Robots constructed from compliant, deformable materials, pneumatic bubbles, or artificial muscles (e.g., Toyota Punyo, Clone Robotics myofiber) for safe human/object contact.",
     "definition_ko": "유연 소재, 공기압 쿠션, 인공 근육 등 변형 가능한 구조를 활용해 안전한 접촉과 적응적 파지를 구현하는 로봇.",
-    "related_terms": ["tactile_sensor", "dexterous_hand", "humanoid"]
+    "related_terms": [
+      "tactile_sensor",
+      "dexterous_hand",
+      "humanoid"
+    ]
   },
   {
     "id": "exoskeleton",
@@ -202,7 +273,10 @@
     "iso_ref": "ISO 13482:2014",
     "definition_en": "A wearable robotic structure that augments human strength, endurance, or mobility for rehabilitation, walking assistance, and industrial ergonomics.",
     "definition_ko": "인체에 착용해 보행 보조, 재활 치료, 산업 현장 근력 지원을 수행하는 웨어러블 로봇.",
-    "related_terms": ["actuator", "humanoid"]
+    "related_terms": [
+      "actuator",
+      "humanoid"
+    ]
   },
   {
     "id": "actuator",
@@ -214,7 +288,11 @@
     "iso_ref": "ISO 8373:2021",
     "definition_en": "The joint power unit (motor + reducer + encoder + controller) that converts electrical or hydraulic energy into torque and motion; typically 50–60% of a humanoid's BOM cost.",
     "definition_ko": "전기·유압 에너지를 회전·직선 운동과 토크로 변환하는 로봇 관절 모듈. 휴머노이드 BOM 원가의 약 50~60%를 차지하는 핵심 부품.",
-    "related_terms": ["qdd", "harmonic_drive", "planetary_roller_screw"]
+    "related_terms": [
+      "qdd",
+      "harmonic_drive",
+      "planetary_roller_screw"
+    ]
   },
   {
     "id": "qdd",
@@ -226,7 +304,12 @@
     "iso_ref": null,
     "definition_en": "A proprioceptive actuator pairing a high-torque-density brushless motor with a low-ratio planetary gearbox (~6:1 to 10:1), enabling high backdriveability, impact resistance, and transparent torque control. Popularized by MIT Cheetah and adopted by Unitree, Berkeley Humanoid, etc.",
     "definition_ko": "고토크 밀도 BLDC 모터와 저감속비(약 6:1~10:1) 유성기어를 결합해 역구동성·충격 흡수력·토크 투명성을 높인 구동기. MIT Cheetah에서 정립되어 Unitree 등 현대 휴머노이드의 핵심 설계로 확산.",
-    "related_terms": ["actuator", "cheetaroid", "quadruped", "humanoid"]
+    "related_terms": [
+      "actuator",
+      "cheetaroid",
+      "quadruped",
+      "humanoid"
+    ]
   },
   {
     "id": "harmonic_drive",
@@ -238,7 +321,10 @@
     "iso_ref": null,
     "definition_en": "A compact, zero-backlash high-reduction gear widely used in humanoid upper-body, shoulder, elbow, and wrist joints requiring high precision.",
     "definition_ko": "소형·경량·백래시 제로 특성을 지닌 고정밀 감속기로, 휴머노이드의 어깨·팔꿈치·손목 등 상체 회전 관절에 널리 사용.",
-    "related_terms": ["actuator", "planetary_roller_screw"]
+    "related_terms": [
+      "actuator",
+      "planetary_roller_screw"
+    ]
   },
   {
     "id": "planetary_roller_screw",
@@ -250,7 +336,11 @@
     "iso_ref": null,
     "definition_en": "A precision linear transmission converting rotary motor torque into high-force linear motion, used heavily in legs and ankles of electric humanoids like Tesla Optimus.",
     "definition_ko": "회전력을 고하중 직선 운동으로 변환하는 고정밀 선형 액추에이터 부품. Tesla Optimus 등의 다리·발목 선형 관절에 핵심적으로 적용.",
-    "related_terms": ["actuator", "harmonic_drive", "humanoid"]
+    "related_terms": [
+      "actuator",
+      "harmonic_drive",
+      "humanoid"
+    ]
   },
   {
     "id": "dexterous_hand",
@@ -262,7 +352,11 @@
     "iso_ref": null,
     "definition_en": "An anthropomorphic multi-fingered end-effector (typically 11–22+ active DOF) capable of in-hand manipulation, tool use, and delicate tactile grasping.",
     "definition_ko": "인간 손과 유사한 다섯 손가락 구조(보통 11~22+ 자유도)를 갖추고 정밀 파지·도구 사용·손 안 조작을 수행하는 말단장치.",
-    "related_terms": ["tactile_sensor", "humanoid", "teleoperation"]
+    "related_terms": [
+      "tactile_sensor",
+      "humanoid",
+      "teleoperation"
+    ]
   },
   {
     "id": "tactile_sensor",
@@ -274,7 +368,10 @@
     "iso_ref": null,
     "definition_en": "Sensors embedded on robot fingertips or skin (e.g., GelSight-style optical, capacitive, magnetic, or piezoresistive arrays) providing contact force, shear, and slip feedback.",
     "definition_ko": "로봇 손가락 끝이나 피부에 장착해 접촉력·전단력·미끄러짐을 감지하는 센서(광학식 GelSight, 정전용량식, 압저항식, 자기식 등).",
-    "related_terms": ["dexterous_hand", "soft_robot"]
+    "related_terms": [
+      "dexterous_hand",
+      "soft_robot"
+    ]
   },
   {
     "id": "zmp",
@@ -286,7 +383,11 @@
     "iso_ref": null,
     "definition_en": "The classical bipedal stability criterion where the horizontal component of the net ground-reaction moment vanishes; keeping ZMP inside the support polygon prevents tipping (used in Honda ASIMO, HUBO, HRP series).",
     "definition_ko": "바닥면에서 수평 모멘트가 0이 되는 지점을 지지 다각형 내부에 유지해 넘어짐을 방지하는 고전적 2족보행 안정성 기준(ASIMO, HUBO, HRP 등).",
-    "related_terms": ["bipedal", "mpc", "whole_body_control"]
+    "related_terms": [
+      "bipedal",
+      "mpc",
+      "whole_body_control"
+    ]
   },
   {
     "id": "mpc",
@@ -298,7 +399,12 @@
     "iso_ref": null,
     "definition_en": "Optimization-based feedback control that solves a finite-horizon trajectory optimization problem online at high frequency using a simplified dynamics model (e.g., Convex MPC in MIT Cheetah & OpenLoong).",
     "definition_ko": "단순화된 동역학 모델을 기반으로 미래 일정 구간의 최적 제어 입력을 실시간으로 계산해 반복 적용하는 최적화 제어 기법.",
-    "related_terms": ["whole_body_control", "zmp", "quadruped", "bipedal"]
+    "related_terms": [
+      "whole_body_control",
+      "zmp",
+      "quadruped",
+      "bipedal"
+    ]
   },
   {
     "id": "whole_body_control",
@@ -310,7 +416,12 @@
     "iso_ref": null,
     "definition_en": "Control framework that coordinates all joints of a floating-base humanoid simultaneously—balancing, locomotion, gaze, and bimanual manipulation—under contact and torque constraints.",
     "definition_ko": "균형·보행·시선·양팔 조작을 접촉 및 토크 제약 조건 하에서 휴머노이드의 모든 관절로 동시에 협응 제어하는 프레임워크.",
-    "related_terms": ["mpc", "rl", "humanoid", "motion_retargeting"]
+    "related_terms": [
+      "mpc",
+      "rl",
+      "humanoid",
+      "motion_retargeting"
+    ]
   },
   {
     "id": "rl",
@@ -322,7 +433,11 @@
     "iso_ref": null,
     "definition_en": "Learning control policies by maximizing cumulative rewards in massively parallel physics simulations (e.g., PPO in Isaac Lab, MuJoCo MJX) and transferring zero-shot to hardware.",
     "definition_ko": "대규모 병렬 물리 시뮬레이션에서 보상 함수를 극대화하도록 제어 정책을 학습한 뒤 실제 로봇에 전이하는 핵심 로봇 제어 학습법.",
-    "related_terms": ["sim2real", "domain_randomization", "whole_body_control"]
+    "related_terms": [
+      "sim2real",
+      "domain_randomization",
+      "whole_body_control"
+    ]
   },
   {
     "id": "vla",
@@ -334,7 +449,12 @@
     "iso_ref": null,
     "definition_en": "Multimodal foundation models that take camera images and natural-language instructions as input and directly output continuous robot actions (e.g., RT-2, OpenVLA, pi0/pi0.5, GR00T, Helix, Gemini Robotics).",
     "definition_ko": "카메라 영상과 자연어 명령을 입력받아 로봇의 연속적인 관절·말단 행동 토큰을 직접 출력하는 멀티모달 로봇 파운데이션 모델.",
-    "related_terms": ["vlm", "embodied_ai", "imitation_learning", "world_model"]
+    "related_terms": [
+      "vlm",
+      "embodied_ai",
+      "imitation_learning",
+      "world_model"
+    ]
   },
   {
     "id": "vlm",
@@ -346,7 +466,10 @@
     "iso_ref": null,
     "definition_en": "Multimodal AI model understanding images and text, serving as the high-level planner or backbone for modern VLA and embodied reasoning systems.",
     "definition_ko": "이미지와 텍스트를 동시에 이해·추론하여 VLA와 임바디드 AI의 상위 계획기(백본) 역할을 하는 모델.",
-    "related_terms": ["vla", "embodied_ai"]
+    "related_terms": [
+      "vla",
+      "embodied_ai"
+    ]
   },
   {
     "id": "world_model",
@@ -358,7 +481,11 @@
     "iso_ref": null,
     "definition_en": "A generative predictive model that simulates future visual and physical states conditioned on robot actions, enabling synthetic data generation, planning, and policy evaluation.",
     "definition_ko": "로봇 행동에 따른 미래의 시각적·물리적 상태 변화를 예측·생성하여 계획 수립, 합성 데이터 생성, 정책 평가에 활용하는 모델.",
-    "related_terms": ["physical_ai", "vla", "sim2real"]
+    "related_terms": [
+      "physical_ai",
+      "vla",
+      "sim2real"
+    ]
   },
   {
     "id": "sim2real",
@@ -370,7 +497,11 @@
     "iso_ref": null,
     "definition_en": "Techniques to bridge the reality gap so policies trained in simulation (Isaac Lab, MuJoCo, Genesis) execute reliably on physical hardware without catastrophic failure.",
     "definition_ko": "시뮬레이션(Isaac Lab, MuJoCo, Genesis 등)에서 학습한 제어 정책이 물리적 격차(Reality Gap)를 넘어 실제 로봇에서 안정적으로 작동하게 하는 기술.",
-    "related_terms": ["domain_randomization", "rl", "urdf_mjcf"]
+    "related_terms": [
+      "domain_randomization",
+      "rl",
+      "urdf_mjcf"
+    ]
   },
   {
     "id": "domain_randomization",
@@ -382,7 +513,10 @@
     "iso_ref": null,
     "definition_en": "Randomizing physics parameters (friction, mass, motor latency, terrain) and visual appearance during training so a single policy generalizes robustly to the real world.",
     "definition_ko": "학습 시 마찰력·질량·모터 지연·조명·지형 등 물리/시각 파라미터를 무작위로 변화시켜 현실 환경에 대한 강인성을 높이는 기법.",
-    "related_terms": ["sim2real", "rl"]
+    "related_terms": [
+      "sim2real",
+      "rl"
+    ]
   },
   {
     "id": "imitation_learning",
@@ -394,7 +528,11 @@
     "iso_ref": null,
     "definition_en": "Training robot policies (e.g., Diffusion Policy, ACT, VLA) directly from human demonstrations collected via teleoperation, exoskeleton rigs, or egocentric video.",
     "definition_ko": "원격조작(Teleoperation), 리더 암, 웨어러블 등으로 수집한 인간 시범 데이터를 모방해 로봇 행동 정책을 학습하는 방법.",
-    "related_terms": ["teleoperation", "vla", "motion_retargeting"]
+    "related_terms": [
+      "teleoperation",
+      "vla",
+      "motion_retargeting"
+    ]
   },
   {
     "id": "teleoperation",
@@ -406,7 +544,11 @@
     "iso_ref": null,
     "definition_en": "Controlling a robot in real time via VR headsets, motion-capture suits, or leader-follower arms—both for remote hazardous work and large-scale demonstration data collection.",
     "definition_ko": "VR 헤드셋·모션캡처 슈트·리더-팔로워 암 등으로 로봇을 실시간 제어하는 기술. 위험 작업 수행과 모방학습 데이터 수집의 핵심 수단.",
-    "related_terms": ["imitation_learning", "motion_retargeting", "dexterous_hand"]
+    "related_terms": [
+      "imitation_learning",
+      "motion_retargeting",
+      "dexterous_hand"
+    ]
   },
   {
     "id": "motion_retargeting",
@@ -418,7 +560,11 @@
     "iso_ref": null,
     "definition_en": "Mapping human skeletal motion trajectories (from MoCap or video) onto a humanoid robot's kinematic skeleton and joint limits while preserving balance and task contacts.",
     "definition_ko": "인간의 골격 움직임(모션캡처·영상)을 관절 구조·자유도·한계가 다른 휴머노이드 로봇의 동작으로 변환하는 기술.",
-    "related_terms": ["whole_body_control", "teleoperation", "imitation_learning"]
+    "related_terms": [
+      "whole_body_control",
+      "teleoperation",
+      "imitation_learning"
+    ]
   },
   {
     "id": "urdf_mjcf",
@@ -430,6 +576,671 @@
     "iso_ref": null,
     "definition_en": "Standard XML robot description formats (URDF for ROS/Isaac, MJCF for MuJoCo) defining kinematic trees, link inertias, collision meshes, joints, and actuator properties.",
     "definition_ko": "로봇의 관절 트리, 질량·관성, 충돌 메시, 액추에이터 속성을 정의하는 표준 XML 기술 포맷(ROS 계열 URDF, MuJoCo 계열 MJCF).",
-    "related_terms": ["sim2real", "rl"]
+    "related_terms": [
+      "sim2real",
+      "rl"
+    ]
+  },
+  {
+    "id": "cycloidal_drive",
+    "i18n_key": "terms.cycloidal_drive",
+    "term_en": "Cycloidal Drive (RV Reducer)",
+    "term_ko": "사이클로이드 감속기 (RV)",
+    "category": "hardware",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "High-shock-load concentric gearbox using eccentric cams and cycloidal discs for heavy robot joints.",
+    "definition_ko": "편심 캠과 사이클로이드 디스크를 이용해 높은 충격 하중과 토크를 견디는 고정밀 감속기.",
+    "related_terms": [
+      "harmonic_drive",
+      "actuator"
+    ]
+  },
+  {
+    "id": "planetary_gearbox",
+    "i18n_key": "terms.planetary_gearbox",
+    "term_en": "Planetary Gearbox",
+    "term_ko": "유성 기어박스",
+    "category": "hardware",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Compact low-ratio gear reduction favored in backdrivable QDD actuators for dynamic legged robots.",
+    "definition_ko": "역구동성이 중요한 동적 보행 로봇의 QDD 액추에이터에 널리 쓰이는 저감속 기어박스.",
+    "related_terms": [
+      "qdd",
+      "backdrivability"
+    ]
+  },
+  {
+    "id": "backdrivability",
+    "i18n_key": "terms.backdrivability",
+    "term_en": "Backdrivability",
+    "term_ko": "역구동성 (백드라이버빌리티)",
+    "category": "hardware",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Ability of an actuator/joint to be moved easily by external forces without damaging gears, enabling impact absorption.",
+    "definition_ko": "외부 힘으로 관절을 부드럽게 움직일 수 있는 특성으로, 충격 흡수와 힘 제어에 필수적.",
+    "related_terms": [
+      "qdd",
+      "sea"
+    ]
+  },
+  {
+    "id": "sea",
+    "i18n_key": "terms.sea",
+    "term_en": "Series Elastic Actuator (SEA)",
+    "term_ko": "직렬 탄성 액추에이터 (SEA)",
+    "category": "hardware",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Actuator placing a calibrated spring between motor and load to enable precise torque sensing and shock protection.",
+    "definition_ko": "모터와 부하 사이에 스프링을 배치해 정밀 토크 제어와 충격 보호를 달성하는 구동기.",
+    "related_terms": [
+      "actuator",
+      "backdrivability"
+    ]
+  },
+  {
+    "id": "tendon_driven_hand",
+    "i18n_key": "terms.tendon_driven_hand",
+    "term_en": "Tendon-Driven (Cable-Driven) Hand",
+    "term_ko": "텐던(케이블) 구동 로봇 손",
+    "category": "hardware",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Dexterous hand actuated via remote motors pulling synthetic cables through fingers to reduce distal inertia.",
+    "definition_ko": "모터를 팔뚝에 배치하고 케이블로 손가락을 구동해 말단 관성을 낮춘 다자유도 로봇 손.",
+    "related_terms": [
+      "dexterous_hand"
+    ]
+  },
+  {
+    "id": "frameless_motor",
+    "i18n_key": "terms.frameless_motor",
+    "term_en": "Frameless Torque Motor",
+    "term_ko": "프레임리스 토크 모터",
+    "category": "hardware",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Stator-and-rotor motor kit embedded directly inside hollow robotic joints to maximize torque density and wiring space.",
+    "definition_ko": "로봇 관절 내부에 직접 통합해 토크 밀도와 내부 배선 공간을 극대화하는 모터 구조.",
+    "related_terms": [
+      "actuator",
+      "qdd"
+    ]
+  },
+  {
+    "id": "coreless_motor",
+    "i18n_key": "terms.coreless_motor",
+    "term_en": "Coreless (Hollow-Cup) Motor",
+    "term_ko": "코어리스(중공컵) 모터",
+    "category": "hardware",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Ultra-low-inertia brushed/brushless micro-motor without iron stator core, widely used inside dexterous fingers.",
+    "definition_ko": "철심 없는 중공 코일을 사용해 관성이 매우 낮고 응답이 빠른 손가락용 초소형 모터.",
+    "related_terms": [
+      "dexterous_hand"
+    ]
+  },
+  {
+    "id": "hollow_shaft_encoder",
+    "i18n_key": "terms.hollow_shaft_encoder",
+    "term_en": "Absolute Hollow-Shaft Encoder",
+    "term_ko": "절대치 중공축 엔코더",
+    "category": "hardware",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Rotary position sensor mounted through a joint axis that retains exact angle across power cycles.",
+    "definition_ko": "전원을 껐다 켜도 관절 각도를 유지하며 중앙으로 케이블 통과가 가능한 회전 위치 센서.",
+    "related_terms": [
+      "actuator"
+    ]
+  },
+  {
+    "id": "ethercat",
+    "i18n_key": "terms.ethercat",
+    "term_en": "EtherCAT",
+    "term_ko": "EtherCAT (실시간 제어 버스)",
+    "category": "hardware",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Deterministic sub-millisecond Ethernet fieldbus standard connecting dozens of humanoid joint drives simultaneously.",
+    "definition_ko": "수십 개의 휴머노이드 관절을 1ms 이하 주기로 동기화 제어하는 실시간 산업용 통신 버스.",
+    "related_terms": [
+      "actuator",
+      "whole_body_control"
+    ]
+  },
+  {
+    "id": "ft_sensor_6axis",
+    "i18n_key": "terms.ft_sensor_6axis",
+    "term_en": "6-Axis Force/Torque (F/T) Sensor",
+    "term_ko": "6축 힘/토크 센서",
+    "category": "hardware",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Sensor measuring 3D forces (Fx, Fy, Fz) and torques (Tx, Ty, Tz) at humanoid wrists and ankles.",
+    "definition_ko": "휴머노이드 손목과 발목에 장착해 3축 힘과 3축 토크를 측정하는 정밀 센서.",
+    "related_terms": [
+      "tactile_sensor",
+      "zmp"
+    ]
+  },
+  {
+    "id": "visuotactile_sensor",
+    "i18n_key": "terms.visuotactile_sensor",
+    "term_en": "Visuotactile Sensor",
+    "term_ko": "시각촉각 센서",
+    "category": "hardware",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Elastomer gel fingertip imaged by an internal micro-camera (e.g., GelSight, DIGIT) to capture contact geometry and slip.",
+    "definition_ko": "투명 젤 탄성체의 변형을 내부 카메라로 촬영해 미세 접촉 형상과 미끄러짐을 감지하는 센서.",
+    "related_terms": [
+      "tactile_sensor",
+      "dexterous_hand"
+    ]
+  },
+  {
+    "id": "imu",
+    "i18n_key": "terms.imu",
+    "term_en": "Inertial Measurement Unit (IMU)",
+    "term_ko": "관성측정장치 (IMU)",
+    "category": "hardware",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Accelerometer + gyroscope module essential for torso orientation, balance, and state estimation.",
+    "definition_ko": "가속도계와 자이로를 결합해 로봇 몸체 자세와 기울기를 추정하는 핵심 균형 센서.",
+    "related_terms": [
+      "whole_body_control"
+    ]
+  },
+  {
+    "id": "solid_state_lidar",
+    "i18n_key": "terms.solid_state_lidar",
+    "term_en": "Solid-State 3D LiDAR",
+    "term_ko": "고정형 3D 라이다",
+    "category": "hardware",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Compact, no-moving-parts 3D depth scanner used for mapping, navigation, and obstacle avoidance.",
+    "definition_ko": "기계적 회전부를 최소화해 소형화·내구성을 높인 3D 거리 스캐너.",
+    "related_terms": [
+      "mobile_manipulator"
+    ]
+  },
+  {
+    "id": "hot_swap_battery",
+    "i18n_key": "terms.hot_swap_battery",
+    "term_en": "Hot-Swappable Battery",
+    "term_ko": "핫스왑 배터리",
+    "category": "hardware",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Dual-pack power system allowing autonomous battery replacement without shutting down the robot.",
+    "definition_ko": "로봇 전원을 끄지 않고 방전된 배터리를 교체해 24시간 가동을 가능케 하는 시스템.",
+    "related_terms": [
+      "humanoid"
+    ]
+  },
+  {
+    "id": "inverse_kinematics",
+    "i18n_key": "terms.inverse_kinematics",
+    "term_en": "Inverse Kinematics (IK)",
+    "term_ko": "역기구학 (IK)",
+    "category": "control",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Computing joint angles required to place a robot's hands or feet at desired 3D poses.",
+    "definition_ko": "로봇 손·발의 목표 위치와 자세를 달성하기 위한 각 관절 각도를 계산하는 기법.",
+    "related_terms": [
+      "whole_body_control"
+    ]
+  },
+  {
+    "id": "operational_space_control",
+    "i18n_key": "terms.operational_space_control",
+    "term_en": "Operational Space Control (OSC)",
+    "term_ko": "운용 공간 제어 (OSC)",
+    "category": "control",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Task-space torque control framework controlling end-effector forces and motions directly under dynamics.",
+    "definition_ko": "작업 공간에서 손·발의 힘과 궤적을 동역학적으로 직접 제어하는 기법.",
+    "related_terms": [
+      "whole_body_control"
+    ]
+  },
+  {
+    "id": "centroidal_dynamics",
+    "i18n_key": "terms.centroidal_dynamics",
+    "term_en": "Centroidal Dynamics",
+    "term_ko": "중심 동역학 (Centroidal Dynamics)",
+    "category": "control",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Reduced-order model tracking total linear and angular momentum around a humanoid's center of mass.",
+    "definition_ko": "질량 중심(CoM) 주변의 전체 선운동량·각운동량으로 휴머노이드 전신 균형을 모델링하는 방식.",
+    "related_terms": [
+      "mpc",
+      "zmp"
+    ]
+  },
+  {
+    "id": "capture_point",
+    "i18n_key": "terms.capture_point",
+    "term_en": "Capture Point / DCM",
+    "term_ko": "캡처 포인트 / 발산성분 (DCM)",
+    "category": "control",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Ground point where a biped must step to bring its center of mass to a complete stop.",
+    "definition_ko": "이족 보행 로봇이 넘어지지 않고 정지하기 위해 발을 디뎌야 하는 지면 목표점.",
+    "related_terms": [
+      "zmp",
+      "bipedal"
+    ]
+  },
+  {
+    "id": "trajectory_optimization",
+    "i18n_key": "terms.trajectory_optimization",
+    "term_en": "Trajectory Optimization (TO)",
+    "term_ko": "궤적 최적화 (TO)",
+    "category": "control",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Numerical optimization computing dynamically feasible joint/contact plans over a finite horizon.",
+    "definition_ko": "물리 제약과 접촉 조건을 만족하는 최적의 관절·동작 궤적을 수치적으로 산출하는 방법.",
+    "related_terms": [
+      "mpc"
+    ]
+  },
+  {
+    "id": "qp_solver",
+    "i18n_key": "terms.qp_solver",
+    "term_en": "Quadratic Programming (QP) Solver",
+    "term_ko": "이차 계획법 (QP) 솔버",
+    "category": "control",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Fast convex solver executed at 500–1000 Hz inside WBC/MPC controllers to enforce friction cones and torque limits.",
+    "definition_ko": "마찰원추와 토크 제한을 만족하며 실시간(500~1000Hz)으로 최적 토크를 구하는 솔버.",
+    "related_terms": [
+      "whole_body_control",
+      "mpc"
+    ]
+  },
+  {
+    "id": "impedance_control",
+    "i18n_key": "terms.impedance_control",
+    "term_en": "Impedance / Admittance Control",
+    "term_ko": "임피던스 / 어드미턴스 제어",
+    "category": "control",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Controlling virtual stiffness and damping at robot joints/hands for safe, compliant physical contact.",
+    "definition_ko": "관절과 손끝에 가상의 스프링·댐퍼 특성을 부여해 안전하고 유연한 접촉을 구현하는 제어.",
+    "related_terms": [
+      "sea",
+      "cobot"
+    ]
+  },
+  {
+    "id": "state_estimation",
+    "i18n_key": "terms.state_estimation",
+    "term_en": "State Estimation (EKF / Factor Graph)",
+    "term_ko": "상태 추정 (EKF / 팩터 그래프)",
+    "category": "control",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Fusing IMU, encoders, vision, and foot contact signals to accurately estimate robot base pose and velocity.",
+    "definition_ko": "IMU·엔코더·비전·접촉 센서를 융합해 몸체 위치·속도를 실시간 추정하는 기술.",
+    "related_terms": [
+      "imu"
+    ]
+  },
+  {
+    "id": "ppo",
+    "i18n_key": "terms.ppo",
+    "term_en": "Proximal Policy Optimization (PPO)",
+    "term_ko": "근위 정책 최적화 (PPO)",
+    "category": "ai",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Dominant on-policy RL algorithm powering Isaac Lab and MuJoCo humanoid locomotion training.",
+    "definition_ko": "Isaac Lab·MuJoCo 등에서 대규모 병렬 보행 정책 학습의 표준으로 쓰이는 강화학습 알고리즘.",
+    "related_terms": [
+      "rl",
+      "sim2real"
+    ]
+  },
+  {
+    "id": "asymmetric_ac",
+    "i18n_key": "terms.asymmetric_ac",
+    "term_en": "Asymmetric Actor-Critic",
+    "term_ko": "비대칭 액터-크리틱",
+    "category": "ai",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "RL training where the critic sees privileged simulator state (terrain height, friction) while the actor sees deployable sensors.",
+    "definition_ko": "크리틱에는 시뮬레이터 특권 정보를 주고 액터에는 실제 센서값만 입력해 Sim2Real을 돕는 기법.",
+    "related_terms": [
+      "sim2real",
+      "ppo"
+    ]
+  },
+  {
+    "id": "teacher_student",
+    "i18n_key": "terms.teacher_student",
+    "term_en": "Teacher-Student Distillation",
+    "term_ko": "교사-학생 증류 (RMA)",
+    "category": "ai",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Two-stage learning where an oracle teacher policy is distilled into a blind/vision student executable on real hardware.",
+    "definition_ko": "특권 정보를 쓰는 교사 정책을 실제 센서 기반 학생 정책으로 증류해 배포하는 기법.",
+    "related_terms": [
+      "sim2real",
+      "domain_randomization"
+    ]
+  },
+  {
+    "id": "behavior_cloning",
+    "i18n_key": "terms.behavior_cloning",
+    "term_en": "Behavior Cloning (BC)",
+    "term_ko": "행동 복제 (BC)",
+    "category": "ai",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Supervised imitation learning directly mapping sensory observations to demonstrated robot actions.",
+    "definition_ko": "인간 시연 데이터에서 관측값과 행동의 매핑을 지도학습으로 직접 학습하는 모방학습 기법.",
+    "related_terms": [
+      "imitation_learning"
+    ]
+  },
+  {
+    "id": "diffusion_policy",
+    "i18n_key": "terms.diffusion_policy",
+    "term_en": "Diffusion Policy",
+    "term_ko": "디퓨전 정책",
+    "category": "ai",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Generative robot policy modeling multimodal action distributions via iterative denoising.",
+    "definition_ko": "멀티모달 행동 분포를 확산(Denoising) 과정으로 생성하는 대표적 로봇 조작 정책 모델.",
+    "related_terms": [
+      "imitation_learning",
+      "flow_matching"
+    ]
+  },
+  {
+    "id": "action_chunking",
+    "i18n_key": "terms.action_chunking",
+    "term_en": "Action Chunking (ACT)",
+    "term_ko": "액션 청킹 (ACT)",
+    "category": "ai",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Predicting a short horizon sequence of future actions at once to reduce compounding drift in imitation learning.",
+    "definition_ko": "한 번에 여러 스텝의 미래 행동 시퀀스를 예측해 모방학습의 오차 누적을 줄이는 기법.",
+    "related_terms": [
+      "imitation_learning"
+    ]
+  },
+  {
+    "id": "flow_matching",
+    "i18n_key": "terms.flow_matching",
+    "term_en": "Flow Matching",
+    "term_ko": "플로우 매칭",
+    "category": "ai",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Fast continuous normalizing-flow alternative to diffusion used in modern VLAs (e.g., pi0) for 50 Hz control.",
+    "definition_ko": "디퓨전보다 빠른 추론 속도로 50Hz 연속 로봇 행동을 생성하는 기법(pi0 등 최신 VLA에 채택).",
+    "related_terms": [
+      "vla",
+      "diffusion_policy"
+    ]
+  },
+  {
+    "id": "embodied_reasoning",
+    "i18n_key": "terms.embodied_reasoning",
+    "term_en": "Embodied Reasoning (ER)",
+    "term_ko": "체화된 추론 (Embodied Reasoning)",
+    "category": "ai",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Spatial, causal, and physical reasoning grounded in 3D geometry and action consequences.",
+    "definition_ko": "3D 공간 기하와 행동의 물리적 결과를 이해하고 계획하는 체화된 추론 능력.",
+    "related_terms": [
+      "embodied_ai",
+      "vlm"
+    ]
+  },
+  {
+    "id": "spatial_intelligence",
+    "i18n_key": "terms.spatial_intelligence",
+    "term_en": "Spatial Intelligence",
+    "term_ko": "공간 지능",
+    "category": "ai",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Ability of AI models to perceive, reconstruct, and act within 3D physical space over time.",
+    "definition_ko": "AI 모델이 3차원 물리 공간을 인식·복원하고 시간에 따라 추론·행동하는 능력.",
+    "related_terms": [
+      "world_model",
+      "embodied_ai"
+    ]
+  },
+  {
+    "id": "affordance",
+    "i18n_key": "terms.affordance",
+    "term_en": "Affordance",
+    "term_ko": "어포던스 (행동 유도성)",
+    "category": "ai",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Actionable property of an object surface (e.g., handle for grasping, button for pressing).",
+    "definition_ko": "물체의 어떤 부분을 잡고·누르고·돌릴 수 있는지 나타내는 물리적 상호작용 단서.",
+    "related_terms": [
+      "vla",
+      "dexterous_hand"
+    ]
+  },
+  {
+    "id": "tactile_servoing",
+    "i18n_key": "terms.tactile_servoing",
+    "term_en": "Tactile Servoing",
+    "term_ko": "촉각 서보잉",
+    "category": "ai",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Closed-loop manipulation adjusting grasp pose in real time purely from contact/slip feedback.",
+    "definition_ko": "접촉 분포와 미끄러짐 피드백을 실시간 반영해 파지 자세를 보정하는 폐루프 조작 기법.",
+    "related_terms": [
+      "tactile_sensor",
+      "visuotactile_sensor"
+    ]
+  },
+  {
+    "id": "sysid",
+    "i18n_key": "terms.sysid",
+    "term_en": "System Identification (SysID)",
+    "term_ko": "시스템 식별 (SysID)",
+    "category": "ai",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Calibrating simulator mass, inertia, friction, and actuator latency parameters against real hardware logs.",
+    "definition_ko": "실제 로봇 주행 로그와 시뮬레이터를 비교해 질량·마찰·지연 파라미터를 정밀 보정하는 과정.",
+    "related_terms": [
+      "sim2real"
+    ]
+  },
+  {
+    "id": "zero_shot_sim2real",
+    "i18n_key": "terms.zero_shot_sim2real",
+    "term_en": "Zero-Shot Sim-to-Real",
+    "term_ko": "제로샷 Sim-to-Real",
+    "category": "ai",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Deploying a policy trained exclusively in simulation directly onto real hardware with no real-world fine-tuning.",
+    "definition_ko": "현실 파인튜닝 없이 시뮬레이션 학습만으로 실제 로봇에서 곧바로 동작시키는 전이 능력.",
+    "related_terms": [
+      "sim2real",
+      "domain_randomization"
+    ]
+  },
+  {
+    "id": "curriculum_learning",
+    "i18n_key": "terms.curriculum_learning",
+    "term_en": "Curriculum Learning",
+    "term_ko": "커리큘럼 학습",
+    "category": "ai",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Gradually escalating terrain difficulty, disturbances, or task horizons during RL training.",
+    "definition_ko": "RL 학습 중 지형 난이도와 외란 크기를 단계적으로 높여 안정적으로 수렴시키는 학습 전략.",
+    "related_terms": [
+      "rl",
+      "ppo"
+    ]
+  },
+  {
+    "id": "openusd",
+    "i18n_key": "terms.openusd",
+    "term_en": "OpenUSD",
+    "term_ko": "OpenUSD (3D 씬 표준)",
+    "category": "standards",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Universal Scene Description format adopted by NVIDIA Isaac Sim for rich physically based digital twins.",
+    "definition_ko": "NVIDIA Isaac Sim 등에서 물리·재질·센서를 통합 표현하는 3D 디지털 트윈 표준 포맷.",
+    "related_terms": [
+      "urdf_mjcf"
+    ]
+  },
+  {
+    "id": "functional_safety",
+    "i18n_key": "terms.functional_safety",
+    "term_en": "Functional Safety (SIL / PL)",
+    "term_ko": "기능 안전 (SIL / PL)",
+    "category": "standards",
+    "is_standard_iso": true,
+    "iso_ref": "IEC 61508 / ISO 13849",
+    "definition_en": "Certified safety integrity levels (IEC 61508 SIL, ISO 13849 PL) required for industrial deployment.",
+    "definition_ko": "산업 현장 배포 시 요구되는 하드웨어·소프트웨어 안전 무결성 등급(SIL/PL).",
+    "related_terms": []
+  },
+  {
+    "id": "iso_10218_2025",
+    "i18n_key": "terms.iso_10218_2025",
+    "term_en": "ISO 10218:2025",
+    "term_ko": "ISO 10218:2025 (산업용 로봇 안전)",
+    "category": "standards",
+    "is_standard_iso": true,
+    "iso_ref": "ISO 10218:2025",
+    "definition_en": "Major 2025 overhaul integrating cobot biomechanics, cybersecurity, and application-level safety.",
+    "definition_ko": "협동로봇 한계치·사이버보안·애플리케이션 안전 원칙을 통합한 최신 산업용 로봇 국제 안전 표준.",
+    "related_terms": []
+  },
+  {
+    "id": "iso_25785_1",
+    "i18n_key": "terms.iso_25785_1",
+    "term_en": "ISO 25785-1",
+    "term_ko": "ISO 25785-1 (동적 안정 이동 로봇)",
+    "category": "standards",
+    "is_standard_iso": true,
+    "iso_ref": "ISO 25785-1 (DIS)",
+    "definition_en": "Emerging safety standard targeting dynamically stabilized (legged/bipedal/humanoid) industrial mobile robots.",
+    "definition_ko": "이족·사족·휴머노이드 등 동적 균형 기반 산업용 이동 로봇을 겨냥한 신규 국제 안전 표준.",
+    "related_terms": []
+  },
+  {
+    "id": "iso_13482",
+    "i18n_key": "terms.iso_13482",
+    "term_en": "ISO 13482",
+    "term_ko": "ISO 13482 (개인 서비스 로봇 안전)",
+    "category": "standards",
+    "is_standard_iso": true,
+    "iso_ref": "ISO 13482:2014",
+    "definition_en": "International safety standard for personal care, physical assistant, and mobile servant robots.",
+    "definition_ko": "가정·돌봄·서비스용 로봇과 착용형 보조기기의 안전 요건을 정의한 국제 표준.",
+    "related_terms": []
+  },
+  {
+    "id": "eu_machinery_reg",
+    "i18n_key": "terms.eu_machinery_reg",
+    "term_en": "EU Machinery Regulation (2023/1230)",
+    "term_ko": "EU 기계류 규정 (2023/1230)",
+    "category": "standards",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Mandatory European law governing AI-enabled machinery and autonomous robots effective Jan 2027.",
+    "definition_ko": "2027년 1월 전면 적용되는 AI 기반 기계·자율로봇 안전 및 사이버보안 법규.",
+    "related_terms": [
+      "iso_10218_2025"
+    ]
+  },
+  {
+    "id": "oxe",
+    "i18n_key": "terms.oxe",
+    "term_en": "Open X-Embodiment (OXE)",
+    "term_ko": "Open X-Embodiment (OXE)",
+    "category": "ecosystem",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Multi-institution coalition pooling >1M real robot trajectories across 22+ robot embodiments.",
+    "definition_ko": "22종 이상의 로봇 플랫폼에서 수집한 100만+ 실제 궤적을 통합한 개방형 로보틱스 데이터셋.",
+    "related_terms": [
+      "vla",
+      "imitation_learning"
+    ]
+  },
+  {
+    "id": "digital_twin",
+    "i18n_key": "terms.digital_twin",
+    "term_en": "Digital Twin",
+    "term_ko": "디지털 트윈",
+    "category": "ecosystem",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Physically accurate virtual replica of a robot and factory used for synthetic data, RL, and validation.",
+    "definition_ko": "합성 데이터 생성·강화학습·검증을 위해 물리 특성을 정밀 모사한 가상 로봇/공장 복제본.",
+    "related_terms": [
+      "openusd",
+      "sim2real"
+    ]
+  },
+  {
+    "id": "raas",
+    "i18n_key": "terms.raas",
+    "term_en": "Robots-as-a-Service (RaaS)",
+    "term_ko": "RaaS (서비스형 로봇)",
+    "category": "ecosystem",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Subscription/hourly pricing model lowering upfront CapEx for warehouse and factory humanoid pilots.",
+    "definition_ko": "초기 도입 비용을 낮추기 위해 시간당/월정액 구독으로 로봇을 공급하는 비즈니스 모델.",
+    "related_terms": [
+      "humanoid"
+    ]
+  },
+  {
+    "id": "bom",
+    "i18n_key": "terms.bom",
+    "term_en": "Bill of Materials (BOM)",
+    "term_ko": "BOM (부품 원가 명세)",
+    "category": "ecosystem",
+    "is_standard_iso": false,
+    "iso_ref": null,
+    "definition_en": "Itemized hardware component cost structure (actuators, hands, sensors, compute, battery) determining robot price.",
+    "definition_ko": "액추에이터·손·센서·연산·배터리 등 로봇 제조 원가를 결정하는 부품별 명세서.",
+    "related_terms": [
+      "actuator",
+      "humanoid"
+    ]
   }
 ]

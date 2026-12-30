@@ -1,0 +1,131 @@
+{
+  "as_of_date": "2026-12-30",
+  "source": "OpenAlex publication_year aggregations (2010-2026)",
+  "totals": {
+    "humanoid": 111028,
+    "locomotion": 68556,
+    "manipulation": 129154,
+    "vla": 213834
+  },
+  "yearly": [
+    {
+      "year": 2010,
+      "humanoid": 2328,
+      "locomotion": 3437,
+      "manipulation": 3248,
+      "vla": 2285
+    },
+    {
+      "year": 2011,
+      "humanoid": 2350,
+      "locomotion": 3781,
+      "manipulation": 3561,
+      "vla": 2562
+    },
+    {
+      "year": 2012,
+      "humanoid": 2708,
+      "locomotion": 3820,
+      "manipulation": 3760,
+      "vla": 2937
+    },
+    {
+      "year": 2013,
+      "humanoid": 3069,
+      "locomotion": 3980,
+      "manipulation": 3967,
+      "vla": 3132
+    },
+    {
+      "year": 2014,
+      "humanoid": 3233,
+      "locomotion": 3821,
+      "manipulation": 4133,
+      "vla": 3729
+    },
+    {
+      "year": 2015,
+      "humanoid": 3589,
+      "locomotion": 3823,
+      "manipulation": 4312,
+      "vla": 4310
+    },
+    {
+      "year": 2016,
+      "humanoid": 3942,
+      "locomotion": 3837,
+      "manipulation": 4672,
+      "vla": 5054
+    },
+    {
+      "year": 2017,
+      "humanoid": 4451,
+      "locomotion": 3734,
+      "manipulation": 4858,
+      "vla": 5894
+    },
+    {
+      "year": 2018,
+      "humanoid": 5558,
+      "locomotion": 3774,
+      "manipulation": 5723,
+      "vla": 7558
+    },
+    {
+      "year": 2019,
+      "humanoid": 6265,
+      "locomotion": 3989,
+      "manipulation": 6396,
+      "vla": 9139
+    },
+    {
+      "year": 2020,
+      "humanoid": 6781,
+      "locomotion": 3479,
+      "manipulation": 6692,
+      "vla": 11033
+    },
+    {
+      "year": 2021,
+      "humanoid": 7436,
+      "locomotion": 3629,
+      "manipulation": 7187,
+      "vla": 12482
+    },
+    {
+      "year": 2022,
+      "humanoid": 7509,
+      "locomotion": 3657,
+      "manipulation": 7810,
+      "vla": 13199
+    },
+    {
+      "year": 2023,
+      "humanoid": 9050,
+      "locomotion": 3863,
+      "manipulation": 9066,
+      "vla": 17996
+    },
+    {
+      "year": 2024,
+      "humanoid": 10283,
+      "locomotion": 4331,
+      "manipulation": 10900,
+      "vla": 25767
+    },
+    {
+      "year": 2025,
+      "humanoid": 12607,
+      "locomotion": 5010,
+      "manipulation": 15056,
+      "vla": 34344
+    },
+    {
+      "year": 2026,
+      "humanoid": 19869,
+      "locomotion": 6591,
+      "manipulation": 27813,
+      "vla": 52413
+    }
+  ]
+}

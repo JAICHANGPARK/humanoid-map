@@ -28,20 +28,22 @@ flowchart LR
   GEO --> WEB
 ```
 
-### 핵심 데이터셋 요약 (`scripts/validate_data.py` 검증 완료)
+### 핵심 데이터셋 요약 (`scripts/validate_data.py` 검증 완료 — 총 4,442건)
 
 | 파일 | 레코드 수 | 설명 |
 | :--- | ---: | :--- |
-| `data/countries.json` | 28 | 주요 28개국 매크로 지표 (OpenAlex 논문 수, 투자 합계, 로봇/기관 수 자동 집계) |
-| `data/institutions.json` | 100 | OpenAlex 검증 ROR ID 및 WGS84 좌표 포함 글로벌 대학·연구소 |
-| `data/papers.json` | 190 | 큐레이션 12편 + OpenAlex 고인용 127편 + arXiv 최신 프리프린트 51편 |
-| `data/robots.json` | 51 | 북미·중국·한국·일본·유럽·이스라엘·사우디·인도 휴머노이드 및 치타로이드 참조 플랫폼 |
-| `data/opensource.json` | 36 | 하드웨어, 시뮬레이션/RL, WBC, VLA, 데이터셋, 텔레오퍼레이션 핵심 GitHub 저장소 |
-| `data/investments.json` | 36 | 2024–2026 주요 투자 라운드, M&A, IPO, 국책 프로그램 |
-| `data/policies.json` | 26 | 국가 전략, 윤리/안전 규제, 수출 통제, ISO 국제표준 |
-| `data/media_channels.json` | 42 | YouTube, 팟캐스트, 뉴스레터, 커뮤니티, 학회/박람회 |
-| `data/glossary.json` | 36 | 로봇, 로보틱스, 휴머노이드, 안드로이드, **치타로이드(Cheetaroid)**, QDD, VLA, Sim2Real 등 |
-| `data/geo/global_all_layers.geojson` | 277 | 6개 레이어 통합 RFC 7946 GeoJSON FeatureCollection |
+| `data/countries.json` | 92 | 전 세계 92개국 매크로 지표 (OpenAlex 4트랙 논문 수, 공급망·투자·로봇·기관 자동 집계) |
+| `data/institutions.json` | 500 | OpenAlex 검증 ROR ID 및 WGS84 좌표 포함 글로벌 대학·연구소 |
+| `data/papers.json` | 2,959 | 큐레이션 랜드마크 31편 + OpenAlex 고인용 982편 + arXiv 최신 프리프린트 1,946편 |
+| `data/trends.json` | 17년 | 2010–2026 연도별 OpenAlex 출판 추이 (휴머노이드 111k, 보행 68k, 조작 129k, VLA 213k) |
+| `data/robots.json` | 145 | 현역 상용·파일럿·R&D 및 역사적 랜드마크(ASIMO, 유압 Atlas 등) 글로벌 로봇 카탈로그 |
+| `data/supply_chain.json` | 91 | 감속기·롤러스크루·모터·로봇 손·촉각/힘토크 센서·AI 반도체·라이다·배터리 Tier-1/2 공급망 |
+| `data/opensource.json` | 286 | GitHub GraphQL API 라이브 스타/포크 검증 오픈소스 저장소 (6개 카테고리) |
+| `data/investments.json` | 101 | 2021–2026 글로벌 VC 라운드, M&A, IPO, 국책/지방정부 펀드 |
+| `data/policies.json` | 62 | 국가·도시 전략, 윤리/안전 규제, 수출 통제, ISO/IEC/IEEE/ANSI 국제표준 |
+| `data/media_channels.json` | 107 | YouTube(OEM/연구실), 학술지, 팟캐스트, 뉴스레터, 커뮤니티, 글로벌 학회/전시회 |
+| `data/glossary.json` | 82 | 하드웨어·제어·RL/VLA·안전표준·생태계 용어 (30개 언어 매트릭스 포함) |
+| `data/geo/global_all_layers.geojson` | 1,277 | 7개 레이어 통합 RFC 7946 GeoJSON FeatureCollection |
 
 ## 3. 30개 언어 글로벌 i18n 아키텍처
 

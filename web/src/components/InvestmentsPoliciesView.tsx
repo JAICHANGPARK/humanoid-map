@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
-import { ExternalLink, MapPin } from 'lucide-react';
+import { Download, ExternalLink, MapPin, Search } from 'lucide-react';
 import type { CountryRecord, InvestmentRecord, PolicyRecord } from '../types/data';
+import { downloadCsv } from '../utils/exportData';
 
 interface InvestmentsPoliciesViewProps {
   countries: CountryRecord[];
@@ -21,32 +22,58 @@ export function InvestmentsPoliciesView({
   formatUSD,
   t,
 }: InvestmentsPoliciesViewProps) {
+  const [invQuery, setInvQuery] = useState('');
+  const [invCountry, setInvCountry] = useState('ALL');
+  const [invLimit, setInvLimit] = useState(50);
+
   const [polType, setPolType] = useState('ALL');
+  const [polQuery, setPolQuery] = useState('');
+  const [polLimit, setPolLimit] = useState(40);
 
   const topFundedCountries = useMemo(
     () =>
       [...countries]
         .filter((c) => c.tracked_funding_usd_m > 0)
-        .sort((a, b) => b.tracked_funding_usd_m - a.tracked_funding_usd_m),
+        .sort((a, b) => b.tracked_funding_usd_m - a.tracked_funding_usd_m)
+        .slice(0, 15),
     [countries]
   );
 
   const maxFunding = Math.max(1, topFundedCountries[0]?.tracked_funding_usd_m || 1);
+
+  const invCountries = useMemo(
+    () => Array.from(new Set(investments.map((i) => i.country_code))).sort(),
+    [investments]
+  );
+
+  const sortedInvestments = useMemo(() => {
+    const q = invQuery.trim().toLowerCase();
+    return [...investments]
+      .filter((inv) => {
+        if (invCountry !== 'ALL' && inv.country_code !== invCountry) return false;
+        if (!q) return true;
+        return `${inv.entity} ${inv.round_type} ${inv.city} ${countryName(inv.country_code)} ${inv.lead_investors.join(' ')}`
+          .toLowerCase()
+          .includes(q);
+      })
+      .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  }, [investments, invQuery, invCountry, countryName]);
 
   const policyTypes = useMemo(
     () => Array.from(new Set(policies.map((p) => p.policy_type))).sort(),
     [policies]
   );
 
-  const filteredPolicies = useMemo(
-    () => policies.filter((p) => polType === 'ALL' || p.policy_type === polType),
-    [policies, polType]
-  );
-
-  const sortedInvestments = useMemo(
-    () => [...investments].sort((a, b) => (b.date || '').localeCompare(a.date || '')),
-    [investments]
-  );
+  const filteredPolicies = useMemo(() => {
+    const q = polQuery.trim().toLowerCase();
+    return policies.filter((p) => {
+      if (polType !== 'ALL' && p.policy_type !== polType) return false;
+      if (!q) return true;
+      return `${p.title} ${p.summary} ${countryName(p.country_code)} ${p.policy_type}`
+        .toLowerCase()
+        .includes(q);
+    });
+  }, [policies, polType, polQuery, countryName]);
 
   return (
     <div className="page-scroll">
@@ -59,6 +86,13 @@ export function InvestmentsPoliciesView({
               {t('policies_standards', 'Policies and ISO standards')}: <span className="num">{policies.length}</span>
             </p>
           </div>
+          <button
+            type="button"
+            className="export-btn"
+            onClick={() => downloadCsv('humanoid-map-investments.csv', sortedInvestments)}
+          >
+            <Download size={14} /> {t('export_csv', 'Export CSV')}
+          </button>
         </div>
 
         <section style={{ marginBottom: 40 }}>
@@ -85,7 +119,35 @@ export function InvestmentsPoliciesView({
         </section>
 
         <section>
-          <h2 className="section-heading">{t('funding_rounds', 'Funding rounds and programs')}</h2>
+          <div className="filter-bar" style={{ justifyContent: 'space-between' }}>
+            <h2 className="section-heading" style={{ margin: 0 }}>
+              {t('funding_rounds', 'Funding rounds and programs')} ({sortedInvestments.length})
+            </h2>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
+              <div className="search-wrap" style={{ minWidth: 220 }}>
+                <Search size={15} aria-hidden="true" />
+                <input
+                  type="text"
+                  className="text-input"
+                  placeholder={t('search_placeholder', 'Search robots, labs, countries...')}
+                  value={invQuery}
+                  onChange={(e) => { setInvQuery(e.target.value); setInvLimit(50); }}
+                />
+              </div>
+              <select
+                className="native-select"
+                style={{ width: 170 }}
+                value={invCountry}
+                onChange={(e) => { setInvCountry(e.target.value); setInvLimit(50); }}
+              >
+                <option value="ALL">{t('all_countries', 'All countries')}</option>
+                {invCountries.map((cc) => (
+                  <option key={cc} value={cc}>{countryName(cc)}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
           <div className="table-wrap">
             <table className="editorial-table">
               <thead>
@@ -100,7 +162,7 @@ export function InvestmentsPoliciesView({
                 </tr>
               </thead>
               <tbody>
-                {sortedInvestments.map((inv) => (
+                {sortedInvestments.slice(0, invLimit).map((inv) => (
                   <tr key={inv.id}>
                     <td>
                       <a href={inv.source_url} target="_blank" rel="noreferrer">
@@ -118,6 +180,14 @@ export function InvestmentsPoliciesView({
               </tbody>
             </table>
           </div>
+          {sortedInvestments.length > invLimit && (
+            <div className="pagination-bar">
+              <span>Showing {Math.min(invLimit, sortedInvestments.length)} of {sortedInvestments.length}</span>
+              <button type="button" className="export-btn" onClick={() => setInvLimit((n) => n + 50)}>
+                {t('show_more', 'Show more')} (+50)
+              </button>
+            </div>
+          )}
         </section>
 
         <section>
@@ -125,23 +195,42 @@ export function InvestmentsPoliciesView({
             <h2 className="section-heading" style={{ margin: 0 }}>
               {t('policies_standards', 'Policies and ISO standards')} ({filteredPolicies.length})
             </h2>
-            <select
-              className="native-select"
-              style={{ width: 240 }}
-              value={polType}
-              onChange={(e) => setPolType(e.target.value)}
-            >
-              <option value="ALL">{t('all', 'All')}</option>
-              {policyTypes.map((pt) => (
-                <option key={pt} value={pt}>
-                  {pt.replaceAll('_', ' ')}
-                </option>
-              ))}
-            </select>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
+              <div className="search-wrap" style={{ minWidth: 210 }}>
+                <Search size={15} aria-hidden="true" />
+                <input
+                  type="text"
+                  className="text-input"
+                  placeholder={t('search_placeholder', 'Search robots, labs, countries...')}
+                  value={polQuery}
+                  onChange={(e) => { setPolQuery(e.target.value); setPolLimit(40); }}
+                />
+              </div>
+              <select
+                className="native-select"
+                style={{ width: 200 }}
+                value={polType}
+                onChange={(e) => { setPolType(e.target.value); setPolLimit(40); }}
+              >
+                <option value="ALL">{t('all', 'All')}</option>
+                {policyTypes.map((pt) => (
+                  <option key={pt} value={pt}>
+                    {pt.replaceAll('_', ' ')}
+                  </option>
+                ))}
+              </select>
+              <button
+                type="button"
+                className="export-btn"
+                onClick={() => downloadCsv('humanoid-map-policies.csv', filteredPolicies)}
+              >
+                <Download size={14} /> {t('export_csv', 'Export CSV')}
+              </button>
+            </div>
           </div>
 
           <div className="dir-grid">
-            {filteredPolicies.map((p) => (
+            {filteredPolicies.slice(0, polLimit).map((p) => (
               <article key={p.id} className="dir-item">
                 <h3 className="dir-item-title">{p.title}</h3>
                 <div className="dir-item-meta num">
@@ -164,6 +253,14 @@ export function InvestmentsPoliciesView({
               </article>
             ))}
           </div>
+          {filteredPolicies.length > polLimit && (
+            <div className="pagination-bar pagination-bar-flush">
+              <span>Showing {Math.min(polLimit, filteredPolicies.length)} of {filteredPolicies.length}</span>
+              <button type="button" className="export-btn" onClick={() => setPolLimit((n) => n + 40)}>
+                {t('show_more', 'Show more')} (+40)
+              </button>
+            </div>
+          )}
         </section>
       </div>
     </div>

@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react';
-import { ExternalLink, Search } from 'lucide-react';
+import { Download, ExternalLink, Search } from 'lucide-react';
 import type {
   Glossary30LangFile,
   GlossaryRecord,
   LocaleMeta,
   MediaChannelRecord,
 } from '../types/data';
+import { downloadCsv } from '../utils/exportData';
 
 interface MediaGlossaryViewProps {
   media: MediaChannelRecord[];
@@ -27,24 +28,36 @@ export function MediaGlossaryView({
   t,
 }: MediaGlossaryViewProps) {
   const [mediaCat, setMediaCat] = useState('ALL');
+  const [mediaQuery, setMediaQuery] = useState('');
+  const [mediaLimit, setMediaLimit] = useState(48);
+
+  const [termCat, setTermCat] = useState('ALL');
   const [termQuery, setTermQuery] = useState('');
+  const [termLimit, setTermLimit] = useState(48);
+
   const [matrixTerm, setMatrixTerm] = useState<string>('cheetaroid');
 
   const mediaCats = useMemo(() => Array.from(new Set(media.map((m) => m.category))).sort(), [media]);
-  const filteredMedia = useMemo(
-    () => media.filter((m) => mediaCat === 'ALL' || m.category === mediaCat),
-    [media, mediaCat]
-  );
+  const filteredMedia = useMemo(() => {
+    const q = mediaQuery.trim().toLowerCase();
+    return media.filter((m) => {
+      if (mediaCat !== 'ALL' && m.category !== mediaCat) return false;
+      if (!q) return true;
+      return `${m.name} ${m.platform} ${m.notes} ${countryName(m.country_code)}`.toLowerCase().includes(q);
+    });
+  }, [media, mediaCat, mediaQuery, countryName]);
 
+  const termCats = useMemo(() => Array.from(new Set(glossary.map((g) => g.category))).sort(), [glossary]);
   const filteredTerms = useMemo(() => {
     const q = termQuery.trim().toLowerCase();
     return glossary.filter((g) => {
+      if (termCat !== 'ALL' && g.category !== termCat) return false;
       if (!q) return true;
       return `${g.term_en} ${g.term_ko} ${g.definition_en} ${g.definition_ko} ${g.category}`
         .toLowerCase()
         .includes(q);
     });
-  }, [glossary, termQuery]);
+  }, [glossary, termCat, termQuery]);
 
   const termKeys30 = Object.keys(glossary30.terms || {});
   const matrixTranslations = glossary30.terms?.[matrixTerm] || {};
@@ -56,10 +69,17 @@ export function MediaGlossaryView({
           <div>
             <h1 className="page-h1">{t('nav_glossary', 'Glossary')}</h1>
             <p className="page-subtitle">
-              {t('terminology_matrix', '30-language terminology table')} ·{' '}
+              {t('glossary_title', 'Glossary')}: <span className="num">{glossary.length}</span> ·{' '}
               {t('media_conferences', 'Channels and conferences')}: <span className="num">{media.length}</span>
             </p>
           </div>
+          <button
+            type="button"
+            className="export-btn"
+            onClick={() => downloadCsv('humanoid-map-glossary.csv', filteredTerms)}
+          >
+            <Download size={14} /> {t('export_csv', 'Export CSV')}
+          </button>
         </div>
 
         <section style={{ marginBottom: 40 }}>
@@ -104,20 +124,33 @@ export function MediaGlossaryView({
             <h2 className="section-heading" style={{ margin: 0 }}>
               {t('glossary_title', 'Glossary')} ({filteredTerms.length})
             </h2>
-            <div className="search-wrap" style={{ minWidth: 260 }}>
-              <Search size={15} aria-hidden="true" />
-              <input
-                type="text"
-                className="text-input"
-                placeholder={t('search_placeholder', 'Search robots, labs, countries...')}
-                value={termQuery}
-                onChange={(e) => setTermQuery(e.target.value)}
-              />
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
+              <div className="search-wrap" style={{ minWidth: 230 }}>
+                <Search size={15} aria-hidden="true" />
+                <input
+                  type="text"
+                  className="text-input"
+                  placeholder={t('search_placeholder', 'Search robots, labs, countries...')}
+                  value={termQuery}
+                  onChange={(e) => { setTermQuery(e.target.value); setTermLimit(48); }}
+                />
+              </div>
+              <select
+                className="native-select"
+                style={{ width: 170 }}
+                value={termCat}
+                onChange={(e) => { setTermCat(e.target.value); setTermLimit(48); }}
+              >
+                <option value="ALL">{t('all_categories', 'All categories')}</option>
+                {termCats.map((c) => (
+                  <option key={c} value={c}>{c.replaceAll('_', ' ')}</option>
+                ))}
+              </select>
             </div>
           </div>
 
           <div className="dir-grid">
-            {filteredTerms.map((g) => (
+            {filteredTerms.slice(0, termLimit).map((g) => (
               <article key={g.id} className="dir-item">
                 <h3 className="dir-item-title">
                   {locale === 'ko' ? g.term_ko : g.term_en}
@@ -148,6 +181,14 @@ export function MediaGlossaryView({
               </article>
             ))}
           </div>
+          {filteredTerms.length > termLimit && (
+            <div className="pagination-bar pagination-bar-flush">
+              <span>Showing {Math.min(termLimit, filteredTerms.length)} of {filteredTerms.length}</span>
+              <button type="button" className="export-btn" onClick={() => setTermLimit((n) => n + 48)}>
+                {t('show_more', 'Show more')} (+48)
+              </button>
+            </div>
+          )}
         </section>
 
         <section>
@@ -155,23 +196,42 @@ export function MediaGlossaryView({
             <h2 className="section-heading" style={{ margin: 0 }}>
               {t('media_conferences', 'Channels and conferences')} ({filteredMedia.length})
             </h2>
-            <select
-              className="native-select"
-              style={{ width: 220 }}
-              value={mediaCat}
-              onChange={(e) => setMediaCat(e.target.value)}
-            >
-              <option value="ALL">{t('all', 'All')}</option>
-              {mediaCats.map((c) => (
-                <option key={c} value={c}>
-                  {c.replaceAll('_', ' ')}
-                </option>
-              ))}
-            </select>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
+              <div className="search-wrap" style={{ minWidth: 210 }}>
+                <Search size={15} aria-hidden="true" />
+                <input
+                  type="text"
+                  className="text-input"
+                  placeholder={t('search_placeholder', 'Search robots, labs, countries...')}
+                  value={mediaQuery}
+                  onChange={(e) => { setMediaQuery(e.target.value); setMediaLimit(48); }}
+                />
+              </div>
+              <select
+                className="native-select"
+                style={{ width: 190 }}
+                value={mediaCat}
+                onChange={(e) => { setMediaCat(e.target.value); setMediaLimit(48); }}
+              >
+                <option value="ALL">{t('all', 'All')}</option>
+                {mediaCats.map((c) => (
+                  <option key={c} value={c}>
+                    {c.replaceAll('_', ' ')}
+                  </option>
+                ))}
+              </select>
+              <button
+                type="button"
+                className="export-btn"
+                onClick={() => downloadCsv('humanoid-map-media.csv', filteredMedia)}
+              >
+                <Download size={14} /> {t('export_csv', 'Export CSV')}
+              </button>
+            </div>
           </div>
 
           <div className="dir-grid">
-            {filteredMedia.map((m) => (
+            {filteredMedia.slice(0, mediaLimit).map((m) => (
               <a
                 key={m.id}
                 href={m.url}
@@ -191,6 +251,14 @@ export function MediaGlossaryView({
               </a>
             ))}
           </div>
+          {filteredMedia.length > mediaLimit && (
+            <div className="pagination-bar pagination-bar-flush">
+              <span>Showing {Math.min(mediaLimit, filteredMedia.length)} of {filteredMedia.length}</span>
+              <button type="button" className="export-btn" onClick={() => setMediaLimit((n) => n + 48)}>
+                {t('show_more', 'Show more')} (+48)
+              </button>
+            </div>
+          )}
         </section>
       </div>
     </div>

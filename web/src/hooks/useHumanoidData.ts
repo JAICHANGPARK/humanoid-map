@@ -24,8 +24,10 @@ export function useHumanoidData() {
         const [
           countries,
           robots,
+          supplyChain,
           institutions,
           papers,
+          trends,
           opensource,
           investments,
           policies,
@@ -39,8 +41,10 @@ export function useHumanoidData() {
         ] = await Promise.all([
           fetchJson<HumanoidDatasetBundle['countries']>('content/data/countries.json'),
           fetchJson<HumanoidDatasetBundle['robots']>('content/data/robots.json'),
+          fetchJson<HumanoidDatasetBundle['supplyChain']>('content/data/supply_chain.json'),
           fetchJson<HumanoidDatasetBundle['institutions']>('content/data/institutions.json'),
           fetchJson<HumanoidDatasetBundle['papers']>('content/data/papers.json'),
+          fetchJson<HumanoidDatasetBundle['trends']>('content/data/trends.json'),
           fetchJson<HumanoidDatasetBundle['opensource']>('content/data/opensource.json'),
           fetchJson<HumanoidDatasetBundle['investments']>('content/data/investments.json'),
           fetchJson<HumanoidDatasetBundle['policies']>('content/data/policies.json'),
@@ -56,8 +60,10 @@ export function useHumanoidData() {
         setData({
           countries,
           robots,
+          supplyChain,
           institutions,
           papers,
+          trends,
           opensource,
           investments,
           policies,

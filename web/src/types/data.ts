@@ -1,10 +1,14 @@
 export type LayerKey =
   | 'country'
+  | 'city_hub'
   | 'robot_oem'
+  | 'supply_chain'
   | 'institution'
   | 'opensource'
   | 'investment'
   | 'policy';
+
+export type ChoroplethMetric = 'activity' | 'papers' | 'funding' | 'robots';
 
 export type ViewTab =
   | 'map'
@@ -29,9 +33,11 @@ export interface CountryRecord {
   humanoid_works_2020_2026: number;
   locomotion_works_2020_2026: number;
   manipulation_works_2020_2026: number;
+  vla_works_2020_2026?: number;
   mapped_institutions_count: number;
   tracked_robots_count: number;
   tracked_companies_count: number;
+  tracked_supply_chain_count?: number;
   tracked_opensource_count: number;
   tracked_policies_count: number;
   tracked_funding_rounds_count: number;
@@ -57,6 +63,43 @@ export interface RobotRecord {
   official_url: string;
   video_url?: string;
   notes?: string;
+  release_year?: number;
+  actuator_type?: string;
+}
+
+export interface SupplyChainRecord {
+  id: string;
+  company: string;
+  country_code: string;
+  city: string;
+  lat: number;
+  lng: number;
+  category: string;
+  tier: string;
+  flagship_products: string[];
+  used_by: string[];
+  official_url: string;
+  notes?: string;
+}
+
+export interface TrendYearPoint {
+  year: number;
+  humanoid: number;
+  locomotion: number;
+  manipulation: number;
+  vla: number;
+}
+
+export interface TrendsDataset {
+  as_of_date: string;
+  source: string;
+  totals: {
+    humanoid: number;
+    locomotion: number;
+    manipulation: number;
+    vla: number;
+  };
+  yearly: TrendYearPoint[];
 }
 
 export interface InstitutionRecord {
@@ -71,6 +114,8 @@ export interface InstitutionRecord {
   type: string;
   humanoid_works_2020_2026: number;
   locomotion_works_2020_2026: number;
+  manipulation_works_2020_2026?: number;
+  vla_works_2020_2026?: number;
   total_works_count: number;
   total_cited_by_count: number;
   notable_labs: string[];
@@ -88,6 +133,7 @@ export interface PaperRecord {
   doi: string | null;
   arxiv_id: string | null;
   category: string;
+  venue?: string | null;
   authors: string[];
   institution_ids: string[];
   country_codes: string[];
@@ -108,6 +154,10 @@ export interface OpenSourceRecord {
   language: string;
   platforms: string[];
   summary: string;
+  stars?: number;
+  forks?: number;
+  pushed_at?: string;
+  topics?: string[];
 }
 
 export interface InvestmentRecord {
@@ -228,8 +278,10 @@ export interface GeoJsonFC {
 export interface HumanoidDatasetBundle {
   countries: CountryRecord[];
   robots: RobotRecord[];
+  supplyChain: SupplyChainRecord[];
   institutions: InstitutionRecord[];
   papers: PaperRecord[];
+  trends: TrendsDataset;
   opensource: OpenSourceRecord[];
   investments: InvestmentRecord[];
   policies: PolicyRecord[];
@@ -251,10 +303,20 @@ export const LAYER_META: Record<
     labelKey: 'layer_countries',
     fallbackLabel: 'Countries',
   },
+  city_hub: {
+    color: '#1967D2',
+    labelKey: 'layer_cities',
+    fallbackLabel: 'Active cities',
+  },
   robot_oem: {
     color: '#C2410C',
     labelKey: 'layer_robots',
     fallbackLabel: 'Robots',
+  },
+  supply_chain: {
+    color: '#15803D',
+    labelKey: 'layer_supply_chain',
+    fallbackLabel: 'Supply chain',
   },
   institution: {
     color: '#0F766E',

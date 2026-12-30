@@ -2717,6 +2717,105 @@ BY_LOCALE = {
     },
 }
 
+BIG_DATA_KEYS = {
+    "layer_supply_chain": {
+        "en": "Supply chain", "ko": "공급망", "zh-Hans": "供应链", "zh-Hant": "供應鏈", "ja": "サプライチェーン",
+        "de": "Lieferkette", "fr": "Chaîne d'approvisionnement", "es": "Cadena de suministro", "pt": "Cadeia de suprimentos", "it": "Filiera",
+        "nl": "Toeleveringsketen", "sv": "Leveranskedja", "no": "Forsyningskjede", "da": "Forsyningskæde", "fi": "Toimitusketju",
+        "pl": "Łańcuch dostaw", "cs": "Dodavatelský řetězec", "ru": "Цепочка поставок", "uk": "Ланцюг постачання", "tr": "Tedarik zinciri",
+        "ar": "سلسلة التوريد", "he": "שרשרת אספקה", "fa": "زنجیره تأمین", "hi": "आपूर्ति श्रृंखला", "bn": "সরবরাহ শৃঙ্খল",
+        "vi": "Chuỗi cung ứng", "th": "ห่วงโซ่อุปทาน", "id": "Rantai pasok", "ms": "Rantaian bekalan", "fil": "Supply chain",
+    },
+    "stage_historical": {
+        "en": "Historical", "ko": "역사적 모델", "zh-Hans": "历史机型", "zh-Hant": "歷史機型", "ja": "歴史的モデル",
+        "de": "Historisch", "fr": "Historique", "es": "Histórico", "pt": "Histórico", "it": "Storico",
+        "nl": "Historisch", "sv": "Historisk", "no": "Historisk", "da": "Historisk", "fi": "Historiallinen",
+        "pl": "Historyczny", "cs": "Historický", "ru": "Исторический", "uk": "Історичний", "tr": "Tarihi",
+        "ar": "تاريخي", "he": "היסטורי", "fa": "تاریخی", "hi": "ऐतिहासिक", "bn": "ঐতিহাসিক",
+        "vi": "Lịch sử", "th": "ประวัติศาสตร์", "id": "Historis", "ms": "Sejarah", "fil": "Pangkasaysayan",
+    },
+    "export_csv": {
+        "en": "Export CSV", "ko": "CSV 내보내기", "zh-Hans": "导出 CSV", "zh-Hant": "匯出 CSV", "ja": "CSV 出力",
+        "de": "CSV exportieren", "fr": "Exporter CSV", "es": "Exportar CSV", "pt": "Exportar CSV", "it": "Esporta CSV",
+        "nl": "Exporteer CSV", "sv": "Exportera CSV", "no": "Eksporter CSV", "da": "Eksporter CSV", "fi": "Vie CSV",
+        "pl": "Eksportuj CSV", "cs": "Exportovat CSV", "ru": "Экспорт CSV", "uk": "Експорт CSV", "tr": "CSV Dışa Aktar",
+        "ar": "تصدير CSV", "he": "ייצוא CSV", "fa": "خروجی CSV", "hi": "CSV निर्यात करें", "bn": "CSV রপ্তানি",
+        "vi": "Xuất CSV", "th": "ส่งออก CSV", "id": "Ekspor CSV", "ms": "Eksport CSV", "fil": "I-export ang CSV",
+    },
+    "export_json": {
+        "en": "Export JSON", "ko": "JSON 내보내기", "zh-Hans": "导出 JSON", "zh-Hant": "匯出 JSON", "ja": "JSON 出力",
+        "de": "JSON exportieren", "fr": "Exporter JSON", "es": "Exportar JSON", "pt": "Exportar JSON", "it": "Esporta JSON",
+        "nl": "Exporteer JSON", "sv": "Exportera JSON", "no": "Eksporter JSON", "da": "Eksporter JSON", "fi": "Vie JSON",
+        "pl": "Eksportuj JSON", "cs": "Exportovat JSON", "ru": "Экспорт JSON", "uk": "Експорт JSON", "tr": "JSON Dışa Aktar",
+        "ar": "تصدير JSON", "he": "ייצוא JSON", "fa": "خروجی JSON", "hi": "JSON निर्यात करें", "bn": "JSON রপ্তানি",
+        "vi": "Xuất JSON", "th": "ส่งออก JSON", "id": "Ekspor JSON", "ms": "Eksport JSON", "fil": "I-export ang JSON",
+    },
+    "show_more": {
+        "en": "Show more", "ko": "더 보기", "zh-Hans": "显示更多", "zh-Hant": "顯示更多", "ja": "もっと表示",
+        "de": "Mehr anzeigen", "fr": "Afficher plus", "es": "Mostrar más", "pt": "Mostrar mais", "it": "Mostra altro",
+        "nl": "Meer tonen", "sv": "Visa mer", "no": "Vis mer", "da": "Vis mere", "fi": "Näytä lisää",
+        "pl": "Pokaż więcej", "cs": "Zobrazit více", "ru": "Показать ещё", "uk": "Показати ще", "tr": "Daha fazla göster",
+        "ar": "عرض المزيد", "he": "הצג עוד", "fa": "نمایش بیشتر", "hi": "और दिखाएं", "bn": "আরও দেখুন",
+        "vi": "Xem thêm", "th": "แสดงเพิ่มเติม", "id": "Tampilkan lebih banyak", "ms": "Papar lagi", "fil": "Magpakita pa",
+    },
+    "yearly_trends": {
+        "en": "Yearly publication trends (2010–2026)", "ko": "연도별 논문 발표 추이 (2010–2026)", "zh-Hans": "年度论文趋势 (2010–2026)", "zh-Hant": "年度論文趨勢 (2010–2026)", "ja": "年別論文推移 (2010–2026)",
+        "de": "Jährliche Publikationstrends (2010–2026)", "fr": "Tendances annuelles (2010–2026)", "es": "Tendencias anuales (2010–2026)", "pt": "Tendências anuais (2010–2026)", "it": "Andamento annuale (2010–2026)",
+        "nl": "Jaarlijkse trends (2010–2026)", "sv": "Årliga trender (2010–2026)", "no": "Årlige trender (2010–2026)", "da": "Årlige tendenser (2010–2026)", "fi": "Vuosittaiset trendit (2010–2026)",
+        "pl": "Trendy roczne (2010–2026)", "cs": "Roční trendy (2010–2026)", "ru": "Годовая динамика (2010–2026)", "uk": "Річна динаміка (2010–2026)", "tr": "Yıllık yayın trendleri (2010–2026)",
+        "ar": "الاتجاهات السنوية (2010–2026)", "he": "מגמות שנתיות (2010–2026)", "fa": "روند سالانه (2010–2026)", "hi": "वार्षिक प्रकाशन रुझान (2010–2026)", "bn": "বার্ষিক প্রকাশনার প্রবণতা (2010–2026)",
+        "vi": "Xu hướng công bố theo năm (2010–2026)", "th": "แนวโน้มรายปี (2010–2026)", "id": "Tren publikasi tahunan (2010–2026)", "ms": "Trend tahunan (2010–2026)", "fil": "Taunang trend (2010–2026)",
+    },
+    "stars": {
+        "en": "Stars", "ko": "스타", "zh-Hans": "星标", "zh-Hant": "星標", "ja": "スター",
+        "de": "Sterne", "fr": "Étoiles", "es": "Estrellas", "pt": "Estrelas", "it": "Stelle",
+        "nl": "Sterren", "sv": "Stjärnor", "no": "Stjerner", "da": "Stjerner", "fi": "Tähdet",
+        "pl": "Gwiazdki", "cs": "Hvězdy", "ru": "Звёзды", "uk": "Зірки", "tr": "Yıldız",
+        "ar": "النجوم", "he": "כוכבים", "fa": "ستاره‌ها", "hi": "स्टार", "bn": "স্টার",
+        "vi": "Sao", "th": "ดาว", "id": "Bintang", "ms": "Bintang", "fil": "Bituin",
+    },
+    "sort_by": {
+        "en": "Sort by", "ko": "정렬", "zh-Hans": "排序", "zh-Hant": "排序", "ja": "並び替え",
+        "de": "Sortieren nach", "fr": "Trier par", "es": "Ordenar por", "pt": "Ordenar por", "it": "Ordina per",
+        "nl": "Sorteren op", "sv": "Sortera efter", "no": "Sorter etter", "da": "Sortér efter", "fi": "Lajittele",
+        "pl": "Sortuj według", "cs": "Seřadit podle", "ru": "Сортировка", "uk": "Сортування", "tr": "Sırala",
+        "ar": "ترتيب حسب", "he": "מיין לפי", "fa": "مرتب‌سازی", "hi": "क्रमबद्ध करें", "bn": "সাজান",
+        "vi": "Sắp xếp", "th": "เรียงตาม", "id": "Urutkan", "ms": "Isih", "fil": "Ayusin",
+    },
+    "supply_chain_title": {
+        "en": "Global hardware supply chain", "ko": "글로벌 하드웨어 공급망", "zh-Hans": "全球硬件供应链", "zh-Hant": "全球硬體供應鏈", "ja": "グローバル部品サプライチェーン",
+        "de": "Globale Hardware-Lieferkette", "fr": "Chaîne matérielle mondiale", "es": "Cadena de suministro global", "pt": "Cadeia global de hardware", "it": "Filiera hardware globale",
+        "nl": "Wereldwijde hardwareketen", "sv": "Global hårdvarukedja", "no": "Global maskinvarekjede", "da": "Global hardwarekæde", "fi": "Globaali laitteistoketju",
+        "pl": "Globalny łańcuch dostaw sprzętu", "cs": "Globální hardwarový řetězec", "ru": "Глобальная цепочка поставок", "uk": "Глобальний ланцюг постачання", "tr": "Küresel donanım tedarik zinciri",
+        "ar": "سلسلة توريد الأجهزة العالمية", "he": "שרשרת אספקת חומרה עולמית", "fa": "زنجیره تأمین سخت‌افزار جهانی", "hi": "वैश्विक हार्डवेयर आपूर्ति श्रृंखला", "bn": "বৈশ্বিক হার্ডওয়্যার সরবরাহ শৃঙ্খল",
+        "vi": "Chuỗi cung ứng phần cứng toàn cầu", "th": "ห่วงโซ่อุปทานฮาร์ดแวร์โลก", "id": "Rantai pasok perangkat keras global", "ms": "Rantaian bekalan perkakasan global", "fil": "Pandaigdigang supply chain",
+    },
+    "all_categories": {
+        "en": "All categories", "ko": "전체 분류", "zh-Hans": "全部分类", "zh-Hant": "全部分類", "ja": "全カテゴリ",
+        "de": "Alle Kategorien", "fr": "Toutes catégories", "es": "Todas las categorías", "pt": "Todas as categorias", "it": "Tutte le categorie",
+        "nl": "Alle categorieën", "sv": "Alla kategorier", "no": "Alle kategorier", "da": "Alle kategorier", "fi": "Kaikki luokat",
+        "pl": "Wszystkie kategorie", "cs": "Všechny kategorie", "ru": "Все категории", "uk": "Усі категорії", "tr": "Tüm kategoriler",
+        "ar": "جميع الفئات", "he": "כל הקטגוריות", "fa": "همه دسته‌ها", "hi": "सभी श्रेणियाँ", "bn": "সব বিভাগ",
+        "vi": "Tất cả danh mục", "th": "ทุกหมวดหมู่", "id": "Semua kategori", "ms": "Semua kategori", "fil": "Lahat ng kategorya",
+    },
+    "all_countries": {
+        "en": "All countries", "ko": "전체 국가", "zh-Hans": "全部国家", "zh-Hant": "全部國家", "ja": "全ての国",
+        "de": "Alle Länder", "fr": "Tous les pays", "es": "Todos los países", "pt": "Todos os países", "it": "Tutti i paesi",
+        "nl": "Alle landen", "sv": "Alla länder", "no": "Alle land", "da": "Alle lande", "fi": "Kaikki maat",
+        "pl": "Wszystkie kraje", "cs": "Všechny země", "ru": "Все страны", "uk": "Усі країни", "tr": "Tüm ülkeler",
+        "ar": "جميع الدول", "he": "כל המדינות", "fa": "همه کشورها", "hi": "सभी देश", "bn": "সব দেশ",
+        "vi": "Tất cả quốc gia", "th": "ทุกประเทศ", "id": "Semua negara", "ms": "Semua negara", "fil": "Lahat ng bansa",
+    },
+    "total_records": {
+        "en": "Total records", "ko": "전체 레코드", "zh-Hans": "总记录数", "zh-Hant": "總記錄數", "ja": "総レコード数",
+        "de": "Einträge gesamt", "fr": "Total des entrées", "es": "Total de registros", "pt": "Total de registros", "it": "Totale record",
+        "nl": "Totaal records", "sv": "Totalt poster", "no": "Totalt poster", "da": "Samlede poster", "fi": "Tietueita yhteensä",
+        "pl": "Łącznie rekordów", "cs": "Celkem záznamů", "ru": "Всего записей", "uk": "Усього записів", "tr": "Toplam kayıt",
+        "ar": "إجمالي السجلات", "he": "סה\"כ רשומות", "fa": "کل رکوردها", "hi": "कुल रिकॉर्ड", "bn": "মোট রেকর্ড",
+        "vi": "Tổng số bản ghi", "th": "รายการทั้งหมด", "id": "Total rekaman", "ms": "Jumlah rekod", "fil": "Kabuuang tala",
+    },
+}
+
 keys = list(BY_LOCALE["en"].keys())
 assert list(BY_LOCALE.keys()) == LOCALES, "Locale list mismatch!"
 
@@ -2728,14 +2827,23 @@ for k in keys:
         assert val, f"Missing {loc}.{k}"
         messages[k][loc] = val
 
+for k, table in BIG_DATA_KEYS.items():
+    messages[k] = {}
+    for loc in LOCALES:
+        val = table.get(loc, "").strip()
+        assert val, f"Missing BIG_DATA_KEYS.{k}.{loc}"
+        messages[k][loc] = val
+
+all_keys = list(messages.keys())
+
 payload = {
-    "version": "1.0.0",
+    "version": "2.0.0",
     "as_of_date": "2026-12-30",
     "locale_count": len(LOCALES),
-    "key_count": len(keys),
+    "key_count": len(all_keys),
     "locales": LOCALES,
     "messages": messages,
 }
 
 OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-print(f"Wrote {OUT}: {len(keys)} keys x {len(LOCALES)} locales = {len(keys) * len(LOCALES)} translations.")
+print(f"Wrote {OUT}: {len(all_keys)} keys x {len(LOCALES)} locales = {len(all_keys) * len(LOCALES)} translations.")
