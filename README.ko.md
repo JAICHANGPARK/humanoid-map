@@ -2,14 +2,14 @@
 
 # 🌐 Global Humanoid Map
 
-**전 세계 휴머노이드 로봇 생태계 전체를 하나의 지도 위에 통합하는 오픈소스 인터랙티브 아틀라스 & 검증 데이터셋** — 연구/논문 · 오픈소스 · 하드웨어/BOM · 투자 · 상장주식 · 글로벌 뉴스 · 정책/표준 · 역사 · 30개 언어 리서치 문서
+**전 세계 휴머노이드 로봇 생태계 전체를 하나의 지도 위에 통합하는 오픈소스 인터랙티브 아틀라스 & 검증 데이터셋**: 연구/논문 · 오픈소스 · 하드웨어/BOM · 투자 · 상장주식 · 글로벌 뉴스 · 정책/표준 · 역사 · 30개 언어 리서치 문서
 
-[English](README.md) · **한국어**
+[English](README.md) · **한국어** · [日本語](README.ja.md) · [简体中文](README.zh-CN.md)
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0969da?style=flat-square&logo=githubpages&logoColor=white)](https://jaichangpark.github.io/humanoid-map/)
 [![Deploy Pages](https://img.shields.io/github/actions/workflow/status/JAICHANGPARK/humanoid-map/deploy-pages.yml?branch=main&label=deploy&style=flat-square)](https://github.com/JAICHANGPARK/humanoid-map/actions/workflows/deploy-pages.yml)
-[![Structured Records](https://img.shields.io/badge/records-5%2C347%20verified-2da44e?style=flat-square)](#데이터셋-규모-한눈에-보기)
-[![Map Pins](https://img.shields.io/badge/GeoJSON%20pins-1%2C425%20%C2%B7%207%20layers-1f6feb?style=flat-square)](#데이터셋-규모-한눈에-보기)
+[![Structured Records](https://img.shields.io/badge/records-5%2C374%20verified-2da44e?style=flat-square)](#데이터셋-규모-한눈에-보기)
+[![Map Pins](https://img.shields.io/badge/GeoJSON%20pins-1%2C631%20%C2%B7%2010%20layers-1f6feb?style=flat-square)](#데이터셋-규모-한눈에-보기)
 [![Languages](https://img.shields.io/badge/i18n-30%20languages%20%2B%20RTL-8250df?style=flat-square)](#주요-특징)
 [![Tech Stack](https://img.shields.io/badge/stack-React%2019%20%C2%B7%20TS%20%C2%B7%20MapLibre%20GL-3178c6?style=flat-square)](#아키텍처-및-기술-스택)
 
@@ -26,7 +26,7 @@
   <img src="assets/readme/hero-demo.gif" alt="Global Humanoid Map 데모 미리보기" width="100%" />
 </a>
 
-<sub>위 미리보기를 클릭하면 라이브 웹 서비스로 이동합니다 — <b>92개국 · 지도 핀 1,425개 · 검증 레코드 5,347건 · 30개 언어</b> (데이터 기준일: <code>2026-12-30</code>).</sub>
+<sub>위 미리보기를 클릭하면 라이브 웹 서비스로 이동합니다. <b>92개국 · 지도 핀 1,631개 · 검증 레코드 5,374건 · 30개 언어</b> (데이터 기준일: <code>2026-12-30</code>).</sub>
 
 </div>
 
@@ -44,7 +44,7 @@
       </a>
       <br />
       <strong><a href="https://jaichangpark.github.io/humanoid-map/?tab=map">1. 3D 글로브 & 2D 인터랙티브 아틀라스</a></strong><br />
-      <sub>MapLibre GL JS 기반 92개국 세계지도 위에서 7개 GeoJSON 레이어(1,425핀), 코로플레스 음영, 활성 도시 허브, 라이트/다크 테마를 실시간 전환합니다.</sub>
+      <sub>MapLibre GL JS 기반 92개국 세계지도 위에서 10개 GeoJSON 레이어(1,631핀), 코로플레스 음영, 활성 도시 허브, 라이트/다크 테마를 실시간 전환합니다.</sub>
     </td>
     <td width="50%" valign="top">
       <a href="https://jaichangpark.github.io/humanoid-map/?tab=map&view=civ">
@@ -80,7 +80,7 @@
       </a>
       <br />
       <strong><a href="https://jaichangpark.github.io/humanoid-map/?tab=opensource">5. 오픈소스 & 관계 그래프</a></strong><br />
-      <sub>시뮬레이션·제어·VLA/AI·하드웨어·데이터셋·텔레옵 6대 분야 GitHub 라이브 스타 검증 저장소 310개와 110노드/253엣지 관계 그래프를 제공합니다.</sub>
+      <sub>시뮬레이션·제어·VLA/AI·하드웨어·데이터셋·텔레옵 6대 분야 GitHub 라이브 스타 검증 저장소 315개와 110노드/253엣지 관계 그래프를 제공합니다.</sub>
     </td>
     <td width="50%" valign="top">
       <a href="https://jaichangpark.github.io/humanoid-map/?tab=capital">
@@ -124,7 +124,7 @@
       </a>
       <br />
       <strong><a href="https://jaichangpark.github.io/humanoid-map/?tab=docs">10. 30개 언어 문서 · RTL & OKF 그래프</a></strong><br />
-      <sub>12편의 딥리서치 보고서를 30개 언어(<code>ar</code>, <code>he</code>, <code>fa</code> RTL 완전 미러링 포함)와 OKF v0.3 지식 그래프 뷰어로 내장 열람합니다.</sub>
+      <sub>13편의 딥리서치 보고서를 30개 언어(<code>ar</code>, <code>he</code>, <code>fa</code> RTL 완전 미러링 포함)와 OKF v0.3 지식 그래프 뷰어로 내장 열람합니다.</sub>
     </td>
   </tr>
 </table>
@@ -137,16 +137,18 @@
 
 | 항목 | 규모 | 원본 파일 | 세부 구성 |
 | :--- | ---: | :--- | :--- |
-| **총 구조화 레코드** | **5,347** | `data/*.json` | 스키마·좌표 교차 검증 완료 |
-| **GeoJSON 지도 핀** | **1,425** | [`data/geo/global_all_layers.geojson`](data/geo/global_all_layers.geojson) | 7개 레이어: 연구소 `600` · 오픈소스 `310` · 로봇 `153` · 투자 `104` · 국가 `92` · 공급망 `94` · 정책 `72` |
+| **총 구조화 레코드** | **5,374** | `data/*.json` | 스키마·좌표 교차 검증 완료 |
+| **GeoJSON 지도 핀** | **1,631** | [`data/geo/global_all_layers.geojson`](data/geo/global_all_layers.geojson) | 10개 레이어: 연구소 `600` · 오픈소스 `315` · 로봇 `153` · 투자 `104` · 기업 `94` · 공급망 `94` · 국가 `92` · 상장주식 `85` · 정책 `72` · 공장실증 `22` |
 | **연구 논문** | **2,959** | [`data/papers.json`](data/papers.json) | 랜드마크 `31` · OpenAlex `982` · arXiv `1,946` (`1,991`편 기관 좌표 연결) |
 | **연도별 연구 추이** | **17년** | [`data/trends.json`](data/trends.json) | 다중 트랙 논문 추이 (`2010–2026`) |
 | **대학 및 연구소** | **600** | [`data/institutions.json`](data/institutions.json) | OpenAlex ROR ID 및 WGS84 좌표 |
-| **오픈소스 리포지토리** | **310** | [`data/opensource.json`](data/opensource.json) | GitHub 라이브 스타/포크 검증 · 논문 연결 `73`개 |
+| **오픈소스 리포지토리** | **315** | [`data/opensource.json`](data/opensource.json) | GitHub 라이브 스타/포크 검증 · 논문 연결 `73`개 |
 | **오픈소스 관계 그래프** | **110 / 253** | [`data/oss_graph.json`](data/oss_graph.json) | 노드 `110`개 · 엣지 `253`개 (논문-저장소 교차 링크) |
+| **소프트웨어 스택 분류** | **8계층 / 37태그** | [`data/software_stack.json`](data/software_stack.json) | 시뮬·제어·VLA·미들웨어 등 핵심 기술 태그 체계 |
 | **휴머노이드·치타로이드 로봇** | **153** | [`data/robots.json`](data/robots.json) | 스펙, USD 가격대, 온보드 연산/TOPS 및 하드웨어 구조 |
 | **휴머노이드·피지컬 AI 기업** | **94** | [`data/companies.json`](data/companies.json) | 국가별 OEM 및 피지컬 AI 기업 디렉토리 |
 | **핵심 부품 공급망** | **94** | [`data/supply_chain.json`](data/supply_chain.json) | 액추에이터·감속기·핸드·센서·반도체·배터리 |
+| **검증된 공장 실증·도입** | **22** | [`data/deployments.json`](data/deployments.json) | 실제 파일럿 및 다교대 생산라인 배치 사례 |
 | **투자 · M&A · IPO · 공공사업** | **104** | [`data/investments.json`](data/investments.json) | 출처가 명시된 라운드 및 국가 프로그램 |
 | **상장 로보틱스 주식** | **85** | [`data/stocks.json`](data/stocks.json) | Yahoo Finance 기반 국가·섹터별 스냅샷 |
 | **정책 · 규제 · ISO 표준** | **72** | [`data/policies.json`](data/policies.json) | 국가 전략, `ISO 10218:2025`, `ISO 25785-1`, `MIIT/TC8` |
@@ -154,7 +156,7 @@
 | **역사 타임라인** | **301** | [`data/timeline.json`](data/timeline.json) | `6`개 시대 · `26`개 연도별 스냅샷 (`1973–2026`) |
 | **미디어 · YouTube · 학회** | **107** | [`data/media_channels.json`](data/media_channels.json) | 공식 채널, 팟캐스트, 뉴스레터 및 Tier-1 학회 |
 | **로보틱스 용어사전** | **96** | [`data/glossary.json`](data/glossary.json) | ISO 8373 분류, BOM 용어 및 치타로이드 계보 |
-| **다국어 현지화 (`i18n`)** | **30개 언어** | [`i18n/`](i18n/) | `341` UI 키 × `30` = `10,230` 번역 + RTL(`ar`/`he`/`fa`) + 다국어 문서 |
+| **다국어 현지화 (`i18n`)** | **30개 언어** | [`i18n/`](i18n/) | `381` UI 키 × `30` = `11,430` 번역 + RTL(`ar`/`he`/`fa`) + 다국어 문서 |
 
 ---
 
@@ -177,7 +179,7 @@ humanoid-map/
 ├── .licenses/                          # OpenAlex & arXiv API 이용약관 고지 기록
 ├── assets/readme/                      # README 히어로 GIF 및 최적화 스크린샷
 ├── data/                               # 정본 JSON 데이터셋 & RFC 7946 GeoJSON (data/geo/)
-├── docs/                               # 12편 딥리서치 보고서 + 30개 언어 번역본
+├── docs/                               # 13편 딥리서치 보고서 + 30개 언어 번역본
 ├── i18n/                               # 30개 언어 로케일 메타데이터/스키마/번역 사전
 ├── okf/                                # OKF v0.3 지식 번들 및 시각화 뷰어
 ├── scripts/                            # 수집 · 빌드 · 링크 감사 · 검증 · 자산 동기화 스크립트
@@ -228,7 +230,7 @@ python3 scripts/validate_data.py            # 전체 정합성 최종 검증
 
 ## 📚 리서치 보고서 & OKF 번들
 
-12편의 전체 보고서는 웹 앱 내 [`Docs` 탭](https://jaichangpark.github.io/humanoid-map/?tab=docs)과 [`docs/README.md`](docs/README.md)에서 바로 열람할 수 있습니다.
+13편의 전체 보고서는 웹 앱 내 [`Docs` 탭](https://jaichangpark.github.io/humanoid-map/?tab=docs)과 [`docs/README.md`](docs/README.md)에서 바로 열람할 수 있습니다.
 
 | # | 문서 | 핵심 내용 |
 | :-: | :--- | :--- |
@@ -244,6 +246,7 @@ python3 scripts/validate_data.py            # 전체 정합성 최종 검증
 | 09 | [09-china-humanoid-deep-dive.md](docs/09-china-humanoid-deep-dive.md) | 중국 4대 클러스터, Top 대학, 로봇·공급망·VLA 생태계 심층 분석 |
 | 10 | [10-standards-and-core-technologies.md](docs/10-standards-and-core-technologies.md) | `MIIT/TC8 · HEIS 2026`, `GB/T`·`SJ/T` 규격, 오픈 플랫폼 및 7계층 스택 |
 | 11 | [11-global-humanoid-companies-by-country.md](docs/11-global-humanoid-companies-by-country.md) | 국가별 글로벌 휴머노이드·피지컬 AI 기업 94개사 디렉토리 |
+| 12 | [12-hardware-compute-and-deployments-deep-dive.md](docs/12-hardware-compute-and-deployments-deep-dive.md) | 2025–2026 온보드 컴퓨팅 실리콘, BOM, 검증된 공장 실증 22건 심층 분석 |
 
 > 구조화된 지식 번들 **Open Knowledge Folder (`okf/`)**는 [`okf/index.md`](okf/index.md)에서 확인할 수 있습니다.
 
