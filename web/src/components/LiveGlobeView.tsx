@@ -927,7 +927,7 @@ export function LiveGlobeView({
     { id: 'deployment', label: t('globe_flow_deployments', 'Deployments'), color: FLOW_COLORS.deployment },
     { id: 'research', label: t('globe_flow_research', 'Research'), color: FLOW_COLORS.research },
     { id: 'supply', label: t('globe_flow_supply', 'Supply chain'), color: FLOW_COLORS.supply },
-    { id: 'markets', label: t('globe_flow_markets', 'Markets'), color: FLOW_COLORS.markets },
+    { id: 'opensource', label: t('layer_opensource', 'Open source'), color: FLOW_COLORS.opensource },
   ];
 
   const resetView = () => {
@@ -1001,15 +1001,15 @@ export function LiveGlobeView({
           </div>
 
           <div className="globe-mode-switch" role="group" aria-label="Map view mode">
-            <button type="button" className="globe-mode-btn active" aria-pressed="true">
-              <Sparkles size={12} /> {t('mode_globe', 'Live Globe')}
-            </button>
             <button
               type="button"
               className="globe-mode-btn"
               onClick={() => onMapModeChange('atlas')}
             >
               {t('mode_atlas', 'Atlas Map')}
+            </button>
+            <button type="button" className="globe-mode-btn active" aria-pressed="true">
+              <Sparkles size={12} /> {t('mode_globe', 'Live Globe')}
             </button>
             <button
               type="button"

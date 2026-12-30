@@ -14,7 +14,7 @@ import {
   type CityHubRecord,
 } from './atlasMetrics';
 
-export type GlobeFlowKind = 'deployment' | 'research' | 'supply' | 'markets';
+export type GlobeFlowKind = 'deployment' | 'research' | 'supply' | 'opensource';
 
 export interface GlobeLandDot {
   x: number;
@@ -76,7 +76,7 @@ export const FLOW_COLORS: Record<GlobeFlowKind, string> = {
   deployment: '#E879F9', // luminous magenta-violet
   research: '#38BDF8',   // electric sky cyan
   supply: '#FBBF24',     // warm amber gold
-  markets: '#34D399',    // emerald market green
+  opensource: '#34D399', // emerald open-source graph
 };
 
 const DEG2RAD = Math.PI / 180;
@@ -315,7 +315,7 @@ export function buildGlobeBeacons(
     const [x, y, z] = latLngToVec3(h.lat, h.lng);
     let color = '#38BDF8';
     if (h.deployments_count > 0) color = FLOW_COLORS.deployment;
-    else if (h.stocks_count >= 2) color = FLOW_COLORS.markets;
+    else if (h.stocks_count >= 2) color = '#34D399';
     else if (h.robots_count >= 2) color = '#FB923C';
     else if (h.institutions_count >= 3) color = FLOW_COLORS.research;
     beacons.push({
@@ -465,103 +465,170 @@ export function buildGlobeArcs(
     }
   }
 
-  // 3. Global Hardware & Actuator Supply Chain Corridors
-  const findHub = (needle: string): CityHubRecord | undefined => {
-    const q = needle.toLowerCase();
-    return cityHubs.find((h) => h.city.toLowerCase().includes(q));
+  // 3. Real Hardware & Actuator Supply Chain Arcs (supply_chain.json used_by -> OEM HQ)
+  const GENERIC_OEM_NAMES = new Set([
+    'humanoid',
+    'robotics',
+    'robot',
+    'global',
+    'industrial',
+    'china',
+    'us',
+    'europe',
+  ]);
+  const normalizeOemKey = (raw: string) =>
+    raw.replace(/\s*\([^)]*\)/g, '').trim().toLowerCase();
+
+  type OemLoc = {
+    id: string;
+    name: string;
+    city: string;
+    country_code: string;
+    lat: number;
+    lng: number;
   };
-  const supplyCorridors: [string, string, string][] = [
-    ['Tokyo', 'San Jose', 'Harmonic Drive & Servo Actuators'],
-    ['Tokyo', 'Seoul', 'Precision Reducers & Bearings'],
-    ['Tokyo', 'Austin', 'Actuator & Sensor Supply'],
-    ['Hangzhou', 'Shenzhen', 'Planetary Roller Screws & Actuators'],
-    ['Shanghai', 'Munich', 'Joint Modules & Controls'],
-    ['Suzhou', 'Shanghai', 'Linear Actuator BOM'],
-    ['Zurich', 'Austin', 'Torque Sensors & Precision Drives'],
-    ['Munich', 'San Francisco', 'Motion Controllers & Safety PLC'],
-    ['Shenzhen', 'San Francisco', 'Motors, Batteries & LiDAR'],
-    ['Seoul', 'San Jose', 'HBM & Memory Compute Stack'],
-    ['Taipei', 'Santa Clara', 'AI Compute Foundry & Packaging'],
-    ['Boston', 'Seoul', 'Electric Atlas Engineering Chain'],
-  ];
-  supplyCorridors.forEach(([fromQ, toQ, desc], idx) => {
-    const a = findHub(fromQ);
-    const b = findHub(toQ);
-    if (!a || !b || a.id === b.id) return;
-    arcs.push({
-      id: `arc-sup-${idx}`,
-      kind: 'supply',
-      fromLabel: a.city,
-      toLabel: b.city,
-      fromCC: a.country_code,
-      toCC: b.country_code,
-      fromLat: a.lat,
-      fromLng: a.lng,
-      toLat: b.lat,
-      toLng: b.lng,
-      title: `${a.city} -> ${b.city}`,
-      subtitle: desc,
-      color: FLOW_COLORS.supply,
-      points: buildArcPoints(a.lat, a.lng, b.lat, b.lng, 32),
-      phaseOffset: (idx * 0.13 + 0.07) % 1,
-      speed: 0.11 + (idx % 4) * 0.015,
-      targetEntity: {
-        layer: 'city_hub',
-        id: b.id,
-        lat: b.lat,
-        lng: b.lng,
-        country_code: b.country_code,
-      },
-    });
+  const oemMap = new Map<string, OemLoc>();
+  for (const c of data.companies || []) {
+    const k = normalizeOemKey(c.name);
+    if (k && !GENERIC_OEM_NAMES.has(k)) {
+      oemMap.set(k, {
+        id: c.id,
+        name: c.name,
+        city: c.city,
+        country_code: c.country_code,
+        lat: c.lat,
+        lng: c.lng,
+      });
+    }
+  }
+  for (const r of data.robots) {
+    const ck = normalizeOemKey(r.company);
+    if (ck && !GENERIC_OEM_NAMES.has(ck) && !oemMap.has(ck)) {
+      oemMap.set(ck, {
+        id: r.id,
+        name: r.company,
+        city: r.city,
+        country_code: r.country_code,
+        lat: r.lat,
+        lng: r.lng,
+      });
+    }
+    const rk = normalizeOemKey(r.name);
+    if (rk.length >= 5 && !GENERIC_OEM_NAMES.has(rk)) {
+      oemMap.set(rk, {
+        id: r.id,
+        name: `${r.company} ${r.name}`,
+        city: r.city,
+        country_code: r.country_code,
+        lat: r.lat,
+        lng: r.lng,
+      });
+    }
+  }
+  const oemEntries = [...oemMap.entries()].sort((a, b) => b[0].length - a[0].length);
+  const matchOemTarget = (usedBy: string): OemLoc | null => {
+    const raw = normalizeOemKey(usedBy);
+    if (!raw || GENERIC_OEM_NAMES.has(raw)) return null;
+    const exact = oemMap.get(raw);
+    if (exact) return exact;
+    for (const [key, val] of oemEntries) {
+      if (key.length < 5 || GENERIC_OEM_NAMES.has(key)) continue;
+      const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      if (new RegExp(`\\b${escaped}\\b`, 'i').test(raw)) return val;
+    }
+    return null;
+  };
+
+  const seenSupplyPairs = new Set<string>();
+  let supIdx = 0;
+  for (const s of data.supplyChain || []) {
+    for (const targetLabel of s.used_by || []) {
+      const m = matchOemTarget(targetLabel);
+      if (!m) continue;
+      if (greatCircleKm(s.lat, s.lng, m.lat, m.lng) < 120) continue;
+      const pairKey = `${s.id}->${m.id}`;
+      if (seenSupplyPairs.has(pairKey)) continue;
+      seenSupplyPairs.add(pairKey);
+      arcs.push({
+        id: `arc-sup-${s.id}-${supIdx}`,
+        kind: 'supply',
+        fromLabel: `${s.company} (${s.city.split(',')[0]})`,
+        toLabel: `${m.name} (${m.city.split(',')[0]})`,
+        fromCC: s.country_code,
+        toCC: m.country_code,
+        fromLat: s.lat,
+        fromLng: s.lng,
+        toLat: m.lat,
+        toLng: m.lng,
+        title: `${s.company} -> ${m.name}`,
+        subtitle: `${s.category.replaceAll('_', ' ')} (${s.tier})`,
+        color: FLOW_COLORS.supply,
+        points: buildArcPoints(s.lat, s.lng, m.lat, m.lng, 32),
+        phaseOffset: hashPhase(pairKey),
+        speed: 0.11 + (supIdx % 4) * 0.015,
+        targetEntity: {
+          layer: 'supply_chain',
+          id: s.id,
+          lat: s.lat,
+          lng: s.lng,
+          country_code: s.country_code,
+        },
+      });
+      supIdx += 1;
+    }
+  }
+
+  // 4. Real Open-Source Dependency & Co-Paper Arcs (oss_graph.json edges -> opensource.json coords)
+  const repoById = new Map(data.opensource.map((o) => [o.id, o]));
+  const relationRank: Record<string, number> = {
+    builds_on: 3,
+    shared_paper: 2,
+    same_ecosystem: 1,
+  };
+  const sortedEdges = [...(data.ossGraph?.edges || [])].sort((a, b) => {
+    const rDiff = (relationRank[b.relation] || 0) - (relationRank[a.relation] || 0);
+    if (rDiff !== 0) return rDiff;
+    return (b.weight || 0) - (a.weight || 0);
   });
 
-  // 4. Public Robotics Markets & Listed Tech Corridors
-  const findStock = (ticker: string) =>
-    (data.stocks || []).find((s) => s.ticker.toUpperCase() === ticker.toUpperCase());
-  const marketPairs: [string, string][] = [
-    ['NVDA', '277810.KQ'],
-    ['NVDA', '6954.T'],
-    ['NVDA', '9880.HK'],
-    ['TSLA', '002050.SZ'],
-    ['TSLA', 'ABBN.SW'],
-    ['9880.HK', '6954.T'],
-    ['6954.T', 'ABBN.SW'],
-    ['277810.KQ', '9880.HK'],
-    ['BOTZ', 'NVDA'],
-    ['BOTZ', '6506.T'],
-    ['BOTZ', 'ABBN.SW'],
-    ['AMD', '005930.KS'],
-  ];
-  marketPairs.forEach(([t1, t2], idx) => {
-    const a = findStock(t1);
-    const b = findStock(t2);
-    if (!a || !b || a.id === b.id) return;
+  const seenOssCities = new Set<string>();
+  let ossIdx = 0;
+  for (const e of sortedEdges) {
+    if (ossIdx >= 18) break;
+    const a = repoById.get(e.source);
+    const b = repoById.get(e.target);
+    if (!a || !b || a.id === b.id) continue;
+    if (greatCircleKm(a.lat, a.lng, b.lat, b.lng) < 400) continue;
+    const cityPair = [a.city, b.city].sort().join('|');
+    if (seenOssCities.has(cityPair)) continue;
+    seenOssCities.add(cityPair);
     arcs.push({
-      id: `arc-mkt-${idx}`,
-      kind: 'markets',
-      fromLabel: `${a.ticker}`,
-      toLabel: `${b.ticker}`,
+      id: `arc-oss-${ossIdx}`,
+      kind: 'opensource',
+      fromLabel: `${a.name} (${a.city.split(',')[0]})`,
+      toLabel: `${b.name} (${b.city.split(',')[0]})`,
       fromCC: a.country_code,
       toCC: b.country_code,
       fromLat: a.lat,
       fromLng: a.lng,
       toLat: b.lat,
       toLng: b.lng,
-      title: `${a.company} (${a.ticker}) <-> ${b.ticker}`,
-      subtitle: `${a.exchange} <-> ${b.exchange}`,
-      color: FLOW_COLORS.markets,
+      title: `${a.name} -> ${b.name}`,
+      subtitle: `${e.relation.replaceAll('_', ' ')} · ${a.country_code} <-> ${b.country_code}`,
+      color: FLOW_COLORS.opensource,
       points: buildArcPoints(a.lat, a.lng, b.lat, b.lng, 32),
-      phaseOffset: (idx * 0.17 + 0.23) % 1,
-      speed: 0.13 + (idx % 3) * 0.02,
+      phaseOffset: hashPhase(`${a.id}-${b.id}`),
+      speed: 0.13 + (ossIdx % 3) * 0.018,
       targetEntity: {
-        layer: 'stock',
-        id: b.id,
-        lat: b.lat,
-        lng: b.lng,
-        country_code: b.country_code,
+        layer: 'opensource',
+        id: a.id,
+        lat: a.lat,
+        lng: a.lng,
+        country_code: a.country_code,
       },
     });
-  });
+    ossIdx += 1;
+  }
 
   return arcs;
 }

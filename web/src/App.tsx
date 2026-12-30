@@ -70,7 +70,7 @@ export function App() {
     } catch {
       // ignore
     }
-    return 'globe';
+    return 'atlas';
   });
   const [activeDoc, setActiveDoc] = useState<string | null>(null);
   const [selectedEntity, setSelectedEntity] = useState<SelectedEntity | null>(null);

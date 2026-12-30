@@ -1768,17 +1768,9 @@ export function WorldMapView({
           </div>
         )}
 
-        {/* View Mode Switcher: Live Globe <-> Atlas Map <-> Civilization 4X Hex Map */}
+        {/* View Mode Switcher: Atlas Map <-> Live Globe <-> Civilization 4X Hex Map */}
         {onMapModeChange && (
           <div className="map-mode-switch" role="group" aria-label="Map view mode">
-            <button
-              type="button"
-              className={`map-mode-btn ${mapMode === 'globe' ? 'active' : ''}`}
-              onClick={() => onMapModeChange('globe')}
-              aria-pressed={mapMode === 'globe'}
-            >
-              ✦ {t('mode_globe', 'Live Globe')}
-            </button>
             <button
               type="button"
               className={`map-mode-btn ${mapMode === 'atlas' ? 'active' : ''}`}
@@ -1786,6 +1778,14 @@ export function WorldMapView({
               aria-pressed={mapMode === 'atlas'}
             >
               {t('mode_atlas', 'Atlas Map')}
+            </button>
+            <button
+              type="button"
+              className={`map-mode-btn ${mapMode === 'globe' ? 'active' : ''}`}
+              onClick={() => onMapModeChange('globe')}
+              aria-pressed={mapMode === 'globe'}
+            >
+              ✦ {t('mode_globe', 'Live Globe')}
             </button>
             <button
               type="button"

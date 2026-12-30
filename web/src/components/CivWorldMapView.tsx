@@ -1024,11 +1024,11 @@ export function CivWorldMapView({
             </div>
 
             <div className="civ-mode-switch" role="group" aria-label="Map view mode">
-              <button type="button" className="civ-mode-btn" onClick={() => onMapModeChange('globe')}>
-                ✦ {t('mode_globe', 'Live Globe')}
-              </button>
               <button type="button" className="civ-mode-btn" onClick={() => onMapModeChange('atlas')}>
                 {t('mode_atlas', 'Atlas Map')}
+              </button>
+              <button type="button" className="civ-mode-btn" onClick={() => onMapModeChange('globe')}>
+                ✦ {t('mode_globe', 'Live Globe')}
               </button>
               <button type="button" className="civ-mode-btn active" aria-pressed="true">
                 {t('mode_civ', 'Civ Map')}
