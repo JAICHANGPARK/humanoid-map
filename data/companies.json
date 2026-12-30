@@ -564,7 +564,7 @@
       "unitree-b2",
       "unitree-h2"
     ],
-    "tracked_funding_usd_m": 236.0,
+    "tracked_funding_usd_m": 1136.0,
     "latest_valuation_usd_m": 1400.0,
     "commercial_partners": [
       "Global Research Labs",
@@ -1460,8 +1460,8 @@
     "robot_ids": [
       "sunday-memo"
     ],
-    "tracked_funding_usd_m": 35.0,
-    "latest_valuation_usd_m": null,
+    "tracked_funding_usd_m": 200.0,
+    "latest_valuation_usd_m": 1150.0,
     "commercial_partners": [
       "Benchmark",
       "Coatue"
@@ -3390,6 +3390,78 @@
     "summary_en": "Abu Dhabi's premier applied R&D institute launching the Middle East's first joint NVIDIA AI & Robotics lab.",
     "summary_ko": "아부다비 ATRC 산하 국책 연구기관으로 중동 최초 NVIDIA 합동 AI·로보틱스 랩을 통해 휴머노이드를 연구.",
     "official_url": "https://www.tii.ae/",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-hexagon-robotics",
+    "name": "Hexagon Robotics",
+    "native_name": "Hexagon AB",
+    "country_code": "CH",
+    "city": "Zurich",
+    "lat": 47.3769,
+    "lng": 8.5417,
+    "founded_year": 2024,
+    "company_type": "industrial_oem",
+    "listing_status": "public",
+    "ticker": "HEXAB.ST",
+    "stage": "pilot",
+    "flagship_robots": [
+      "AEON"
+    ],
+    "robot_ids": [
+      "hexagon-aeon"
+    ],
+    "tracked_funding_usd_m": null,
+    "latest_valuation_usd_m": null,
+    "commercial_partners": [
+      "BMW Group",
+      "NVIDIA",
+      "Maxon"
+    ],
+    "target_sectors": [
+      "automotive",
+      "industrial_mfg",
+      "inspection"
+    ],
+    "core_technology": "3D metrology, spatial intelligence, and wheeled-bipedal industrial humanoids (AEON)",
+    "summary_en": "Physical AI and robotics division of Hexagon AB developing the AEON industrial humanoid piloted at BMW Group Plant Leipzig.",
+    "summary_ko": "헥사곤(Hexagon AB)의 피지컬 AI·로보틱스 사업부로 BMW 라이프치히 공장에 투입된 산업용 휴머노이드 AEON을 개발.",
+    "official_url": "https://hexagon.com/company/divisions/robotics",
+    "opensource_repos_count": 0
+  },
+  {
+    "id": "comp-field-ai",
+    "name": "Field AI",
+    "native_name": null,
+    "country_code": "US",
+    "city": "Mission Viejo",
+    "lat": 33.6,
+    "lng": -117.672,
+    "founded_year": 2023,
+    "company_type": "physical_ai",
+    "listing_status": "private",
+    "ticker": null,
+    "stage": "commercial",
+    "flagship_robots": [
+      "Field Foundation Models"
+    ],
+    "robot_ids": [],
+    "tracked_funding_usd_m": 1014.0,
+    "latest_valuation_usd_m": 10000.0,
+    "commercial_partners": [
+      "NVIDIA",
+      "Bezos Expeditions",
+      "Khosla Ventures"
+    ],
+    "target_sectors": [
+      "physical_ai",
+      "foundation_model",
+      "industrial_mfg"
+    ],
+    "core_technology": "Universal risk-aware embodied AI autonomy layer running across humanoids, quadrupeds, and heavy equipment",
+    "summary_en": "Physical AI autonomy startup building universal robot-brain software for humanoids, quadrupeds, and industrial fleets.",
+    "summary_ko": "휴머노이드·사족보행·산업용 장비 전반에 적용되는 범용 피지컬 AI 자율주행·제어 두뇌를 개발하는 미국 유니콘.",
+    "official_url": "https://www.fieldai.com/",
     "opensource_repos_count": 0
   }
 ]

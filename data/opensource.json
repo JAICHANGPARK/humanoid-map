@@ -60,12 +60,12 @@
       "openpi",
       "isaac-gr00t",
       "gh-starvla-starvla",
+      "nvlabs-gr00t-wbc",
       "unitree-rl-gym",
+      "mujocolab-mjlab",
       "agibot-world",
       "mujoco-playground",
-      "gh-tonyzhaozh-act",
-      "gh-tonyzhaozh-aloha",
-      "asap"
+      "gh-tonyzhaozh-act"
     ]
   },
   {
@@ -135,11 +135,11 @@
       "gh-google-deepmind-dm-control",
       "gh-google-deepmind-mujoco-menagerie",
       "unitree-rl-gym",
+      "mujocolab-mjlab",
       "gh-nvlabs-protomotions",
       "mujoco-playground",
       "humanoid-gym",
-      "gh-agibottech-agibot-x1-infer",
-      "mujoco-mpc"
+      "gh-agibottech-agibot-x1-infer"
     ]
   },
   {
@@ -250,6 +250,7 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-facebookresearch-habitat-sim",
+      "calvin-benchmark",
       "gh-benelot-pybullet-gym"
     ]
   },
@@ -440,13 +441,13 @@
       "gh-nvidia-cosmos",
       "isaac-gr00t",
       "gh-isaac-sim-isaacsim",
+      "nvlabs-gr00t-wbc",
+      "mujocolab-mjlab",
       "gh-leggedrobotics-rsl-rl",
       "gh-leggedrobotics-legged-gym",
       "gh-nvlabs-protomotions",
       "asap",
-      "gh-unitreerobotics-unitree-rl-lab",
-      "gh-abizovnuralem-go2-omniverse",
-      "gh-open-x-humanoid-tienkung-lab"
+      "gh-unitreerobotics-unitree-rl-lab"
     ]
   },
   {
@@ -508,7 +509,8 @@
       "gh-nvidia-cosmos",
       "isaac-lab",
       "gh-rlinf-rlinf",
-      "gh-starvla-starvla"
+      "gh-starvla-starvla",
+      "nvlabs-gr00t-wbc"
     ]
   },
   {
@@ -1118,8 +1120,7 @@
     "related_repo_ids": [
       "gh-thu-ml-tianshou",
       "gh-opendilab-di-engine",
-      "gh-openrl-lab-openrl",
-      "gh-denisyarats-pytorch-sac"
+      "gh-openrl-lab-openrl"
     ]
   },
   {
@@ -1448,14 +1449,14 @@
     "related_repo_ids": [
       "isaac-lab",
       "unitree-rl-gym",
+      "mujocolab-mjlab",
       "gh-leggedrobotics-legged-gym",
       "mujoco-playground",
       "humanoid-gym",
       "gh-agibottech-agibot-x1-train",
       "ocs2",
       "gh-improbable-ai-walk-these-ways",
-      "gh-open-x-humanoid-tienkung-lab",
-      "humanplus"
+      "gh-open-x-humanoid-tienkung-lab"
     ]
   },
   {
@@ -1971,7 +1972,6 @@
       "curated-asap-2025"
     ],
     "related_repo_ids": [
-      "lerobot",
       "isaac-lab",
       "gh-zhengyiluo-phc",
       "omnih2o"
@@ -2136,8 +2136,7 @@
     "paper_urls": [],
     "linked_paper_ids": [],
     "related_repo_ids": [
-      "ocs2",
-      "gh-legubiao-quadruped-ros2-control"
+      "ocs2"
     ]
   },
   {
@@ -2340,6 +2339,7 @@
     "related_repo_ids": [
       "mujoco",
       "gh-newton-physics-newton",
+      "mujocolab-mjlab",
       "gh-google-brax",
       "mujoco-playground",
       "gh-unitreerobotics-unitree-rl-mjlab"
@@ -2369,16 +2369,13 @@
     "paper_urls": [],
     "linked_paper_ids": [],
     "related_repo_ids": [
-      "lerobot",
+      "nvlabs-gr00t-wbc",
       "unitree-rl-gym",
-      "gh-robfiras-loco-mujoco",
       "gh-unitreerobotics-unitree-sdk2",
-      "gh-unitreerobotics-unitree-mujoco",
       "opentelevision",
-      "omnih2o",
       "gh-unitreerobotics-unitree-sdk2-python",
-      "humanoid-bench",
-      "gh-unitreerobotics-unitree-lerobot"
+      "gh-unitreerobotics-unitree-lerobot",
+      "gh-unitreerobotics-unitree-sim-isaaclab"
     ]
   },
   {
@@ -2679,8 +2676,7 @@
     "related_repo_ids": [
       "mujoco",
       "gh-unitreerobotics-unitree-sdk2",
-      "gh-unitreerobotics-unitree-mujoco",
-      "gh-legubiao-quadruped-ros2-control"
+      "gh-unitreerobotics-unitree-mujoco"
     ]
   },
   {
@@ -2713,7 +2709,7 @@
       "arxiv-2611.26293"
     ],
     "related_repo_ids": [
-      "gh-unitreerobotics-xr-teleoperate"
+      "nvlabs-gr00t-wbc"
     ]
   },
   {
@@ -2741,6 +2737,7 @@
     "paper_urls": [],
     "linked_paper_ids": [],
     "related_repo_ids": [
+      "nvlabs-gr00t-wbc",
       "unitree-rl-gym",
       "gh-unitreerobotics-xr-teleoperate",
       "gh-fan-ziqi-rl-sar",
@@ -2749,8 +2746,7 @@
       "omnih2o",
       "gh-unitreerobotics-unitree-ros2",
       "gh-unitreerobotics-unitree-lerobot",
-      "gh-teddy-liao-walk-these-ways-go2",
-      "gh-unitreerobotics-unitree-sim-isaaclab"
+      "gh-teddy-liao-walk-these-ways-go2"
     ]
   },
   {
@@ -2919,8 +2915,7 @@
       "ros2",
       "gh-unitreerobotics-unitree-sdk2",
       "gh-unitreerobotics-unitree-ros2",
-      "gh-unitreerobotics-unitree-sdk2-python",
-      "gh-unitreerobotics-unitree-rl-mjlab"
+      "gh-unitreerobotics-unitree-sdk2-python"
     ]
   },
   {
@@ -2949,8 +2944,8 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "mujoco",
+      "nvlabs-gr00t-wbc",
       "unitree-rl-gym",
-      "gh-unitreerobotics-xr-teleoperate",
       "gh-fan-ziqi-rl-sar",
       "gh-unitreerobotics-unitree-sdk2",
       "gh-unitreerobotics-unitree-rl-lab",
@@ -3351,7 +3346,8 @@
     "related_repo_ids": [
       "openvla",
       "gh-sage-physicalai-internnav",
-      "gh-simpler-env-simplerenv"
+      "gh-simpler-env-simplerenv",
+      "calvin-benchmark"
     ]
   },
   {
@@ -3627,9 +3623,9 @@
     "paper_urls": [],
     "linked_paper_ids": [],
     "related_repo_ids": [
+      "nvlabs-gr00t-wbc",
       "gh-leggedrobotics-legged-gym",
       "asap",
-      "gh-unitreerobotics-xr-teleoperate",
       "gh-unitreerobotics-unitree-sdk2",
       "opentelevision",
       "gh-nvlabs-hover"
@@ -3873,8 +3869,7 @@
       "unitree-rl-gym",
       "gh-unitreerobotics-unitree-sdk2",
       "gh-eclipse-cyclonedds-cyclonedds",
-      "gh-unitreerobotics-unitree-mujoco",
-      "gh-legubiao-quadruped-ros2-control"
+      "gh-unitreerobotics-unitree-mujoco"
     ]
   },
   {
@@ -4203,8 +4198,7 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "gh-google-deepmind-mujoco-menagerie",
-      "gh-arise-initiative-robosuite",
-      "gh-unitreerobotics-xr-teleoperate"
+      "gh-arise-initiative-robosuite"
     ]
   },
   {
@@ -4324,8 +4318,8 @@
     "linked_paper_ids": [],
     "related_repo_ids": [
       "isaac-lab",
-      "gh-google-deepmind-mujoco-warp",
-      "gh-eclipse-cyclonedds-cyclonedds"
+      "mujocolab-mjlab",
+      "gh-google-deepmind-mujoco-warp"
     ]
   },
   {
@@ -4769,13 +4763,9 @@
       "mujoco",
       "gym"
     ],
-    "paper_urls": [
-      "https://arxiv.org/abs/1812.05905"
-    ],
+    "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": [
-      "gh-ikostrikov-pytorch-a2c-ppo-acktr-gail"
-    ]
+    "related_repo_ids": []
   },
   {
     "id": "gh-legubiao-quadruped-ros2-control",
@@ -4808,11 +4798,7 @@
     ],
     "paper_urls": [],
     "linked_paper_ids": [],
-    "related_repo_ids": [
-      "gh-qiayuanl-legged-control",
-      "gh-fan-ziqi-rl-sar",
-      "gh-unitreerobotics-unitree-ros2"
-    ]
+    "related_repo_ids": []
   },
   {
     "id": "gh-unitreerobotics-unitree-sim-isaaclab",
@@ -5275,7 +5261,7 @@
     "paper_urls": [],
     "linked_paper_ids": [],
     "related_repo_ids": [
-      "gh-nvlabs-alpamayo2-edge-robotics"
+      "nvlabs-gr00t-wbc"
     ]
   },
   {
@@ -9212,7 +9198,7 @@
     "paper_urls": [],
     "linked_paper_ids": [],
     "related_repo_ids": [
-      "gh-nvlabs-gr00t-visualsim2real"
+      "nvlabs-gr00t-wbc"
     ]
   },
   {
@@ -9484,5 +9470,189 @@
     "paper_urls": [],
     "linked_paper_ids": [],
     "related_repo_ids": []
+  },
+  {
+    "id": "nvlabs-mimicgen",
+    "name": "MimicGen",
+    "repo_url": "https://github.com/NVlabs/mimicgen",
+    "category": "datasets",
+    "license": "Custom / See repo",
+    "org": "NVIDIA Research",
+    "country_code": "US",
+    "city": "Santa Clara, CA",
+    "lat": 37.3708,
+    "lng": -121.9665,
+    "language": "Python",
+    "platforms": [
+      "Franka",
+      "UR5",
+      "Robosuite"
+    ],
+    "summary": "Data generation system synthesizing large-scale imitation learning datasets from a small seed set of human demonstrations.",
+    "stars": 688,
+    "forks": 121,
+    "pushed_at": "2026-10-21",
+    "topics": [],
+    "paper_urls": [
+      "https://arxiv.org/abs/2310.17596"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "nvlabs-gr00t-wbc"
+    ]
+  },
+  {
+    "id": "nvlabs-dexmimicgen",
+    "name": "DexMimicGen",
+    "repo_url": "https://github.com/NVlabs/dexmimicgen",
+    "category": "datasets",
+    "license": "Custom / See repo",
+    "org": "NVIDIA Research",
+    "country_code": "US",
+    "city": "Santa Clara, CA",
+    "lat": 37.3708,
+    "lng": -121.9665,
+    "language": "Python",
+    "platforms": [
+      "GR-1",
+      "Bimanual Dexterous Hands"
+    ],
+    "summary": "Automated synthetic data generation for bimanual and dexterous humanoid manipulation from few human teleoperation demos.",
+    "stars": 308,
+    "forks": 30,
+    "pushed_at": "2025-12-06",
+    "topics": [],
+    "paper_urls": [],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "nvlabs-gr00t-wbc"
+    ]
+  },
+  {
+    "id": "mujocolab-mjlab",
+    "name": "mjlab",
+    "repo_url": "https://github.com/mujocolab/mjlab",
+    "category": "simulation_rl",
+    "license": "Apache-2.0",
+    "org": "MuJoCo Lab",
+    "country_code": "US",
+    "city": "Mountain View, CA",
+    "lat": 37.422,
+    "lng": -122.0841,
+    "language": "Python",
+    "platforms": [
+      "Unitree G1",
+      "Universal"
+    ],
+    "summary": "Lightweight Isaac Lab-style manager-based RL API powered by GPU-accelerated MuJoCo-Warp for legged and humanoid robots.",
+    "stars": 3596,
+    "forks": 644,
+    "pushed_at": "2026-12-22",
+    "topics": [
+      "isaaclab",
+      "mujoco",
+      "mujoco-warp",
+      "reinforcement-learning",
+      "robotics-simulation"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2601.22074"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "lerobot",
+      "mujoco",
+      "isaac-lab",
+      "gh-leggedrobotics-rsl-rl",
+      "gh-google-deepmind-mujoco-warp",
+      "gh-unitreerobotics-unitree-rl-mjlab"
+    ]
+  },
+  {
+    "id": "nvlabs-gr00t-wbc",
+    "name": "GR00T-WholeBodyControl",
+    "repo_url": "https://github.com/NVlabs/GR00T-WholeBodyControl",
+    "category": "wbc_control",
+    "license": "Custom / See repo",
+    "org": "NVIDIA Research",
+    "country_code": "US",
+    "city": "Santa Clara, CA",
+    "lat": 37.3708,
+    "lng": -121.9665,
+    "language": "Python",
+    "platforms": [
+      "Unitree G1",
+      "Unitree H1",
+      "Fourier GR-1"
+    ],
+    "summary": "Unified humanoid whole-body control (WBC) platform powering decoupled controllers in Isaac GR00T N1.5, N1.6, and GEAR-SONIC.",
+    "stars": 4047,
+    "forks": 655,
+    "pushed_at": "2026-11-03",
+    "topics": [],
+    "paper_urls": [
+      "https://arxiv.org/abs/2511.07820"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "lerobot",
+      "isaac-lab",
+      "isaac-gr00t",
+      "gh-unitreerobotics-xr-teleoperate",
+      "gh-robfiras-loco-mujoco",
+      "gh-unitreerobotics-unitree-sdk2",
+      "gh-unitreerobotics-unitree-mujoco",
+      "omnih2o",
+      "nvlabs-mimicgen",
+      "gh-nvlabs-gr00t-visualsim2real"
+    ]
+  },
+  {
+    "id": "calvin-benchmark",
+    "name": "CALVIN",
+    "repo_url": "https://github.com/mees/calvin",
+    "category": "datasets",
+    "license": "MIT",
+    "org": "University of Freiburg",
+    "country_code": "DE",
+    "city": "Freiburg",
+    "lat": 47.999,
+    "lng": 7.8421,
+    "language": "Python",
+    "platforms": [
+      "Franka",
+      "Language-Conditioned Manipulation"
+    ],
+    "summary": "Standard benchmark for language-conditioned policy learning on long-horizon multi-step robot manipulation tasks.",
+    "stars": 1011,
+    "forks": 130,
+    "pushed_at": "2025-09-08",
+    "topics": [
+      "computer-vision",
+      "deep-learning",
+      "grounding",
+      "manipulation",
+      "natural-language-processing",
+      "pytorch",
+      "robotics",
+      "vision",
+      "vision-and-language",
+      "vision-language"
+    ],
+    "paper_urls": [
+      "https://arxiv.org/abs/2112.03227",
+      "https://arxiv.org/abs/2204.06252",
+      "https://arxiv.org/abs/2210.01911",
+      "https://arxiv.org/abs/2210.15629",
+      "https://arxiv.org/abs/2305.19075",
+      "https://arxiv.org/abs/2310.10639",
+      "https://arxiv.org/abs/2311.01378",
+      "https://arxiv.org/abs/2312.13139"
+    ],
+    "linked_paper_ids": [],
+    "related_repo_ids": [
+      "gh-bulletphysics-bullet3",
+      "gh-opendrivelab-univla"
+    ]
   }
 ]

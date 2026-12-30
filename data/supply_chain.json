@@ -1747,5 +1747,68 @@
     ],
     "official_url": "https://www.molicel.com/",
     "notes": "Ultra-high-discharge-rate cells favored for burst-torque dynamic legged robots."
+  },
+  {
+    "id": "sc-huawei-ascend",
+    "company": "Huawei (Ascend & Cloud Embodied AI)",
+    "country_code": "CN",
+    "city": "Shenzhen",
+    "lat": 22.652,
+    "lng": 114.0596,
+    "category": "compute_silicon",
+    "tier": "Tier 1",
+    "flagship_products": [
+      "Ascend AI Chips",
+      "Pangu Embodied AI Model",
+      "OpenHarmony / KaihongOS"
+    ],
+    "used_by": [
+      "Leju Kuavo",
+      "Chinese Embodied AI Innovation Centers"
+    ],
+    "official_url": "https://www.huawei.com/",
+    "notes": "Domestic Chinese AI silicon, embodied foundation model, and OpenHarmony robotics OS ecosystem anchor."
+  },
+  {
+    "id": "sc-rockchip",
+    "company": "Rockchip Electronics (瑞芯微)",
+    "country_code": "CN",
+    "city": "Fuzhou",
+    "lat": 26.0745,
+    "lng": 119.2965,
+    "category": "compute_silicon",
+    "tier": "Tier 1",
+    "flagship_products": [
+      "RK3588",
+      "RK3588S Edge AI SoC"
+    ],
+    "used_by": [
+      "AgiBot Lingxi X1/X2",
+      "Noetix N2"
+    ],
+    "official_url": "https://www.rock-chips.com/",
+    "notes": "Cost-efficient 8-core ARM edge SoC (6 TOPS NPU) widely adopted in compact humanoids and auxiliary control boards."
+  },
+  {
+    "id": "sc-byd-electronics",
+    "company": "BYD Electronics / FinDreams Powertrain",
+    "country_code": "CN",
+    "city": "Shenzhen",
+    "lat": 22.6914,
+    "lng": 114.3446,
+    "category": "battery_power",
+    "tier": "Tier 1",
+    "flagship_products": [
+      "High-Rate Robot Battery Packs",
+      "48V Power Electronics",
+      "Precision Structural Modules"
+    ],
+    "used_by": [
+      "AgiBot",
+      "UBTECH",
+      "BYD Internal Robotics"
+    ],
+    "official_url": "https://www.byd.com/",
+    "notes": "EV-scale battery pack, motor-drive, and chassis manufacturing partner supplying China's embodied AI OEMs."
   }
 ]

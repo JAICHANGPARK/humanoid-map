@@ -82,6 +82,7 @@ def main() -> None:
         "opensource.json",
         "investments.json",
         "policies.json",
+        "deployments.json",
         "media_channels.json",
         "news.json",
         "stocks.json",
@@ -183,7 +184,7 @@ def main() -> None:
         if isinstance(c.get("lat"), (int, float)) and isinstance(c.get("lng"), (int, float)):
             centroids[cc] = (float(c["lat"]), float(c["lng"]))
 
-    for fname in ["companies.json", "robots.json", "supply_chain.json", "institutions.json", "opensource.json", "investments.json", "policies.json", "stocks.json"]:
+    for fname in ["companies.json", "robots.json", "supply_chain.json", "institutions.json", "opensource.json", "investments.json", "policies.json", "deployments.json", "stocks.json"]:
         for rec in loaded.get(fname, []):
             label = f"{fname}:{rec.get('id') or rec.get('openalex_id')}"
             cc = rec.get("country_code", "")

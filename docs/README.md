@@ -22,6 +22,7 @@
 | 09 | [09-china-humanoid-deep-dive.md](./09-china-humanoid-deep-dive.md) | 중국 휴머노이드 생태계 심층 분석(4대 지역 클러스터, Top 15 대학, 49개 로봇, 29개 공급망, 오픈소스 VLA, 표준·수출통제) |
 | 10 | [10-standards-and-core-technologies.md](./10-standards-and-core-technologies.md) | 중국 공통 규격(`MIIT/TC8 · HEIS 2026`, `GB/T 48316–48317`, `SJ/T 12353–12357`), 오픈소스 플랫폼(`OpenLoong`, `Tiangong`, `Lingxi X1`), 국제표준 및 7계층 기술 스택 |
 | 11 | [11-global-humanoid-companies-by-country.md](./11-global-humanoid-companies-by-country.md) | 전 세계 19개국 92개 휴머노이드·피지컬 AI 기업 디렉토리(티커, 투자, 파트너십, 핵심 기술, 대표 플랫폼) |
+| 12 | [12-hardware-compute-and-deployments-deep-dive.md](./12-hardware-compute-and-deployments-deep-dive.md) | 온보드 컴퓨팅(CPU/GPU/SoC/TOPS), BOM, 가격대, 22개 공장·물류 실증, 시뮬·벤치마크, 2025–2027 규제 종합 딥리서치 |
 
 ## 2. 데이터셋 요약 (`data/`, `i18n/`)
 

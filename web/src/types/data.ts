@@ -492,6 +492,26 @@ export interface TimelineDataset {
   yearly_snapshots: TimelineYearSnapshot[];
 }
 
+export interface DeploymentRecord {
+  id: string;
+  customer: string;
+  sector: string;
+  robot_id: string;
+  robot_name: string;
+  oem: string;
+  site_name: string;
+  city: string;
+  country_code: string;
+  lat: number;
+  lng: number;
+  status: string;
+  start_year: number;
+  task_summary: string;
+  verified_metrics: string;
+  source_url: string;
+  source_name: string;
+}
+
 export interface HumanoidDatasetBundle {
   countries: CountryRecord[];
   companies: CompanyRecord[];
@@ -505,6 +525,7 @@ export interface HumanoidDatasetBundle {
   ossGraph: OssGraphDataset;
   investments: InvestmentRecord[];
   policies: PolicyRecord[];
+  deployments: DeploymentRecord[];
   stocks: StockRecord[];
   media: MediaChannelRecord[];
   news: NewsRecord[];

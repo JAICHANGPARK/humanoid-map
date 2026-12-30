@@ -20,6 +20,9 @@ This index covers all deep-research reports, data dictionaries, and visual diagr
 | 07 | [07-robotics-taxonomy-and-glossary.md](./07-robotics-taxonomy-and-glossary.md) | Taxonomy (humanoid, android, cheetaroid) and 30-lang glossary |
 | 08 | [08-data-dictionary-and-sources.md](./08-data-dictionary-and-sources.md) | JSON/GeoJSON schemas, OpenAlex/arXiv queries, licenses |
 | 09 | [09-china-humanoid-deep-dive.md](./09-china-humanoid-deep-dive.md) | China ecosystem deep dive: 4 clusters, top 15 universities, 49 robots, 29 BOM firms |
+| 10 | [10-standards-and-core-technologies.md](./10-standards-and-core-technologies.md) | China shared standards (HEIS, GB/T, SJ/T), open platforms, international standards, 7-layer tech stack |
+| 11 | [11-global-humanoid-companies-by-country.md](./11-global-humanoid-companies-by-country.md) | Global directory of 94 humanoid and physical AI companies across 19 countries |
+| 12 | [12-hardware-compute-and-deployments-deep-dive.md](./12-hardware-compute-and-deployments-deep-dive.md) | Onboard compute (CPU/GPU/SoC/TOPS), BOM, pricing, 22 factory deployments, benchmarks, 2025–2027 standards |
 
 ## 2. Validated dataset summary (`data/`, `i18n/`)
 

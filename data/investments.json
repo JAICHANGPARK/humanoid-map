@@ -360,12 +360,12 @@
     "city": "Hangzhou",
     "lat": 30.1869,
     "lng": 120.1931,
-    "round_type": "IPO (Shanghai)",
-    "amount_usd_m": null,
+    "round_type": "IPO (SSE)",
+    "amount_usd_m": 900.0,
     "valuation_usd_m": null,
     "date": "2026-08-01",
     "lead_investors": [
-      "Public Market Listing"
+      "Shanghai Stock Exchange (SSE)"
     ],
     "source_url": "https://www.unitree.com/",
     "source_name": "Unitree Robotics Official"
@@ -1813,5 +1813,60 @@
     ],
     "source_url": "https://www.ubtrobot.com/",
     "source_name": "UBTECH Robotics Official"
+  },
+  {
+    "id": "inv-fieldai-2025-a",
+    "entity": "Field AI",
+    "country_code": "US",
+    "city": "Mission Viejo, CA",
+    "lat": 33.6,
+    "lng": -117.672,
+    "round_type": "Series A",
+    "amount_usd_m": 314.0,
+    "valuation_usd_m": 2000.0,
+    "date": "2025-08-20",
+    "lead_investors": [
+      "Bezos Expeditions",
+      "Prysm Capital",
+      "Temasek"
+    ],
+    "source_url": "https://www.fieldai.com/",
+    "source_name": "Field AI Official"
+  },
+  {
+    "id": "inv-fieldai-2026-b",
+    "entity": "Field AI",
+    "country_code": "US",
+    "city": "Mission Viejo, CA",
+    "lat": 33.6,
+    "lng": -117.672,
+    "round_type": "Growth",
+    "amount_usd_m": 700.0,
+    "valuation_usd_m": 10000.0,
+    "date": "2026-10-15",
+    "lead_investors": [
+      "NVentures",
+      "Khosla Ventures",
+      "Intel Capital"
+    ],
+    "source_url": "https://www.fieldai.com/",
+    "source_name": "Field AI Official"
+  },
+  {
+    "id": "inv-sunday-2026-b",
+    "entity": "Sunday Robotics",
+    "country_code": "US",
+    "city": "Mountain View, CA",
+    "lat": 37.3861,
+    "lng": -122.0839,
+    "round_type": "Series B",
+    "amount_usd_m": 165.0,
+    "valuation_usd_m": 1150.0,
+    "date": "2026-03-18",
+    "lead_investors": [
+      "Coatue"
+    ],
+    "source_url": "https://www.sunday.ai/",
+    "source_name": "Sunday Robotics Official"
   }
 ]

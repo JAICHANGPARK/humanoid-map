@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Download, ExternalLink, MapPin, Search } from 'lucide-react';
-import type { CompanyRecord, RobotRecord, SupplyChainRecord } from '../types/data';
+import type { CompanyRecord, DeploymentRecord, RobotRecord, SupplyChainRecord } from '../types/data';
 import { downloadCsv } from '../utils/exportData';
 import { extractDomain } from '../utils/urlMeta';
 import { RobotVisual } from './RobotVisual';
@@ -10,6 +10,7 @@ interface RobotsMarketViewProps {
   companies: CompanyRecord[];
   robots: RobotRecord[];
   supplyChain: SupplyChainRecord[];
+  deployments: DeploymentRecord[];
   locale: string;
   formatUSD: (m: number | null) => string;
   onLocateCompany: (company: CompanyRecord) => void;
@@ -121,6 +122,7 @@ export function RobotsMarketView({
   companies,
   robots,
   supplyChain,
+  deployments,
   locale,
   formatUSD,
   onLocateCompany,
@@ -150,6 +152,16 @@ export function RobotsMarketView({
   const [scCategory, setScCategory] = useState('ALL');
   const [scCountry, setScCountry] = useState('ALL');
   const [scLimit, setScLimit] = useState(40);
+
+  const [deploySector, setDeploySector] = useState('ALL');
+  const deploySectors = useMemo(
+    () => Array.from(new Set(deployments.map((d) => d.sector))).sort(),
+    [deployments]
+  );
+  const filteredDeployments = useMemo(
+    () => deployments.filter((d) => deploySector === 'ALL' || d.sector === deploySector),
+    [deployments, deploySector]
+  );
 
   const [scatterMode, setScatterMode] = useState<'dof_payload' | 'height_weight'>('dof_payload');
   const [distMode, setDistMode] = useState<'stage' | 'form' | 'supply'>('stage');
@@ -1044,6 +1056,110 @@ export function RobotsMarketView({
             </button>
           </div>
         )}
+
+        {/* Verified Factory & Warehouse Deployments */}
+        <section style={{ marginTop: 32, marginBottom: 28 }}>
+          <div className="filter-bar" style={{ justifyContent: 'space-between', marginBottom: 10 }}>
+            <h2 className="section-heading" style={{ margin: 0 }}>
+              {t('deployments_title', 'Verified factory & warehouse deployments')} ({filteredDeployments.length})
+            </h2>
+            <button
+              type="button"
+              className="export-btn"
+              onClick={() => downloadCsv('humanoid-map-deployments.csv', filteredDeployments)}
+            >
+              <Download size={14} /> {t('export_csv', 'Export CSV')}
+            </button>
+          </div>
+
+          <div className="compute-family-pills" style={{ marginBottom: 12 }}>
+            <button
+              type="button"
+              className={`compute-family-pill ${deploySector === 'ALL' ? 'active' : ''}`}
+              onClick={() => setDeploySector('ALL')}
+            >
+              {t('all_sectors', 'All sectors')} <span className="num">({deployments.length})</span>
+            </button>
+            {deploySectors.map((sec) => (
+              <button
+                key={sec}
+                type="button"
+                className={`compute-family-pill ${deploySector === sec ? 'active' : ''}`}
+                onClick={() => setDeploySector((prev) => (prev === sec ? 'ALL' : sec))}
+              >
+                {sec.replaceAll('_', ' ')} <span className="num">({deployments.filter((d) => d.sector === sec).length})</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="table-wrap">
+            <table className="editorial-table">
+              <thead>
+                <tr>
+                  <th>{t('deployment_customer', 'Customer & site')}</th>
+                  <th>{t('layer_robots', 'Robots')}</th>
+                  <th>{t('deployment_task', 'Task & verified metrics')}</th>
+                  <th>{t('stage', 'Stage')}</th>
+                  <th>{t('location', 'Location')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredDeployments.map((d) => {
+                  const linkedRobot = robots.find((r) => r.id === d.robot_id);
+                  const statusLabel =
+                    d.status === 'commercial_contract'
+                      ? t('deployment_status_contract', 'Commercial')
+                      : d.status === 'training_center'
+                        ? 'Training center'
+                        : t('deployment_status_pilot', 'Active pilot');
+                  return (
+                    <tr key={d.id}>
+                      <td>
+                        <strong>{d.customer}</strong>
+                        <div style={{ color: 'var(--text-muted)', fontSize: 12 }}>
+                          {d.site_name} · {d.city}, {countryName(d.country_code)}
+                        </div>
+                      </td>
+                      <td>
+                        <strong>{d.robot_name}</strong>
+                        <div style={{ color: 'var(--text-muted)', fontSize: 12 }}>
+                          {d.oem} · {d.start_year}
+                        </div>
+                      </td>
+                      <td style={{ maxWidth: 380 }}>
+                        <div>{d.task_summary}</div>
+                        <div style={{ color: 'var(--text-muted)', fontSize: 12, marginTop: 2 }}>
+                          {d.verified_metrics}
+                        </div>
+                      </td>
+                      <td>
+                        <span className={`deploy-status-badge ${d.status}`}>{statusLabel}</span>
+                      </td>
+                      <td style={{ whiteSpace: 'nowrap' }}>
+                        <div className="inline-links" style={{ gap: 10 }}>
+                          {linkedRobot && (
+                            <button
+                              type="button"
+                              className="text-action"
+                              onClick={() => onLocate(linkedRobot)}
+                              style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}
+                            >
+                              <MapPin size={13} /> {t('locate', 'Locate')}
+                            </button>
+                          )}
+                          <a href={d.source_url} target="_blank" rel="noreferrer" title={d.source_name} style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>
+                            <span className="source-domain">{extractDomain(d.source_url)}</span>
+                            <ExternalLink size={12} />
+                          </a>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
 
         {/* Global Hardware Supply Chain Directory */}
         <section style={{ marginTop: 24 }}>

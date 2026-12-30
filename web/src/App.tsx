@@ -169,6 +169,7 @@ export function App() {
             companies={data.companies}
             robots={data.robots}
             supplyChain={data.supplyChain}
+            deployments={data.deployments}
             locale={locale}
             formatUSD={formatUSD}
             onLocateCompany={(c) => {
