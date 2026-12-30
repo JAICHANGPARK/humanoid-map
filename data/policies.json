@@ -9,7 +9,8 @@
     "year": 2025,
     "status": "published",
     "summary": "First major overhaul since 2011; introduces Application-Safety Principle, absorbs ISO/TS 15066 cobot rules, and adds robot cybersecurity provisions (US ANSI/A3 R15.06-2025).",
-    "source_url": "https://www.iso.org/"
+    "source_url": "https://www.iso.org/",
+    "source_name": "ISO Standards"
   },
   {
     "id": "pol-iso-25785-1",
@@ -21,7 +22,8 @@
     "year": 2026,
     "status": "draft_cd",
     "summary": "Dedicated safety standard closing the gap for bipeds, quadrupeds, and balancing humanoids—addressing loss-of-power collapse, impact forces, and dynamic safety zones.",
-    "source_url": "https://www.iso.org/"
+    "source_url": "https://www.iso.org/",
+    "source_name": "ISO Standards"
   },
   {
     "id": "pol-cn-miit-2023",
@@ -33,7 +35,8 @@
     "year": 2023,
     "status": "active",
     "summary": "Blueprint establishing humanoid robotics as a strategic pillar for mass production by 2025 and global leadership in embodied AI supply chains by 2027.",
-    "source_url": "https://www.miit.gov.cn/"
+    "source_url": "https://www.miit.gov.cn/",
+    "source_name": "MIIT China"
   },
   {
     "id": "pol-cn-standards-2026",
@@ -45,7 +48,8 @@
     "year": 2026,
     "status": "active",
     "summary": "Standardization across hardware modularity, brain-like computing, dexterous hands, and safety/ethics rules (machine identity disclosure, emotion-mode off switch).",
-    "source_url": "https://www.humanoidsdaily.com/"
+    "source_url": "https://www.therobotreport.com/",
+    "source_name": "The Robot Report"
   },
   {
     "id": "pol-cn-export-controls",
@@ -57,7 +61,8 @@
     "year": 2026,
     "status": "active",
     "summary": "Targeted supply-chain protection measures governing sensitive robotic locomotion hardware and core embodied AI tech.",
-    "source_url": "https://www.globaltimes.cn/"
+    "source_url": "https://www.globaltimes.cn/",
+    "source_name": "China Robotics Component Export Controls (Legged Locomotion Tech) (globaltimes.cn)"
   },
   {
     "id": "pol-kr-k-humanoid",
@@ -69,7 +74,8 @@
     "year": 2025,
     "status": "active",
     "summary": "MOTIE-led consortium of 40+ conglomerates, startups, and universities (Hyundai, LG, Samsung, Rainbow, KAIST, SNU) mobilizing KRW 1T+ by 2030 across hardware and robot AI tracks.",
-    "source_url": "https://www.korea.net/"
+    "source_url": "https://www.korea.net/",
+    "source_name": "K-Humanoid Alliance (M.AX Alliance) (korea.net)"
   },
   {
     "id": "pol-kr-safety-2026",
@@ -81,7 +87,8 @@
     "year": 2026,
     "status": "active",
     "summary": "MOTIE & MOEL guidelines defining operational zones, thermal/battery safety, and emergency stops enabling fence-free shared industrial humanoid workflows.",
-    "source_url": "https://www.news1.kr/"
+    "source_url": "https://www.news1.kr/",
+    "source_name": "South Korea Humanoid Safety Compliance Guidelines (news1.kr)"
   },
   {
     "id": "pol-us-market-dual-use",
@@ -93,7 +100,8 @@
     "year": 2025,
     "status": "active",
     "summary": "Market-led innovation complemented by NSF/DARPA physical AI grants, ANSI/A3 R15.06-2025 safety adoption, and supply-chain reshoring focus.",
-    "source_url": "https://www.automate.org/"
+    "source_url": "https://www.automate.org/",
+    "source_name": "A3 (Assoc. for Advancing Automation)"
   },
   {
     "id": "pol-jp-moonshot-3",
@@ -105,7 +113,8 @@
     "year": 2020,
     "status": "active",
     "summary": "Targets autonomous co-evolving AI robots adapting alongside humans in aging societies by 2050, coordinated by Cabinet Office, JST, and NEDO.",
-    "source_url": "https://www.jst.go.jp/moonshot/"
+    "source_url": "https://www.jst.go.jp/moonshot/",
+    "source_name": "JST Japan (Moonshot)"
   },
   {
     "id": "pol-eu-machinery-2023",
@@ -117,7 +126,8 @@
     "year": 2023,
     "status": "enforcing_2027",
     "summary": "Replaces 2006/42/EC (mandatory Jan 20, 2027) directly across EU member states; mandates legal compliance for AI safety functions and cyber-safety.",
-    "source_url": "https://eur-lex.europa.eu/"
+    "source_url": "https://eur-lex.europa.eu/",
+    "source_name": "EUR-Lex (EU Law)"
   },
   {
     "id": "pol-eu-ai-act",
@@ -129,7 +139,8 @@
     "year": 2026,
     "status": "active",
     "summary": "Risk-based AI regulation aligning high-risk embodied AI compliance directly through the EU Machinery Regulation compliance gateway.",
-    "source_url": "https://eur-lex.europa.eu/"
+    "source_url": "https://eur-lex.europa.eu/",
+    "source_name": "EUR-Lex (EU Law)"
   },
   {
     "id": "pol-de-rig",
@@ -141,7 +152,8 @@
     "year": 2024,
     "status": "active",
     "summary": "BMBF-backed €20M+ decentralized national network uniting TUM, KIT, TU Berlin, DLR, DFKI, Max Planck, and Fraunhofer for AI-based robotics and humanoids.",
-    "source_url": "https://www.uni-bonn.de/"
+    "source_url": "https://www.uni-bonn.de/",
+    "source_name": "Robotics Institute Germany (RIG) (uni-bonn.de)"
   },
   {
     "id": "pol-gb-aria",
@@ -153,7 +165,8 @@
     "year": 2025,
     "status": "active",
     "summary": "High-risk, high-reward funding agency accelerating tactile dexterity, locomotion hardware-software integration, and UK translation hubs.",
-    "source_url": "https://www.aria.org.uk/"
+    "source_url": "https://www.aria.org.uk/",
+    "source_name": "UK ARIA"
   },
   {
     "id": "pol-fr-2030",
@@ -165,7 +178,8 @@
     "year": 2024,
     "status": "active",
     "summary": "CNRS/Inria/CEA-led national program targeting frugal embodied AI, human-robot interaction, and sovereign European humanoid ecosystems.",
-    "source_url": "https://www.cnrs.fr/"
+    "source_url": "https://www.cnrs.fr/",
+    "source_name": "France 2030 / PEPR Robotics (cnrs.fr)"
   },
   {
     "id": "pol-ch-eth-ai",
@@ -177,7 +191,8 @@
     "year": 2024,
     "status": "active",
     "summary": "Builds on NCCR Robotics heritage to translate academic legged/aerial robotics into spin-outs (ANYbotics, Gravis, etc.).",
-    "source_url": "https://ai.ethz.ch/"
+    "source_url": "https://ai.ethz.ch/",
+    "source_name": "ETH AI Center"
   },
   {
     "id": "pol-ca-ai-strategy",
@@ -189,7 +204,8 @@
     "year": 2024,
     "status": "active",
     "summary": "Federal AI ecosystem support paired with public-capital investments into commercial humanoids (e.g., Sanctuary AI).",
-    "source_url": "https://cifar.ca/"
+    "source_url": "https://cifar.ca/",
+    "source_name": "Pan-Canadian AI Strategy & BDC/InBC Robotics Backing (cifar.ca)"
   },
   {
     "id": "pol-sg-nrp",
@@ -201,7 +217,8 @@
     "year": 2024,
     "status": "active",
     "summary": "Public-private testbed focusing on fleet interoperability (Open-RMF), healthcare/logistics deployment, and MOM workplace safety.",
-    "source_url": "https://www.nrp.gov.sg/"
+    "source_url": "https://www.nrp.gov.sg/",
+    "source_name": "Singapore NRP"
   },
   {
     "id": "pol-in-meity",
@@ -213,7 +230,8 @@
     "year": 2025,
     "status": "active",
     "summary": "Targets positioning India as a global Physical AI & robotics hub by 2030 via BIS standards, regulatory sandboxes, and public procurement.",
-    "source_url": "https://www.meity.gov.in/"
+    "source_url": "https://www.meity.gov.in/",
+    "source_name": "MeitY India"
   },
   {
     "id": "pol-sa-vision2030",
@@ -225,7 +243,8 @@
     "year": 2024,
     "status": "active",
     "summary": "Combines sovereign capital (Aramco Prosperity7, PIF), domestic humanoids (QSS), and smart-city deployment testbeds.",
-    "source_url": "https://www.vision2030.gov.sa/"
+    "source_url": "https://www.vision2030.gov.sa/",
+    "source_name": "Saudi Vision 2030"
   },
   {
     "id": "pol-ae-ai2031",
@@ -237,7 +256,8 @@
     "year": 2024,
     "status": "active",
     "summary": "Positions Abu Dhabi and Dubai as global capital, research (MBZUAI), and pilot hubs for autonomous and embodied AI systems.",
-    "source_url": "https://ai.gov.ae/"
+    "source_url": "https://ai.gov.ae/",
+    "source_name": "UAE AI Office"
   },
   {
     "id": "pol-au-nrs",
@@ -249,7 +269,8 @@
     "year": 2024,
     "status": "active",
     "summary": "Focuses on safe adoption, mining/agritech field robotics, workforce transition, and sovereign capability.",
-    "source_url": "https://www.industry.gov.au/"
+    "source_url": "https://www.industry.gov.au/",
+    "source_name": "Australia DISR"
   },
   {
     "id": "pol-tw-smart-machinery",
@@ -261,7 +282,8 @@
     "year": 2025,
     "status": "active",
     "summary": "Leverages precision CNC, bearings, sensors, and AI chip fabs (TSMC/Foxconn/Delta) as the hardware backbone for global humanoids.",
-    "source_url": "https://www.moea.gov.tw/"
+    "source_url": "https://www.moea.gov.tw/",
+    "source_name": "MOEA Taiwan"
   },
   {
     "id": "pol-it-ai-robotics",
@@ -273,7 +295,8 @@
     "year": 2024,
     "status": "active",
     "summary": "Supports cognitive humanoids (IIT iCub/ergoCub) and industrial automation adoption across SMEs.",
-    "source_url": "https://www.iit.it/"
+    "source_url": "https://www.iit.it/",
+    "source_name": "IIT (Italy)"
   },
   {
     "id": "pol-nl-robotics",
@@ -285,7 +308,8 @@
     "year": 2024,
     "status": "active",
     "summary": "Anchors academic excellence (TU Delft, Twente, Eindhoven) in compliant mechatronics and autonomous manipulation.",
-    "source_url": "https://nlaic.com/"
+    "source_url": "https://aic4nl.nl/",
+    "source_name": "AIC4NL Netherlands"
   },
   {
     "id": "pol-il-innovation",
@@ -297,7 +321,8 @@
     "year": 2025,
     "status": "active",
     "summary": "Supports deep-tech spinouts in computer vision, tactile sensors, and foundation AI for humanoids.",
-    "source_url": "https://innovationisrael.org.il/"
+    "source_url": "https://innovationisrael.org.il/",
+    "source_name": "Israel Innovation Authority"
   },
   {
     "id": "pol-es-eurorobotics",
@@ -309,7 +334,8 @@
     "year": 2024,
     "status": "active",
     "summary": "Backs EU-funded bipedal locomotion, torque control, and service robotics via PAL Robotics, CSIC-UPC IRI.",
-    "source_url": "https://www.eu-robotics.net/"
+    "source_url": "https://www.eu-robotics.net/",
+    "source_name": "Spain PERTE / euRobotics Ecosystem (Barcelona Hub) (eu-robotics.net)"
   },
   {
     "id": "pol-iso-8373-2021",
@@ -321,7 +347,8 @@
     "year": 2021,
     "status": "published",
     "summary": "Core international ontology defining robot, industrial/service robot, autonomy, and manipulator terms.",
-    "source_url": "https://www.iso.org/standard/75539.html"
+    "source_url": "https://www.iso.org/standard/75539.html",
+    "source_name": "ISO Standards"
   },
   {
     "id": "pol-iso-13482-2014",
@@ -333,7 +360,8 @@
     "year": 2014,
     "status": "under_revision",
     "summary": "Safety requirements for personal care, mobile servant, and physical assistant robots (revision underway for humanoids).",
-    "source_url": "https://www.iso.org/standard/53820.html"
+    "source_url": "https://www.iso.org/standard/53820.html",
+    "source_name": "ISO Standards"
   },
   {
     "id": "pol-iso-ts-15066",
@@ -345,7 +373,8 @@
     "year": 2016,
     "status": "absorbed_by_10218",
     "summary": "Bio-mechanical force/pressure limits for human-robot contact; integrated into ISO 10218:2025.",
-    "source_url": "https://www.iso.org/standard/62996.html"
+    "source_url": "https://www.iso.org/standard/62996.html",
+    "source_name": "ISO Standards"
   },
   {
     "id": "pol-iso-12100",
@@ -357,7 +386,8 @@
     "year": 2010,
     "status": "published",
     "summary": "Foundational risk-assessment methodology required for CE marking and humanoid deployment approvals.",
-    "source_url": "https://www.iso.org/standard/51528.html"
+    "source_url": "https://www.iso.org/standard/51528.html",
+    "source_name": "ISO Standards"
   },
   {
     "id": "pol-iso-13849-2023",
@@ -369,7 +399,8 @@
     "year": 2023,
     "status": "published",
     "summary": "Performance Level (PL) requirements for safety-rated hardware/software in robotics.",
-    "source_url": "https://www.iso.org/standard/73481.html"
+    "source_url": "https://www.iso.org/standard/73481.html",
+    "source_name": "ISO Standards"
   },
   {
     "id": "pol-iec-61508",
@@ -381,7 +412,8 @@
     "year": 2010,
     "status": "published",
     "summary": "Cross-industry functional safety standard defining Safety Integrity Levels (SIL 1–4).",
-    "source_url": "https://www.iec.ch/"
+    "source_url": "https://www.iec.ch/",
+    "source_name": "IEC Standards"
   },
   {
     "id": "pol-iec-62443",
@@ -393,7 +425,8 @@
     "year": 2024,
     "status": "published",
     "summary": "Cybersecurity framework referenced by ISO 10218:2025 and EU Machinery Regulation.",
-    "source_url": "https://www.iec.ch/"
+    "source_url": "https://www.iec.ch/",
+    "source_name": "IEC Standards"
   },
   {
     "id": "pol-ieee-1872-1",
@@ -405,7 +438,8 @@
     "year": 2024,
     "status": "published",
     "summary": "Formal ontology standard for autonomous robotics knowledge and task representation.",
-    "source_url": "https://standards.ieee.org/"
+    "source_url": "https://standards.ieee.org/",
+    "source_name": "IEEE Standards"
   },
   {
     "id": "pol-ansi-r1506-2025",
@@ -417,7 +451,8 @@
     "year": 2025,
     "status": "published",
     "summary": "North American national adoption of ISO 10218:2025 for industrial and collaborative robots.",
-    "source_url": "https://www.automate.org/"
+    "source_url": "https://www.automate.org/",
+    "source_name": "A3 (Assoc. for Advancing Automation)"
   },
   {
     "id": "pol-us-ul-4600",
@@ -429,7 +464,8 @@
     "year": 2023,
     "status": "published",
     "summary": "Safety-case standard for autonomous vehicles and mobile robotic systems.",
-    "source_url": "https://ul.org/"
+    "source_url": "https://ul.org/",
+    "source_name": "UL Standards & Engagement"
   },
   {
     "id": "pol-us-nist-ai-rmf",
@@ -441,7 +477,8 @@
     "year": 2024,
     "status": "published",
     "summary": "Voluntary AI safety and governance framework increasingly applied to embodied/VLA models.",
-    "source_url": "https://www.nist.gov/itl/ai-risk-management-framework"
+    "source_url": "https://www.nist.gov/itl/ai-risk-management-framework",
+    "source_name": "NIST (U.S.)"
   },
   {
     "id": "pol-us-chips-export",
@@ -453,7 +490,8 @@
     "year": 2025,
     "status": "active",
     "summary": "Restrictions on frontier AI accelerators affecting training clusters for embodied foundation models.",
-    "source_url": "https://www.bis.gov/"
+    "source_url": "https://www.bis.gov/",
+    "source_name": "U.S. BIS"
   },
   {
     "id": "pol-us-pittsburgh-arm",
@@ -465,7 +503,8 @@
     "year": 2024,
     "status": "active",
     "summary": "Public-private robotics institute accelerating factory automation in Pittsburgh.",
-    "source_url": "https://arminstitute.org/"
+    "source_url": "https://arminstitute.org/",
+    "source_name": "ARM Institute"
   },
   {
     "id": "pol-cn-beijing-action-2023",
@@ -477,7 +516,8 @@
     "year": 2023,
     "status": "active",
     "summary": "Yizhuang humanoid cluster, Beijing Humanoid Innovation Center, and 10B RMB fund.",
-    "source_url": "https://www.beijing.gov.cn/"
+    "source_url": "https://www.beijing.gov.cn/",
+    "source_name": "Beijing Municipal Gov."
   },
   {
     "id": "pol-cn-shanghai-action-2023",
@@ -489,7 +529,8 @@
     "year": 2023,
     "status": "active",
     "summary": "Zhangjiang Robotics Valley, OpenLoong center, and AgiBot World dataset infrastructure.",
-    "source_url": "https://www.shanghai.gov.cn/"
+    "source_url": "https://www.shanghai.gov.cn/",
+    "source_name": "Shanghai Municipal Gov."
   },
   {
     "id": "pol-cn-shenzhen-2025",
@@ -501,7 +542,8 @@
     "year": 2025,
     "status": "active",
     "summary": "Targets 100B+ RMB embodied AI cluster anchored by UBTECH, LimX, EngineAI, and Dobot.",
-    "source_url": "https://www.sz.gov.cn/"
+    "source_url": "https://www.sz.gov.cn/",
+    "source_name": "Shenzhen Municipal Gov."
   },
   {
     "id": "pol-cn-zhejiang-2024",
@@ -513,7 +555,8 @@
     "year": 2024,
     "status": "active",
     "summary": "Supports Hangzhou robotics ecosystem (Unitree, DEEP Robotics, Zhejiang Univ.).",
-    "source_url": "https://www.zj.gov.cn/"
+    "source_url": "https://www.zj.gov.cn/",
+    "source_name": "Zhejiang Provincial Gov."
   },
   {
     "id": "pol-cn-hefei-2024",
@@ -525,7 +568,8 @@
     "year": 2024,
     "status": "active",
     "summary": "Builds regional actuator, EV supply chain, and USTC robotics synergy.",
-    "source_url": "https://www.ah.gov.cn/"
+    "source_url": "https://www.ah.gov.cn/",
+    "source_name": "Anhui Provincial Gov."
   },
   {
     "id": "pol-cn-tc591",
@@ -537,7 +581,8 @@
     "year": 2025,
     "status": "active",
     "summary": "Coordinates GB/T humanoid safety, actuator, interface, and embodied intelligence standards.",
-    "source_url": "https://www.sac.gov.cn/"
+    "source_url": "https://www.sac.gov.cn/",
+    "source_name": "SAC China Standards"
   },
   {
     "id": "pol-kr-intelligent-robots-act",
@@ -549,7 +594,8 @@
     "year": 2024,
     "status": "active",
     "summary": "Statutory framework governing South Korea's 2024–2028 public-private robotics roadmap.",
-    "source_url": "https://www.motie.go.kr/"
+    "source_url": "https://www.motie.go.kr/",
+    "source_name": "MOTIE Korea"
   },
   {
     "id": "pol-kr-ai-basic-act",
@@ -561,7 +607,8 @@
     "year": 2025,
     "status": "enacted",
     "summary": "Risk-tiered AI governance law impacting autonomous embodied agents and humanoids.",
-    "source_url": "https://www.msit.go.kr/"
+    "source_url": "https://www.msit.go.kr/",
+    "source_name": "MSIT Korea"
   },
   {
     "id": "pol-kr-daegu-testbed",
@@ -573,7 +620,8 @@
     "year": 2024,
     "status": "active",
     "summary": "Large-scale public outdoor/indoor safety validation testbed for service and humanoid robots.",
-    "source_url": "https://www.kiria.org/"
+    "source_url": "https://www.kiria.org/",
+    "source_name": "KIRIA Korea"
   },
   {
     "id": "pol-jp-ai-robot-strategy",
@@ -585,7 +633,8 @@
     "year": 2024,
     "status": "active",
     "summary": "METI initiative pairing Japan's precision component strength with foundation AI models.",
-    "source_url": "https://www.meti.go.jp/"
+    "source_url": "https://www.meti.go.jp/",
+    "source_name": "METI Japan"
   },
   {
     "id": "pol-jp-ai-act-2025",
@@ -597,7 +646,8 @@
     "year": 2025,
     "status": "enacted",
     "summary": "Innovation-friendly AI governance legislation encouraging robotics deployment.",
-    "source_url": "https://www.cao.go.jp/"
+    "source_url": "https://www.cao.go.jp/",
+    "source_name": "Cabinet Office Japan"
   },
   {
     "id": "pol-eu-cyber-resilience",
@@ -609,7 +659,8 @@
     "year": 2024,
     "status": "enacted",
     "summary": "Mandatory cybersecurity lifecycle rules for connected robots and smart actuators sold in the EU.",
-    "source_url": "https://digital-strategy.ec.europa.eu/"
+    "source_url": "https://digital-strategy.ec.europa.eu/",
+    "source_name": "European Commission"
   },
   {
     "id": "pol-eu-data-act",
@@ -621,7 +672,8 @@
     "year": 2025,
     "status": "active",
     "summary": "Regulates access and portability of machine-generated telemetry and operational data.",
-    "source_url": "https://digital-strategy.ec.europa.eu/"
+    "source_url": "https://digital-strategy.ec.europa.eu/",
+    "source_name": "European Commission"
   },
   {
     "id": "pol-de-bavaria-hightech",
@@ -633,7 +685,8 @@
     "year": 2024,
     "status": "active",
     "summary": "State funding anchor behind Munich's MIRMI, Agile Robots, and DLR ecosystem.",
-    "source_url": "https://www.bayern.de/"
+    "source_url": "https://www.bayern.de/",
+    "source_name": "Bavaria State Gov."
   },
   {
     "id": "pol-gb-ai-safety-inst",
@@ -645,7 +698,8 @@
     "year": 2024,
     "status": "active",
     "summary": "Safety evaluation framework extending toward autonomous physical systems.",
-    "source_url": "https://www.aisi.gov.uk/"
+    "source_url": "https://www.aisi.gov.uk/",
+    "source_name": "UK AI Safety Institute"
   },
   {
     "id": "pol-dk-odense-robotics",
@@ -657,7 +711,8 @@
     "year": 2024,
     "status": "active",
     "summary": "National hub supporting cobot, mobile manipulator, and gripping startups.",
-    "source_url": "https://www.odenserobotics.dk/"
+    "source_url": "https://www.odenserobotics.dk/",
+    "source_name": "Odense Robotics"
   },
   {
     "id": "pol-at-rti-strategy",
@@ -669,7 +724,8 @@
     "year": 2024,
     "status": "active",
     "summary": "Federal R&D funding program for industrial automation and trustworthy robotics.",
-    "source_url": "https://www.ffg.at/"
+    "source_url": "https://www.ffg.at/",
+    "source_name": "FFG Austria"
   },
   {
     "id": "pol-se-vinnova-ai",
@@ -681,7 +737,8 @@
     "year": 2024,
     "status": "active",
     "summary": "Innovation agency supporting autonomous manufacturing and industrial robotics.",
-    "source_url": "https://www.vinnova.se/"
+    "source_url": "https://www.vinnova.se/",
+    "source_name": "Vinnova Sweden"
   },
   {
     "id": "pol-fi-business-finland",
@@ -693,7 +750,8 @@
     "year": 2024,
     "status": "active",
     "summary": "Deep-tech funding for autonomous forestry, maritime, and mobile robotics.",
-    "source_url": "https://www.businessfinland.fi/"
+    "source_url": "https://www.businessfinland.fi/",
+    "source_name": "Business Finland"
   },
   {
     "id": "pol-pl-ncbr-robotics",
@@ -705,7 +763,8 @@
     "year": 2024,
     "status": "active",
     "summary": "National R&D grants boosting Central European robotics startups and factories.",
-    "source_url": "https://www.gov.pl/web/ncbr-en"
+    "source_url": "https://www.gov.pl/web/ncbr-en",
+    "source_name": "Gov.pl / NCBR Poland"
   },
   {
     "id": "pol-my-nrr2030",
@@ -717,7 +776,8 @@
     "year": 2021,
     "status": "active",
     "summary": "Aims to establish Malaysia as a regional robotics assembly and semiconductor hub.",
-    "source_url": "https://www.mosti.gov.my/"
+    "source_url": "https://www.mosti.gov.my/",
+    "source_name": "MOSTI Malaysia"
   },
   {
     "id": "pol-th-eec-robotics",
@@ -729,7 +789,8 @@
     "year": 2024,
     "status": "active",
     "summary": "Tax incentives and industrial parks promoting robotics deployment in Southeast Asia.",
-    "source_url": "https://www.eeco.or.th/"
+    "source_url": "https://www.eeco.or.th/",
+    "source_name": "Thailand EEC"
   },
   {
     "id": "pol-vn-ai-strategy-2030",
@@ -741,6 +802,7 @@
     "year": 2024,
     "status": "active",
     "summary": "Supports domestic robotics R&D, assembly diversification, and engineering talent.",
-    "source_url": "https://www.most.gov.vn/"
+    "source_url": "https://www.most.gov.vn/",
+    "source_name": "MOST Vietnam"
   }
 ]

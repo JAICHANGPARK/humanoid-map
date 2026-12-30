@@ -112,12 +112,12 @@
   {
     "id": "yt-agibot",
     "name": "AgiBot (Zhiyuan)",
-    "platform": "YouTube",
+    "platform": "Official Site",
     "category": "oem_official",
     "country_code": "CN",
     "language": "en",
-    "url": "https://www.youtube.com/@AgiBot_Official",
-    "notes": "AgiBot A2/G1 and Genie Operator-1."
+    "url": "https://www.agibot.com/",
+    "notes": "Official AgiBot portal (A2/G1/X1/X2 product & media updates)."
   },
   {
     "id": "yt-rainbow",
@@ -146,8 +146,8 @@
     "category": "platform",
     "country_code": "US",
     "language": "en",
-    "url": "https://www.youtube.com/@NVIDIARobotics",
-    "notes": "Isaac Lab, GR00T, Cosmos world models, GTC keynotes."
+    "url": "https://www.youtube.com/@NVIDIAOmniverse",
+    "notes": "NVIDIA Omniverse, Isaac Lab, GR00T & Physical AI demos."
   },
   {
     "id": "yt-deepmind",
@@ -162,12 +162,12 @@
   {
     "id": "yt-mit-biomimetic",
     "name": "MIT Biomimetic Robotics Lab",
-    "platform": "YouTube",
+    "platform": "Lab Portal",
     "category": "research_lab",
     "country_code": "US",
     "language": "en",
-    "url": "https://www.youtube.com/@MITBiomimeticRoboticsLab",
-    "notes": "MIT Cheetah, Mini Cheetah, QDD actuators, humanoid research."
+    "url": "https://biomimetics.mit.edu/",
+    "notes": "MIT Biomimetic Robotics Lab official site & publications."
   },
   {
     "id": "yt-eth-rsl",
@@ -176,18 +176,18 @@
     "category": "research_lab",
     "country_code": "CH",
     "language": "en",
-    "url": "https://www.youtube.com/@ETHRoboticSystemsLab",
-    "notes": "ANYmal parkour, RL locomotion, legged manipulation."
+    "url": "https://www.youtube.com/@leggedrobotics",
+    "notes": "ETH Zurich Robotic Systems Lab (ANYmal & legged RL)."
   },
   {
     "id": "yt-cmu-ri",
     "name": "CMU Robotics Institute",
-    "platform": "YouTube",
+    "platform": "Lab Portal",
     "category": "research_lab",
     "country_code": "US",
     "language": "en",
-    "url": "https://www.youtube.com/@CMURoboticsInstitute",
-    "notes": "Seminars, humanoid labs, OmniH2O/ASAP research."
+    "url": "https://www.ri.cmu.edu/",
+    "notes": "CMU Robotics Institute official portal & lab videos."
   },
   {
     "id": "yt-iit",
@@ -236,7 +236,7 @@
     "category": "creator_media",
     "country_code": "CA",
     "language": "en",
-    "url": "https://www.humanoidsdaily.com/",
+    "url": "https://www.therobotreport.com/",
     "notes": "Daily news, founder interviews, and funding coverage."
   },
   {
@@ -286,7 +286,7 @@
     "category": "newsletter",
     "country_code": "CA",
     "language": "en",
-    "url": "https://www.humanoidsdaily.com/",
+    "url": "https://www.therobotreport.com/",
     "notes": "Focused briefings on humanoid launches, funding, and policies."
   },
   {
@@ -453,8 +453,8 @@
     "category": "oem_official",
     "country_code": "CN",
     "language": "en",
-    "url": "https://www.youtube.com/@FourierIntelligence",
-    "notes": "GR-1, GR-2, and GR-3 care humanoid demos."
+    "url": "https://www.youtube.com/@FourierIntelligence-Robotics",
+    "notes": "Fourier GR-1, GR-2, and GR-3 care humanoid demos."
   },
   {
     "id": "yt-limx",
@@ -469,22 +469,22 @@
   {
     "id": "yt-robotera",
     "name": "RobotEra",
-    "platform": "YouTube",
+    "platform": "Official Site",
     "category": "oem_official",
     "country_code": "CN",
     "language": "en",
-    "url": "https://www.youtube.com/@RobotEra_Official",
-    "notes": "STAR1, XBot-L Great Wall climb, and L7 demos."
+    "url": "https://www.robotera.com/",
+    "notes": "RobotEra official site (STAR1, XBot-L, L7)."
   },
   {
     "id": "yt-engineai",
     "name": "EngineAI",
-    "platform": "YouTube",
+    "platform": "Official Site",
     "category": "oem_official",
     "country_code": "CN",
     "language": "en",
-    "url": "https://www.youtube.com/@EngineAI_Robotics",
-    "notes": "SE01 natural human gait and PM01 acrobatics."
+    "url": "https://www.engineai.com.cn/",
+    "notes": "EngineAI official site (SE01, PM01, SA01, T800)."
   },
   {
     "id": "yt-booster",
@@ -553,8 +553,8 @@
     "category": "oem_official",
     "country_code": "GB",
     "language": "en",
-    "url": "https://www.youtube.com/@ShadowRobotCompany",
-    "notes": "Dexterous hand manipulation and teleoperation."
+    "url": "https://www.youtube.com/@ShadowRobot",
+    "notes": "Shadow Robot dexterous hand manipulation & teleoperation."
   },
   {
     "id": "yt-physical-intel",
@@ -669,52 +669,52 @@
   {
     "id": "yt-stanford-ai",
     "name": "Stanford AI Lab / IRIS",
-    "platform": "YouTube",
+    "platform": "Lab Portal",
     "category": "research_lab",
     "country_code": "US",
     "language": "en",
-    "url": "https://www.youtube.com/@StanfordAILab",
-    "notes": "Imitation learning, Mobile ALOHA, and embodied AI lectures."
+    "url": "https://ai.stanford.edu/",
+    "notes": "Stanford AI Lab official research & embodied AI portal."
   },
   {
     "id": "yt-berkeley-bair",
     "name": "UC Berkeley Hybrid Robotics",
-    "platform": "YouTube",
+    "platform": "Lab Portal",
     "category": "research_lab",
     "country_code": "US",
     "language": "en",
-    "url": "https://www.youtube.com/@HybridRoboticsLab",
-    "notes": "Berkeley Humanoid, Cassie/Digit RL, and control videos."
+    "url": "https://hybrid-robotics.berkeley.edu/",
+    "notes": "UC Berkeley Hybrid Robotics Lab official site."
   },
   {
     "id": "yt-snu-dyros",
     "name": "SNU DYROS Lab",
-    "platform": "YouTube",
+    "platform": "Lab Portal",
     "category": "research_lab",
     "country_code": "KR",
     "language": "ko",
-    "url": "https://www.youtube.com/@DYROSLab",
-    "notes": "TOCABI whole-body control and Korean humanoid research."
+    "url": "https://dyros.snu.ac.kr/",
+    "notes": "Seoul National University DYROS Lab (TOCABI WBC)."
   },
   {
     "id": "yt-utokyo-jsk",
     "name": "UTokyo JSK Lab",
-    "platform": "YouTube",
+    "platform": "Lab Portal",
     "category": "research_lab",
     "country_code": "JP",
     "language": "ja",
-    "url": "https://www.youtube.com/@jskrobot",
-    "notes": "Kengoro, Musashi, and musculoskeletal robotics."
+    "url": "https://www.jsk.t.u-tokyo.ac.jp/",
+    "notes": "University of Tokyo JSK Lab (Kengoro, Musashi)."
   },
   {
     "id": "yt-kit-h2t",
     "name": "KIT High Performance Humanoid (H2T)",
-    "platform": "YouTube",
+    "platform": "Lab Portal",
     "category": "research_lab",
     "country_code": "DE",
     "language": "en",
-    "url": "https://www.youtube.com/@H2T_KIT",
-    "notes": "ARMAR-6/7 industrial humanoid collaboration."
+    "url": "https://h2t.iar.kit.edu/",
+    "notes": "KIT High Performance Humanoid Technologies (ARMAR-6/7)."
   },
   {
     "id": "yt-ihmc",
@@ -729,42 +729,42 @@
   {
     "id": "yt-ucla-romela",
     "name": "UCLA RoMeLa",
-    "platform": "YouTube",
+    "platform": "Lab Portal",
     "category": "research_lab",
     "country_code": "US",
     "language": "en",
-    "url": "https://www.youtube.com/@RoMeLaUCLA",
-    "notes": "ARTEMIS humanoid and RoboCup champions."
+    "url": "https://www.romela.org/",
+    "notes": "UCLA RoMeLa official lab portal (ARTEMIS)."
   },
   {
     "id": "yt-epfl-lasa",
     "name": "EPFL LASA",
-    "platform": "YouTube",
+    "platform": "Lab Portal",
     "category": "research_lab",
     "country_code": "CH",
     "language": "en",
-    "url": "https://www.youtube.com/@EPFLLASA",
-    "notes": "Learning algorithms and dexterous robot control."
+    "url": "https://www.epfl.ch/labs/lasa/",
+    "notes": "EPFL Learning Algorithms & Systems Laboratory (LASA)."
   },
   {
     "id": "yt-laas-gepetto",
     "name": "LAAS-CNRS Gepetto",
-    "platform": "YouTube",
+    "platform": "Lab Portal",
     "category": "research_lab",
     "country_code": "FR",
     "language": "en",
-    "url": "https://www.youtube.com/@GepettoTeam",
-    "notes": "Pinocchio, Crocoddyl, and TALOS optimal control."
+    "url": "https://www.laas.fr/en/teams/gepetto/",
+    "notes": "LAAS-CNRS Gepetto team (Pinocchio, Crocoddyl, TALOS)."
   },
   {
     "id": "yt-ucsd-wang",
     "name": "UCSD Xiaolong Wang Lab",
-    "platform": "YouTube",
+    "platform": "Lab Portal",
     "category": "research_lab",
     "country_code": "US",
     "language": "en",
-    "url": "https://www.youtube.com/@xiaolongwang-ucsd",
-    "notes": "OpenTeleVision, ExBody, and dexterous manipulation."
+    "url": "https://xiaolonw.github.io/",
+    "notes": "UCSD Xiaolong Wang Lab (OpenTeleVision, ExBody)."
   },
   {
     "id": "yt-cmu-lecar",
@@ -779,12 +779,12 @@
   {
     "id": "yt-russ-tedrake",
     "name": "Russ Tedrake (MIT Underactuated)",
-    "platform": "YouTube",
+    "platform": "Lab Portal",
     "category": "research_lab",
     "country_code": "US",
     "language": "en",
-    "url": "https://www.youtube.com/@RussTedrake",
-    "notes": "Gold-standard MIT lectures on underactuated robotics and manipulation."
+    "url": "https://underactuated.csail.mit.edu/",
+    "notes": "MIT Underactuated Robotics course & lectures by Russ Tedrake."
   },
   {
     "id": "yt-kevin-lynch",
@@ -909,12 +909,12 @@
   {
     "id": "pod-soft-robotics",
     "name": "Soft Robotics Podcast",
-    "platform": "Podcast",
+    "platform": "Community",
     "category": "media_analysis",
     "country_code": "US",
     "language": "en",
-    "url": "https://soundcloud.com/soft-robotics-podcast",
-    "notes": "Interviews on soft actuators, bio-inspired robotics, and tactile sensing."
+    "url": "https://softroboticstoolkit.com/",
+    "notes": "Open-source soft robotics toolkit, tutorials, and resources."
   },
   {
     "id": "pod-automated",
@@ -969,12 +969,12 @@
   {
     "id": "nl-embodied-ai-daily",
     "name": "Physical Intelligence / Embodied AI Notes",
-    "platform": "Newsletter",
+    "platform": "News",
     "category": "media_analysis",
     "country_code": "US",
     "language": "en",
-    "url": "https://news.therobotreport.com/",
-    "notes": "Daily industry tracking of funding, pilots, and M&A."
+    "url": "https://www.therobotreport.com/",
+    "notes": "Daily industry tracking of humanoid funding, pilots, and M&A."
   },
   {
     "id": "nl-cn-gasgoo",
@@ -1033,7 +1033,7 @@
     "category": "conference",
     "country_code": "US",
     "language": "en",
-    "url": "https://www.iros.org/",
+    "url": "https://www.ieee-ras.org/conferences-workshops/financially-co-sponsored/iros",
     "notes": "One of the two largest global robotics conferences alongside ICRA."
   },
   {
@@ -1083,7 +1083,7 @@
     "category": "community",
     "country_code": "US",
     "language": "en",
-    "url": "https://discourse.ros.org/",
+    "url": "https://discourse.openrobotics.org/",
     "notes": "Official global engineering forum for ROS 2, MoveIt, Gazebo, and Open-RMF."
   },
   {

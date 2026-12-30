@@ -82,6 +82,7 @@ def main() -> None:
         "investments.json",
         "policies.json",
         "media_channels.json",
+        "news.json",
         "glossary.json",
     ]
     loaded: dict[str, list[dict[str, Any]]] = {}
@@ -187,6 +188,47 @@ def main() -> None:
             linked_papers += 1
         if not p.get("url"):
             errors.append(f"papers:{p.get('id')}: missing url")
+
+    # 4b. URL hygiene & source_name attribution checks
+    bad_url_fragments = (
+        "kelisensing.com",
+        "menteebotics.com",
+        "boardwalkrobotics.com",
+        "kscale.dev",
+        "news.therobotreport.com",
+        "70.32.23.118",
+        "newmarketpitch.com",
+        "aifundingtracker.com",
+        "humanoidsdaily.com",
+        "humanoidroboticstechnology.com",
+    )
+    url_field_map = {
+        "robots.json": ("official_url", "video_url"),
+        "supply_chain.json": ("official_url",),
+        "investments.json": ("source_url",),
+        "policies.json": ("source_url",),
+        "media_channels.json": ("url",),
+        "news.json": ("url",),
+    }
+    for fname, fields in url_field_map.items():
+        for rec in loaded.get(fname, []):
+            label = f"{fname}:{rec.get('id')}"
+            for f in fields:
+                u = rec.get(f)
+                if not u:
+                    continue
+                if not str(u).startswith(("http://", "https://")):
+                    errors.append(f"{label}.{f}: non-HTTP(S) url '{u}'")
+                for bad in bad_url_fragments:
+                    if bad in str(u).lower():
+                        errors.append(f"{label}.{f}: blocked dead/hijacked url '{u}'")
+            if fname in ("investments.json", "policies.json"):
+                if not str(rec.get("source_name", "")).strip():
+                    errors.append(f"{label}: missing explicit source_name attribution")
+            if fname == "news.json":
+                for rf in ("title", "source_name", "source_domain", "published_at", "language", "category"):
+                    if not str(rec.get(rf, "")).strip():
+                        errors.append(f"{label}: missing required news field '{rf}'")
 
     # 5. 30-language i18n completeness
     locales_obj = load_json(I18N_DIR / "locales.json")

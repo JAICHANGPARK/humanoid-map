@@ -41,6 +41,9 @@
     "media_channels.json": {
       "required_fields": ["id", "name", "platform", "category", "country_code", "url", "language"]
     },
+    "news.json": {
+      "required_fields": ["id", "title", "url", "source_name", "source_domain", "published_at", "language", "category", "country_code", "feed_type"]
+    },
     "glossary.json": {
       "required_fields": ["id", "i18n_key", "term_en", "term_ko", "category", "definition_en", "definition_ko", "is_standard_iso"]
     }

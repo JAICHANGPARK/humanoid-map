@@ -16,7 +16,10 @@
     "commercialization_stage": "pilot",
     "official_url": "https://www.tesla.com/AI",
     "video_url": "https://www.youtube.com/@tesla",
-    "notes": "Planetary roller screws in legs, 22-DOF cable-driven hands, FSD-derived end-to-end neural stack."
+    "notes": "Planetary roller screws in legs, 22-DOF cable-driven hands, FSD-derived end-to-end neural stack.",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Optimus_bot_at_Tesla_showroom_-_20251118_-_01.jpg/330px-Optimus_bot_at_Tesla_showroom_-_20251118_-_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_source": "wikimedia",
+    "image_credit": "Wikimedia Commons (Optimus (robot))"
   },
   {
     "id": "figure-03",
@@ -35,7 +38,10 @@
     "commercialization_stage": "pilot",
     "official_url": "https://www.figure.ai/",
     "video_url": "https://www.youtube.com/@Figure_Robot",
-    "notes": "Deployed in BMW Spartanburg pilots; runs in-house Helix VLA model."
+    "notes": "Deployed in BMW Spartanburg pilots; runs in-house Helix VLA model.",
+    "image_url": "https://images.ctfassets.net/qx5k8y1u9drj/56I3mHKEdLZdrsONwOm3sc/63b1569bb855cc334c2dda67ce40ba4a/generic-page-image.jpeg",
+    "image_source": "official_og",
+    "image_credit": "Figure AI official"
   },
   {
     "id": "bd-atlas-electric",
@@ -54,7 +60,10 @@
     "commercialization_stage": "pilot",
     "official_url": "https://bostondynamics.com/atlas/",
     "video_url": "https://www.youtube.com/@BostonDynamics",
-    "notes": "All-electric successor to hydraulic Atlas with 360-degree rotating joints; scaling into Hyundai factories."
+    "notes": "All-electric successor to hydraulic Atlas with 360-degree rotating joints; scaling into Hyundai factories.",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Atlas_during_testing.jpg/330px-Atlas_during_testing.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_source": "wikimedia",
+    "image_credit": "Wikimedia Commons (Atlas (robot))"
   },
   {
     "id": "agility-digit",
@@ -73,7 +82,10 @@
     "commercialization_stage": "commercial",
     "official_url": "https://agilityrobotics.com/",
     "video_url": "https://www.youtube.com/@AgilityRobotics",
-    "notes": "Deployed commercially in GXO Logistics warehouses under Robots-as-a-Service (RaaS)."
+    "notes": "Deployed commercially in GXO Logistics warehouses under Robots-as-a-Service (RaaS).",
+    "image_url": "https://cdn.prod.website-files.com/68d6ca150ffa11fdc25d7575/698c88da0a3bf08e257409ea_80ed2951470859371c4f50dec21751bd_digit-profile.jpg",
+    "image_source": "official_og",
+    "image_credit": "Agility Robotics official"
   },
   {
     "id": "apptronik-apollo",
@@ -148,7 +160,6 @@
     "estimated_price_usd": null,
     "commercialization_stage": "rd",
     "official_url": "https://biomimetics.mit.edu/",
-    "video_url": "https://www.youtube.com/@MITBiomimeticRoboticsLab",
     "notes": "Reference icon of cheetah-inspired quadrupeds; pioneered QDD actuators and Convex MPC used in modern humanoids."
   },
   {
@@ -168,7 +179,10 @@
     "commercialization_stage": "commercial",
     "official_url": "https://bostondynamics.com/products/spot/",
     "video_url": "https://www.youtube.com/@BostonDynamics",
-    "notes": "Reference commercial quadruped platform deployed globally in inspection and safety."
+    "notes": "Reference commercial quadruped platform deployed globally in inspection and safety.",
+    "image_url": "https://bostondynamics.com/wp-content/uploads/2024/02/spot-stairs-safety-lights.jpg",
+    "image_source": "official_og",
+    "image_credit": "Boston Dynamics official"
   },
   {
     "id": "unitree-g1",
@@ -187,7 +201,10 @@
     "commercialization_stage": "commercial",
     "official_url": "https://www.unitree.com/g1",
     "video_url": "https://www.youtube.com/@UnitreeRobotics",
-    "notes": "Global volume leader and de facto research/developer humanoid platform (EDU variants up to 43 DOF)."
+    "notes": "Global volume leader and de facto research/developer humanoid platform (EDU variants up to 43 DOF).",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Unitree_G1.jpg/960px-Unitree_G1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "image_credit": "Wikimedia Commons (Unitree G1)",
+    "image_source": "wikimedia"
   },
   {
     "id": "unitree-h1",
@@ -243,7 +260,6 @@
     "estimated_price_usd": null,
     "commercialization_stage": "commercial",
     "official_url": "https://www.agibot.com/",
-    "video_url": "https://www.youtube.com/@AgiBot_Official",
     "notes": "High-volume Chinese humanoid family paired with open AgiBot-World dataset and GO-1 VLA."
   },
   {
@@ -356,9 +372,12 @@
     "payload_kg": null,
     "estimated_price_usd": "~30000",
     "commercialization_stage": "commercial",
-    "official_url": "https://www.boosterobotics.com/",
-    "video_url": "https://www.boosterobotics.com/",
-    "notes": "Widely adopted RoboCup Humanoid League and developer/education platform."
+    "official_url": "https://www.booster.tech/",
+    "video_url": "https://www.booster.tech/",
+    "notes": "Widely adopted RoboCup Humanoid League and developer/education platform.",
+    "image_url": "https://fe-cdn.booster.tech/booster-official-website/release-0.1.33/og/booster-robotics.webp",
+    "image_source": "official_og",
+    "image_credit": "Booster Robotics official"
   },
   {
     "id": "engineai-se01",
@@ -472,7 +491,10 @@
     "commercialization_stage": "commercial",
     "official_url": "https://www.rainbow-robotics.com/",
     "video_url": "https://www.youtube.com/@rainbowrobotics",
-    "notes": "Dual-arm wheeled humanoid heavily adopted by AI robotics research labs globally; HUBO lineage."
+    "notes": "Dual-arm wheeled humanoid heavily adopted by AI robotics research labs globally; HUBO lineage.",
+    "image_url": "https://rainbow-robotics.com/wp-content/uploads/2026/08/share_2.jpeg",
+    "image_source": "official_og",
+    "image_credit": "Rainbow Robotics (Samsung subsidiary) official"
   },
   {
     "id": "robotis-ai-worker",
@@ -529,7 +551,10 @@
     "commercialization_stage": "rd",
     "official_url": "https://www.holiday-robotics.com/",
     "video_url": "https://www.holiday-robotics.com/",
-    "notes": "Tactile, dexterous industrial humanoid backed by KRW 155B Series A."
+    "notes": "Tactile, dexterous industrial humanoid backed by KRW 155B Series A.",
+    "image_url": "https://holiday-robotics.com/og-image.png",
+    "image_source": "official_og",
+    "image_credit": "Holiday Robotics official"
   },
   {
     "id": "aeirobot-alice",
@@ -546,8 +571,8 @@
     "payload_kg": null,
     "estimated_price_usd": null,
     "commercialization_stage": "pilot",
-    "official_url": "https://www.aeirobot.com/",
-    "video_url": "https://www.aeirobot.com/",
+    "official_url": "https://www.arobot4all.com/",
+    "video_url": "https://www.arobot4all.com/",
     "notes": "K-Humanoid Alliance member piloting in shipbuilding and heavy construction."
   },
   {
@@ -565,7 +590,7 @@
     "payload_kg": null,
     "estimated_price_usd": null,
     "commercialization_stage": "rd",
-    "official_url": "https://drcd.kaist.ac.kr/",
+    "official_url": "https://arxiv.org/abs/2312.16368",
     "video_url": "https://www.youtube.com/results?search_query=KAIST+Hound+100m",
     "notes": "Guinness World Record electric quadruped sprinter (100m sprint, 6.5 m/s treadmill)."
   },
@@ -624,7 +649,10 @@
     "commercialization_stage": "rd",
     "official_url": "https://punyo.tech/",
     "video_url": "https://punyo.tech/",
-    "notes": "Soft bubble-padded whole-body manipulation robot researching safe contact-rich home tasks."
+    "notes": "Soft bubble-padded whole-body manipulation robot researching safe contact-rich home tasks.",
+    "image_url": "https://punyo.tech/images/PunyoPreview.jpg",
+    "image_source": "official_og",
+    "image_credit": "Toyota Research Institute (TRI) / Toyota official"
   },
   {
     "id": "aist-hrp5p",
@@ -662,7 +690,10 @@
     "commercialization_stage": "commercial",
     "official_url": "https://robotics.tokyo/",
     "video_url": "https://robotics.tokyo/",
-    "notes": "Waseda spin-out torque-controlled dual-arm humanoid widely used in Japanese AI research."
+    "notes": "Waseda spin-out torque-controlled dual-arm humanoid widely used in Japanese AI research.",
+    "image_url": "https://www.robotics.tokyo/og_image.png",
+    "image_source": "official_og",
+    "image_credit": "Tokyo Robotics official"
   },
   {
     "id": "neura-4ne1",
@@ -700,7 +731,10 @@
     "commercialization_stage": "pilot",
     "official_url": "https://www.1x.tech/",
     "video_url": "https://www.youtube.com/@1x-tech",
-    "notes": "Lightweight tendon-driven soft-exterior humanoid built for safe home assistance; backed by OpenAI."
+    "notes": "Lightweight tendon-driven soft-exterior humanoid built for safe home assistance; backed by OpenAI.",
+    "image_url": "https://cdn.sanity.io/images/qka6yvsc/production/fdda789a2e7c6caa9a798dd920b8a0acb254ea9d-1200x630.jpg?fit=max&auto=format",
+    "image_source": "official_og",
+    "image_credit": "1X Technologies official"
   },
   {
     "id": "humanoid-hmnd01",
@@ -719,7 +753,10 @@
     "commercialization_stage": "pilot",
     "official_url": "https://thehumanoid.ai/",
     "video_url": "https://thehumanoid.ai/",
-    "notes": "Modular industrial humanoid piloted with Siemens and Schaeffler using KinetIQ stack."
+    "notes": "Modular industrial humanoid piloted with Siemens and Schaeffler using KinetIQ stack.",
+    "image_url": "https://thehumanoid.ai/wp-content/uploads/2026/08/photo_2026-08-07-15.04.00.jpeg",
+    "image_source": "official_og",
+    "image_credit": "Humanoid official"
   },
   {
     "id": "ea-ameca",
@@ -736,9 +773,12 @@
     "payload_kg": null,
     "estimated_price_usd": "100000+",
     "commercialization_stage": "commercial",
-    "official_url": "https://www.engineeredarts.co.uk/",
+    "official_url": "https://engineeredarts.com/",
     "video_url": "https://www.youtube.com/@EngineeredArtsLtd",
-    "notes": "World-renowned expressive social android for HRI, museums, and multimodal LLM demos."
+    "notes": "World-renowned expressive social android for HRI, museums, and multimodal LLM demos.",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Ameca_Generation_1.jpg/330px-Ameca_Generation_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_source": "wikimedia",
+    "image_credit": "Wikimedia Commons (Ameca (robot))"
   },
   {
     "id": "sanctuary-phoenix",
@@ -795,7 +835,10 @@
     "commercialization_stage": "rd",
     "official_url": "https://icub.iit.it/",
     "video_url": "https://www.youtube.com/@IITalk",
-    "notes": "Europe's most influential open-source cognitive humanoid lineage."
+    "notes": "Europe's most influential open-source cognitive humanoid lineage.",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/ICub_-_Festival_Economia_2018_2.jpg/330px-ICub_-_Festival_Economia_2018_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_source": "wikimedia",
+    "image_credit": "Wikimedia Commons (ICub)"
   },
   {
     "id": "oversonic-rotiro",
@@ -814,7 +857,10 @@
     "commercialization_stage": "pilot",
     "official_url": "https://www.oversonicrobotics.com/",
     "video_url": "https://www.oversonicrobotics.com/",
-    "notes": "European certified cognitive humanoid deployed in industrial and healthcare sites."
+    "notes": "European certified cognitive humanoid deployed in industrial and healthcare sites.",
+    "image_url": "https://www.oversonicrobotics.com//images/share-image-robee-r-a.jpg",
+    "image_source": "official_og",
+    "image_credit": "Oversonic Robotics official"
   },
   {
     "id": "enchanted-mirokai",
@@ -833,7 +879,10 @@
     "commercialization_stage": "commercial",
     "official_url": "https://enchanted.tools/",
     "video_url": "https://enchanted.tools/",
-    "notes": "Rolling-ball-base stylized humanoid targeting hospitals, hospitality, and retail."
+    "notes": "Rolling-ball-base stylized humanoid targeting hospitals, hospitality, and retail.",
+    "image_url": "https://images.prismic.io/enchanted-tools/Z-pbzndAxsiBwG6C_PRESS.webp?auto=compress&rect=0%2C36%2C1920%2C1008&w=1200&h=630&fm=jpg",
+    "image_source": "official_og",
+    "image_credit": "Enchanted Tools official"
   },
   {
     "id": "pollen-reachy2",
@@ -852,7 +901,10 @@
     "commercialization_stage": "commercial",
     "official_url": "https://www.pollen-robotics.com/",
     "video_url": "https://www.youtube.com/@HuggingFace",
-    "notes": "Open-source dual-arm mobile humanoid tightly integrated with LeRobot."
+    "notes": "Open-source dual-arm mobile humanoid tightly integrated with LeRobot.",
+    "image_url": "https://pollen-robotics.com/assets/og/og-home.jpg",
+    "image_source": "official_og",
+    "image_credit": "Pollen Robotics (Hugging Face) official"
   },
   {
     "id": "anybotics-anymal",
@@ -870,8 +922,10 @@
     "estimated_price_usd": "100000+",
     "commercialization_stage": "commercial",
     "official_url": "https://www.anybotics.com/",
-    "video_url": "https://www.youtube.com/@ETHRoboticSystemsLab",
-    "notes": "European industrial quadruped inspection leader from ETH RSL research."
+    "notes": "European industrial quadruped inspection leader from ETH RSL research.",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/ANYmal_ARCHE_2019_1.jpg/960px-ANYmal_ARCHE_2019_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "image_credit": "Wikimedia Commons (ANYmal)",
+    "image_source": "wikimedia"
   },
   {
     "id": "clone-alpha",
@@ -907,8 +961,8 @@
     "payload_kg": 25,
     "estimated_price_usd": null,
     "commercialization_stage": "pilot",
-    "official_url": "https://www.menteebotics.com/",
-    "video_url": "https://www.menteebotics.com/",
+    "official_url": "https://www.menteebot.com/",
+    "video_url": "https://www.menteebot.com/",
     "notes": "Acquired by Mobileye for $900M in 2026; targets warehouse and home assistance."
   },
   {
@@ -945,9 +999,12 @@
     "payload_kg": null,
     "estimated_price_usd": null,
     "commercialization_stage": "pilot",
-    "official_url": "https://muksrobotics.com/",
+    "official_url": "https://moox.bot/",
     "video_url": "https://www.youtube.com/results?search_query=Muks+Robotics+Spaceo",
-    "notes": "Indian general-purpose AI service and industrial humanoid powered by FusionMax."
+    "notes": "Indian general-purpose AI service and industrial humanoid powered by FusionMax.",
+    "image_url": "https://framerusercontent.com/assets/YrZeWHPJmz85NJOhj5lbIYGEY.png",
+    "image_source": "official_og",
+    "image_credit": "Muks Robotics official"
   },
   {
     "id": "addverb-humanoid",
@@ -966,7 +1023,10 @@
     "commercialization_stage": "rd",
     "official_url": "https://addverb.com/",
     "video_url": "https://addverb.com/",
-    "notes": "India's largest warehouse robotics firm (Reliance-backed) developing industrial humanoids."
+    "notes": "India's largest warehouse robotics firm (Reliance-backed) developing industrial humanoids.",
+    "image_url": "https://addverb.com/wp-content/uploads/2024/12/wooster-Addverb.jpg",
+    "image_source": "official_og",
+    "image_credit": "Addverb Technologies official"
   },
   {
     "id": "figure-02",
@@ -986,7 +1046,10 @@
     "official_url": "https://www.figure.ai/",
     "notes": "BMW Spartanburg factory deployment; 16-DOF hands and onboard OpenAI-era VLM reasoning.",
     "release_year": 2024,
-    "actuator_type": "Electric rotary"
+    "actuator_type": "Electric rotary",
+    "image_url": "https://images.ctfassets.net/qx5k8y1u9drj/56I3mHKEdLZdrsONwOm3sc/63b1569bb855cc334c2dda67ce40ba4a/generic-page-image.jpeg",
+    "image_source": "official_og",
+    "image_credit": "Figure AI official"
   },
   {
     "id": "foundation-phantom-mk1",
@@ -1046,7 +1109,10 @@
     "official_url": "https://www.reflexrobotics.com/",
     "notes": "Teleoperation-first wheeled humanoid deployed for logistics fulfillment.",
     "release_year": 2024,
-    "actuator_type": "Electric rotary"
+    "actuator_type": "Electric rotary",
+    "image_url": "https://www.reflexrobotics.com/Reflex_Web_Link_Image_V6.png",
+    "image_source": "official_og",
+    "image_credit": "Reflex Robotics official"
   },
   {
     "id": "dexterity-mech",
@@ -1103,8 +1169,8 @@
     "payload_kg": 15,
     "estimated_price_usd": "Undisclosed",
     "commercialization_stage": "rd",
-    "official_url": "https://www.boardwalkrobotics.com/",
-    "notes": "IHMC spin-out building force-controlled humanoids for industrial dexterous manipulation.",
+    "official_url": "https://www.foundation.bot/",
+    "notes": "IHMC spin-out building force-controlled humanoids for industrial dexterous manipulation. (Acquired by Foundation Robotics.)",
     "release_year": 2025,
     "actuator_type": "QDD / SEA"
   },
@@ -1126,7 +1192,10 @@
     "official_url": "https://robots.ihmc.us/",
     "notes": "High-power hydraulic-electric hybrid humanoid for dynamic rough-terrain locomotion and stair climbing.",
     "release_year": 2023,
-    "actuator_type": "Hydraulic / Electric"
+    "actuator_type": "Hydraulic / Electric",
+    "image_url": "https://static1.squarespace.com/static/699a1168fe7b8b3bc64df4db/t/699a11f1d3162f7021a10c4a/1771704817661/Untitled.webp?format=1500w",
+    "image_source": "official_og",
+    "image_credit": "IHMC official"
   },
   {
     "id": "ucla-artemis",
@@ -1226,7 +1295,10 @@
     "official_url": "https://agilityrobotics.com/",
     "notes": "Commercially deployed in Amazon & GXO warehouses with RoboFab production facility.",
     "release_year": 2024,
-    "actuator_type": "Electric rotary / linear"
+    "actuator_type": "Electric rotary / linear",
+    "image_url": "https://cdn.prod.website-files.com/68d6ca150ffa11fdc25d7575/698c88da0a3bf08e257409ea_80ed2951470859371c4f50dec21751bd_digit-profile.jpg",
+    "image_source": "official_og",
+    "image_credit": "Agility Robotics official"
   },
   {
     "id": "google-aloha-mobile",
@@ -1246,7 +1318,10 @@
     "official_url": "https://mobile-aloha.github.io/",
     "notes": "Open-source bimanual wheeled mobile manipulator for household imitation learning.",
     "release_year": 2024,
-    "actuator_type": "Servo"
+    "actuator_type": "Servo",
+    "image_url": "https://mobile-aloha.github.io/static/images/preview.gif",
+    "image_source": "official_og",
+    "image_credit": "Stanford / Google DeepMind official"
   },
   {
     "id": "sunday-memo",
@@ -1306,7 +1381,10 @@
     "official_url": "https://www.figure.ai/",
     "notes": "First-generation Figure bipedal humanoid demonstrating end-to-end neural coffee making.",
     "release_year": 2023,
-    "actuator_type": "Electric rotary"
+    "actuator_type": "Electric rotary",
+    "image_url": "https://images.ctfassets.net/qx5k8y1u9drj/56I3mHKEdLZdrsONwOm3sc/63b1569bb855cc334c2dda67ce40ba4a/generic-page-image.jpeg",
+    "image_source": "official_og",
+    "image_credit": "Figure AI official"
   },
   {
     "id": "nasa-valkyrie",
@@ -1326,7 +1404,10 @@
     "official_url": "https://www.nasa.gov/",
     "notes": "Iconic DARPA Robotics Challenge and space-ready humanoid deployed to universities and Woodside Energy.",
     "release_year": 2013,
-    "actuator_type": "SEA"
+    "actuator_type": "SEA",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Valkyrie-robot-3.jpg/330px-Valkyrie-robot-3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_source": "wikimedia",
+    "image_credit": "Wikimedia Commons (Valkyrie (robot))"
   },
   {
     "id": "nasa-robonaut2",
@@ -1343,10 +1424,13 @@
     "payload_kg": 9,
     "estimated_price_usd": "Spaceflight",
     "commercialization_stage": "historical",
-    "official_url": "https://robonaut.jsc.nasa.gov/",
+    "official_url": "https://www.nasa.gov/",
     "notes": "First dexterous humanoid upper-body robot flown aboard the International Space Station.",
     "release_year": 2011,
-    "actuator_type": "Tendon / SEA"
+    "actuator_type": "Tendon / SEA",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Robonaut_2_working.jpg/330px-Robonaut_2_working.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_source": "wikimedia",
+    "image_credit": "Wikimedia Commons (Robonaut)"
   },
   {
     "id": "bd-atlas-hydraulic",
@@ -1366,7 +1450,10 @@
     "official_url": "https://bostondynamics.com/",
     "notes": "Legendary hydraulic humanoid that pioneered backflips, parkour, and dynamic whole-body control (retired 2024).",
     "release_year": 2013,
-    "actuator_type": "Hydraulic"
+    "actuator_type": "Hydraulic",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Atlas_during_testing.jpg/330px-Atlas_during_testing.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_source": "wikimedia",
+    "image_credit": "Wikimedia Commons (Atlas (robot))"
   },
   {
     "id": "agility-cassie",
@@ -1406,7 +1493,10 @@
     "official_url": "https://www.robotis.us/",
     "notes": "Open-platform miniature humanoid widely used in RoboCup and university education.",
     "release_year": 2011,
-    "actuator_type": "DYNAMIXEL"
+    "actuator_type": "DYNAMIXEL",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Simulation_of_a_Robotis_DARwIn-OP_in_Webots.png/330px-Simulation_of_a_Robotis_DARwIn-OP_in_Webots.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_source": "wikimedia",
+    "image_credit": "Wikimedia Commons (DARwIn-OP)"
   },
   {
     "id": "unitree-r1",
@@ -1766,7 +1856,10 @@
     "official_url": "https://www.noetixrobotics.com/",
     "notes": "Marathon-running agile compact humanoid; Bumi targets ultra-low consumer price tier.",
     "release_year": 2025,
-    "actuator_type": "QDD"
+    "actuator_type": "QDD",
+    "image_url": "https://image.noetixrobotics.com/pc/home_bumi_banner.jpg",
+    "image_source": "official_og",
+    "image_credit": "Noetix Robotics (松延动力) official"
   },
   {
     "id": "magiclab-magicbot",
@@ -2106,7 +2199,10 @@
     "official_url": "https://www.rainbow-robotics.com/",
     "notes": "Winner of the 2015 DARPA Robotics Challenge Finals; foundational South Korean humanoid.",
     "release_year": 2015,
-    "actuator_type": "Harmonic"
+    "actuator_type": "Harmonic",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Einstein-Hubo.jpg/330px-Einstein-Hubo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_source": "wikimedia",
+    "image_credit": "Wikimedia Commons (HUBO)"
   },
   {
     "id": "snu-tocabi",
@@ -2146,7 +2242,10 @@
     "official_url": "https://raionrobotics.com/",
     "notes": "Marathon-completing Korean quadruped robot using custom high-efficiency RL locomotion.",
     "release_year": 2024,
-    "actuator_type": "QDD"
+    "actuator_type": "QDD",
+    "image_url": "https://raionrobotics.com/images/og-hero-river.jpg",
+    "image_source": "official_og",
+    "image_credit": "KAIST (DRCD / Raion Robotics) official"
   },
   {
     "id": "naver-ambidex",
@@ -2223,7 +2322,7 @@
     "payload_kg": 10,
     "estimated_price_usd": "Enterprise",
     "commercialization_stage": "pilot",
-    "official_url": "https://www.aeirobot.com/",
+    "official_url": "https://www.arobot4all.com/",
     "notes": "Hanyang Univ. spin-out industrial humanoid deployed for Korean shipbuilding and logistics.",
     "release_year": 2025,
     "actuator_type": "Linear / Rotary"
@@ -2263,10 +2362,13 @@
     "payload_kg": 1,
     "estimated_price_usd": "Retired",
     "commercialization_stage": "historical",
-    "official_url": "https://global.honda/en/tech/ASIMO/",
+    "official_url": "https://global.honda/en/ASIMO/",
     "notes": "Most famous pioneering bipedal humanoid (2000–2022); established modern ZMP walking benchmarks.",
     "release_year": 2000,
-    "actuator_type": "Harmonic"
+    "actuator_type": "Harmonic",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Honda_ASIMO_%28ver._2011%29_2011_Tokyo_Motor_Show.jpg/330px-Honda_ASIMO_%28ver._2011%29_2011_Tokyo_Motor_Show.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_source": "wikimedia",
+    "image_credit": "Wikimedia Commons (ASIMO)"
   },
   {
     "id": "sony-qrio",
@@ -2286,7 +2388,10 @@
     "official_url": "https://www.sony.com/",
     "notes": "Landmark miniature entertainment humanoid capable of running, dancing, and self-righting.",
     "release_year": 2003,
-    "actuator_type": "ISA Electric"
+    "actuator_type": "ISA Electric",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Sony_Qrio_Robot.jpg/330px-Sony_Qrio_Robot.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_source": "wikimedia",
+    "image_credit": "Wikimedia Commons (QRIO)"
   },
   {
     "id": "waseda-wabian2r",
@@ -2306,7 +2411,10 @@
     "official_url": "https://www.humanoid.waseda.ac.jp/",
     "notes": "Direct descendant of WABOT-1 (1973); pioneered stretched-knee human-like walking.",
     "release_year": 2006,
-    "actuator_type": "Harmonic"
+    "actuator_type": "Harmonic",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/WABIAN_2R_and_Boris_Johnson_20170720.jpg/960px-WABIAN_2R_and_Boris_Johnson_20170720.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "image_credit": "Wikimedia Commons (WABIAN-2R)",
+    "image_source": "wikimedia"
   },
   {
     "id": "aist-hrp4",
@@ -2326,7 +2434,10 @@
     "official_url": "https://www.aist.go.jp/",
     "notes": "Iconic Japanese research humanoid platform used by CNRS, Inria, and global academia.",
     "release_year": 2010,
-    "actuator_type": "Harmonic"
+    "actuator_type": "Harmonic",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/HRP-4C_UCROA.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "image_source": "wikimedia",
+    "image_credit": "Wikimedia Commons (HRP-4C)"
   },
   {
     "id": "kawada-nextage",
@@ -2343,7 +2454,7 @@
     "payload_kg": 1.5,
     "estimated_price_usd": "Commercial",
     "commercialization_stage": "commercial",
-    "official_url": "https://nextage.kawada.jp/",
+    "official_url": "http://nextage.kawada.jp/en/",
     "notes": "Factory-deployed dual-arm upper-body humanoid for electronics and pharma assembly.",
     "release_year": 2011,
     "actuator_type": "Harmonic"
@@ -2366,7 +2477,10 @@
     "official_url": "https://rt-net.jp/",
     "notes": "Desktop dual-arm ROS 2 upper-body research robot.",
     "release_year": 2018,
-    "actuator_type": "DYNAMIXEL"
+    "actuator_type": "DYNAMIXEL",
+    "image_url": "https://rt-net.jp/wp-content/uploads/2020/02/3_800x1085_RT.png",
+    "image_source": "official_og",
+    "image_credit": "RT Corporation official"
   },
   {
     "id": "jsk-kengoro",
@@ -2446,7 +2560,10 @@
     "official_url": "https://ugo.plus/",
     "notes": "Security and facility inspection dual-arm wheeled robot deployed in Japanese office towers.",
     "release_year": 2020,
-    "actuator_type": "Electric rotary"
+    "actuator_type": "Electric rotary",
+    "image_url": "https://ugo.plus/wp-content/uploads/2025/04/OGP-1.jpg",
+    "image_source": "official_og",
+    "image_credit": "Mira Robotics official"
   },
   {
     "id": "gitai-s2",
@@ -2466,7 +2583,10 @@
     "official_url": "https://gitai.tech/",
     "notes": "Japanese-founded, Torrance HQ dual-arm space robotics system tested on the ISS for autonomous satellite servicing.",
     "release_year": 2023,
-    "actuator_type": "Harmonic"
+    "actuator_type": "Harmonic",
+    "image_url": "https://gitai.tech/media/GITAI_S3_1.jpeg",
+    "image_source": "official_og",
+    "image_credit": "GITAI official"
   },
   {
     "id": "1x-eve",
@@ -2506,7 +2626,10 @@
     "official_url": "https://www.1x.tech/",
     "notes": "Soft knitted-suit home humanoid powered by Tendon Drive for quiet, safe domestic operation.",
     "release_year": 2025,
-    "actuator_type": "Tendon Drive"
+    "actuator_type": "Tendon Drive",
+    "image_url": "https://cdn.sanity.io/images/qka6yvsc/production/fdda789a2e7c6caa9a798dd920b8a0acb254ea9d-1200x630.jpg?fit=max&auto=format",
+    "image_source": "official_og",
+    "image_credit": "1X Technologies official"
   },
   {
     "id": "agile-one",
@@ -2583,10 +2706,13 @@
     "payload_kg": 0.3,
     "estimated_price_usd": "~12000",
     "commercialization_stage": "historical",
-    "official_url": "https://www.aldebaran.com/",
+    "official_url": "https://www.softbankrobotics.com/",
     "notes": "Most widely adopted educational humanoid (>13,000 units sold globally; RoboCup SPL standard).",
     "release_year": 2006,
-    "actuator_type": "Brushless / Gear"
+    "actuator_type": "Brushless / Gear",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Nao_Robot_%28Robocup_2016%29.jpg/330px-Nao_Robot_%28Robocup_2016%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_source": "wikimedia",
+    "image_credit": "Wikimedia Commons (Nao (robot))"
   },
   {
     "id": "aldebaran-pepper",
@@ -2603,10 +2729,13 @@
     "payload_kg": 0.5,
     "estimated_price_usd": "~20000",
     "commercialization_stage": "historical",
-    "official_url": "https://www.aldebaran.com/",
+    "official_url": "https://www.softbankrobotics.com/",
     "notes": "Iconic social wheeled humanoid deployed across retail, banking, and healthcare globally.",
     "release_year": 2014,
-    "actuator_type": "Brushless / Gear"
+    "actuator_type": "Brushless / Gear",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/SoftBank_pepper.JPG/330px-SoftBank_pepper.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "image_source": "wikimedia",
+    "image_credit": "Wikimedia Commons (Pepper (robot))"
   },
   {
     "id": "wandercraft-calvin40",
@@ -2626,7 +2755,10 @@
     "official_url": "https://www.wandercraft.eu/",
     "notes": "Autonomous industrial humanoid built on Wandercraft's self-balancing medical exoskeleton tech.",
     "release_year": 2025,
-    "actuator_type": "Electric rotary"
+    "actuator_type": "Electric rotary",
+    "image_url": "https://cdn.prod.website-files.com/6a5e1730e4dc3d8a81f2d73d/6a79338153adaa152788274b_og-wandercraft.jpg",
+    "image_source": "official_og",
+    "image_credit": "Wandercraft official"
   },
   {
     "id": "pal-tiago-pro",
@@ -2686,7 +2818,10 @@
     "official_url": "https://robotik.dfki-bremen.de/",
     "notes": "Hybrid serial-parallel linear-actuated humanoid studying biomechanics and WBC.",
     "release_year": 2022,
-    "actuator_type": "Linear / Parallel"
+    "actuator_type": "Linear / Parallel",
+    "image_url": "https://robotik.dfki-bremen.de/fileadmin/_processed_/e/0/csm_RH1-Eingang_cropped_476b7dfe8e.jpg",
+    "image_source": "official_og",
+    "image_credit": "DFKI Robotics Innovation Center official"
   },
   {
     "id": "iran-surena4",
@@ -2703,7 +2838,7 @@
     "payload_kg": 10,
     "estimated_price_usd": "Research",
     "commercialization_stage": "rd",
-    "official_url": "https://cast.ut.ac.ir/",
+    "official_url": "https://ut.ac.ir/en",
     "notes": "Iran's flagship university humanoid series featuring force-controlled feet and vision.",
     "release_year": 2019,
     "actuator_type": "Harmonic / Linear"
@@ -2786,7 +2921,10 @@
     "official_url": "https://www.anybotics.com/",
     "notes": "ATEX-certified autonomous inspection quadruped deployed in oil, gas, and power plants.",
     "release_year": 2023,
-    "actuator_type": "SEA"
+    "actuator_type": "SEA",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/ANYmal_ARCHE_2019_1.jpg/960px-ANYmal_ARCHE_2019_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "image_credit": "Wikimedia Commons (ANYmal)",
+    "image_source": "wikimedia"
   },
   {
     "id": "eth-anymal-on-wheels",

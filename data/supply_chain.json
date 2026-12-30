@@ -247,7 +247,7 @@
     "used_by": [
       "Industrial Automation"
     ],
-    "official_url": "https://www.ewellix.com/",
+    "official_url": "https://www.schaeffler.com/",
     "notes": "Leading European linear motion supplier acquired by Schaeffler."
   },
   {
@@ -325,7 +325,7 @@
     "used_by": [
       "Chinese Humanoids"
     ],
-    "official_url": "https://www.wuxibest.com/",
+    "official_url": "http://www.wuxibest.com/",
     "notes": "Precision automotive parts maker investing heavily in C5/C3 humanoid roller screws."
   },
   {
@@ -344,7 +344,7 @@
     "used_by": [
       "Chinese Humanoids"
     ],
-    "official_url": "https://www.henglihydraulic.com/",
+    "official_url": "https://www.henglihydraulics.com/",
     "notes": "Major hydraulic leader pivoting into electric linear actuators for humanoids."
   },
   {
@@ -363,7 +363,7 @@
     "used_by": [
       "Chinese OEMs"
     ],
-    "official_url": "https://www.njgy.com/",
+    "official_url": "http://www.njyigong.cn/",
     "notes": "Established domestic Chinese ball screw and linear guide supplier."
   },
   {
@@ -382,7 +382,7 @@
     "used_by": [
       "Tesla Optimus (supply-chain reports)"
     ],
-    "official_url": "https://www.sanhuagroup.com/",
+    "official_url": "https://www.zjshc.com/",
     "notes": "Global EV thermal giant building major humanoid actuator assembly plants."
   },
   {
@@ -419,7 +419,7 @@
     "used_by": [
       "Tier-1 Actuator Makers"
     ],
-    "official_url": "https://www.xcc-bearing.com/",
+    "official_url": "https://www.xcc-zxz.com/",
     "notes": "Precision bearing and screw blank supplier for humanoid linear drives."
   },
   {
@@ -537,7 +537,7 @@
       "Cobots",
       "Humanoids"
     ],
-    "official_url": "https://www.celeramotion.com/",
+    "official_url": "https://www.novanta.com/robotics-automation/",
     "notes": "Integrated motor, encoder, and drive components for precision robotics."
   },
   {
@@ -830,7 +830,7 @@
       "Humanoids",
       "Prosthetics"
     ],
-    "official_url": "https://www.brainco.cn/",
+    "official_url": "https://www.brainco.tech/",
     "notes": "Bionic prosthetic spin-off delivering low-cost lightweight dexterous hands."
   },
   {
@@ -1099,7 +1099,7 @@
     "used_by": [
       "Chinese Humanoids"
     ],
-    "official_url": "https://www.kelisensing.com/",
+    "official_url": "https://www.kelichina.com/",
     "notes": "China's largest strain-gauge sensor supplier expanding into 6-axis wrist/ankle F/T sensors."
   },
   {
@@ -1137,7 +1137,7 @@
       "Humanoids",
       "Teleop Datasets"
     ],
-    "official_url": "https://www.movella.com/",
+    "official_url": "https://www.xsens.com/",
     "notes": "Industrial IMUs and full-body motion-capture suits for human-to-humanoid retargeting."
   },
   {
@@ -1446,7 +1446,7 @@
       "Unitree",
       "Global Research"
     ],
-    "official_url": "https://www.intelrealsense.com/",
+    "official_url": "https://www.realsenseai.com/",
     "notes": "Most ubiquitous stereo depth camera family across research humanoids and mobile manipulators."
   },
   {

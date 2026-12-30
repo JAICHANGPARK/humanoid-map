@@ -16,7 +16,8 @@
       "NVIDIA",
       "Bezos Expeditions"
     ],
-    "source_url": "https://www.figure.ai/"
+    "source_url": "https://www.figure.ai/",
+    "source_name": "Figure AI Official"
   },
   {
     "id": "inv-figure-c",
@@ -35,7 +36,8 @@
       "NVIDIA",
       "Intel Capital"
     ],
-    "source_url": "https://aifundingtracker.com/"
+    "source_url": "https://www.figure.ai/",
+    "source_name": "Figure AI Official"
   },
   {
     "id": "inv-pi-a",
@@ -54,7 +56,8 @@
       "Jeff Bezos",
       "OpenAI"
     ],
-    "source_url": "https://www.physicalintelligence.company/"
+    "source_url": "https://www.physicalintelligence.company/",
+    "source_name": "Physical Intelligence Official"
   },
   {
     "id": "inv-pi-b",
@@ -72,7 +75,8 @@
       "Lux Capital",
       "Thrive Capital"
     ],
-    "source_url": "https://www.physicalintelligence.company/"
+    "source_url": "https://www.physicalintelligence.company/",
+    "source_name": "Physical Intelligence Official"
   },
   {
     "id": "inv-pi-c",
@@ -89,7 +93,8 @@
       "Avenir",
       "Lux Capital"
     ],
-    "source_url": "https://www.physicalintelligence.company/"
+    "source_url": "https://www.physicalintelligence.company/",
+    "source_name": "Physical Intelligence Official"
   },
   {
     "id": "inv-skild-a",
@@ -108,7 +113,8 @@
       "SoftBank",
       "Bezos Expeditions"
     ],
-    "source_url": "https://www.skild.ai/"
+    "source_url": "https://www.skild.ai/",
+    "source_name": "Skild AI Official"
   },
   {
     "id": "inv-skild-c",
@@ -126,7 +132,8 @@
       "NVIDIA NVentures",
       "Bezos Expeditions"
     ],
-    "source_url": "https://www.humanoidsdaily.com/"
+    "source_url": "https://www.skild.ai/",
+    "source_name": "Skild AI Official"
   },
   {
     "id": "inv-apptronik-a-ext",
@@ -144,7 +151,8 @@
       "Mercedes-Benz",
       "ARK Invest"
     ],
-    "source_url": "https://aifundingtracker.com/"
+    "source_url": "https://apptronik.com/",
+    "source_name": "Apptronik Official"
   },
   {
     "id": "inv-apptronik-a",
@@ -162,7 +170,8 @@
       "Capital Factory",
       "Google"
     ],
-    "source_url": "https://apptronik.com/"
+    "source_url": "https://apptronik.com/",
+    "source_name": "Apptronik Official"
   },
   {
     "id": "inv-xpeng-iron",
@@ -181,7 +190,8 @@
       "Alibaba",
       "Tencent"
     ],
-    "source_url": "https://www.humanoidsdaily.com/"
+    "source_url": "https://www.xpeng.com/",
+    "source_name": "XPeng Official"
   },
   {
     "id": "inv-galbot-2025",
@@ -197,7 +207,8 @@
     "lead_investors": [
       "China Mobile Fund"
     ],
-    "source_url": "https://www.galbot.com/"
+    "source_url": "https://www.galbot.com/",
+    "source_name": "Galbot Official"
   },
   {
     "id": "inv-galbot-2026",
@@ -213,7 +224,8 @@
     "lead_investors": [
       "Chinese Industrial Funds"
     ],
-    "source_url": "https://www.galbot.com/"
+    "source_url": "https://www.galbot.com/",
+    "source_name": "Galbot Official"
   },
   {
     "id": "inv-robotera-a",
@@ -232,7 +244,8 @@
       "Alibaba",
       "Haier"
     ],
-    "source_url": "https://www.humanoidroboticstechnology.com/"
+    "source_url": "https://www.robotera.com/",
+    "source_name": "RobotEra Official"
   },
   {
     "id": "inv-robotera-2026",
@@ -248,7 +261,8 @@
     "lead_investors": [
       "SF Group"
     ],
-    "source_url": "https://www.therobotreport.com/"
+    "source_url": "https://www.therobotreport.com/",
+    "source_name": "The Robot Report"
   },
   {
     "id": "inv-limx-b",
@@ -264,7 +278,8 @@
     "lead_investors": [
       "Strategic EV/Tech Funds"
     ],
-    "source_url": "https://www.limxdynamics.com/"
+    "source_url": "https://www.limxdynamics.com/",
+    "source_name": "LimX Dynamics Official"
   },
   {
     "id": "inv-limx-preipo",
@@ -281,7 +296,8 @@
       "IDG Capital",
       "Lens Technology"
     ],
-    "source_url": "https://www.limxdynamics.com/"
+    "source_url": "https://www.limxdynamics.com/",
+    "source_name": "LimX Dynamics Official"
   },
   {
     "id": "inv-engineai-b",
@@ -298,7 +314,8 @@
       "Henan Investment Group",
       "Luxshare Precision"
     ],
-    "source_url": "https://www.humanoidsdaily.com/"
+    "source_url": "https://www.engineai.com.cn/",
+    "source_name": "EngineAI Official"
   },
   {
     "id": "inv-booster-2026",
@@ -315,7 +332,8 @@
       "Beijing High-Precision Industry Fund",
       "Huakong Fund"
     ],
-    "source_url": "https://www.boosterobotics.com/"
+    "source_url": "https://www.booster.tech/",
+    "source_name": "Booster Robotics Official"
   },
   {
     "id": "inv-unitree-c",
@@ -332,7 +350,8 @@
       "Shunwei Capital",
       "Source Code Capital"
     ],
-    "source_url": "https://www.unitree.com/"
+    "source_url": "https://www.unitree.com/",
+    "source_name": "Unitree Robotics Official"
   },
   {
     "id": "inv-unitree-ipo",
@@ -348,7 +367,8 @@
     "lead_investors": [
       "Public Market Listing"
     ],
-    "source_url": "https://www.newmarketpitch.com/"
+    "source_url": "https://www.unitree.com/",
+    "source_name": "Unitree Robotics Official"
   },
   {
     "id": "inv-fourier-e",
@@ -365,7 +385,8 @@
       "Prosperity7 Ventures (Aramco)",
       "Guoxin Investment"
     ],
-    "source_url": "https://www.fftai.com/"
+    "source_url": "https://www.fftai.com/",
+    "source_name": "Fourier Intelligence Official"
   },
   {
     "id": "inv-agibot-b",
@@ -382,7 +403,8 @@
       "CATL",
       "Chinese Strategic Funds"
     ],
-    "source_url": "https://www.agibot.com/"
+    "source_url": "https://www.agibot.com/",
+    "source_name": "AgiBot Official"
   },
   {
     "id": "inv-neura-c",
@@ -401,7 +423,8 @@
       "Amazon",
       "Qualcomm Ventures"
     ],
-    "source_url": "https://robotico.market/"
+    "source_url": "https://robotico.market/",
+    "source_name": "NEURA Robotics (robotico.market)"
   },
   {
     "id": "inv-1x-b",
@@ -419,7 +442,8 @@
       "OpenAI Startup Fund",
       "Samsung NEXT"
     ],
-    "source_url": "https://www.1x.tech/"
+    "source_url": "https://www.1x.tech/",
+    "source_name": "1X Technologies Official"
   },
   {
     "id": "inv-mentee-acq",
@@ -435,7 +459,8 @@
     "lead_investors": [
       "Mobileye"
     ],
-    "source_url": "https://www.menteebotics.com/"
+    "source_url": "https://www.menteebot.com/",
+    "source_name": "Mentee Robotics Official"
   },
   {
     "id": "inv-rainbow-samsung",
@@ -451,7 +476,8 @@
     "lead_investors": [
       "Samsung Electronics"
     ],
-    "source_url": "https://news.samsung.com/"
+    "source_url": "https://news.samsung.com/",
+    "source_name": "Samsung Newsroom"
   },
   {
     "id": "inv-holiday-a",
@@ -467,7 +493,8 @@
     "lead_investors": [
       "Korean Institutional VCs"
     ],
-    "source_url": "https://www.holiday-robotics.com/"
+    "source_url": "https://www.holiday-robotics.com/",
+    "source_name": "Holiday Robotics (holiday-robotics.com)"
   },
   {
     "id": "inv-k-humanoid-fund",
@@ -486,7 +513,8 @@
       "Samsung",
       "LG"
     ],
-    "source_url": "https://www.korea.net/"
+    "source_url": "https://www.korea.net/",
+    "source_name": "K-Humanoid Alliance Public-Private Plan (korea.net)"
   },
   {
     "id": "inv-sanctuary-a-ext",
@@ -505,7 +533,8 @@
       "Magna International",
       "Accenture"
     ],
-    "source_url": "https://www.sanctuary.ai/"
+    "source_url": "https://www.sanctuary.ai/",
+    "source_name": "Sanctuary AI Official"
   },
   {
     "id": "inv-germany-rig",
@@ -521,7 +550,8 @@
     "lead_investors": [
       "BMBF Germany"
     ],
-    "source_url": "https://www.uni-bonn.de/"
+    "source_url": "https://www.uni-bonn.de/",
+    "source_name": "Robotics Institute Germany (RIG) (uni-bonn.de)"
   },
   {
     "id": "inv-uk-aria",
@@ -537,7 +567,8 @@
     "lead_investors": [
       "UK ARIA"
     ],
-    "source_url": "https://www.aria.org.uk/"
+    "source_url": "https://www.aria.org.uk/",
+    "source_name": "UK ARIA"
   },
   {
     "id": "inv-france-pepr",
@@ -556,7 +587,8 @@
       "Inria",
       "CEA"
     ],
-    "source_url": "https://www.cnrs.fr/"
+    "source_url": "https://www.cnrs.fr/",
+    "source_name": "France 2030 / PEPR Robotics (cnrs.fr)"
   },
   {
     "id": "inv-japan-moonshot",
@@ -574,7 +606,8 @@
       "JST",
       "NEDO"
     ],
-    "source_url": "https://www.jst.go.jp/moonshot/"
+    "source_url": "https://www.jst.go.jp/moonshot/",
+    "source_name": "JST Japan (Moonshot)"
   },
   {
     "id": "inv-sg-nrp",
@@ -591,7 +624,8 @@
       "NRF Singapore",
       "A*STAR"
     ],
-    "source_url": "https://www.nrp.gov.sg/"
+    "source_url": "https://www.nrp.gov.sg/",
+    "source_name": "Singapore NRP"
   },
   {
     "id": "inv-saudi-prosperity7",
@@ -607,7 +641,8 @@
     "lead_investors": [
       "Aramco Ventures / Prosperity7"
     ],
-    "source_url": "https://www.fftai.com/"
+    "source_url": "https://www.fftai.com/",
+    "source_name": "Fourier Intelligence Official"
   },
   {
     "id": "inv-india-meity",
@@ -623,7 +658,8 @@
     "lead_investors": [
       "MeitY India (IndiaAI Mission broader envelope)"
     ],
-    "source_url": "https://www.meity.gov.in/"
+    "source_url": "https://www.meity.gov.in/",
+    "source_name": "MeitY India"
   },
   {
     "id": "inv-figure-a-2023",
@@ -639,7 +675,8 @@
     "lead_investors": [
       "Parkway Venture Capital"
     ],
-    "source_url": "https://www.figure.ai/"
+    "source_url": "https://www.figure.ai/",
+    "source_name": "Figure AI Official"
   },
   {
     "id": "inv-agility-b-2022",
@@ -657,7 +694,8 @@
       "Playground Global",
       "Amazon Industrial Innovation Fund"
     ],
-    "source_url": "https://agilityrobotics.com/"
+    "source_url": "https://agilityrobotics.com/",
+    "source_name": "Agility Robotics Official"
   },
   {
     "id": "inv-agility-c-2025",
@@ -674,7 +712,8 @@
       "WP Global",
       "SoftBank"
     ],
-    "source_url": "https://agilityrobotics.com/"
+    "source_url": "https://agilityrobotics.com/",
+    "source_name": "Agility Robotics Official"
   },
   {
     "id": "inv-skild-b-2025",
@@ -692,7 +731,8 @@
       "NVIDIA",
       "LG Technology Ventures"
     ],
-    "source_url": "https://www.skild.ai/"
+    "source_url": "https://www.skild.ai/",
+    "source_name": "Skild AI Official"
   },
   {
     "id": "inv-fieldai-2025",
@@ -710,7 +750,8 @@
       "Khosla Ventures",
       "NVIDIA"
     ],
-    "source_url": "https://www.fieldai.com/"
+    "source_url": "https://www.fieldai.com/",
+    "source_name": "FieldAI Official"
   },
   {
     "id": "inv-dyna-2025",
@@ -728,7 +769,8 @@
       "CRV",
       "First Round"
     ],
-    "source_url": "https://www.dyna.co/"
+    "source_url": "https://www.dyna.co/",
+    "source_name": "Dyna Robotics Official"
   },
   {
     "id": "inv-generalist-2025",
@@ -744,7 +786,8 @@
     "lead_investors": [
       "Venture Syndicate"
     ],
-    "source_url": "https://www.generalistai.com/"
+    "source_url": "https://www.generalistai.com/",
+    "source_name": "Generalist AI Official"
   },
   {
     "id": "inv-dexterity-2025",
@@ -761,7 +804,8 @@
       "Lightspeed",
       "Sumitomo"
     ],
-    "source_url": "https://www.dexterity.ai/"
+    "source_url": "https://www.dexterity.ai/",
+    "source_name": "Dexterity Official"
   },
   {
     "id": "inv-bedrock-2025",
@@ -778,7 +822,8 @@
       "Eclipse",
       "8VC"
     ],
-    "source_url": "https://www.bedrockrobotics.com/"
+    "source_url": "https://www.bedrockrobotics.com/",
+    "source_name": "Bedrock Robotics Official"
   },
   {
     "id": "inv-foundation-2024",
@@ -794,7 +839,8 @@
     "lead_investors": [
       "Tribe Capital"
     ],
-    "source_url": "https://www.foundation.bot/"
+    "source_url": "https://www.foundation.bot/",
+    "source_name": "Foundation Robotics Official"
   },
   {
     "id": "inv-kscale-2024",
@@ -811,7 +857,8 @@
       "Fellows Fund",
       "Y Combinator"
     ],
-    "source_url": "https://www.kscale.dev/"
+    "source_url": "https://github.com/kscalelabs",
+    "source_name": "GitHub"
   },
   {
     "id": "inv-sunday-2025",
@@ -828,7 +875,8 @@
       "Benchmark",
       "Conviction"
     ],
-    "source_url": "https://www.sunday.ai/"
+    "source_url": "https://www.sunday.ai/",
+    "source_name": "Sunday Robotics Official"
   },
   {
     "id": "inv-reflex-2024",
@@ -844,7 +892,8 @@
     "lead_investors": [
       "Khosla Ventures"
     ],
-    "source_url": "https://www.reflexrobotics.com/"
+    "source_url": "https://www.reflexrobotics.com/",
+    "source_name": "Reflex Robotics Official"
   },
   {
     "id": "inv-genesis-ai-2025",
@@ -861,7 +910,8 @@
       "Eclipse",
       "Khosla Ventures"
     ],
-    "source_url": "https://genesis-ai.company/"
+    "source_url": "https://genesis-ai.company/",
+    "source_name": "Genesis AI Official"
   },
   {
     "id": "inv-collaborative-2024",
@@ -878,7 +928,8 @@
       "General Catalyst",
       "Sequoia"
     ],
-    "source_url": "https://www.co.bot/"
+    "source_url": "https://www.co.bot/",
+    "source_name": "Collaborative Robotics Official"
   },
   {
     "id": "inv-covariant-amazon-2024",
@@ -894,7 +945,8 @@
     "lead_investors": [
       "Amazon"
     ],
-    "source_url": "https://www.aboutamazon.com/"
+    "source_url": "https://www.aboutamazon.com/",
+    "source_name": "Amazon News"
   },
   {
     "id": "inv-bd-hyundai-2021",
@@ -910,7 +962,8 @@
     "lead_investors": [
       "Hyundai Motor Group"
     ],
-    "source_url": "https://www.hyundai.com/"
+    "source_url": "https://www.hyundai.com/",
+    "source_name": "Hyundai Motor Group"
   },
   {
     "id": "inv-hyundai-metaplant-robotics",
@@ -927,7 +980,8 @@
       "Hyundai Motor Group",
       "Boston Dynamics"
     ],
-    "source_url": "https://www.hyundai.com/"
+    "source_url": "https://www.hyundai.com/",
+    "source_name": "Hyundai Motor Group"
   },
   {
     "id": "inv-agility-toyota-2025",
@@ -944,7 +998,8 @@
       "Toyota Ventures",
       "DCVC"
     ],
-    "source_url": "https://agilityrobotics.com/"
+    "source_url": "https://agilityrobotics.com/",
+    "source_name": "Agility Robotics Official"
   },
   {
     "id": "inv-the-bot-company-2024",
@@ -961,7 +1016,8 @@
       "Greenoaks",
       "Spark Capital"
     ],
-    "source_url": "https://www.thebotcompany.com/"
+    "source_url": "https://www.thebotcompany.com/",
+    "source_name": "The Bot Company Official"
   },
   {
     "id": "inv-persona-ai-2025",
@@ -978,7 +1034,8 @@
       "Unity Growth",
       "Toba Capital"
     ],
-    "source_url": "https://www.persona.ai/"
+    "source_url": "https://www.persona.ai/",
+    "source_name": "Persona AI Official"
   },
   {
     "id": "inv-unitree-b2-2024",
@@ -996,7 +1053,8 @@
       "Source Code Capital",
       "CITIC"
     ],
-    "source_url": "https://www.unitree.com/"
+    "source_url": "https://www.unitree.com/",
+    "source_name": "Unitree Robotics Official"
   },
   {
     "id": "inv-agibot-2025-a",
@@ -1014,7 +1072,8 @@
       "LG Electronics",
       "Longling"
     ],
-    "source_url": "https://www.agibot.com/"
+    "source_url": "https://www.agibot.com/",
+    "source_name": "AgiBot Official"
   },
   {
     "id": "inv-galbot-2024-a",
@@ -1032,7 +1091,8 @@
       "BAIC Capital",
       "Qiming"
     ],
-    "source_url": "https://www.galbot.com/"
+    "source_url": "https://www.galbot.com/",
+    "source_name": "Galbot Official"
   },
   {
     "id": "inv-ubtech-ipo-2023",
@@ -1048,7 +1108,8 @@
     "lead_investors": [
       "HKEX Public Markets"
     ],
-    "source_url": "https://www.ubtrobot.com/"
+    "source_url": "https://www.ubtrobot.com/",
+    "source_name": "UBTECH Robotics Official"
   },
   {
     "id": "inv-fourier-d-2022",
@@ -1065,7 +1126,8 @@
       "SoftBank Vision Fund 2",
       "Prosperity7"
     ],
-    "source_url": "https://www.fftai.com/"
+    "source_url": "https://www.fftai.com/",
+    "source_name": "Fourier Intelligence Official"
   },
   {
     "id": "inv-limx-a-2024",
@@ -1082,7 +1144,8 @@
       "Zhaoshang Venture",
       "Shangqi Capital"
     ],
-    "source_url": "https://www.limxdynamics.com/"
+    "source_url": "https://www.limxdynamics.com/",
+    "source_name": "LimX Dynamics Official"
   },
   {
     "id": "inv-spirit-ai-2025",
@@ -1099,7 +1162,8 @@
       "Prosperity7",
       "Zhaoshang"
     ],
-    "source_url": "https://www.spirit-ai.com/"
+    "source_url": "https://www.spirit-ai.com/",
+    "source_name": "Spirit AI Official"
   },
   {
     "id": "inv-astribot-2025",
@@ -1116,7 +1180,8 @@
       "Ant Group",
       "Jingwei"
     ],
-    "source_url": "https://www.astribot.com/"
+    "source_url": "https://www.astribot.com/",
+    "source_name": "Astribot Official"
   },
   {
     "id": "inv-galaxea-2025",
@@ -1133,7 +1198,8 @@
       "Ant Group",
       "IDG Capital"
     ],
-    "source_url": "https://galaxea-ai.com/"
+    "source_url": "https://galaxea-ai.com/",
+    "source_name": "Galaxea AI Official"
   },
   {
     "id": "inv-leju-2025",
@@ -1150,7 +1216,8 @@
       "Shenzhen Innovation",
       "CITIC"
     ],
-    "source_url": "https://www.lejurobot.com/"
+    "source_url": "https://www.lejurobot.com/",
+    "source_name": "Leju Robotics Official"
   },
   {
     "id": "inv-magiclab-2025",
@@ -1166,7 +1233,8 @@
     "lead_investors": [
       "Zhuichuang Capital"
     ],
-    "source_url": "https://www.magiclab.top/"
+    "source_url": "https://www.magiclab.top/",
+    "source_name": "MagicLab Official"
   },
   {
     "id": "inv-noetix-2025",
@@ -1182,7 +1250,8 @@
     "lead_investors": [
       "Fangguang Capital"
     ],
-    "source_url": "https://www.noetixrobotics.com/"
+    "source_url": "https://www.noetixrobotics.com/",
+    "source_name": "Noetix Robotics Official"
   },
   {
     "id": "inv-engineai-a-2025",
@@ -1198,7 +1267,8 @@
     "lead_investors": [
       "Stone Venture"
     ],
-    "source_url": "https://www.engineai.com.cn/"
+    "source_url": "https://www.engineai.com.cn/",
+    "source_name": "EngineAI Official"
   },
   {
     "id": "inv-deep-robotics-2024",
@@ -1215,7 +1285,8 @@
       "Zhejiang Financial",
       "CICC"
     ],
-    "source_url": "https://www.deeprobotics.cn/"
+    "source_url": "https://www.deeprobotics.cn/",
+    "source_name": "DEEP Robotics Official"
   },
   {
     "id": "inv-dobot-ipo-2024",
@@ -1231,7 +1302,8 @@
     "lead_investors": [
       "HKEX Public Markets"
     ],
-    "source_url": "https://www.dobot-robots.com/"
+    "source_url": "https://www.dobot-robots.com/",
+    "source_name": "Dobot Robotics Official"
   },
   {
     "id": "inv-robosense-ipo-2024",
@@ -1247,7 +1319,8 @@
     "lead_investors": [
       "HKEX Public Markets"
     ],
-    "source_url": "https://www.robosense.ai/"
+    "source_url": "https://www.robosense.ai/",
+    "source_name": "RoboSense Official"
   },
   {
     "id": "inv-paxini-2025",
@@ -1264,7 +1337,8 @@
       "BYD",
       "Junding"
     ],
-    "source_url": "https://www.paxini.com/"
+    "source_url": "https://www.paxini.com/",
+    "source_name": "PaXini Tech Official"
   },
   {
     "id": "inv-beijing-robot-fund",
@@ -1280,7 +1354,8 @@
     "lead_investors": [
       "Beijing Municipal Gov."
     ],
-    "source_url": "https://www.beijing.gov.cn/"
+    "source_url": "https://www.beijing.gov.cn/",
+    "source_name": "Beijing Municipal Gov."
   },
   {
     "id": "inv-shanghai-embodied-fund",
@@ -1296,7 +1371,8 @@
     "lead_investors": [
       "Shanghai State-Owned Capital"
     ],
-    "source_url": "https://www.shanghai.gov.cn/"
+    "source_url": "https://www.shanghai.gov.cn/",
+    "source_name": "Shanghai Municipal Gov."
   },
   {
     "id": "inv-shenzhen-ai-robot-fund",
@@ -1312,7 +1388,8 @@
     "lead_investors": [
       "Shenzhen Municipal Gov."
     ],
-    "source_url": "https://www.sz.gov.cn/"
+    "source_url": "https://www.sz.gov.cn/",
+    "source_name": "Shenzhen Municipal Gov."
   },
   {
     "id": "inv-1x-c-2025",
@@ -1329,7 +1406,8 @@
       "EQT Ventures",
       "OpenAI"
     ],
-    "source_url": "https://www.1x.tech/"
+    "source_url": "https://www.1x.tech/",
+    "source_name": "1X Technologies Official"
   },
   {
     "id": "inv-neura-b-2025",
@@ -1347,7 +1425,8 @@
       "BlueCrest",
       "C4 Ventures"
     ],
-    "source_url": "https://neura-robotics.com/"
+    "source_url": "https://neura-robotics.com/",
+    "source_name": "NEURA Robotics Official"
   },
   {
     "id": "inv-agile-robots-2021",
@@ -1364,7 +1443,8 @@
       "SoftBank Vision Fund 2",
       "Foxconn"
     ],
-    "source_url": "https://www.agile-robots.com/"
+    "source_url": "https://www.agile-robots.com/",
+    "source_name": "Agile Robots Official"
   },
   {
     "id": "inv-humanoid-uk-2025",
@@ -1380,7 +1460,8 @@
     "lead_investors": [
       "Artem Capital"
     ],
-    "source_url": "https://thehumanoid.ai/"
+    "source_url": "https://thehumanoid.ai/",
+    "source_name": "Humanoid (HMND) Official"
   },
   {
     "id": "inv-enchanted-2023",
@@ -1397,7 +1478,8 @@
       "BPifrance",
       "XAnge"
     ],
-    "source_url": "https://enchanted.tools/"
+    "source_url": "https://enchanted.tools/",
+    "source_name": "Enchanted Tools Official"
   },
   {
     "id": "inv-wandercraft-2025",
@@ -1414,7 +1496,8 @@
       "Renault Group",
       "PSB Industries"
     ],
-    "source_url": "https://www.wandercraft.eu/"
+    "source_url": "https://www.wandercraft.eu/",
+    "source_name": "Wandercraft Official"
   },
   {
     "id": "inv-pollen-hf-2025",
@@ -1430,7 +1513,8 @@
     "lead_investors": [
       "Hugging Face"
     ],
-    "source_url": "https://huggingface.co/"
+    "source_url": "https://huggingface.co/",
+    "source_name": "Hugging Face"
   },
   {
     "id": "inv-anybotics-b-2023",
@@ -1447,7 +1531,8 @@
       "Qualcomm Ventures",
       "Supernova"
     ],
-    "source_url": "https://www.anybotics.com/"
+    "source_url": "https://www.anybotics.com/",
+    "source_name": "ANYbotics Official"
   },
   {
     "id": "inv-mimic-2025",
@@ -1464,7 +1549,8 @@
       "Elaia",
       "Speedinvest"
     ],
-    "source_url": "https://www.mimicrobotics.com/"
+    "source_url": "https://www.mimicrobotics.com/",
+    "source_name": "mimic Robotics Official"
   },
   {
     "id": "inv-softbank-abb-2025",
@@ -1480,7 +1566,8 @@
     "lead_investors": [
       "SoftBank Group"
     ],
-    "source_url": "https://group.softbank/"
+    "source_url": "https://group.softbank/",
+    "source_name": "SoftBank Group"
   },
   {
     "id": "inv-oversonic-2024",
@@ -1496,7 +1583,8 @@
     "lead_investors": [
       "Italian Private Investors"
     ],
-    "source_url": "https://oversonicrobotics.com/"
+    "source_url": "https://oversonicrobotics.com/",
+    "source_name": "Oversonic Robotics Official"
   },
   {
     "id": "inv-clone-2025",
@@ -1512,7 +1600,8 @@
     "lead_investors": [
       "Undisclosed VCs"
     ],
-    "source_url": "https://clonerobotics.com/"
+    "source_url": "https://clonerobotics.com/",
+    "source_name": "Clone Robotics Official"
   },
   {
     "id": "inv-physical-eu-horizon",
@@ -1528,7 +1617,8 @@
     "lead_investors": [
       "European Commission"
     ],
-    "source_url": "https://research-and-innovation.ec.europa.eu/"
+    "source_url": "https://research-and-innovation.ec.europa.eu/",
+    "source_name": "European Commission"
   },
   {
     "id": "inv-wirobotics-2025",
@@ -1545,7 +1635,8 @@
       "InterVest",
       "FuturePlay"
     ],
-    "source_url": "https://www.wirobotics.com/"
+    "source_url": "https://www.wirobotics.com/",
+    "source_name": "WIRobotics Official"
   },
   {
     "id": "inv-aeirobot-2024",
@@ -1561,7 +1652,8 @@
     "lead_investors": [
       "Korean VCs"
     ],
-    "source_url": "https://www.aeirobot.com/"
+    "source_url": "https://www.arobot4all.com/",
+    "source_name": "AeiRobot Official"
   },
   {
     "id": "inv-raion-2024",
@@ -1578,7 +1670,8 @@
       "SBVA",
       "Korea Investment"
     ],
-    "source_url": "https://raionrobotics.com/"
+    "source_url": "https://raionrobotics.com/",
+    "source_name": "Raion Robotics Official"
   },
   {
     "id": "inv-aidin-2024",
@@ -1595,7 +1688,8 @@
       "GS Ventures",
       "KDB"
     ],
-    "source_url": "https://www.aidinrobotics.co.kr/"
+    "source_url": "https://www.aidinrobotics.co.kr/",
+    "source_name": "AidIN Robotics Official"
   },
   {
     "id": "inv-telexistence-b-2023",
@@ -1613,7 +1707,8 @@
       "Airbus Ventures",
       "Foxconn"
     ],
-    "source_url": "https://tx-inc.com/"
+    "source_url": "https://tx-inc.com/",
+    "source_name": "Telexistence Official"
   },
   {
     "id": "inv-gitai-2023",
@@ -1630,7 +1725,8 @@
       "Global Brain",
       "SPARX"
     ],
-    "source_url": "https://gitai.tech/"
+    "source_url": "https://gitai.tech/",
+    "source_name": "GITAI Official"
   },
   {
     "id": "inv-mujina-2023",
@@ -1647,7 +1743,8 @@
       "SBI Investment",
       "Accenture"
     ],
-    "source_url": "https://www.mujin.co.jp/"
+    "source_url": "https://www.mujin.co.jp/",
+    "source_name": "Mujin Official"
   },
   {
     "id": "inv-mentee-a-2024",
@@ -1663,7 +1760,8 @@
     "lead_investors": [
       "Ahren Innovation Capital"
     ],
-    "source_url": "https://www.menteebot.com/"
+    "source_url": "https://www.menteebot.com/",
+    "source_name": "Mentee Robotics Official"
   },
   {
     "id": "inv-vinrobotics-2024",
@@ -1679,7 +1777,8 @@
     "lead_investors": [
       "Vingroup"
     ],
-    "source_url": "https://vingroup.net/"
+    "source_url": "https://vingroup.net/",
+    "source_name": "Vingroup Official"
   },
   {
     "id": "inv-addverb-2022",
@@ -1695,7 +1794,8 @@
     "lead_investors": [
       "Reliance Industries"
     ],
-    "source_url": "https://addverb.com/"
+    "source_url": "https://addverb.com/",
+    "source_name": "Addverb Technologies Official"
   },
   {
     "id": "inv-ubtech-foxconn-2025",
@@ -1711,6 +1811,7 @@
     "lead_investors": [
       "Foxconn"
     ],
-    "source_url": "https://www.ubtrobot.com/"
+    "source_url": "https://www.ubtrobot.com/",
+    "source_name": "UBTECH Robotics Official"
   }
 ]
