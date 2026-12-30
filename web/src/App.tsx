@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useHumanoidData } from './hooks/useHumanoidData';
 import { useI18n } from './hooks/useI18n';
+import { useViewportPosture } from './hooks/useViewportPosture';
 import type { PaperRecord, SelectedEntity, ViewTab } from './types/data';
 import { TopNav } from './components/TopNav';
+import { LiveGlobeView, type MapMode } from './components/LiveGlobeView';
 import { WorldMapView } from './components/WorldMapView';
 import { CivWorldMapView } from './components/CivWorldMapView';
 import { RobotsMarketView } from './components/RobotsMarketView';
@@ -16,6 +18,7 @@ import { ResearchDocsView } from './components/ResearchDocsView';
 import { RoadmapView } from './components/RoadmapView';
 
 export function App() {
+  useViewportPosture();
   const { data, loading, error } = useHumanoidData();
   const {
     locale,
@@ -60,28 +63,46 @@ export function App() {
       return 'reports';
     }
   });
-  const [mapMode, setMapMode] = useState<'atlas' | 'civ'>(() => {
+  const [mapMode, setMapMode] = useState<MapMode>(() => {
     try {
       const p = new URLSearchParams(window.location.search).get('view');
-      return p === 'civ' ? 'civ' : 'atlas';
+      if (p === 'civ' || p === 'atlas' || p === 'globe') return p;
     } catch {
-      return 'atlas';
+      // ignore
     }
+    return 'globe';
   });
   const [activeDoc, setActiveDoc] = useState<string | null>(null);
   const [selectedEntity, setSelectedEntity] = useState<SelectedEntity | null>(null);
   const [focusedPaper, setFocusedPaper] = useState<PaperRecord | null>(null);
   const [focusedRepoId, setFocusedRepoId] = useState<string | null>(null);
-  const [theme, setTheme] = useState<'dark' | 'light'>('light');
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    try {
+      const saved = window.localStorage.getItem('humanoid-map-theme');
+      if (saved === 'dark' || saved === 'light') return saved;
+    } catch {
+      // ignore
+    }
+    return 'light';
+  });
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+    try {
+      window.localStorage.setItem('humanoid-map-theme', theme);
+    } catch {
+      // ignore
+    }
+    const meta = document.getElementById('theme-color-meta');
+    if (meta) {
+      meta.setAttribute('content', theme === 'dark' ? '#11151c' : '#f6f7f9');
+    }
   }, [theme]);
 
   if (loading) {
     return (
-      <div className="center-state" style={{ height: '100dvh' }}>
-        <div className="spinner" />
+      <div className="center-state" role="status" aria-live="polite" style={{ height: '100dvh' }}>
+        <div className="spinner" aria-hidden="true" />
         <span>Loading atlas data...</span>
       </div>
     );
@@ -89,7 +110,11 @@ export function App() {
 
   if (error || !data) {
     return (
-      <div className="center-state" style={{ height: '100dvh', padding: 24, textAlign: 'center' }}>
+      <div
+        className="center-state"
+        role="alert"
+        style={{ height: '100dvh', padding: 24, textAlign: 'center' }}
+      >
         <h1 style={{ margin: 0 }}>Could not load data</h1>
         <p style={{ maxWidth: 520 }}>{error || 'Unknown error'}</p>
       </div>
@@ -112,8 +137,27 @@ export function App() {
     setActiveTab('docs');
   };
 
+  const activeTabLabel: Record<ViewTab, string> = {
+    map: t('nav_atlas', 'Atlas'),
+    robots: t('nav_robots', 'Robots'),
+    research: t('nav_research', 'Research'),
+    opensource: t('nav_opensource', 'Open source'),
+    capital: t('nav_capital', 'Capital'),
+    news: t('nav_news', 'News'),
+    history: t('nav_history', 'History'),
+    roadmap: t('nav_roadmap', 'Roadmap'),
+    media: t('nav_glossary', 'Glossary'),
+    docs: t('nav_docs', 'Docs'),
+  };
+
   return (
     <div className="app-shell">
+      <a href="#main-content" className="skip-link">
+        {t('skip_to_content', 'Skip to main content')}
+      </a>
+      <div className="sr-only" aria-live="polite" aria-atomic="true">
+        {activeTabLabel[activeTab]}
+      </div>
       <TopNav
         activeTab={activeTab}
         onTabChange={setActiveTab}
@@ -126,7 +170,24 @@ export function App() {
         t={t}
       />
 
-      <main className="main-area">
+      <main className="main-area" id="main-content" tabIndex={-1}>
+        {activeTab === 'map' && mapMode === 'globe' && (
+          <LiveGlobeView
+            data={data}
+            locale={locale}
+            selected={selectedEntity}
+            onSelect={setSelectedEntity}
+            onOpenDoc={openDoc}
+            onMapModeChange={setMapMode}
+            t={t}
+            countryName={countryName}
+            formFactorLabel={formFactorLabel}
+            stageLabel={stageLabel}
+            formatNumber={formatNumber}
+            formatUSD={formatUSD}
+          />
+        )}
+
         {activeTab === 'map' && mapMode === 'atlas' && (
           <WorldMapView
             data={data}
@@ -155,7 +216,7 @@ export function App() {
             selected={selectedEntity}
             onSelect={setSelectedEntity}
             onOpenDoc={openDoc}
-            onSwitchToAtlas={() => setMapMode('atlas')}
+            onMapModeChange={setMapMode}
             t={t}
             countryName={countryName}
             formFactorLabel={formFactorLabel}
@@ -382,6 +443,7 @@ export function App() {
             initialMode={docsMode}
             locale={locale}
             locales={data.localesFile.locales}
+            theme={theme}
             t={t}
           />
         )}

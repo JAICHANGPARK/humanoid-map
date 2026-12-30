@@ -36,7 +36,7 @@ interface CivWorldMapViewProps {
   selected: SelectedEntity | null;
   onSelect: (entity: SelectedEntity | null) => void;
   onOpenDoc?: (filename: string) => void;
-  onSwitchToAtlas: () => void;
+  onMapModeChange: (mode: 'globe' | 'atlas' | 'civ') => void;
   t: (key: string, fallback?: string) => string;
   countryName: (cc: string, fallbackEn?: string) => string;
   formFactorLabel: (ff: string) => string;
@@ -151,7 +151,7 @@ export function CivWorldMapView({
   selected,
   onSelect,
   onOpenDoc,
-  onSwitchToAtlas,
+  onMapModeChange,
   t,
   countryName,
   formFactorLabel,
@@ -183,6 +183,8 @@ export function CivWorldMapView({
   // Camera stored in ref for buttery 60fps pan/zoom without re-rendering React tree
   const camRef = useRef({ x: 0, y: 0, scale: 0.72, initialized: false });
   const dragRef = useRef({ active: false, moved: false, startX: 0, startY: 0, origX: 0, origY: 0 });
+  const pointersRef = useRef<Map<number, { x: number; y: number }>>(new Map());
+  const pinchRef = useRef<{ dist: number; scale: number; midX: number; midY: number } | null>(null);
   const hoveredHexIdxRef = useRef<number>(-1);
   const renderRef = useRef<() => void>(() => {});
 
@@ -660,6 +662,19 @@ export function CivWorldMapView({
   );
 
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    (e.currentTarget as HTMLCanvasElement).setPointerCapture(e.pointerId);
+    if (pointersRef.current.size === 2) {
+      const pts = Array.from(pointersRef.current.values());
+      const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      const midX = (pts[0].x + pts[1].x) / 2;
+      const midY = (pts[0].y + pts[1].y) / 2;
+      pinchRef.current = { dist: Math.max(1, dist), scale: camRef.current.scale, midX, midY };
+      dragRef.current.active = false;
+      dragRef.current.moved = true;
+      setHoverState(null);
+      return;
+    }
     dragRef.current = {
       active: true,
       moved: false,
@@ -668,10 +683,36 @@ export function CivWorldMapView({
       origX: camRef.current.x,
       origY: camRef.current.y,
     };
-    (e.currentTarget as HTMLCanvasElement).setPointerCapture(e.pointerId);
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (pointersRef.current.has(e.pointerId)) {
+      pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    }
+    if (pointersRef.current.size >= 2 && pinchRef.current) {
+      const pts = Array.from(pointersRef.current.values());
+      const dist = Math.max(1, Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y));
+      const midX = (pts[0].x + pts[1].x) / 2;
+      const midY = (pts[0].y + pts[1].y) / 2;
+      const rect = stageRef.current?.getBoundingClientRect();
+      if (rect) {
+        const sx = midX - rect.left;
+        const sy = midY - rect.top;
+        const oldScale = camRef.current.scale;
+        const newScale = Math.max(
+          MIN_SCALE,
+          Math.min(MAX_SCALE, pinchRef.current.scale * (dist / pinchRef.current.dist))
+        );
+        const wx = (sx - camRef.current.x) / oldScale;
+        const wy = (sy - camRef.current.y) / oldScale;
+        camRef.current.scale = newScale;
+        camRef.current.x = sx - wx * newScale;
+        camRef.current.y = sy - wy * newScale;
+        draw();
+      }
+      setHoverState(null);
+      return;
+    }
     if (dragRef.current.active) {
       const dx = e.clientX - dragRef.current.startX;
       const dy = e.clientY - dragRef.current.startY;
@@ -682,6 +723,7 @@ export function CivWorldMapView({
       setHoverState(null);
       return;
     }
+    if (e.pointerType === 'touch') return;
     const hit = pickHex(e.clientX, e.clientY);
     if (!hit) {
       if (hoveredHexIdxRef.current !== -1) {
@@ -699,9 +741,14 @@ export function CivWorldMapView({
   };
 
   const handlePointerUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    pointersRef.current.delete(e.pointerId);
+    if (pointersRef.current.size < 2) {
+      pinchRef.current = null;
+    }
     const wasMoved = dragRef.current.moved;
+    const wasActive = dragRef.current.active;
     dragRef.current.active = false;
-    if (wasMoved) return;
+    if (!wasActive || wasMoved) return;
     const hit = pickHex(e.clientX, e.clientY);
     if (!hit) return;
     if (hit.city) {
@@ -729,6 +776,70 @@ export function CivWorldMapView({
       });
     }
   };
+
+  const handlePointerCancel = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    pointersRef.current.delete(e.pointerId);
+    if (pointersRef.current.size < 2) pinchRef.current = null;
+    dragRef.current.active = false;
+  };
+
+  const handleCanvasKeyDown = (e: React.KeyboardEvent<HTMLCanvasElement>) => {
+    const panStep = 64;
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      camRef.current.x += panStep;
+      draw();
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      camRef.current.x -= panStep;
+      draw();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      camRef.current.y += panStep;
+      draw();
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      camRef.current.y -= panStep;
+      draw();
+    } else if (e.key === '+' || e.key === '=') {
+      e.preventDefault();
+      const el = stageRef.current;
+      if (!el) return;
+      const sc = camRef.current.scale;
+      const ns = Math.min(MAX_SCALE, sc * 1.25);
+      panToWorld((el.clientWidth / 2 - camRef.current.x) / sc, (el.clientHeight / 2 - camRef.current.y) / sc, ns);
+    } else if (e.key === '-') {
+      e.preventDefault();
+      const el = stageRef.current;
+      if (!el) return;
+      const sc = camRef.current.scale;
+      const ns = Math.max(MIN_SCALE, sc * 0.8);
+      panToWorld((el.clientWidth / 2 - camRef.current.x) / sc, (el.clientHeight / 2 - camRef.current.y) / sc, ns);
+    } else if (e.key === '0') {
+      e.preventDefault();
+      fitCamera();
+    } else if (e.key === 'Escape') {
+      if (leaderboardOpen) {
+        e.preventDefault();
+        setLeaderboardOpen(false);
+      } else if (selected) {
+        e.preventDefault();
+        onSelect(null);
+      }
+    }
+  };
+
+  useEffect(() => {
+    if (!leaderboardOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setLeaderboardOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [leaderboardOpen]);
 
   const handleWheel = (e: React.WheelEvent<HTMLCanvasElement>) => {
     e.preventDefault();
@@ -832,24 +943,29 @@ export function CivWorldMapView({
   const stageH = stageRef.current?.clientHeight || 600;
 
   return (
-    <div className="civ-shell">
+    <div className="civ-shell" data-has-sheet={selected ? 'true' : 'false'}>
       {/* Main Canvas Stage */}
       <div className="civ-stage" ref={stageRef}>
         <canvas
           ref={canvasRef}
           className="civ-canvas"
+          tabIndex={0}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
-          onPointerLeave={() => {
+          onPointerCancel={handlePointerCancel}
+          onPointerLeave={(e) => {
+            pointersRef.current.delete(e.pointerId);
+            if (pointersRef.current.size < 2) pinchRef.current = null;
             dragRef.current.active = false;
             hoveredHexIdxRef.current = -1;
             setHoverState(null);
             draw();
           }}
+          onKeyDown={handleCanvasKeyDown}
           onWheel={handleWheel}
-          role="img"
-          aria-label="Civilization-style humanoid robotics world hex map"
+          role="application"
+          aria-label="Civilization-style humanoid robotics world hex map. Use arrow keys to pan, plus or minus to zoom, 0 to reset view, Escape to close panels."
         />
 
         {/* Top Civ Strategy HUD Bar */}
@@ -862,6 +978,7 @@ export function CivWorldMapView({
           <button
             type="button"
             className="civ-yield-strip"
+            aria-expanded={leaderboardOpen}
             onClick={() => setLeaderboardOpen((v) => !v)}
             title={t('civ_empires', 'Top Civilizations')}
           >
@@ -890,6 +1007,7 @@ export function CivWorldMapView({
                 type="text"
                 className="civ-search-input"
                 placeholder={t('search_placeholder', 'Search robots, labs, countries...')}
+                aria-label={t('search_placeholder', 'Search robots, labs, countries...')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
@@ -906,8 +1024,11 @@ export function CivWorldMapView({
             </div>
 
             <div className="civ-mode-switch" role="group" aria-label="Map view mode">
-              <button type="button" className="civ-mode-btn" onClick={onSwitchToAtlas}>
-                {t('mode_atlas', 'Atlas 3D')}
+              <button type="button" className="civ-mode-btn" onClick={() => onMapModeChange('globe')}>
+                ✦ {t('mode_globe', 'Live Globe')}
+              </button>
+              <button type="button" className="civ-mode-btn" onClick={() => onMapModeChange('atlas')}>
+                {t('mode_atlas', 'Atlas Map')}
               </button>
               <button type="button" className="civ-mode-btn active" aria-pressed="true">
                 {t('mode_civ', 'Civ Map')}
@@ -1038,6 +1159,7 @@ export function CivWorldMapView({
                 key={l.id}
                 type="button"
                 className={`civ-dock-btn ${lens === l.id ? 'active' : ''}`}
+                aria-pressed={lens === l.id}
                 onClick={() => setLens(l.id)}
               >
                 {l.label}
@@ -1049,6 +1171,7 @@ export function CivWorldMapView({
             <button
               type="button"
               className={`civ-mini-toggle ${showRoutes ? 'active' : ''}`}
+              aria-pressed={showRoutes}
               onClick={() => setShowRoutes((v) => !v)}
             >
               <Route size={12} /> {t('civ_routes', 'Routes')}
@@ -1056,6 +1179,7 @@ export function CivWorldMapView({
             <button
               type="button"
               className={`civ-mini-toggle ${showResources ? 'active' : ''}`}
+              aria-pressed={showResources}
               onClick={() => setShowResources((v) => !v)}
             >
               <Compass size={12} /> {t('civ_resources', 'Tokens')}
@@ -1063,6 +1187,7 @@ export function CivWorldMapView({
             <button
               type="button"
               className={`civ-mini-toggle ${showYields ? 'active' : ''}`}
+              aria-pressed={showYields}
               onClick={() => setShowYields((v) => !v)}
             >
               <Layers size={12} /> {t('civ_yields', 'Yields')}

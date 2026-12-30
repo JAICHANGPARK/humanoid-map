@@ -33,8 +33,8 @@ interface WorldMapViewProps {
   focusedPaper?: PaperRecord | null;
   onClearFocusedPaper?: () => void;
   onOpenDoc?: (filename: string) => void;
-  mapMode?: 'atlas' | 'civ';
-  onMapModeChange?: (mode: 'atlas' | 'civ') => void;
+  mapMode?: 'globe' | 'atlas' | 'civ';
+  onMapModeChange?: (mode: 'globe' | 'atlas' | 'civ') => void;
   t: (key: string, fallback?: string) => string;
   countryName: (cc: string, fallbackEn?: string) => string;
   formFactorLabel: (ff: string) => string;
@@ -1768,16 +1768,24 @@ export function WorldMapView({
           </div>
         )}
 
-        {/* View Mode Switcher: Atlas 3D Globe <-> Civilization 4X Hex Map */}
+        {/* View Mode Switcher: Live Globe <-> Atlas Map <-> Civilization 4X Hex Map */}
         {onMapModeChange && (
           <div className="map-mode-switch" role="group" aria-label="Map view mode">
+            <button
+              type="button"
+              className={`map-mode-btn ${mapMode === 'globe' ? 'active' : ''}`}
+              onClick={() => onMapModeChange('globe')}
+              aria-pressed={mapMode === 'globe'}
+            >
+              ✦ {t('mode_globe', 'Live Globe')}
+            </button>
             <button
               type="button"
               className={`map-mode-btn ${mapMode === 'atlas' ? 'active' : ''}`}
               onClick={() => onMapModeChange('atlas')}
               aria-pressed={mapMode === 'atlas'}
             >
-              {t('mode_atlas', 'Atlas 3D')}
+              {t('mode_atlas', 'Atlas Map')}
             </button>
             <button
               type="button"
