@@ -2452,7 +2452,7 @@
     "id": "gitai-s2",
     "name": "GITAI S2",
     "company": "GITAI",
-    "country_code": "JP",
+    "country_code": "US",
     "city": "Torrance, CA",
     "lat": 33.8358,
     "lng": -118.3406,
@@ -2464,7 +2464,7 @@
     "estimated_price_usd": "Spaceflight",
     "commercialization_stage": "commercial",
     "official_url": "https://gitai.tech/",
-    "notes": "Dual-arm space robotics system tested on the ISS for autonomous satellite servicing.",
+    "notes": "Japanese-founded, Torrance HQ dual-arm space robotics system tested on the ISS for autonomous satellite servicing.",
     "release_year": 2023,
     "actuator_type": "Harmonic"
   },

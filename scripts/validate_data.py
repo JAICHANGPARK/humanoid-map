@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import math
 import sys
 from collections import Counter
 from pathlib import Path
@@ -17,6 +18,43 @@ I18N_DIR = ROOT / "i18n"
 
 def load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def haversine_km(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
+    r = 6371.0
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp = math.radians(lat2 - lat1)
+    dl = math.radians(lng2 - lng1)
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * r * math.asin(math.sqrt(min(1.0, a)))
+
+
+def check_geo_sanity(
+    lat: Any,
+    lng: Any,
+    cc: str,
+    centroids: dict[str, tuple[float, float]],
+    label: str,
+    errors: list[str],
+) -> None:
+    if not isinstance(lat, (int, float)) or not isinstance(lng, (int, float)):
+        return
+    if lat == 0 and lng == 0:
+        errors.append(f"{label}: Null Island coordinates (0, 0)")
+        return
+    if cc in ("CN", "JP", "KR", "TW", "HK", "SG", "AU", "NZ", "IN", "VN", "TH", "MY", "ID", "PH") and lng < 0:
+        errors.append(f"{label}: Asia-Pacific country '{cc}' has negative longitude ({lng})")
+        return
+    if cc in ("US", "CA", "MX", "BR", "AR", "CL", "CO", "PE") and lng > 0:
+        errors.append(f"{label}: Americas country '{cc}' has positive longitude ({lng})")
+        return
+    large_countries = {"RU", "CA", "US", "CN", "BR", "AU"}
+    max_km = 7000.0 if cc in large_countries else 4500.0
+    if cc in centroids:
+        clat, clng = centroids[cc]
+        dist = haversine_km(lat, lng, clat, clng)
+        if dist > max_km:
+            errors.append(f"{label}: coords ({lat}, {lng}) are {dist:.0f} km from '{cc}' centroid ({clat}, {clng})")
 
 
 def check_lat_lng(lat: Any, lng: Any, label: str, errors: list[str]) -> None:
@@ -77,12 +115,15 @@ def main() -> None:
 
     # 2. Country codes & coordinates
     country_codes: set[str] = set()
+    centroids: dict[str, tuple[float, float]] = {}
     for c in loaded.get("countries.json", []):
         cc = c.get("country_code", "")
         if len(cc) != 2 or not cc.isupper():
             errors.append(f"countries.json: invalid ISO-2 code '{cc}'")
         country_codes.add(cc)
         check_lat_lng(c.get("lat"), c.get("lng"), f"countries:{cc}", errors)
+        if isinstance(c.get("lat"), (int, float)) and isinstance(c.get("lng"), (int, float)):
+            centroids[cc] = (float(c["lat"]), float(c["lng"]))
 
     for fname in ["robots.json", "supply_chain.json", "institutions.json", "opensource.json", "investments.json", "policies.json"]:
         for rec in loaded.get(fname, []):
@@ -93,6 +134,7 @@ def main() -> None:
             elif cc not in country_codes:
                 warnings.append(f"{label}: country_code '{cc}' not in countries.json")
             check_lat_lng(rec.get("lat"), rec.get("lng"), label, errors)
+            check_geo_sanity(rec.get("lat"), rec.get("lng"), cc, centroids, label, errors)
 
     for m in loaded.get("media_channels.json", []):
         cc = m.get("country_code", "")
@@ -100,6 +142,7 @@ def main() -> None:
             errors.append(f"media_channels:{m.get('id')}: invalid country_code '{cc}'")
         if "lat" in m and "lng" in m:
             check_lat_lng(m["lat"], m["lng"], f"media_channels:{m.get('id')}", errors)
+            check_geo_sanity(m.get("lat"), m.get("lng"), cc, centroids, f"media_channels:{m.get('id')}", errors)
 
     # 3. GeoJSON RFC 7946 validation ([lng, lat] order)
     geo_files = [

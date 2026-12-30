@@ -361,9 +361,9 @@
     "platform": "Conference",
     "category": "conference",
     "country_code": "US",
-    "city": "Rotating Global",
-    "lat": 48.1351,
-    "lng": 11.582,
+    "city": "Austin, TX (Rotating)",
+    "lat": 30.2672,
+    "lng": -97.7431,
     "language": "en",
     "url": "https://www.corl.org/",
     "notes": "Top venue for RL, imitation learning, and VLA foundation models."
