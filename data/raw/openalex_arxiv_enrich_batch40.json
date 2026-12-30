@@ -1,0 +1,1654 @@
+{
+  "meta": {
+    "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+    "count": 10,
+    "db_response_time_ms": 101,
+    "page": 1,
+    "per_page": 50,
+    "groups_count": null,
+    "x_query": {
+      "oql": "get works where DOI is (https://doi.org/10.48550/arXiv.2611.03647 or https://doi.org/10.48550/arXiv.2611.06214 or https://doi.org/10.48550/arXiv.2611.07268 or https://doi.org/10.48550/arXiv.2611.09777 or https://doi.org/10.48550/arXiv.2611.10994 or https://doi.org/10.48550/arXiv.2611.15117 or https://doi.org/10.48550/arXiv.2611.16188 or https://doi.org/10.48550/arXiv.2611.16439 or https://doi.org/10.48550/arXiv.2612.44337 or https://doi.org/10.48550/arXiv.2612.44851)",
+      "x_new_oql": "get works where DOI is (https://doi.org/10.48550/arXiv.2611.03647 or https://doi.org/10.48550/arXiv.2611.06214 or https://doi.org/10.48550/arXiv.2611.07268 or https://doi.org/10.48550/arXiv.2611.09777 or https://doi.org/10.48550/arXiv.2611.10994 or https://doi.org/10.48550/arXiv.2611.15117 or https://doi.org/10.48550/arXiv.2611.16188 or https://doi.org/10.48550/arXiv.2611.16439 or https://doi.org/10.48550/arXiv.2612.44337 or https://doi.org/10.48550/arXiv.2612.44851)",
+      "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+          {
+            "join": "or",
+            "filters": [
+              {
+                "column_id": "doi",
+                "value": "https://doi.org/10.48550/arXiv.2611.03647"
+              },
+              {
+                "column_id": "doi",
+                "value": "https://doi.org/10.48550/arXiv.2611.06214"
+              },
+              {
+                "column_id": "doi",
+                "value": "https://doi.org/10.48550/arXiv.2611.07268"
+              },
+              {
+                "column_id": "doi",
+                "value": "https://doi.org/10.48550/arXiv.2611.09777"
+              },
+              {
+                "column_id": "doi",
+                "value": "https://doi.org/10.48550/arXiv.2611.10994"
+              },
+              {
+                "column_id": "doi",
+                "value": "https://doi.org/10.48550/arXiv.2611.15117"
+              },
+              {
+                "column_id": "doi",
+                "value": "https://doi.org/10.48550/arXiv.2611.16188"
+              },
+              {
+                "column_id": "doi",
+                "value": "https://doi.org/10.48550/arXiv.2611.16439"
+              },
+              {
+                "column_id": "doi",
+                "value": "https://doi.org/10.48550/arXiv.2612.44337"
+              },
+              {
+                "column_id": "doi",
+                "value": "https://doi.org/10.48550/arXiv.2612.44851"
+              }
+            ]
+          }
+        ]
+      },
+      "url": "/works?filter=doi:https:%2F%2Fdoi.org%2F10.48550%2FarXiv.2611.03647|https:%2F%2Fdoi.org%2F10.48550%2FarXiv.2611.06214|https:%2F%2Fdoi.org%2F10.48550%2FarXiv.2611.07268|https:%2F%2Fdoi.org%2F10.48550%2FarXiv.2611.09777|https:%2F%2Fdoi.org%2F10.48550%2FarXiv.2611.10994|https:%2F%2Fdoi.org%2F10.48550%2FarXiv.2611.15117|https:%2F%2Fdoi.org%2F10.48550%2FarXiv.2611.16188|https:%2F%2Fdoi.org%2F10.48550%2FarXiv.2611.16439|https:%2F%2Fdoi.org%2F10.48550%2FarXiv.2612.44337|https:%2F%2Fdoi.org%2F10.48550%2FarXiv.2612.44851&per_page=50&page=1",
+      "order": "most cited (age-adjusted) first",
+      "order_default": true
+    },
+    "cost_usd": 0.0001
+  },
+  "results": [
+    {
+      "id": "https://openalex.org/W7225203975",
+      "doi": "https://doi.org/10.48550/arxiv.2611.03647",
+      "cited_by_count": 3,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5101968036",
+            "display_name": "Jason Liu",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-1864-8281",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-1864-8281"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I74973139",
+              "display_name": "Carnegie Mellon University",
+              "ror": "https://ror.org/05x2bcf33",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I74973139"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Liu, Jason Jingzhou",
+          "raw_affiliation_strings": [
+            "Carnegie Mellon University"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Carnegie Mellon University",
+              "institution_ids": [
+                "https://openalex.org/I74973139"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5119565381",
+            "display_name": "Tony Tao",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I74973139",
+              "display_name": "Carnegie Mellon University",
+              "ror": "https://ror.org/05x2bcf33",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I74973139"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Tao, Tony",
+          "raw_affiliation_strings": [
+            "Carnegie Mellon University"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Carnegie Mellon University",
+              "institution_ids": [
+                "https://openalex.org/I74973139"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5066151318",
+            "display_name": "Deepak Pathak",
+            "type": null,
+            "orcid": "https://orcid.org/0009-0004-4105-0466",
+            "observed_orcids": [
+              "https://orcid.org/0009-0004-4105-0466"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I74973139",
+              "display_name": "Carnegie Mellon University",
+              "ror": "https://ror.org/05x2bcf33",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I74973139"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Pathak, Deepak",
+          "raw_affiliation_strings": [
+            "Carnegie Mellon University"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Carnegie Mellon University",
+              "institution_ids": [
+                "https://openalex.org/I74973139"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5071983998",
+            "display_name": "Ruslan R. Salakhutdinov",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-3752-2756",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-3752-2756"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I74973139",
+              "display_name": "Carnegie Mellon University",
+              "ror": "https://ror.org/05x2bcf33",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I74973139"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Salakhutdinov, Ruslan",
+          "raw_affiliation_strings": [
+            "Carnegie Mellon University"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Carnegie Mellon University",
+              "institution_ids": [
+                "https://openalex.org/I74973139"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7225707586",
+      "doi": "https://doi.org/10.48550/arxiv.2611.10994",
+      "cited_by_count": 3,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5085026073",
+            "display_name": "Mayur Deshmukh",
+            "type": null,
+            "orcid": "https://orcid.org/0009-0007-5017-8471",
+            "observed_orcids": [
+              "https://orcid.org/0009-0007-5017-8471"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I165932596",
+              "display_name": "National University of Singapore",
+              "ror": "https://ror.org/01tgyzw49",
+              "country_code": "SG",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I165932596"
+              ]
+            }
+          ],
+          "countries": [
+            "SG"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Deshmukh, Mayur",
+          "raw_affiliation_strings": [
+            "MAGIC Lab , National University of Singapore"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "MAGIC Lab , National University of Singapore",
+              "institution_ids": [
+                "https://openalex.org/I165932596"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5160417809",
+            "display_name": "Aaron Tung",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Tung, Aaron",
+          "raw_affiliation_strings": [
+            "BitRobot"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "BitRobot",
+              "institution_ids": []
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5161387631",
+            "display_name": "Junyi Li",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Li, Junyi",
+          "raw_affiliation_strings": [
+            "BitRobot"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "BitRobot",
+              "institution_ids": []
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5123554539",
+            "display_name": "Nikash Bhardwaj",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Bhardwaj, Nikash",
+          "raw_affiliation_strings": [
+            "Grounded Superintelligence"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Grounded Superintelligence",
+              "institution_ids": []
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5035007236",
+            "display_name": "Ademi Adeniji",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Adeniji, Ademi",
+          "raw_affiliation_strings": [
+            "Grounded Superintelligence"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Grounded Superintelligence",
+              "institution_ids": []
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5101890152",
+            "display_name": "Vincent Liu",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-7683-208X",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-7683-208X"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Liu, Vincent",
+          "raw_affiliation_strings": [
+            "Grounded Superintelligence"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Grounded Superintelligence",
+              "institution_ids": []
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5121344450",
+            "display_name": "Michael Cho",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Cho, Michael",
+          "raw_affiliation_strings": [
+            "BitRobot"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "BitRobot",
+              "institution_ids": []
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5027184297",
+            "display_name": "Jiafei Duan",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-4551-2424",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-4551-2424"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I165932596",
+              "display_name": "National University of Singapore",
+              "ror": "https://ror.org/01tgyzw49",
+              "country_code": "SG",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I165932596"
+              ]
+            }
+          ],
+          "countries": [
+            "SG"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Duan, Jiafei",
+          "raw_affiliation_strings": [
+            "MAGIC Lab , National University of Singapore"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "MAGIC Lab , National University of Singapore",
+              "institution_ids": [
+                "https://openalex.org/I165932596"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7226030435",
+      "doi": "https://doi.org/10.48550/arxiv.2611.15117",
+      "cited_by_count": 2,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5161821625",
+            "display_name": "Heng Li",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Li, Heng",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5161809547",
+            "display_name": "Yang Li",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Li, Yang",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5161981022",
+            "display_name": "Yifan Duan",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Duan, Yifan",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5161932416",
+            "display_name": "Ren Fang",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Fang, Ren",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5161767187",
+            "display_name": "Matao Duan",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Duan, Matao",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5161826813",
+            "display_name": "Wenhao Yu",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Yu, Wenhao",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5161911620",
+            "display_name": "Lu Zhang",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Zhang, Lu",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5061104105",
+            "display_name": "Jianmin Ji",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-1515-0402",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-1515-0402"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Ji, Jianmin",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5161794465",
+            "display_name": "Yanyong Zhang",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Zhang, Yanyong",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        }
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7225345734",
+      "doi": "https://doi.org/10.48550/arxiv.2611.06214",
+      "cited_by_count": 0,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5104253985",
+            "display_name": "Duo Tang",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I889458895",
+              "display_name": "University of Hong Kong",
+              "ror": "https://ror.org/02zhqgq86",
+              "country_code": "HK",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I889458895"
+              ]
+            }
+          ],
+          "countries": [
+            "HK"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Tang, Duo",
+          "raw_affiliation_strings": [
+            "Department of Mechanical Engineering , University of Hong Kong , Hong Kong , China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Mechanical Engineering , University of Hong Kong , Hong Kong , China",
+              "institution_ids": [
+                "https://openalex.org/I889458895"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5113179899",
+            "display_name": "Deng Ping",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I889458895",
+              "display_name": "University of Hong Kong",
+              "ror": "https://ror.org/02zhqgq86",
+              "country_code": "HK",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I889458895"
+              ]
+            }
+          ],
+          "countries": [
+            "HK"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Deng, Ping",
+          "raw_affiliation_strings": [
+            "Department of Mechanical Engineering , University of Hong Kong , Hong Kong , China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Mechanical Engineering , University of Hong Kong , Hong Kong , China",
+              "institution_ids": [
+                "https://openalex.org/I889458895"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5029695395",
+            "display_name": "Sophie Franziska Armanini",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-8792-7233",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-8792-7233"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I47508984",
+              "display_name": "Imperial College London",
+              "ror": "https://ror.org/041kmwe10",
+              "country_code": "GB",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I47508984"
+              ]
+            }
+          ],
+          "countries": [
+            "GB"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Armanini, Sophie",
+          "raw_affiliation_strings": [
+            "Department of Aeronautics , Imperial College London , UK"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Aeronautics , Imperial College London , UK",
+              "institution_ids": [
+                "https://openalex.org/I47508984"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5160538550",
+            "display_name": "Yajing Shen",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I200769079",
+              "display_name": "Hong Kong University of Science and Technology",
+              "ror": "https://ror.org/00q4vv597",
+              "country_code": "HK",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I200769079"
+              ]
+            }
+          ],
+          "countries": [
+            "HK"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Shen, Yajing",
+          "raw_affiliation_strings": [
+            "Department of Electronic and Computer Engineering , Hong Kong University of Science and Technology , Hong Kong , China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Electronic and Computer Engineering , Hong Kong University of Science and Technology , Hong Kong , China",
+              "institution_ids": [
+                "https://openalex.org/I200769079"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5160962828",
+            "display_name": "Toshio Fukuda",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I60134161",
+              "display_name": "Nagoya University",
+              "ror": "https://ror.org/04chrp450",
+              "country_code": "JP",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I60134161"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I96636082",
+              "display_name": "Meijo University",
+              "ror": "https://ror.org/04h42fc75",
+              "country_code": "JP",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I96636082"
+              ]
+            }
+          ],
+          "countries": [
+            "JP"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Fukuda, Toshio",
+          "raw_affiliation_strings": [
+            "Nagoya University , Meijo University , Japan and"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Nagoya University , Meijo University , Japan and",
+              "institution_ids": [
+                "https://openalex.org/I60134161",
+                "https://openalex.org/I96636082"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5050239145",
+            "display_name": "Cosimo Della Santina",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-1067-1134",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-1067-1134"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I98358874",
+              "display_name": "Delft University of Technology",
+              "ror": "https://ror.org/02e2c7k09",
+              "country_code": "NL",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I98358874"
+              ]
+            }
+          ],
+          "countries": [
+            "NL"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Della Santina, Cosimo",
+          "raw_affiliation_strings": [
+            "Department of Cognitive Robotics, Delft University of Technology, Delft, The Netherlands"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Cognitive Robotics, Delft University of Technology, Delft, The Netherlands",
+              "institution_ids": [
+                "https://openalex.org/I98358874"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5017071421",
+            "display_name": "Peng Lu",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-5611-4902",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-5611-4902"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I889458895",
+              "display_name": "University of Hong Kong",
+              "ror": "https://ror.org/02zhqgq86",
+              "country_code": "HK",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I889458895"
+              ]
+            }
+          ],
+          "countries": [
+            "HK"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Lu, Peng",
+          "raw_affiliation_strings": [
+            "Department of Mechanical Engineering, University of Hong Kong, Hong Kong, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Mechanical Engineering, University of Hong Kong, Hong Kong, China",
+              "institution_ids": [
+                "https://openalex.org/I889458895"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7225378630",
+      "doi": "https://doi.org/10.48550/arxiv.2611.07268",
+      "cited_by_count": 0,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5004829986",
+            "display_name": "D\u2019Ana Valenzuela",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Valenzuela, Dario",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5004930845",
+            "display_name": "Jeeseop Kim",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-4028-2359",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-4028-2359"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Kim, Jeeseop",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        }
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7225616140",
+      "doi": "https://doi.org/10.1109/iros61738.2026.11777606",
+      "cited_by_count": 0,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5015535724",
+            "display_name": "Adarsh Salagame",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-4345-3299",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-4345-3299"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I12912129",
+              "display_name": "Northeastern University",
+              "ror": "https://ror.org/04t5xt781",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I12912129"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Adarsh Salagame",
+          "raw_affiliation_strings": [
+            "Northeastern University, Boston, MA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Northeastern University, Boston, MA",
+              "institution_ids": [
+                "https://openalex.org/I12912129"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5161355615",
+            "display_name": "Henry Noyes",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I12912129",
+              "display_name": "Northeastern University",
+              "ror": "https://ror.org/04t5xt781",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I12912129"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Henry Noyes",
+          "raw_affiliation_strings": [
+            "Northeastern University, Boston, MA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Northeastern University, Boston, MA",
+              "institution_ids": [
+                "https://openalex.org/I12912129"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5028483231",
+            "display_name": "Haroon Ijaj Hublikar",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I12912129",
+              "display_name": "Northeastern University",
+              "ror": "https://ror.org/04t5xt781",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I12912129"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Haroon Hublikar",
+          "raw_affiliation_strings": [
+            "Northeastern University, Boston, MA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Northeastern University, Boston, MA",
+              "institution_ids": [
+                "https://openalex.org/I12912129"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5101945710",
+            "display_name": "Alireza Ramezani",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-3391-5288",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-3391-5288"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I12912129",
+              "display_name": "Northeastern University",
+              "ror": "https://ror.org/04t5xt781",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I12912129"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Alireza Ramezani",
+          "raw_affiliation_strings": [
+            "Northeastern University, Boston, MA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Northeastern University, Boston, MA",
+              "institution_ids": [
+                "https://openalex.org/I12912129"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7226012769",
+      "doi": "https://doi.org/10.48550/arxiv.2611.16439",
+      "cited_by_count": 0,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5161889636",
+            "display_name": "Shuai Yang",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I200769079",
+              "display_name": "Hong Kong University of Science and Technology",
+              "ror": "https://ror.org/00q4vv597",
+              "country_code": "HK",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I200769079"
+              ]
+            }
+          ],
+          "countries": [
+            "HK"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Yang, Shuai",
+          "raw_affiliation_strings": [
+            "The Hong Kong University of Science and Technology",
+            "Robbyant"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "The Hong Kong University of Science and Technology",
+              "institution_ids": [
+                "https://openalex.org/I200769079"
+              ]
+            },
+            {
+              "raw_affiliation_string": "Robbyant",
+              "institution_ids": []
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5140430147",
+            "display_name": "Fangyi Xu",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Xu, Fangyi",
+          "raw_affiliation_strings": [
+            "Robbyant"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Robbyant",
+              "institution_ids": []
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5140421056",
+            "display_name": "Yishu Shen",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I200769079",
+              "display_name": "Hong Kong University of Science and Technology",
+              "ror": "https://ror.org/00q4vv597",
+              "country_code": "HK",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I200769079"
+              ]
+            }
+          ],
+          "countries": [
+            "HK"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Shen, Yishu",
+          "raw_affiliation_strings": [
+            "The Hong Kong University of Science and Technology"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "The Hong Kong University of Science and Technology",
+              "institution_ids": [
+                "https://openalex.org/I200769079"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5087247298",
+            "display_name": "Kecheng Zheng",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-3450-400X",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-3450-400X"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Zheng, Kecheng",
+          "raw_affiliation_strings": [
+            "Robbyant"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Robbyant",
+              "institution_ids": []
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5161828993",
+            "display_name": "Yinghao Xu",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I200769079",
+              "display_name": "Hong Kong University of Science and Technology",
+              "ror": "https://ror.org/00q4vv597",
+              "country_code": "HK",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I200769079"
+              ]
+            }
+          ],
+          "countries": [
+            "HK"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Xu, Yinghao",
+          "raw_affiliation_strings": [
+            "The Hong Kong University of Science and Technology"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "The Hong Kong University of Science and Technology",
+              "institution_ids": [
+                "https://openalex.org/I200769079"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7226012987",
+      "doi": "https://doi.org/10.48550/arxiv.2611.16188",
+      "cited_by_count": 0,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5161941860",
+            "display_name": "Shangchao Hu",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Hu, Shangchao",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5101203797",
+            "display_name": "Yadan Sun",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Sun, Yadan",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5161926753",
+            "display_name": "Xibo Yu",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Yu, Jacky",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5161856127",
+            "display_name": "Wei Huang",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Huang, David",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        }
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7255072402",
+      "doi": "https://doi.org/10.48550/arxiv.2612.44337",
+      "cited_by_count": 0,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5171166406",
+            "display_name": "Dexmal Team",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Dexmal Team",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        }
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7255099885",
+      "doi": "https://doi.org/10.48550/arxiv.2612.44851",
+      "cited_by_count": 0,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5171112472",
+            "display_name": "Yang Li",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Li, Yang",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5033026535",
+            "display_name": "Wenyuan Sheng",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Sheng, Wenyuan",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5171105681",
+            "display_name": "Hao Zhou",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Zhou, Hao",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5028944723",
+            "display_name": "Zhehan Li",
+            "type": null,
+            "orcid": "https://orcid.org/0009-0005-0811-2490",
+            "observed_orcids": [
+              "https://orcid.org/0009-0005-0811-2490"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Li, Zhehan",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5020984539",
+            "display_name": "Feng Yan",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-7090-6121",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-7090-6121"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Yan, Feng",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5171091955",
+            "display_name": "Lin Ma",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Ma, Lin",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5171174420",
+            "display_name": "Chao Yang",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Yang, Chao",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        }
+      ]
+    }
+  ],
+  "group_by": []
+}
