@@ -211,7 +211,8 @@ function sanitizeGeometry(geom: any): any {
 export function buildWorldChoroplethGeoJSON(
   data: HumanoidDatasetBundle,
   metric: ChoroplethMetric,
-  countryName: (cc: string, fallbackEn?: string) => string
+  countryName: (cc: string, fallbackEn?: string) => string,
+  unwrapForMercator = true
 ) {
   const topology = worldAtlasRaw as unknown as Topology<{ countries: GeometryCollection }>;
   const fc = feature(topology, topology.objects.countries) as any;
@@ -251,7 +252,7 @@ export function buildWorldChoroplethGeoJSON(
       return {
         type: 'Feature',
         id: Number(rawId) || idx + 1000,
-        geometry: sanitizeGeometry(f.geometry),
+        geometry: unwrapForMercator ? sanitizeGeometry(f.geometry) : f.geometry,
         properties: {
           country_code: cc,
           localized_name: localized,

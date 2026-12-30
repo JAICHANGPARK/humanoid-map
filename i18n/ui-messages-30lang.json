@@ -2,7 +2,7 @@
   "version": "2.0.0",
   "as_of_date": "2026-12-30",
   "locale_count": 30,
-  "key_count": 110,
+  "key_count": 111,
   "locales": [
     "en",
     "ko",
@@ -3555,6 +3555,38 @@
       "id": "Organisasi utama",
       "ms": "Organisasi utama",
       "fil": "Pangunahing organisasyon"
+    },
+    "auto_spin": {
+      "en": "Spin",
+      "ko": "회전",
+      "zh-Hans": "旋转",
+      "zh-Hant": "旋轉",
+      "ja": "回転",
+      "de": "Drehen",
+      "fr": "Rotation",
+      "es": "Girar",
+      "pt": "Girar",
+      "it": "Ruota",
+      "nl": "Draaien",
+      "sv": "Rotera",
+      "no": "Roter",
+      "da": "Roter",
+      "fi": "Pyöritä",
+      "pl": "Obrót",
+      "cs": "Otáčet",
+      "ru": "Вращать",
+      "uk": "Обертати",
+      "tr": "Döndür",
+      "ar": "دوران",
+      "he": "סיבוב",
+      "fa": "چرخش",
+      "hi": "घुमाएँ",
+      "bn": "ঘোরান",
+      "vi": "Xoay",
+      "th": "หมุน",
+      "id": "Putar",
+      "ms": "Pusing",
+      "fil": "Paikutin"
     }
   }
 }

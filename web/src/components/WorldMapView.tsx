@@ -101,6 +101,41 @@ function buildFillExpression(metric: ChoroplethMetric, theme: 'light' | 'dark'):
   ];
 }
 
+function applyProjectionAndSky(
+  map: maplibregl.Map,
+  globe: boolean,
+  theme: 'light' | 'dark'
+) {
+  try {
+    (map as any).setProjection({ type: globe ? 'globe' : 'mercator' });
+  } catch {
+    // ignore if unsupported
+  }
+  try {
+    if (globe) {
+      (map as any).setSky(
+        theme === 'dark'
+          ? {
+              'sky-color': '#090D16',
+              'horizon-color': '#1E3A5F',
+              'sky-horizon-blend': 0.55,
+              'atmosphere-blend': 0.78,
+            }
+          : {
+              'sky-color': '#DCE4EF',
+              'horizon-color': '#F1F5F9',
+              'sky-horizon-blend': 0.6,
+              'atmosphere-blend': 0.72,
+            }
+      );
+    } else {
+      (map as any).setSky(undefined);
+    }
+  } catch {
+    // ignore if sky unsupported
+  }
+}
+
 function firstSymbolLayerId(map: maplibregl.Map): string | undefined {
   const layers = map.getStyle()?.layers || [];
   for (const l of layers) {
@@ -142,7 +177,8 @@ export function WorldMapView({
   const [regionFilter, setRegionFilter] = useState('ALL');
   const [formFactorFilter, setFormFactorFilter] = useState('ALL');
   const [searchQuery, setSearchQuery] = useState('');
-  const [isGlobe, setIsGlobe] = useState(false);
+  const [isGlobe, setIsGlobe] = useState(true);
+  const [isSpinning, setIsSpinning] = useState(false);
   const [mobileRailOpen, setMobileRailOpen] = useState(false);
   const [hover, setHover] = useState<HoverState | null>(null);
 
@@ -173,8 +209,8 @@ export function WorldMapView({
   );
 
   const choroplethGeo = useMemo(
-    () => buildWorldChoroplethGeoJSON(data, choroplethMetric, countryName),
-    [data, choroplethMetric, countryName]
+    () => buildWorldChoroplethGeoJSON(data, choroplethMetric, countryName, !isGlobe),
+    [data, choroplethMetric, countryName, isGlobe]
   );
 
   const cityHubGeo = useMemo<GeoJsonFC>(() => {
@@ -534,13 +570,23 @@ export function WorldMapView({
     const map = new maplibregl.Map({
       container: containerRef.current,
       style: theme === 'dark' ? DARK_STYLE : LIGHT_STYLE,
-      center: [18, 22],
-      zoom: 1.5,
+      center: [42, 26],
+      zoom: 1.7,
+      minZoom: 0.7,
+      maxZoom: 12,
+      dragRotate: true,
+      touchPitch: true,
       attributionControl: { compact: true },
     });
     map.addControl(new maplibregl.NavigationControl({ showCompass: true }), 'bottom-right');
 
+    const stopSpinOnInteract = () => setIsSpinning(false);
+    map.on('mousedown', stopSpinOnInteract);
+    map.on('touchstart', stopSpinOnInteract);
+    map.on('wheel', stopSpinOnInteract);
+
     map.on('load', () => {
+      applyProjectionAndSky(map, true, theme);
       attachLayers(map, choroplethGeo, cityHubGeo, filteredGeo, theme, choroplethMetric);
       setMapReady(true);
     });
@@ -561,14 +607,8 @@ export function WorldMapView({
     prevThemeRef.current = theme;
     setMapReady(false);
     map.setStyle(theme === 'dark' ? DARK_STYLE : LIGHT_STYLE);
-    map.once('styledata', () => {
-      if (isGlobe) {
-        try {
-          (map as any).setProjection({ type: 'globe' });
-        } catch {
-          // ignore
-        }
-      }
+    map.once('style.load', () => {
+      applyProjectionAndSky(map, isGlobe, theme);
       attachLayers(map, choroplethGeo, cityHubGeo, filteredGeo, theme, choroplethMetric);
       setMapReady(true);
     });
@@ -612,9 +652,14 @@ export function WorldMapView({
       }
     };
 
+    const querySafe = (pt: maplibregl.Point, ids: string[]) => {
+      const existing = ids.filter((id) => Boolean(map.getLayer(id)));
+      return existing.length > 0 ? map.queryRenderedFeatures(pt, { layers: existing }) : [];
+    };
+
     const handleMove = (e: maplibregl.MapMouseEvent) => {
       // Priority 1: Individual entity pins
-      const pinHits = map.queryRenderedFeatures(e.point, { layers: ['layer-points'] });
+      const pinHits = querySafe(e.point, ['layer-points']);
       if (pinHits.length > 0) {
         clearCountryHover();
         map.getCanvas().style.cursor = 'pointer';
@@ -648,7 +693,7 @@ export function WorldMapView({
       }
 
       // Priority 2: Active City Hubs
-      const hubHits = map.queryRenderedFeatures(e.point, { layers: ['city-hub-core', 'city-hub-ring'] });
+      const hubHits = querySafe(e.point, ['city-hub-core', 'city-hub-ring']);
       if (hubHits.length > 0) {
         clearCountryHover();
         map.getCanvas().style.cursor = 'pointer';
@@ -661,7 +706,7 @@ export function WorldMapView({
       }
 
       // Priority 3: Country Choropleth Polygon
-      const polyHits = map.queryRenderedFeatures(e.point, { layers: ['choropleth-fill'] });
+      const polyHits = querySafe(e.point, ['choropleth-fill']);
       if (polyHits.length > 0) {
         const hit = polyHits[0];
         const p = (hit.properties || {}) as Record<string, any>;
@@ -703,7 +748,7 @@ export function WorldMapView({
     };
 
     const handleClick = (e: maplibregl.MapMouseEvent) => {
-      const pinHits = map.queryRenderedFeatures(e.point, { layers: ['layer-points'] });
+      const pinHits = querySafe(e.point, ['layer-points']);
       if (pinHits.length > 0 && pinHits[0].geometry.type === 'Point') {
         const p = (pinHits[0].properties || {}) as Record<string, any>;
         const [lng, lat] = pinHits[0].geometry.coordinates;
@@ -717,7 +762,7 @@ export function WorldMapView({
         return;
       }
 
-      const hubHits = map.queryRenderedFeatures(e.point, { layers: ['city-hub-core', 'city-hub-ring'] });
+      const hubHits = querySafe(e.point, ['city-hub-core', 'city-hub-ring']);
       if (hubHits.length > 0) {
         const id = hubHits[0].properties?.id;
         const hub = cityHubs.find((h) => h.id === id);
@@ -733,7 +778,7 @@ export function WorldMapView({
         }
       }
 
-      const polyHits = map.queryRenderedFeatures(e.point, { layers: ['choropleth-fill'] });
+      const polyHits = querySafe(e.point, ['choropleth-fill']);
       if (polyHits.length > 0) {
         const p = (polyHits[0].properties || {}) as Record<string, any>;
         if (p.has_data && p.country_code) {
@@ -759,16 +804,30 @@ export function WorldMapView({
     };
   }, [mapReady, cityHubs, onSelect, t, formatNumber, formatUSD]);
 
-  // Projection switch
+  // Projection & atmospheric sky switch
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapReady) return;
-    try {
-      (map as any).setProjection({ type: isGlobe ? 'globe' : 'mercator' });
-    } catch {
-      // ignore
-    }
-  }, [isGlobe, mapReady]);
+    applyProjectionAndSky(map, isGlobe, theme);
+  }, [isGlobe, theme, mapReady]);
+
+  // Gentle auto-spin when enabled on 3D globe (honors prefers-reduced-motion)
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady || !isGlobe || !isSpinning) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    let rafId = 0;
+    let last = performance.now();
+    const tick = (now: number) => {
+      const dt = (now - last) / 1000;
+      last = now;
+      const c = map.getCenter();
+      map.setCenter([c.lng + dt * 5.0, c.lat]);
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [isGlobe, isSpinning, mapReady]);
 
   // Fly to selected entity
   useEffect(() => {
@@ -791,6 +850,8 @@ export function WorldMapView({
     setFormFactorFilter('ALL');
     setSearchQuery('');
     setChoroplethMetric('activity');
+    setIsGlobe(true);
+    setIsSpinning(false);
     setEnabledLayers({
       country: false,
       city_hub: true,
@@ -802,7 +863,7 @@ export function WorldMapView({
       policy: true,
     });
     onSelect(null);
-    mapRef.current?.flyTo({ center: [18, 22], zoom: 1.5, speed: 1.1 });
+    mapRef.current?.flyTo({ center: [42, 26], zoom: 1.7, speed: 1.1 });
   };
 
   // Clamp hover card position cleanly inside map stage
@@ -993,15 +1054,8 @@ export function WorldMapView({
             <option value="quadruped_cheetahroid">{t('ff_cheetaroid', 'Cheetaroid / quadruped')}</option>
           </select>
 
-          <div className="rail-controls-row" style={{ marginTop: 6 }}>
+          <div className="rail-controls-row" style={{ marginTop: 6, flexWrap: 'wrap' }}>
             <div className="segmented" role="group" aria-label="Projection">
-              <button
-                type="button"
-                className={`seg-btn ${!isGlobe ? 'active' : ''}`}
-                onClick={() => setIsGlobe(false)}
-              >
-                {t('map_2d', '2D map')}
-              </button>
               <button
                 type="button"
                 className={`seg-btn ${isGlobe ? 'active' : ''}`}
@@ -1009,10 +1063,33 @@ export function WorldMapView({
               >
                 {t('map_3d', '3D globe')}
               </button>
+              <button
+                type="button"
+                className={`seg-btn ${!isGlobe ? 'active' : ''}`}
+                onClick={() => {
+                  setIsGlobe(false);
+                  setIsSpinning(false);
+                }}
+              >
+                {t('map_2d', '2D map')}
+              </button>
             </div>
-            <button type="button" className="text-action" onClick={resetAll}>
-              {t('reset', 'Reset')}
-            </button>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+              {isGlobe && (
+                <button
+                  type="button"
+                  className="text-action"
+                  onClick={() => setIsSpinning((s) => !s)}
+                  style={{ fontWeight: isSpinning ? 700 : 500 }}
+                >
+                  {isSpinning ? '⏸ ' : '↻ '}
+                  {t('auto_spin', 'Spin')}
+                </button>
+              )}
+              <button type="button" className="text-action" onClick={resetAll}>
+                {t('reset', 'Reset')}
+              </button>
+            </div>
           </div>
         </div>
 

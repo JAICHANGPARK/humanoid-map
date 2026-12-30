@@ -518,6 +518,11 @@ select {
   min-width: 0;
   height: 100%;
   position: relative;
+  background: #dce4ef;
+}
+
+[data-theme='dark'] .map-stage {
+  background: radial-gradient(circle at 50% 45%, #131f33 0%, #090d16 70%);
 }
 
 .map-canvas {
