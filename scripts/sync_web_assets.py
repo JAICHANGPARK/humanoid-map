@@ -58,14 +58,26 @@ def main() -> None:
                 continue
             shutil.copy2(img, visuals_out / img.name)
     manifest = []
+    doc_locales = ("en", "ja", "zh-Hans")
     doc_files = sorted((ROOT / "docs").glob("*.md"))
     # Put README.md first, then numbered docs
     doc_files.sort(key=lambda p: (0 if p.name == "README.md" else 1, p.name))
     for src in doc_files:
         shutil.copy2(src, docs_out / src.name)
+        available = ["ko"]
+        for loc in doc_locales:
+            loc_src = ROOT / "docs" / loc / src.name
+            if loc_src.exists():
+                loc_out = docs_out / loc
+                loc_out.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(loc_src, loc_out / src.name)
+                available.append(loc)
+        prefix = "readme" if src.name == "README.md" else src.name.split("-", 1)[0].lower()
         manifest.append({
             "filename": src.name,
             "title": extract_title(src),
+            "title_key": f"doc_title_{prefix}",
+            "available_locales": available,
             "size_bytes": src.stat().st_size,
         })
     (docs_out / "manifest.json").write_text(

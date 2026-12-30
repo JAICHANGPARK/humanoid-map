@@ -24,11 +24,11 @@ const FORECASTS = [
   { id: '2050', label: '2050', fullLabel: 'Morgan Stanley (2050)', value: 5000, display: '$5T', note: 'About 1B active units globally', visual: 100, color: '#BE123C' },
 ];
 
-const BOM_BREAKDOWN = [
-  { id: 'actuators', label: 'Actuators & screws', value: 55, color: '#1D4ED8' },
-  { id: 'hands', label: 'Hands & tactile', value: 18, color: '#0F766E' },
-  { id: 'compute', label: 'Compute, sensors, battery', value: 17, color: '#C2410C' },
-  { id: 'structure', label: 'Structure & assembly', value: 10, color: '#5C6778' },
+const BOM_META = [
+  { id: 'actuators', key: 'bom_actuators', fallback: 'Actuators & screws', value: 55, color: '#1D4ED8' },
+  { id: 'hands', key: 'bom_hands', fallback: 'Hands & tactile', value: 18, color: '#0F766E' },
+  { id: 'compute', key: 'bom_compute', fallback: 'Compute, sensors, battery', value: 17, color: '#C2410C' },
+  { id: 'structure', key: 'bom_structure', fallback: 'Structure & assembly', value: 10, color: '#5C6778' },
 ];
 
 const STAGE_COLOR: Record<string, string> = {
@@ -188,8 +188,8 @@ export function RobotsMarketView({
             <h1 className="page-h1">{t('nav_robots', 'Robots')}</h1>
             <p className="page-subtitle">
               {t('market_forecasts', 'Market forecasts')}, {t('bom_breakdown', 'Component cost share')},{' '}
-              <span className="num">{robots.length}</span> platforms ·{' '}
-              <span className="num">{supplyChain.length}</span> suppliers
+              <span className="num">{robots.length}</span> {t('unit_platforms', 'platforms')} ·{' '}
+              <span className="num">{supplyChain.length}</span> {t('unit_suppliers', 'suppliers')}
             </p>
           </div>
           <button
@@ -207,7 +207,7 @@ export function RobotsMarketView({
               <h2 className="section-heading" style={{ margin: 0 }}>
                 {t('market_forecasts', 'Market forecasts')}
               </h2>
-              <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>log scale</span>
+              <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>{t('log_scale', 'log scale')}</span>
             </div>
             <StackedColumnChart
               categories={FORECASTS.map((f) => ({ id: f.id, label: f.label, sublabel: f.note }))}
@@ -222,6 +222,7 @@ export function RobotsMarketView({
               displayTotalsOverride={FORECASTS.map((f) => f.visual)}
               formatValue={(n) => (n >= 1000 ? `$${(n / 1000).toFixed(1)}T` : `$${n}B`)}
               formatTotalLabel={(_, i) => FORECASTS[i].display}
+              totalLabel={t('total_label', 'Total')}
               height={216}
               ariaLabel={t('market_forecasts', 'Market forecasts')}
             />
@@ -234,15 +235,14 @@ export function RobotsMarketView({
               </h2>
             </div>
             <DonutChart
-              items={BOM_BREAKDOWN}
+              items={BOM_META.map((b) => ({ id: b.id, label: t(b.key, b.fallback), value: b.value, color: b.color }))}
               centerValue="55%"
-              centerLabel="Actuators"
+              centerLabel={t('bom_actuators', 'Actuators')}
               formatValue={(n) => `${n}%`}
               ariaLabel={t('bom_breakdown', 'Component cost share')}
             />
             <p className="sheet-prose" style={{ marginTop: 12, fontSize: 'var(--text-sm)' }}>
-              Research prototypes historically cost $150,000 to $250,000. Recent production targets fall into
-              $5,000 to $30,000 as QDD actuators, hollow-cup motors, and planetary roller screws scale.
+              {t('bom_cost_note', 'Research prototypes historically cost $150,000 to $250,000. Recent production targets fall into $5,000 to $30,000 as QDD actuators, hollow-cup motors, and planetary roller screws scale.')}
             </p>
           </section>
         </div>
@@ -341,7 +341,7 @@ export function RobotsMarketView({
             <DonutChart
               items={distributionDonut}
               centerValue={String(distMode === 'supply' ? supplyChain.length : robots.length)}
-              centerLabel={distMode === 'supply' ? 'Suppliers' : t('layer_robots', 'Robots')}
+              centerLabel={distMode === 'supply' ? t('unit_suppliers', 'Suppliers') : t('layer_robots', 'Robots')}
               activeId={distMode === 'stage' ? stage : distMode === 'form' ? formFactor : scCategory}
               onSelect={(id) => {
                 if (distMode === 'stage') {
@@ -380,6 +380,7 @@ export function RobotsMarketView({
               { id: 'historical', label: stageLabel('historical'), color: STAGE_COLOR.historical, values: topRobotCountries.map(([, v]) => v.historical) },
             ]}
             height={216}
+            totalLabel={t('total_label', 'Total')}
             onBarClick={(cc) => {
               setCountryFilter((prev) => (prev === cc ? 'ALL' : cc));
               setRobotLimit(50);
@@ -538,7 +539,7 @@ export function RobotsMarketView({
         </div>
         {filtered.length > robotLimit && (
           <div className="pagination-bar">
-            <span>Showing {Math.min(robotLimit, filtered.length)} of {filtered.length}</span>
+            <span>{t('showing_items', 'Showing')} {Math.min(robotLimit, filtered.length)} {t('of_total', 'of')} {filtered.length}</span>
             <button type="button" className="export-btn" onClick={() => setRobotLimit((n) => n + 50)}>
               {t('show_more', 'Show more')} (+50)
             </button>
@@ -625,7 +626,7 @@ export function RobotsMarketView({
           </div>
           {filteredSc.length > scLimit && (
             <div className="pagination-bar pagination-bar-flush">
-              <span>Showing {Math.min(scLimit, filteredSc.length)} of {filteredSc.length}</span>
+              <span>{t('showing_items', 'Showing')} {Math.min(scLimit, filteredSc.length)} {t('of_total', 'of')} {filteredSc.length}</span>
               <button type="button" className="export-btn" onClick={() => setScLimit((n) => n + 50)}>
                 {t('show_more', 'Show more')} (+50)
               </button>

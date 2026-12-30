@@ -18,14 +18,14 @@ const LANG_LABELS: Record<string, string> = {
   de: 'Deutsch',
 };
 
-const CAT_LABELS: Record<string, string> = {
-  ALL: 'All',
-  product_launch: 'Product launch',
-  funding_market: 'Funding & market',
-  research_ai: 'Research & AI',
-  policy_safety: 'Policy & safety',
-  industry_deployment: 'Industry deployment',
-};
+const CAT_META: { id: string; key: string; fallback: string }[] = [
+  { id: 'ALL', key: 'all', fallback: 'All' },
+  { id: 'product_launch', key: 'news_cat_product', fallback: 'Product launch' },
+  { id: 'funding_market', key: 'news_cat_funding', fallback: 'Funding & market' },
+  { id: 'research_ai', key: 'news_cat_research', fallback: 'Research & AI' },
+  { id: 'policy_safety', key: 'news_cat_policy', fallback: 'Policy & safety' },
+  { id: 'industry_deployment', key: 'news_cat_deployment', fallback: 'Industry deployment' },
+];
 
 function NewsCoverImage({
   url,
@@ -114,6 +114,11 @@ export function NewsView({ news, countryName, formatNumber, t }: NewsViewProps) 
     [filtered, featuredIds]
   );
 
+  const catLabel = (c: string) => {
+    const found = CAT_META.find((m) => m.id === c);
+    return found ? t(found.key, found.fallback) : c;
+  };
+
   return (
     <div className="page-scroll">
       <div className="page-inner">
@@ -121,9 +126,9 @@ export function NewsView({ news, countryName, formatNumber, t }: NewsViewProps) 
           <div>
             <h1 className="page-h1">{t('news_title', 'Global Humanoid News')}</h1>
             <p className="page-subtitle">
-              <span className="num">{formatNumber(news.length)}</span> articles ·{' '}
-              <span className="num">{formatNumber(totalWithImages)}</span> photos ·{' '}
-              <span className="num">{formatNumber(publishers.length)}</span> publishers ·{' '}
+              <span className="num">{formatNumber(news.length)}</span> {t('unit_articles', 'articles')} ·{' '}
+              <span className="num">{formatNumber(totalWithImages)}</span> {t('unit_photos', 'photos')} ·{' '}
+              <span className="num">{formatNumber(publishers.length)}</span> {t('unit_publishers', 'publishers')} ·{' '}
               {langs.map((l) => LANG_LABELS[l] || l).join(', ')}
             </p>
           </div>
@@ -182,9 +187,9 @@ export function NewsView({ news, countryName, formatNumber, t }: NewsViewProps) 
             value={cat}
             onChange={(e) => { setCat(e.target.value); setLimit(40); }}
           >
-            {Object.entries(CAT_LABELS).map(([k, v]) => (
-              <option key={k} value={k}>
-                {k === 'ALL' ? t('all_categories', 'All categories') : v}
+            {CAT_META.map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.id === 'ALL' ? t('all_categories', 'All categories') : t(m.key, m.fallback)}
               </option>
             ))}
           </select>
@@ -251,7 +256,7 @@ export function NewsView({ news, countryName, formatNumber, t }: NewsViewProps) 
                     </h3>
                     {n.summary && <p className="news-featured-summary">{n.summary}</p>}
                     <div className="dir-item-meta">
-                      {CAT_LABELS[n.category] || n.category} · {countryName(n.country_code)}
+                      {catLabel(n.category)} · {countryName(n.country_code)}
                     </div>
                   </div>
                 </article>
@@ -282,7 +287,7 @@ export function NewsView({ news, countryName, formatNumber, t }: NewsViewProps) 
                   </h2>
                   {n.summary && <p className="dir-item-body">{n.summary}</p>}
                   <div className="dir-item-meta">
-                    {CAT_LABELS[n.category] || n.category} · {countryName(n.country_code)}
+                    {catLabel(n.category)} · {countryName(n.country_code)}
                     {n.feed_type === 'direct_rss' ? ` · ${t('direct_article', 'Direct RSS')}` : ' · via Google News'}
                   </div>
                 </div>
@@ -303,7 +308,7 @@ export function NewsView({ news, countryName, formatNumber, t }: NewsViewProps) 
 
         {feedItems.length > limit && (
           <div className="pagination-bar pagination-bar-flush">
-            <span>Showing {Math.min(limit, feedItems.length)} of {formatNumber(feedItems.length)}</span>
+            <span>{t('showing_items', 'Showing')} {Math.min(limit, feedItems.length)} {t('of_total', 'of')} {formatNumber(feedItems.length)}</span>
             <button type="button" className="export-btn" onClick={() => setLimit((prev) => prev + 40)}>
               {t('show_more', 'Show more')} (+40)
             </button>

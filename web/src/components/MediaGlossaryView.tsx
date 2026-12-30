@@ -184,7 +184,7 @@ export function MediaGlossaryView({
           </div>
           {filteredTerms.length > termLimit && (
             <div className="pagination-bar pagination-bar-flush">
-              <span>Showing {Math.min(termLimit, filteredTerms.length)} of {filteredTerms.length}</span>
+              <span>{t('showing_items', 'Showing')} {Math.min(termLimit, filteredTerms.length)} {t('of_total', 'of')} {filteredTerms.length}</span>
               <button type="button" className="export-btn" onClick={() => setTermLimit((n) => n + 48)}>
                 {t('show_more', 'Show more')} (+48)
               </button>
@@ -254,7 +254,7 @@ export function MediaGlossaryView({
           </div>
           {filteredMedia.length > mediaLimit && (
             <div className="pagination-bar pagination-bar-flush">
-              <span>Showing {Math.min(mediaLimit, filteredMedia.length)} of {filteredMedia.length}</span>
+              <span>{t('showing_items', 'Showing')} {Math.min(mediaLimit, filteredMedia.length)} {t('of_total', 'of')} {filteredMedia.length}</span>
               <button type="button" className="export-btn" onClick={() => setMediaLimit((n) => n + 48)}>
                 {t('show_more', 'Show more')} (+48)
               </button>

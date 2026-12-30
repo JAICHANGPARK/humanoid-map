@@ -645,6 +645,7 @@ interface StackedColumnChartProps {
   formatValue?: (n: number) => string;
   formatAxis?: (n: number) => string;
   formatTotalLabel?: (total: number, index: number) => string;
+  totalLabel?: string;
   onBarClick?: (categoryId: string) => void;
   ariaLabel?: string;
   /** Optional explicit visual heights (e.g. indexed/log scale) while keeping tooltip values real. */
@@ -658,6 +659,7 @@ export function StackedColumnChart({
   formatValue = (n) => n.toLocaleString(),
   formatAxis = defaultFormatCompact,
   formatTotalLabel,
+  totalLabel = 'Total',
   onBarClick,
   ariaLabel = 'Column chart',
   displayTotalsOverride,
@@ -819,7 +821,7 @@ export function StackedColumnChart({
             })}
             {series.length > 1 && (
               <div className="chart-tooltip-row chart-tooltip-total">
-                <span>Total</span>
+                <span>{totalLabel}</span>
                 <strong className="num">{formatValue(totals[hoverIdx])}</strong>
               </div>
             )}

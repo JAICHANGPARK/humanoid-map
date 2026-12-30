@@ -165,7 +165,7 @@ export function InvestmentsPoliciesView({
               categories={annualCapital.map(([yr, v]) => ({
                 id: yr,
                 label: yr,
-                sublabel: `${v.deals} deals`,
+                sublabel: `${v.deals} ${t('unit_deals', 'deals')}`,
               }))}
               series={[
                 { id: 'US', label: countryName('US'), color: '#1D4ED8', values: annualCapital.map(([, v]) => Math.round(v.US)) },
@@ -175,6 +175,7 @@ export function InvestmentsPoliciesView({
               ]}
               formatValue={(n) => formatUSD(n)}
               formatAxis={(n) => (n >= 1000 ? `$${(n / 1000).toFixed(0)}B` : `$${Math.round(n)}M`)}
+              totalLabel={t('total_label', 'Total')}
               height={240}
               ariaLabel={t('chart_annual_capital', 'Annual tracked capital (2021–2026)')}
             />
@@ -322,7 +323,7 @@ export function InvestmentsPoliciesView({
           </div>
           {sortedInvestments.length > invLimit && (
             <div className="pagination-bar">
-              <span>Showing {Math.min(invLimit, sortedInvestments.length)} of {sortedInvestments.length}</span>
+              <span>{t('showing_items', 'Showing')} {Math.min(invLimit, sortedInvestments.length)} {t('of_total', 'of')} {sortedInvestments.length}</span>
               <button type="button" className="export-btn" onClick={() => setInvLimit((n) => n + 50)}>
                 {t('show_more', 'Show more')} (+50)
               </button>
@@ -395,7 +396,7 @@ export function InvestmentsPoliciesView({
           </div>
           {filteredPolicies.length > polLimit && (
             <div className="pagination-bar pagination-bar-flush">
-              <span>Showing {Math.min(polLimit, filteredPolicies.length)} of {filteredPolicies.length}</span>
+              <span>{t('showing_items', 'Showing')} {Math.min(polLimit, filteredPolicies.length)} {t('of_total', 'of')} {filteredPolicies.length}</span>
               <button type="button" className="export-btn" onClick={() => setPolLimit((n) => n + 40)}>
                 {t('show_more', 'Show more')} (+40)
               </button>

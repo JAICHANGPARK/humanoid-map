@@ -793,11 +793,11 @@ export function DetailDrawer({
               <strong>{s.category.replaceAll('_', ' ')}</strong>
             </div>
             <div className="hairline-row">
-              <span className="hairline-row-meta">Products</span>
+              <span className="hairline-row-meta">{t('products', 'Products')}</span>
               <strong>{s.flagship_products.join(', ')}</strong>
             </div>
             <div className="hairline-row">
-              <span className="hairline-row-meta">Used by</span>
+              <span className="hairline-row-meta">{t('used_by', 'Used by')}</span>
               <strong>{s.used_by.join(', ')}</strong>
             </div>
           </div>

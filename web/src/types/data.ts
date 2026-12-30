@@ -288,6 +288,8 @@ export interface UiMessages30LangFile {
 export interface DocManifestEntry {
   filename: string;
   title: string;
+  title_key?: string;
+  available_locales?: string[];
   size_bytes: number;
 }
 

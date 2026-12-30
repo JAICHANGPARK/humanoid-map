@@ -250,35 +250,35 @@ export function ResearchPapersView({
               className={`seg-btn ${metric === 'humanoid_works_2020_2026' ? 'active' : ''}`}
               onClick={() => setMetric('humanoid_works_2020_2026')}
             >
-              Humanoid
+              {t('track_humanoid', 'Humanoid')}
             </button>
             <button
               type="button"
               className={`seg-btn ${metric === 'vla_works_2020_2026' ? 'active' : ''}`}
               onClick={() => setMetric('vla_works_2020_2026')}
             >
-              VLA
+              {t('track_vla', 'VLA')}
             </button>
             <button
               type="button"
               className={`seg-btn ${metric === 'locomotion_works_2020_2026' ? 'active' : ''}`}
               onClick={() => setMetric('locomotion_works_2020_2026')}
             >
-              Locomotion
+              {t('track_locomotion', 'Locomotion')}
             </button>
             <button
               type="button"
               className={`seg-btn ${metric === 'manipulation_works_2020_2026' ? 'active' : ''}`}
               onClick={() => setMetric('manipulation_works_2020_2026')}
             >
-              Manipulation
+              {t('track_manipulation', 'Manipulation')}
             </button>
             <button
               type="button"
               className={`seg-btn ${metric === 'robotics_works_2020_2026' ? 'active' : ''}`}
               onClick={() => setMetric('robotics_works_2020_2026')}
             >
-              Robotics (All)
+              {t('robotics_papers', 'Robotics (All)')}
             </button>
           </div>
         </div>
@@ -316,7 +316,7 @@ export function ResearchPapersView({
               {t('yearly_trends', 'Yearly publication trends (2010–2026)')}
             </h2>
             <span className="num" style={{ fontSize: 'var(--text-sm)', color: 'var(--text-muted)' }}>
-              {formatNumber(trends.totals[trendKey] || 0)} total indexed works
+              {formatNumber(trends.totals[trendKey] || 0)} {t('unit_indexed', 'total indexed works')}
             </span>
           </div>
           <div className="trend-chart" role="img" aria-label={t('yearly_trends', 'Yearly publication trends (2010–2026)')}>
@@ -477,7 +477,7 @@ export function ResearchPapersView({
           </div>
           {filteredInsts.length > instLimit && (
             <div className="pagination-bar">
-              <span>Showing {Math.min(instLimit, filteredInsts.length)} of {filteredInsts.length}</span>
+              <span>{t('showing_items', 'Showing')} {Math.min(instLimit, filteredInsts.length)} {t('of_total', 'of')} {filteredInsts.length}</span>
               <button type="button" className="export-btn" onClick={() => setInstLimit((n) => n + 50)}>
                 {t('show_more', 'Show more')} (+50)
               </button>
@@ -575,7 +575,7 @@ export function ResearchPapersView({
             <div className="segmented" role="group" aria-label={t('source', 'Source')}>
               {[
                 { id: 'ALL', label: t('all', 'All') },
-                { id: 'curated_landmark', label: 'Landmark' },
+                { id: 'curated_landmark', label: t('source_landmark', 'Landmark') },
                 { id: 'openalex', label: 'OpenAlex' },
                 { id: 'arxiv', label: 'arXiv' },
               ].map((s) => (
@@ -670,7 +670,7 @@ export function ResearchPapersView({
           </div>
           {filteredPapers.length > paperLimit && (
             <div className="pagination-bar">
-              <span>Showing {Math.min(paperLimit, filteredPapers.length)} of {formatNumber(filteredPapers.length)}</span>
+              <span>{t('showing_items', 'Showing')} {Math.min(paperLimit, filteredPapers.length)} {t('of_total', 'of')} {formatNumber(filteredPapers.length)}</span>
               <div style={{ display: 'flex', gap: 8 }}>
                 <button type="button" className="export-btn" onClick={() => setPaperLimit((n) => n + 100)}>
                   {t('show_more', 'Show more')} (+100)

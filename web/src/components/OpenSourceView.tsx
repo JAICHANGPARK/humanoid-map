@@ -21,13 +21,13 @@ interface OpenSourceViewProps {
 }
 
 const CATEGORIES = [
-  { id: 'ALL', label: 'All' },
-  { id: 'open_hardware', label: 'Hardware' },
-  { id: 'simulation_rl', label: 'Simulation' },
-  { id: 'wbc_control', label: 'Control' },
-  { id: 'vla_models', label: 'VLA' },
-  { id: 'datasets', label: 'Datasets' },
-  { id: 'teleoperation', label: 'Teleop' },
+  { id: 'ALL', key: 'all', fallback: 'All' },
+  { id: 'open_hardware', key: 'oss_hardware', fallback: 'Hardware' },
+  { id: 'simulation_rl', key: 'oss_simulation', fallback: 'Simulation' },
+  { id: 'wbc_control', key: 'oss_control', fallback: 'Control' },
+  { id: 'vla_models', key: 'track_vla', fallback: 'VLA' },
+  { id: 'datasets', key: 'oss_datasets', fallback: 'Datasets' },
+  { id: 'teleoperation', key: 'oss_teleop', fallback: 'Teleop' },
 ];
 
 export function OpenSourceView({ repos, onLocate, countryName, t }: OpenSourceViewProps) {
@@ -51,12 +51,12 @@ export function OpenSourceView({ repos, onLocate, countryName, t }: OpenSourceVi
     return CATEGORIES.filter((c) => c.id !== 'ALL')
       .map((c) => ({
         id: c.id,
-        label: c.label,
+        label: t(c.key, c.fallback),
         value: totals.get(c.id) || 0,
         color: OSS_CAT_COLOR[c.id] || '#64748B',
       }))
       .sort((a, b) => b.value - a.value);
-  }, [repos, catMetric]);
+  }, [repos, catMetric, t]);
 
   const totalMetricVal = useMemo(
     () => categoryDonut.reduce((s, x) => s + x.value, 0),
@@ -111,7 +111,7 @@ export function OpenSourceView({ repos, onLocate, countryName, t }: OpenSourceVi
                 className={`seg-btn ${cat === c.id ? 'active' : ''}`}
                 onClick={() => { setCat(c.id); setLimit(48); }}
               >
-                {c.id === 'ALL' ? t('all', 'All') : c.label}
+                {t(c.key, c.fallback)}
               </button>
             ))}
           </div>
@@ -272,7 +272,7 @@ export function OpenSourceView({ repos, onLocate, countryName, t }: OpenSourceVi
 
         {filtered.length > limit && (
           <div className="pagination-bar pagination-bar-flush">
-            <span>Showing {Math.min(limit, filtered.length)} of {filtered.length}</span>
+            <span>{t('showing_items', 'Showing')} {Math.min(limit, filtered.length)} {t('of_total', 'of')} {filtered.length}</span>
             <button type="button" className="export-btn" onClick={() => setLimit((n) => n + 48)}>
               {t('show_more', 'Show more')} (+48)
             </button>
