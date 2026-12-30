@@ -676,6 +676,45 @@ select {
   font-weight: 500;
 }
 
+.hover-stock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 13px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sheet-stock-hero {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-subtle);
+}
+
+.country-pill-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.country-mini-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.country-mini-pill strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
 /* Choropleth Gradient Legend */
 .choropleth-legend {
   position: absolute;
@@ -2781,6 +2820,7 @@ table.editorial-table tbody tr:hover td {
 .civ-y-sci { color: #7dd3fc; }
 .civ-y-prod { color: #fdba74; }
 .civ-y-gold { color: #fde047; }
+.civ-y-stk { color: #34d399; }
 .civ-y-cult { color: #d8b4fe; }
 .civ-y-trophy { color: var(--civ-gold-bright); }
 

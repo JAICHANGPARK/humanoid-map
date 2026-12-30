@@ -2,13 +2,16 @@ export type LayerKey =
   | 'country'
   | 'city_hub'
   | 'robot_oem'
+  | 'deployment'
+  | 'stock'
   | 'supply_chain'
   | 'institution'
   | 'opensource'
   | 'investment'
-  | 'policy';
+  | 'policy'
+  | 'company';
 
-export type ChoroplethMetric = 'activity' | 'papers' | 'funding' | 'robots';
+export type ChoroplethMetric = 'activity' | 'papers' | 'funding' | 'robots' | 'stocks' | 'deployments';
 
 export type ViewTab =
   | 'map'
@@ -580,5 +583,20 @@ export const LAYER_META: Record<
     color: '#4338CA',
     labelKey: 'layer_policies',
     fallbackLabel: 'Policies',
+  },
+  stock: {
+    color: '#059669',
+    labelKey: 'layer_stocks',
+    fallbackLabel: 'Public stocks',
+  },
+  deployment: {
+    color: '#9333EA',
+    labelKey: 'layer_deployments',
+    fallbackLabel: 'Factory deployments',
+  },
+  company: {
+    color: '#0284C7',
+    labelKey: 'layer_companies',
+    fallbackLabel: 'Companies',
   },
 };

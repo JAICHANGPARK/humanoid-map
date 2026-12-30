@@ -78,6 +78,24 @@ export function getRampPalette(metric: ChoroplethMetric, theme: 'light' | 'dark'
         gradientCss: 'linear-gradient(90deg, #7C2D12, #C2410C, #F97316, #FDBA74)',
       };
     }
+    if (metric === 'stocks') {
+      return {
+        base: '#1B2230',
+        stops: [[0, '#1B2230'], [15, '#064E3B'], [40, '#047857'], [68, '#10B981'], [100, '#6EE7B7']],
+        stroke: '#2E3A4E',
+        hoverStroke: '#FFFFFF',
+        gradientCss: 'linear-gradient(90deg, #064E3B, #047857, #10B981, #6EE7B7)',
+      };
+    }
+    if (metric === 'deployments') {
+      return {
+        base: '#1B2230',
+        stops: [[0, '#1B2230'], [15, '#3B0764'], [40, '#6B21A8'], [68, '#A855F7'], [100, '#E9D5FF']],
+        stroke: '#2E3A4E',
+        hoverStroke: '#FFFFFF',
+        gradientCss: 'linear-gradient(90deg, #3B0764, #6B21A8, #A855F7, #E9D5FF)',
+      };
+    }
     return {
       base: '#1B2230',
       stops: [[0, '#1B2230'], [15, '#1E3A5F'], [40, '#1D4ED8'], [68, '#3B82F6'], [100, '#93C5FD']],
@@ -113,6 +131,24 @@ export function getRampPalette(metric: ChoroplethMetric, theme: 'light' | 'dark'
       stroke: '#CBD5E1',
       hoverStroke: '#0F172A',
       gradientCss: 'linear-gradient(90deg, #FFEDD5, #FDBA74, #F97316, #C2410C, #9A3412)',
+    };
+  }
+  if (metric === 'stocks') {
+    return {
+      base: '#EEF2F6',
+      stops: [[0, '#EEF2F6'], [15, '#D1FAE5'], [40, '#6EE7B7'], [68, '#10B981'], [88, '#047857'], [100, '#065F46']],
+      stroke: '#CBD5E1',
+      hoverStroke: '#0F172A',
+      gradientCss: 'linear-gradient(90deg, #D1FAE5, #6EE7B7, #10B981, #047857, #065F46)',
+    };
+  }
+  if (metric === 'deployments') {
+    return {
+      base: '#F2EFF6',
+      stops: [[0, '#F2EFF6'], [15, '#F3E8FF'], [40, '#D8B4FE'], [68, '#A855F7'], [88, '#7E22CE'], [100, '#581C87']],
+      stroke: '#CBD5E1',
+      hoverStroke: '#0F172A',
+      gradientCss: 'linear-gradient(90deg, #F3E8FF, #D8B4FE, #A855F7, #7E22CE, #581C87)',
     };
   }
   // Google Trends signature Cobalt ramp
@@ -166,7 +202,11 @@ function metricValueForCountry(
   activityMap: Map<string, number>,
   maxPapersLog: number,
   maxFundingLog: number,
-  maxRobotsLog: number
+  maxRobotsLog: number,
+  stocksCount: number,
+  maxStocksLog: number,
+  deploymentsCount: number,
+  maxDeploymentsLog: number
 ): number {
   if (metric === 'activity') return activityMap.get(c.country_code) ?? 0;
   if (metric === 'papers') {
@@ -176,6 +216,12 @@ function metricValueForCountry(
   if (metric === 'funding') {
     const v = safeNum(c.tracked_funding_usd_m);
     return v > 0 ? Math.round((Math.log1p(v) / maxFundingLog) * 100) : 0;
+  }
+  if (metric === 'stocks') {
+    return stocksCount > 0 ? Math.round((Math.log1p(stocksCount) / maxStocksLog) * 100) : 0;
+  }
+  if (metric === 'deployments') {
+    return deploymentsCount > 0 ? Math.round((Math.log1p(deploymentsCount) / maxDeploymentsLog) * 100) : 0;
   }
   const v = safeNum(c.tracked_robots_count);
   return v > 0 ? Math.round((Math.log1p(v) / maxRobotsLog) * 100) : 0;
@@ -227,10 +273,38 @@ export function buildWorldChoroplethGeoJSON(
     robotsByCode.set(r.country_code, arr);
   }
 
+  const stocksByCode = new Map<string, { count: number; returns: number[]; tickers: string[] }>();
+  for (const s of data.stocks || []) {
+    let b = stocksByCode.get(s.country_code);
+    if (!b) {
+      b = { count: 0, returns: [], tickers: [] };
+      stocksByCode.set(s.country_code, b);
+    }
+    b.count += 1;
+    if (typeof s.return_1y_pct === 'number' && Number.isFinite(s.return_1y_pct)) {
+      b.returns.push(s.return_1y_pct);
+    }
+    if (b.tickers.length < 4) b.tickers.push(s.ticker);
+  }
+
+  const deploymentsByCode = new Map<string, number>();
+  for (const d of data.deployments || []) {
+    deploymentsByCode.set(d.country_code, (deploymentsByCode.get(d.country_code) || 0) + 1);
+  }
+
+  const newsByCode = new Map<string, number>();
+  for (const n of data.news || []) {
+    if (n.country_code) {
+      newsByCode.set(n.country_code, (newsByCode.get(n.country_code) || 0) + 1);
+    }
+  }
+
   const activityMap = computeCountryActivityScores(data.countries);
   const maxPapersLog = Math.max(1, ...data.countries.map((c) => Math.log1p(safeNum(c.humanoid_works_2020_2026))));
   const maxFundingLog = Math.max(1, ...data.countries.map((c) => Math.log1p(safeNum(c.tracked_funding_usd_m))));
   const maxRobotsLog = Math.max(1, ...data.countries.map((c) => Math.log1p(safeNum(c.tracked_robots_count))));
+  const maxStocksLog = Math.max(1, ...Array.from(stocksByCode.values()).map((b) => Math.log1p(b.count)));
+  const maxDeploymentsLog = Math.max(1, ...Array.from(deploymentsByCode.values()).map((v) => Math.log1p(v)));
 
   const features = fc.features
     .filter((f: any) => String(f.id ?? '').padStart(3, '0') !== '010') // drop Antarctica
@@ -244,9 +318,30 @@ export function buildWorldChoroplethGeoJSON(
       const robots = record ? safeNum(record.tracked_robots_count) : 0;
       const insts = record ? safeNum(record.mapped_institutions_count) : 0;
       const opensource = record ? safeNum(record.tracked_opensource_count) : 0;
-      const hasData = Boolean(record && papers + funding + robots + insts + opensource > 0);
+      const stockBucket = cc ? stocksByCode.get(cc) : undefined;
+      const stocksCount = stockBucket?.count || 0;
+      const stocksAvg1y =
+        stockBucket && stockBucket.returns.length > 0
+          ? Number((stockBucket.returns.reduce((a, b) => a + b, 0) / stockBucket.returns.length).toFixed(1))
+          : null;
+      const deploymentsCount = cc ? deploymentsByCode.get(cc) || 0 : 0;
+      const newsCount = cc ? newsByCode.get(cc) || 0 : 0;
+      const hasData = Boolean(
+        record && papers + funding + robots + insts + opensource + stocksCount + deploymentsCount > 0
+      );
       const val = hasData && record
-        ? metricValueForCountry(record, metric, activityMap, maxPapersLog, maxFundingLog, maxRobotsLog)
+        ? metricValueForCountry(
+            record,
+            metric,
+            activityMap,
+            maxPapersLog,
+            maxFundingLog,
+            maxRobotsLog,
+            stocksCount,
+            maxStocksLog,
+            deploymentsCount,
+            maxDeploymentsLog
+          )
         : 0;
 
       return {
@@ -264,6 +359,11 @@ export function buildWorldChoroplethGeoJSON(
           tracked_robots_count: robots,
           mapped_institutions_count: insts,
           tracked_opensource_count: opensource,
+          stocks_count: stocksCount,
+          stocks_avg_1y_pct: stocksAvg1y,
+          sample_tickers: stockBucket?.tickers.join(', ') || '',
+          deployments_count: deploymentsCount,
+          news_count: newsCount,
           sample_robots: (cc ? robotsByCode.get(cc) : [])?.join(', ') || '',
           lat: record?.lat ?? 0,
           lng: record?.lng ?? 0,
@@ -285,13 +385,18 @@ export interface CityHubRecord {
   institutions_count: number;
   opensource_count: number;
   investments_count: number;
+  stocks_count: number;
+  deployments_count: number;
   humanoid_papers: number;
   funding_usd_m: number;
   top_entities: string[];
+  sample_tickers: string[];
   robot_ids: string[];
   institution_ids: string[];
   opensource_ids: string[];
   investment_ids: string[];
+  stock_ids: string[];
+  deployment_ids: string[];
 }
 
 function normalizeCity(raw: string): string {
@@ -319,10 +424,13 @@ export function buildCityHubs(data: HumanoidDatasetBundle): CityHubRecord[] {
       humanoid_papers: number;
       funding_usd_m: number;
       top_entities: string[];
+      sample_tickers: string[];
       robot_ids: string[];
       institution_ids: string[];
       opensource_ids: string[];
       investment_ids: string[];
+      stock_ids: string[];
+      deployment_ids: string[];
     }
   >();
 
@@ -350,10 +458,13 @@ export function buildCityHubs(data: HumanoidDatasetBundle): CityHubRecord[] {
         humanoid_papers: 0,
         funding_usd_m: 0,
         top_entities: [],
+        sample_tickers: [],
         robot_ids: [],
         institution_ids: [],
         opensource_ids: [],
         investment_ids: [],
+        stock_ids: [],
+        deployment_ids: [],
       };
       buckets.set(key, b);
     }
@@ -387,11 +498,29 @@ export function buildCityHubs(data: HumanoidDatasetBundle): CityHubRecord[] {
     b.investment_ids.push(inv.id);
     if (typeof inv.amount_usd_m === 'number') b.funding_usd_m += inv.amount_usd_m;
   }
+  for (const s of data.stocks || []) {
+    const b = touch(s.city, s.country_code, s.lat, s.lng);
+    if (!b) continue;
+    b.stock_ids.push(s.id);
+    if (b.sample_tickers.length < 4) b.sample_tickers.push(s.ticker);
+    if (b.top_entities.length < 4) b.top_entities.push(`${s.company} (${s.ticker})`);
+  }
+  for (const d of data.deployments || []) {
+    const b = touch(d.city, d.country_code, d.lat, d.lng);
+    if (!b) continue;
+    b.deployment_ids.push(d.id);
+    if (b.top_entities.length < 4) b.top_entities.push(`${d.customer} (${d.robot_name})`);
+  }
 
   const rawList = Array.from(buckets.entries())
     .map(([key, b]) => {
       const entityTotal =
-        b.robot_ids.length + b.institution_ids.length + b.opensource_ids.length + b.investment_ids.length;
+        b.robot_ids.length +
+        b.institution_ids.length +
+        b.opensource_ids.length +
+        b.investment_ids.length +
+        b.stock_ids.length +
+        b.deployment_ids.length;
       if (entityTotal < 2 && b.humanoid_papers < 300 && b.funding_usd_m < 100) return null;
       const lat = b.lats.reduce((s, v) => s + v, 0) / b.lats.length;
       const lng = b.lngs.reduce((s, v) => s + v, 0) / b.lngs.length;
@@ -400,7 +529,9 @@ export function buildCityHubs(data: HumanoidDatasetBundle): CityHubRecord[] {
         b.robot_ids.length * 2.2 +
         b.institution_ids.length * 1.3 +
         Math.log1p(b.funding_usd_m) * 1.2 +
-        b.opensource_ids.length * 0.5;
+        b.opensource_ids.length * 0.5 +
+        b.stock_ids.length * 1.4 +
+        b.deployment_ids.length * 2.5;
       return {
         id: key,
         city: b.city,
@@ -412,13 +543,18 @@ export function buildCityHubs(data: HumanoidDatasetBundle): CityHubRecord[] {
         institutions_count: b.institution_ids.length,
         opensource_count: b.opensource_ids.length,
         investments_count: b.investment_ids.length,
+        stocks_count: b.stock_ids.length,
+        deployments_count: b.deployment_ids.length,
         humanoid_papers: b.humanoid_papers,
         funding_usd_m: Math.round(b.funding_usd_m),
         top_entities: b.top_entities,
+        sample_tickers: b.sample_tickers,
         robot_ids: b.robot_ids,
         institution_ids: b.institution_ids,
         opensource_ids: b.opensource_ids,
         investment_ids: b.investment_ids,
+        stock_ids: b.stock_ids,
+        deployment_ids: b.deployment_ids,
       };
     })
     .filter((x): x is NonNullable<typeof x> => Boolean(x));

@@ -11,6 +11,7 @@ import {
   Route,
   Search,
   Sparkles,
+  TrendingUp,
   Trophy,
   X,
 } from 'lucide-react';
@@ -68,6 +69,7 @@ const LENS_RAMP: Record<Exclude<CivLens, 'terrain'>, string[]> = {
   science: ['#1a2e38', '#155e63', '#0ea5a5', '#38d9c0', '#a7f3e4'],
   production: ['#2e241b', '#7c3f1d', '#c26126', '#eb9834', '#fde08a'],
   gold: ['#2b2615', '#6b5719', '#a68726', '#d8b449', '#f7e599'],
+  stocks: ['#132a24', '#065f46', '#10b981', '#34d399', '#a7f3d0'],
   culture: ['#2a1e38', '#5b3a8c', '#8b5cc4', '#c084f5', '#ecd5ff'],
 };
 
@@ -135,6 +137,10 @@ function resourceGlyph(kind: CivResourceKind): { symbol: string; bg: string; fg:
       return { symbol: '●', bg: '#ca9a24', fg: '#1e1605' };
     case 'oss':
       return { symbol: '✦', bg: '#7c3aed', fg: '#f5f3ff' };
+    case 'exchange':
+      return { symbol: '$', bg: '#059669', fg: '#ecfdf5' };
+    case 'deployment':
+      return { symbol: '⚑', bg: '#9333ea', fg: '#faf5ff' };
   }
 }
 
@@ -788,8 +794,26 @@ export function CivWorldMapView({
       }
       if (hits.length >= 10) break;
     }
+    for (const s of data.stocks || []) {
+      if (
+        s.ticker.toLowerCase().includes(q) ||
+        s.company.toLowerCase().includes(q) ||
+        s.city.toLowerCase().includes(q)
+      ) {
+        hits.push({
+          key: `s-${s.id}`,
+          label: `${s.company} (${s.ticker})`,
+          sub: `${s.exchange} · ${s.city}, ${countryName(s.country_code)}`,
+          onPick: () => {
+            onSelect({ layer: 'stock', id: s.id, lat: s.lat, lng: s.lng, country_code: s.country_code });
+            setSearchQuery('');
+          },
+        });
+      }
+      if (hits.length >= 12) break;
+    }
     return hits;
-  }, [searchQuery, world, countryName, onSelect, panToWorld, t]);
+  }, [searchQuery, world, data.stocks, countryName, onSelect, panToWorld, t]);
 
   const lensList: { id: CivLens; label: string }[] = [
     { id: 'terrain', label: t('civ_lens_terrain', 'Terrain') },
@@ -797,6 +821,7 @@ export function CivWorldMapView({
     { id: 'science', label: t('civ_science', 'Science') },
     { id: 'production', label: t('civ_production', 'Production') },
     { id: 'gold', label: t('civ_gold', 'Gold') },
+    { id: 'stocks', label: t('civ_stocks', 'Markets') },
     { id: 'culture', label: t('civ_culture', 'Culture') },
   ];
 
@@ -846,6 +871,9 @@ export function CivWorldMapView({
             </span>
             <span className="civ-y civ-y-gold num">
               <Coins size={13} /> ${(world.totals.gold / 1000).toFixed(1)}B
+            </span>
+            <span className="civ-y civ-y-stk num">
+              <TrendingUp size={13} /> {formatNumber(world.totals.stocks)}
             </span>
             <span className="civ-y civ-y-cult num">
               <Sparkles size={13} /> {formatNumber(world.totals.culture)}
@@ -967,6 +995,7 @@ export function CivWorldMapView({
                 <span className="civ-y-sci">{t('civ_science', 'Science')} {formatNumber(hoverState.city.hub.humanoid_papers)}</span>
                 <span className="civ-y-prod">{t('civ_production', 'Production')} {hoverState.city.hub.robots_count}</span>
                 <span className="civ-y-gold">{t('civ_gold', 'Gold')} {hoverState.city.hub.funding_usd_m > 0 ? formatUSD(hoverState.city.hub.funding_usd_m) : '-'}</span>
+                <span className="civ-y-stk">{t('civ_stocks', 'Markets')} {hoverState.city.hub.stocks_count}</span>
                 <span className="civ-y-cult">{t('civ_culture', 'Culture')} {hoverState.city.hub.opensource_count}</span>
               </div>
             )}
@@ -975,6 +1004,7 @@ export function CivWorldMapView({
                 <span className="civ-y-sci">{t('civ_science', 'Science')} {formatNumber(hoverEmp.papers)}</span>
                 <span className="civ-y-prod">{t('civ_production', 'Production')} {hoverEmp.robots}</span>
                 <span className="civ-y-gold">{t('civ_gold', 'Gold')} {hoverEmp.gold > 0 ? formatUSD(hoverEmp.gold) : '-'}</span>
+                <span className="civ-y-stk">{t('civ_stocks', 'Markets')} {hoverEmp.stocksCount}</span>
                 <span className="civ-y-cult">{t('civ_culture', 'Culture')} {hoverEmp.opensource}</span>
               </div>
             )}

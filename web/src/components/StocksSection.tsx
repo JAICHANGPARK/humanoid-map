@@ -13,7 +13,7 @@ interface StocksSectionProps {
   t: (key: string, fallback?: string) => string;
 }
 
-const SECTOR_META: { id: string; key: string; fallback: string; color: string }[] = [
+export const SECTOR_META: { id: string; key: string; fallback: string; color: string }[] = [
   { id: 'humanoid_oem', key: 'stock_sec_oem', fallback: 'Humanoid OEM', color: '#1D4ED8' },
   { id: 'actuators_bom', key: 'stock_sec_bom', fallback: 'Actuators & BOM', color: '#0F766E' },
   { id: 'ai_compute', key: 'stock_sec_compute', fallback: 'AI & Compute', color: '#6D28D9' },
@@ -23,9 +23,9 @@ const SECTOR_META: { id: string; key: string; fallback: string; color: string }[
   { id: 'robotics_etf', key: 'stock_sec_etf', fallback: 'Robotics ETF', color: '#BE123C' },
 ];
 
-const SECTOR_COLOR = new Map(SECTOR_META.map((s) => [s.id, s.color]));
+export const SECTOR_COLOR = new Map(SECTOR_META.map((s) => [s.id, s.color]));
 
-function formatPrice(price: number, currency: string): string {
+export function formatPrice(price: number, currency: string): string {
   const decimals = currency === 'KRW' || currency === 'JPY' ? 0 : 2;
   const numStr = price.toLocaleString('en-US', {
     minimumFractionDigits: decimals,
@@ -34,13 +34,23 @@ function formatPrice(price: number, currency: string): string {
   return `${numStr} ${currency}`;
 }
 
-function StockSparkline({ values, retPct }: { values: number[]; retPct: number | null }) {
+export function StockSparkline({
+  values,
+  retPct,
+  width = 78,
+  height = 24,
+}: {
+  values: number[];
+  retPct: number | null;
+  width?: number;
+  height?: number;
+}) {
   if (!values || values.length < 2) {
     return <span style={{ color: 'var(--text-muted)' }}>-</span>;
   }
-  const w = 78;
-  const h = 24;
-  const pad = 2.5;
+  const w = width;
+  const h = height;
+  const pad = Math.max(2.5, height * 0.08);
   const min = Math.min(...values);
   const max = Math.max(...values);
   const span = max - min || 1;
@@ -63,17 +73,17 @@ function StockSparkline({ values, retPct }: { values: number[]; retPct: number |
       <polyline
         fill="none"
         stroke={stroke}
-        strokeWidth="1.6"
+        strokeWidth={height >= 40 ? '2' : '1.6'}
         strokeLinejoin="round"
         strokeLinecap="round"
         points={d}
       />
-      <circle cx={lx} cy={ly} r="2.2" fill={stroke} />
+      <circle cx={lx} cy={ly} r={height >= 40 ? '3' : '2.2'} fill={stroke} />
     </svg>
   );
 }
 
-function RangeBar52W({
+export function RangeBar52W({
   price,
   low,
   high,

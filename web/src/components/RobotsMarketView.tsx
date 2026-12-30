@@ -15,6 +15,7 @@ interface RobotsMarketViewProps {
   formatUSD: (m: number | null) => string;
   onLocateCompany: (company: CompanyRecord) => void;
   onLocate: (robot: RobotRecord) => void;
+  onLocateDeployment?: (d: DeploymentRecord) => void;
   onLocateSupplyChain: (s: SupplyChainRecord) => void;
   t: (key: string, fallback?: string) => string;
   countryName: (cc: string, fallbackEn?: string) => string;
@@ -127,6 +128,7 @@ export function RobotsMarketView({
   formatUSD,
   onLocateCompany,
   onLocate,
+  onLocateDeployment,
   onLocateSupplyChain,
   t,
   countryName,
@@ -1137,15 +1139,26 @@ export function RobotsMarketView({
                       </td>
                       <td style={{ whiteSpace: 'nowrap' }}>
                         <div className="inline-links" style={{ gap: 10 }}>
-                          {linkedRobot && (
+                          {onLocateDeployment ? (
                             <button
                               type="button"
                               className="text-action"
-                              onClick={() => onLocate(linkedRobot)}
+                              onClick={() => onLocateDeployment(d)}
                               style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}
                             >
                               <MapPin size={13} /> {t('locate', 'Locate')}
                             </button>
+                          ) : (
+                            linkedRobot && (
+                              <button
+                                type="button"
+                                className="text-action"
+                                onClick={() => onLocate(linkedRobot)}
+                                style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}
+                              >
+                                <MapPin size={13} /> {t('locate', 'Locate')}
+                              </button>
+                            )
                           )}
                           <a href={d.source_url} target="_blank" rel="noreferrer" title={d.source_name} style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>
                             <span className="source-domain">{extractDomain(d.source_url)}</span>

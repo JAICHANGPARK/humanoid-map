@@ -607,7 +607,14 @@ def build_geojsons(
     opensource: list[dict[str, Any]],
     investments: list[dict[str, Any]],
     policies: list[dict[str, Any]],
+    stocks: list[dict[str, Any]] | None = None,
+    deployments: list[dict[str, Any]] | None = None,
+    companies: list[dict[str, Any]] | None = None,
 ) -> None:
+    stocks = stocks or []
+    deployments = deployments or []
+    companies = companies or []
+
     inst_features = [pt_feature(i["lng"], i["lat"], {**i, "layer": "institution"}) for i in institutions]
     save_json(GEO_DIR / "institutions.geojson", {"type": "FeatureCollection", "features": inst_features}, compact=True)
 
@@ -624,6 +631,75 @@ def build_geojsons(
     inv_features = [pt_feature(x["lng"], x["lat"], {**x, "layer": "investment"}) for x in investments]
     pol_features = [pt_feature(p["lng"], p["lat"], {**p, "layer": "policy"}) for p in policies]
 
+    stock_features = [
+        pt_feature(
+            s["lng"],
+            s["lat"],
+            {
+                "id": s["id"],
+                "ticker": s["ticker"],
+                "company": s["company"],
+                "name": f"{s['company']} ({s['ticker']})",
+                "country_code": s["country_code"],
+                "city": s["city"],
+                "lat": s["lat"],
+                "lng": s["lng"],
+                "exchange": s["exchange"],
+                "currency": s["currency"],
+                "sector": s["sector"],
+                "humanoid_role": s["humanoid_role"],
+                "price": s["price"],
+                "return_1y_pct": s.get("return_1y_pct"),
+                "high_52w": s.get("high_52w"),
+                "low_52w": s.get("low_52w"),
+                "price_as_of": s.get("price_as_of"),
+                "yahoo_url": s.get("yahoo_url"),
+                "layer": "stock",
+            },
+        )
+        for s in stocks
+    ]
+
+    deployment_features = [
+        pt_feature(
+            d["lng"],
+            d["lat"],
+            {
+                **d,
+                "name": f"{d['customer']} · {d['site_name']}",
+                "layer": "deployment",
+            },
+        )
+        for d in deployments
+    ]
+
+    company_features = [
+        pt_feature(
+            c["lng"],
+            c["lat"],
+            {
+                "id": c["id"],
+                "name": c["name"],
+                "native_name": c.get("native_name"),
+                "country_code": c["country_code"],
+                "city": c["city"],
+                "lat": c["lat"],
+                "lng": c["lng"],
+                "founded_year": c.get("founded_year"),
+                "company_type": c.get("company_type"),
+                "listing_status": c.get("listing_status"),
+                "ticker": c.get("ticker"),
+                "stage": c.get("stage"),
+                "flagship_robots": c.get("flagship_robots", []),
+                "tracked_funding_usd_m": c.get("tracked_funding_usd_m"),
+                "latest_valuation_usd_m": c.get("latest_valuation_usd_m"),
+                "official_url": c.get("official_url"),
+                "layer": "company",
+            },
+        )
+        for c in companies
+    ]
+
     all_features = (
         country_features
         + robot_features
@@ -632,26 +708,83 @@ def build_geojsons(
         + os_features
         + inv_features
         + pol_features
+        + stock_features
+        + deployment_features
+        + company_features
     )
     save_json(GEO_DIR / "global_all_layers.geojson", {"type": "FeatureCollection", "features": all_features}, compact=True)
 
 
 def main() -> None:
+    import sys
+
     GEO_DIR.mkdir(parents=True, exist_ok=True)
-    trends = build_trends()
-    institutions, known_ids = build_institutions()
-    papers = build_papers(known_ids)
+    geo_only = "--geo-only" in sys.argv[1:]
+
     robots = load_json(DATA_DIR / "robots.json")
     supply_chain = load_json(DATA_DIR / "supply_chain.json") if (DATA_DIR / "supply_chain.json").exists() else []
     opensource = load_json(DATA_DIR / "opensource.json")
     investments = load_json(DATA_DIR / "investments.json")
     policies = load_json(DATA_DIR / "policies.json")
+    stocks = load_json(DATA_DIR / "stocks.json") if (DATA_DIR / "stocks.json").exists() else []
+    deployments = load_json(DATA_DIR / "deployments.json") if (DATA_DIR / "deployments.json").exists() else []
+    companies = load_json(DATA_DIR / "companies.json") if (DATA_DIR / "companies.json").exists() else []
+
+    if geo_only:
+        countries = load_json(DATA_DIR / "countries.json")
+        institutions = load_json(DATA_DIR / "institutions.json")
+        build_geojsons(
+            countries,
+            institutions,
+            robots,
+            supply_chain,
+            opensource,
+            investments,
+            policies,
+            stocks=stocks,
+            deployments=deployments,
+            companies=companies,
+        )
+        total_geo = (
+            len(countries) + len(robots) + len(supply_chain)
+            + len(institutions) + len(opensource) + len(investments)
+            + len(policies) + len(stocks) + len(deployments) + len(companies)
+        )
+        print("GeoJSON-only rebuild complete:")
+        print(f"  countries     : {len(countries)}")
+        print(f"  robots        : {len(robots)}")
+        print(f"  supply_chain  : {len(supply_chain)}")
+        print(f"  institutions  : {len(institutions)}")
+        print(f"  opensource    : {len(opensource)}")
+        print(f"  investments   : {len(investments)}")
+        print(f"  policies      : {len(policies)}")
+        print(f"  stocks        : {len(stocks)}")
+        print(f"  deployments   : {len(deployments)}")
+        print(f"  companies     : {len(companies)}")
+        print(f"  total points  : {total_geo}")
+        return
+
+    trends = build_trends()
+    institutions, known_ids = build_institutions()
+    papers = build_papers(known_ids)
     countries = enrich_countries(institutions, robots, supply_chain, investments, opensource, policies)
-    build_geojsons(countries, institutions, robots, supply_chain, opensource, investments, policies)
+    build_geojsons(
+        countries,
+        institutions,
+        robots,
+        supply_chain,
+        opensource,
+        investments,
+        policies,
+        stocks=stocks,
+        deployments=deployments,
+        companies=companies,
+    )
 
     total_geo = (
         len(countries) + len(robots) + len(supply_chain)
-        + len(institutions) + len(opensource) + len(investments) + len(policies)
+        + len(institutions) + len(opensource) + len(investments)
+        + len(policies) + len(stocks) + len(deployments) + len(companies)
     )
     print("Build complete:")
     print(f"  trends.json       : {len(trends['yearly'])} years (totals={trends['totals']})")
@@ -663,6 +796,9 @@ def main() -> None:
     print(f"  opensource.json   : {len(opensource)}")
     print(f"  investments.json  : {len(investments)}")
     print(f"  policies.json     : {len(policies)}")
+    print(f"  stocks.json       : {len(stocks)}")
+    print(f"  deployments.json  : {len(deployments)}")
+    print(f"  companies.json    : {len(companies)}")
     print(f"  total map points  : {total_geo}")
 
 

@@ -5,6 +5,7 @@ import { extractDomain, formatSourceLabel } from '../utils/urlMeta';
 import { RobotVisual } from './RobotVisual';
 import { RadarProfileChart } from './Charts';
 import { CountryFlag } from './CountryFlag';
+import { RangeBar52W, SECTOR_COLOR, SECTOR_META, StockSparkline, formatPrice } from './StocksSection';
 
 interface DetailDrawerProps {
   selected: SelectedEntity | null;
@@ -57,6 +58,8 @@ export function DetailDrawer({
     const insts = data.institutions.filter((i) => hub.institution_ids.includes(i.openalex_id));
     const repos = data.opensource.filter((o) => hub.opensource_ids.includes(o.id));
     const invs = data.investments.filter((x) => hub.investment_ids.includes(x.id));
+    const cityStocks = (data.stocks || []).filter((s) => hub.stock_ids.includes(s.id));
+    const cityDeployments = (data.deployments || []).filter((d) => hub.deployment_ids.includes(d.id));
 
     return (
       <aside className="detail-sheet" aria-label={hub.city}>
@@ -175,6 +178,69 @@ export function DetailDrawer({
             </section>
           )}
 
+          {cityStocks.length > 0 && (
+            <section>
+              <h3 className="sheet-section-title">
+                {t('layer_stocks', 'Public stocks')} ({cityStocks.length})
+              </h3>
+              <div className="hairline-list">
+                {cityStocks.map((s) => {
+                  const ret = s.return_1y_pct;
+                  return (
+                    <button
+                      key={s.id}
+                      type="button"
+                      className="hairline-row"
+                      onClick={() =>
+                        onSelect({ layer: 'stock', id: s.id, lat: s.lat, lng: s.lng, country_code: s.country_code })
+                      }
+                    >
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                        <strong>
+                          {s.company} <span className="stock-cc num">{s.ticker}</span>
+                        </strong>
+                        {ret !== null && (
+                          <span className={`num ${ret >= 0 ? 'stock-ret-pos' : 'stock-ret-neg'}`} style={{ fontWeight: 600 }}>
+                            {ret >= 0 ? '+' : ''}
+                            {ret.toFixed(1)}%
+                          </span>
+                        )}
+                      </div>
+                      <span className="hairline-row-meta num">
+                        {formatPrice(s.price, s.currency)} · {s.exchange}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+
+          {cityDeployments.length > 0 && (
+            <section>
+              <h3 className="sheet-section-title">
+                {t('layer_deployments', 'Factory deployments')} ({cityDeployments.length})
+              </h3>
+              <div className="hairline-list">
+                {cityDeployments.map((d) => (
+                  <button
+                    key={d.id}
+                    type="button"
+                    className="hairline-row"
+                    onClick={() =>
+                      onSelect({ layer: 'deployment', id: d.id, lat: d.lat, lng: d.lng, country_code: d.country_code })
+                    }
+                  >
+                    <strong>{d.customer} · {d.site_name}</strong>
+                    <span className="hairline-row-meta">
+                      {d.robot_name} ({d.oem}) · {d.start_year}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+
           {invs.length > 0 && (
             <section>
               <h3 className="sheet-section-title">
@@ -208,6 +274,14 @@ export function DetailDrawer({
     const invs = data.investments.filter((x) => x.country_code === c.country_code);
     const pols = data.policies.filter((p) => p.country_code === c.country_code);
     const countryStocks = (data.stocks || []).filter((s) => s.country_code === c.country_code);
+    const countryDeployments = (data.deployments || []).filter((d) => d.country_code === c.country_code);
+    const countryNews = (data.news || [])
+      .filter((n) => n.country_code === c.country_code)
+      .sort((a, b) => (b.published_at || '').localeCompare(a.published_at || ''));
+    const countryMilestones = (data.timeline?.events || [])
+      .filter((ev) => ev.country_code === c.country_code)
+      .sort((a, b) => b.year - a.year);
+    const countryMedia = (data.media || []).filter((m) => m.country_code === c.country_code);
     const localized = countryName(c.country_code, c.name_en);
 
     const logNorm = (val: number, maxVal: number) =>
@@ -285,6 +359,27 @@ export function DetailDrawer({
         </div>
 
         <div className="sheet-body">
+          <div className="country-pill-strip">
+            <span className="country-mini-pill num">
+              {t('layer_companies', 'Companies')} <strong>{formatNumber(companies.length)}</strong>
+            </span>
+            <span className="country-mini-pill num">
+              {t('layer_stocks', 'Public stocks')} <strong>{formatNumber(countryStocks.length)}</strong>
+            </span>
+            <span className="country-mini-pill num">
+              {t('layer_deployments', 'Factory deployments')} <strong>{formatNumber(countryDeployments.length)}</strong>
+            </span>
+            <span className="country-mini-pill num">
+              {t('layer_supply_chain', 'Supply chain')} <strong>{formatNumber(suppliers.length)}</strong>
+            </span>
+            <span className="country-mini-pill num">
+              {t('nav_news', 'News')} <strong>{formatNumber(countryNews.length)}</strong>
+            </span>
+            <span className="country-mini-pill num">
+              {t('historical_milestones', 'Historical milestones')} <strong>{formatNumber(countryMilestones.length)}</strong>
+            </span>
+          </div>
+
           <section>
             <h3 className="sheet-section-title">{t('research_tracks', 'Research tracks (2020–2026)')}</h3>
             <div className="track-breakdown-grid">
@@ -365,13 +460,19 @@ export function DetailDrawer({
               </h3>
               <div className="hairline-list">
                 {companies.slice(0, 20).map((comp) => (
-                  <a
+                  <button
                     key={comp.id}
-                    href={comp.official_url}
-                    target="_blank"
-                    rel="noreferrer"
+                    type="button"
                     className="hairline-row"
-                    style={{ textDecoration: 'none' }}
+                    onClick={() =>
+                      onSelect({
+                        layer: 'company',
+                        id: comp.id,
+                        lat: comp.lat,
+                        lng: comp.lng,
+                        country_code: comp.country_code,
+                      })
+                    }
                   >
                     <strong>
                       {comp.name}
@@ -381,7 +482,38 @@ export function DetailDrawer({
                       {comp.city} · {comp.flagship_robots.slice(0, 2).join(', ') || comp.company_type}
                       {comp.tracked_funding_usd_m !== null ? ` · ${formatUSD(comp.tracked_funding_usd_m)}` : ''}
                     </span>
-                  </a>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {countryDeployments.length > 0 && (
+            <section>
+              <h3 className="sheet-section-title">
+                {t('layer_deployments', 'Factory deployments')} ({formatNumber(countryDeployments.length)})
+              </h3>
+              <div className="hairline-list">
+                {countryDeployments.slice(0, 12).map((d) => (
+                  <button
+                    key={d.id}
+                    type="button"
+                    className="hairline-row"
+                    onClick={() =>
+                      onSelect({
+                        layer: 'deployment',
+                        id: d.id,
+                        lat: d.lat,
+                        lng: d.lng,
+                        country_code: d.country_code,
+                      })
+                    }
+                  >
+                    <strong>{d.customer} · {d.site_name}</strong>
+                    <span className="hairline-row-meta num">
+                      {d.city} · {d.robot_name} ({d.oem}) · {d.start_year}
+                    </span>
+                  </button>
                 ))}
               </div>
             </section>
@@ -486,29 +618,41 @@ export function DetailDrawer({
                 {t('public_stocks_label', 'Public robotics stocks')} ({formatNumber(countryStocks.length)})
               </h3>
               <div className="hairline-list">
-                {countryStocks.slice(0, 12).map((s) => {
+                {countryStocks.slice(0, 14).map((s) => {
                   const ret = s.return_1y_pct;
                   return (
-                    <a key={s.id} className="hairline-row" href={s.yahoo_url} target="_blank" rel="noreferrer">
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
-                        <strong>
+                    <button
+                      key={s.id}
+                      type="button"
+                      className="hairline-row"
+                      onClick={() =>
+                        onSelect({
+                          layer: 'stock',
+                          id: s.id,
+                          lat: s.lat,
+                          lng: s.lng,
+                          country_code: s.country_code,
+                        })
+                      }
+                    >
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                        <strong style={{ minWidth: 0 }}>
                           {s.company} <span className="stock-cc num">{s.ticker}</span>
                         </strong>
-                        {ret !== null && (
-                          <span className={`num ${ret >= 0 ? 'stock-ret-pos' : 'stock-ret-neg'}`} style={{ fontWeight: 600 }}>
-                            {ret >= 0 ? '+' : ''}
-                            {ret.toFixed(1)}%
-                          </span>
-                        )}
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
+                          <StockSparkline values={s.sparkline_1y} retPct={ret} width={48} height={18} />
+                          {ret !== null && (
+                            <span className={`num ${ret >= 0 ? 'stock-ret-pos' : 'stock-ret-neg'}`} style={{ fontWeight: 600 }}>
+                              {ret >= 0 ? '+' : ''}
+                              {ret.toFixed(1)}%
+                            </span>
+                          )}
+                        </span>
                       </div>
                       <span className="hairline-row-meta num">
-                        {s.price.toLocaleString('en-US', {
-                          minimumFractionDigits: s.currency === 'KRW' || s.currency === 'JPY' ? 0 : 2,
-                          maximumFractionDigits: s.currency === 'KRW' || s.currency === 'JPY' ? 0 : 2,
-                        })}{' '}
-                        {s.currency} · {s.exchange}
+                        {formatPrice(s.price, s.currency)} · {s.exchange}
                       </span>
-                    </a>
+                    </button>
                   );
                 })}
               </div>
@@ -562,6 +706,63 @@ export function DetailDrawer({
                     <strong>{p.title}</strong>
                     <span className="hairline-row-meta num">
                       {p.year} · {p.status} · {formatSourceLabel(p.source_url, p.source_name)}
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {countryNews.length > 0 && (
+            <section>
+              <h3 className="sheet-section-title">
+                {t('recent_news', 'Recent news')} ({formatNumber(countryNews.length)})
+              </h3>
+              <div className="hairline-list">
+                {countryNews.slice(0, 6).map((n) => (
+                  <a key={n.id} className="hairline-row" href={n.url} target="_blank" rel="noreferrer">
+                    <strong>{n.title}</strong>
+                    <span className="hairline-row-meta num">
+                      {n.source_name} · {(n.published_at || '').slice(0, 10)}
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {countryMilestones.length > 0 && (
+            <section>
+              <h3 className="sheet-section-title">
+                {t('historical_milestones', 'Historical milestones')} ({formatNumber(countryMilestones.length)})
+              </h3>
+              <div className="hairline-list">
+                {countryMilestones.slice(0, 6).map((ev) => (
+                  <a key={ev.id} className="hairline-row" href={ev.source_url} target="_blank" rel="noreferrer">
+                    <strong>
+                      <span className="num" style={{ color: 'var(--accent)', marginInlineEnd: 6 }}>{ev.year}</span>
+                      {ev.title_en}
+                    </strong>
+                    <span className="hairline-row-meta">
+                      {ev.entity_name} · {ev.category}
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {countryMedia.length > 0 && (
+            <section>
+              <h3 className="sheet-section-title">
+                {t('media_channels_label', 'Media & communities')} ({formatNumber(countryMedia.length)})
+              </h3>
+              <div className="hairline-list">
+                {countryMedia.slice(0, 8).map((m) => (
+                  <a key={m.id} className="hairline-row" href={m.url} target="_blank" rel="noreferrer">
+                    <strong>{m.name}</strong>
+                    <span className="hairline-row-meta">
+                      {m.platform} · {m.category}
                     </span>
                   </a>
                 ))}
@@ -972,6 +1173,367 @@ export function DetailDrawer({
               {extractDomain(s.official_url)} <ExternalLink size={13} />
             </a>
             <button type="button" className="text-action" onClick={() => focusCountry(s.country_code)}>
+              {t('country_dossier', 'Country profile')}
+            </button>
+          </div>
+        </div>
+      </aside>
+    );
+  }
+
+  if (selected.layer === 'stock') {
+    const s = (data.stocks || []).find((x) => x.id === selected.id);
+    if (!s) return null;
+    const secMeta = SECTOR_META.find((m) => m.id === s.sector);
+    const secLabel = secMeta ? t(secMeta.key, secMeta.fallback) : s.sector.replaceAll('_', ' ');
+    const ret = s.return_1y_pct;
+    const matchedComp = (data.companies || []).find(
+      (comp) =>
+        (comp.ticker && s.ticker.toUpperCase().startsWith(comp.ticker.toUpperCase())) ||
+        comp.name.toLowerCase() === s.company.toLowerCase()
+    );
+    const linkedRobots = matchedComp
+      ? data.robots.filter((r) => matchedComp.robot_ids.includes(r.id))
+      : [];
+
+    return (
+      <aside className="detail-sheet" aria-label={`${s.company} (${s.ticker})`}>
+        <div className="sheet-header">
+          <div>
+            <div className="sheet-title-row">
+              <CountryFlag code={s.country_code} size="lg" label={countryName(s.country_code)} />
+              <h2 className="sheet-title">{s.company}</h2>
+            </div>
+            <p className="sheet-meta num">
+              {s.ticker} · {s.exchange} · {s.city}, {countryName(s.country_code)}
+            </p>
+          </div>
+          <button type="button" className="icon-btn" onClick={onClose} aria-label={t('close', 'Close')}>
+            <X size={16} />
+          </button>
+        </div>
+
+        <div className="summary-grid" style={{ borderInlineStart: 'none' }}>
+          <div className="summary-cell">
+            <span className="summary-num num">{formatPrice(s.price, s.currency)}</span>
+            <span className="summary-caption">{t('stocks_col_price', 'Price')}</span>
+          </div>
+          <div className="summary-cell">
+            <span className={`summary-num num ${ret === null ? '' : ret >= 0 ? 'stock-ret-pos' : 'stock-ret-neg'}`}>
+              {ret === null ? 'n/a' : `${ret >= 0 ? '+' : ''}${ret.toFixed(1)}%`}
+            </span>
+            <span className="summary-caption">{t('stocks_col_1y', '1Y return')}</span>
+          </div>
+          <div className="summary-cell">
+            <span className="summary-num num">
+              {s.high_52w !== null ? formatPrice(s.high_52w, s.currency) : 'n/a'}
+            </span>
+            <span className="summary-caption">52W High</span>
+          </div>
+          <div className="summary-cell">
+            <span className="summary-num num">
+              {s.low_52w !== null ? formatPrice(s.low_52w, s.currency) : 'n/a'}
+            </span>
+            <span className="summary-caption">52W Low</span>
+          </div>
+        </div>
+
+        <div className="sheet-body">
+          <div className="sheet-stock-hero">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+              <span className="stock-sector-tag" style={{ marginTop: 0 }}>
+                <span className="series-dot" style={{ background: SECTOR_COLOR.get(s.sector) || '#64748B' }} />
+                <span>{secLabel}</span>
+              </span>
+              <span className="hairline-row-meta num">{s.price_as_of}</span>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14, flexWrap: 'wrap' }}>
+              <StockSparkline values={s.sparkline_1y} retPct={ret} width={220} height={54} />
+              <div style={{ flex: '1 1 90px', minWidth: 90 }}>
+                <div className="hairline-row-meta" style={{ marginBottom: 4 }}>{t('stocks_col_52w', '52W range')}</div>
+                <RangeBar52W price={s.price} low={s.low_52w} high={s.high_52w} />
+              </div>
+            </div>
+          </div>
+
+          <section>
+            <h3 className="sheet-section-title">{t('stocks_col_role', 'Humanoid / robotics role')}</h3>
+            <p className="sheet-prose">{s.humanoid_role}</p>
+          </section>
+
+          {matchedComp && (
+            <section>
+              <h3 className="sheet-section-title">{t('layer_companies', 'Companies')}</h3>
+              <div className="hairline-list">
+                <button
+                  type="button"
+                  className="hairline-row"
+                  onClick={() =>
+                    onSelect({
+                      layer: 'company',
+                      id: matchedComp.id,
+                      lat: matchedComp.lat,
+                      lng: matchedComp.lng,
+                      country_code: matchedComp.country_code,
+                    })
+                  }
+                >
+                  <strong>{matchedComp.name}</strong>
+                  <span className="hairline-row-meta">{matchedComp.core_technology}</span>
+                </button>
+              </div>
+            </section>
+          )}
+
+          {linkedRobots.length > 0 && (
+            <section>
+              <h3 className="sheet-section-title">
+                {t('layer_robots', 'Robots')} ({linkedRobots.length})
+              </h3>
+              <div className="hairline-list">
+                {linkedRobots.map((r) => (
+                  <button
+                    key={r.id}
+                    type="button"
+                    className="hairline-row"
+                    onClick={() =>
+                      onSelect({ layer: 'robot_oem', id: r.id, lat: r.lat, lng: r.lng, country_code: r.country_code })
+                    }
+                  >
+                    <strong>{r.name}</strong>
+                    <span className="hairline-row-meta">{formFactorLabel(r.form_factor)}</span>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <p className="track-footnote">
+            {t(
+              'stocks_disclaimer',
+              "Informational snapshot only, not investment advice. Prices are denominated in each exchange's local currency."
+            )}
+          </p>
+
+          <div className="inline-links">
+            <a className="primary-btn" href={s.yahoo_url} target="_blank" rel="noreferrer">
+              {t('view_on_yahoo', 'Yahoo Finance')} <ExternalLink size={13} />
+            </a>
+            <button type="button" className="text-action" onClick={() => focusCountry(s.country_code)}>
+              {t('country_dossier', 'Country profile')}
+            </button>
+          </div>
+        </div>
+      </aside>
+    );
+  }
+
+  if (selected.layer === 'deployment') {
+    const d = (data.deployments || []).find((x) => x.id === selected.id);
+    if (!d) return null;
+    const linkedRobot = data.robots.find((r) => r.id === d.robot_id);
+    const statusText =
+      d.status === 'commercial_contract'
+        ? t('deployment_status_contract', 'Commercial')
+        : d.status === 'training_center'
+          ? 'Training center'
+          : t('deployment_status_pilot', 'Active pilot');
+
+    return (
+      <aside className="detail-sheet" aria-label={`${d.customer} ${d.site_name}`}>
+        <div className="sheet-header">
+          <div>
+            <div className="sheet-title-row">
+              <CountryFlag code={d.country_code} size="lg" label={countryName(d.country_code)} />
+              <h2 className="sheet-title">{d.customer}</h2>
+            </div>
+            <p className="sheet-meta">
+              {d.site_name} · {d.city}, {countryName(d.country_code)}
+            </p>
+          </div>
+          <button type="button" className="icon-btn" onClick={onClose} aria-label={t('close', 'Close')}>
+            <X size={16} />
+          </button>
+        </div>
+
+        <div className="sheet-body">
+          <div className="hairline-list">
+            <div className="hairline-row">
+              <span className="hairline-row-meta">{t('deployed_robot', 'Deployed robot')}</span>
+              {linkedRobot ? (
+                <button
+                  type="button"
+                  className="text-action"
+                  style={{ fontWeight: 700 }}
+                  onClick={() =>
+                    onSelect({
+                      layer: 'robot_oem',
+                      id: linkedRobot.id,
+                      lat: linkedRobot.lat,
+                      lng: linkedRobot.lng,
+                      country_code: linkedRobot.country_code,
+                    })
+                  }
+                >
+                  {d.robot_name} ({d.oem})
+                </button>
+              ) : (
+                <strong>{d.robot_name} ({d.oem})</strong>
+              )}
+            </div>
+            <div className="hairline-row">
+              <span className="hairline-row-meta">{t('deployment_site', 'Deployment site')}</span>
+              <strong>{d.site_name}</strong>
+            </div>
+            <div className="hairline-row">
+              <span className="hairline-row-meta">{t('stage', 'Stage')}</span>
+              <strong>
+                <span className={`deploy-status-badge ${d.status}`}>{statusText}</span>
+              </strong>
+            </div>
+            <div className="hairline-row">
+              <span className="hairline-row-meta">{t('founded_year', 'Start')}</span>
+              <strong className="num">{d.start_year}</strong>
+            </div>
+          </div>
+
+          <section>
+            <h3 className="sheet-section-title">{t('deployment_task', 'Task & verified metrics')}</h3>
+            <p className="sheet-prose">{d.task_summary}</p>
+          </section>
+
+          <section>
+            <h3 className="sheet-section-title">{t('verified_metrics', 'Verified metrics')}</h3>
+            <p className="sheet-prose">{d.verified_metrics}</p>
+          </section>
+
+          <div className="inline-links">
+            <a className="primary-btn" href={d.source_url} target="_blank" rel="noreferrer">
+              {formatSourceLabel(d.source_url, d.source_name)} <ExternalLink size={13} />
+            </a>
+            <button type="button" className="text-action" onClick={() => focusCountry(d.country_code)}>
+              {t('country_dossier', 'Country profile')}
+            </button>
+          </div>
+        </div>
+      </aside>
+    );
+  }
+
+  if (selected.layer === 'company') {
+    const comp = (data.companies || []).find((x) => x.id === selected.id);
+    if (!comp) return null;
+    const matchedStock = comp.ticker
+      ? (data.stocks || []).find((s) => s.ticker.toUpperCase().startsWith(comp.ticker!.toUpperCase()))
+      : undefined;
+    const compRobots = data.robots.filter((r) => comp.robot_ids.includes(r.id));
+
+    return (
+      <aside className="detail-sheet" aria-label={comp.name}>
+        <div className="sheet-header">
+          <div>
+            <div className="sheet-title-row">
+              <CountryFlag code={comp.country_code} size="lg" label={countryName(comp.country_code)} />
+              <h2 className="sheet-title">{comp.name}</h2>
+            </div>
+            <p className="sheet-meta num">
+              {comp.city}, {countryName(comp.country_code)}
+              {comp.founded_year ? ` · ${t('founded_year', 'Founded')} ${comp.founded_year}` : ''}
+            </p>
+          </div>
+          <button type="button" className="icon-btn" onClick={onClose} aria-label={t('close', 'Close')}>
+            <X size={16} />
+          </button>
+        </div>
+
+        <div className="summary-grid" style={{ borderInlineStart: 'none' }}>
+          <div className="summary-cell">
+            <span className="summary-num num">{comp.ticker || comp.listing_status}</span>
+            <span className="summary-caption">{t('listing_status', 'Listing')}</span>
+          </div>
+          <div className="summary-cell">
+            <span className="summary-num num">
+              {comp.tracked_funding_usd_m !== null ? formatUSD(comp.tracked_funding_usd_m) : '-'}
+            </span>
+            <span className="summary-caption">{t('tracked_funding', 'Tracked funding')}</span>
+          </div>
+          <div className="summary-cell">
+            <span className="summary-num num">
+              {comp.latest_valuation_usd_m !== null ? formatUSD(comp.latest_valuation_usd_m) : '-'}
+            </span>
+            <span className="summary-caption">{t('valuation', 'Valuation')}</span>
+          </div>
+          <div className="summary-cell">
+            <span className="summary-num num">{formatNumber(comp.opensource_repos_count)}</span>
+            <span className="summary-caption">{t('layer_opensource', 'Open source')}</span>
+          </div>
+        </div>
+
+        <div className="sheet-body">
+          {matchedStock && (
+            <button
+              type="button"
+              className="primary-btn"
+              onClick={() =>
+                onSelect({
+                  layer: 'stock',
+                  id: matchedStock.id,
+                  lat: matchedStock.lat,
+                  lng: matchedStock.lng,
+                  country_code: matchedStock.country_code,
+                })
+              }
+            >
+              {matchedStock.ticker}: {formatPrice(matchedStock.price, matchedStock.currency)}
+              {matchedStock.return_1y_pct !== null
+                ? ` (${matchedStock.return_1y_pct >= 0 ? '+' : ''}${matchedStock.return_1y_pct.toFixed(1)}%)`
+                : ''}
+            </button>
+          )}
+
+          <p className="sheet-prose">{comp.summary_en}</p>
+
+          <div className="hairline-list">
+            <div className="hairline-row">
+              <span className="hairline-row-meta">{t('core_technology', 'Core technology')}</span>
+              <strong>{comp.core_technology}</strong>
+            </div>
+            {comp.commercial_partners.length > 0 && (
+              <div className="hairline-row">
+                <span className="hairline-row-meta">{t('commercial_partners', 'Commercial partners')}</span>
+                <strong>{comp.commercial_partners.join(', ')}</strong>
+              </div>
+            )}
+          </div>
+
+          {compRobots.length > 0 && (
+            <section>
+              <h3 className="sheet-section-title">
+                {t('layer_robots', 'Robots')} ({compRobots.length})
+              </h3>
+              <div className="hairline-list">
+                {compRobots.map((r) => (
+                  <button
+                    key={r.id}
+                    type="button"
+                    className="hairline-row"
+                    onClick={() =>
+                      onSelect({ layer: 'robot_oem', id: r.id, lat: r.lat, lng: r.lng, country_code: r.country_code })
+                    }
+                  >
+                    <strong>{r.name}</strong>
+                    <span className="hairline-row-meta">{formFactorLabel(r.form_factor)}</span>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <div className="inline-links">
+            <a className="primary-btn" href={comp.official_url} target="_blank" rel="noreferrer">
+              {extractDomain(comp.official_url)} <ExternalLink size={13} />
+            </a>
+            <button type="button" className="text-action" onClick={() => focusCountry(comp.country_code)}>
               {t('country_dossier', 'Country profile')}
             </button>
           </div>

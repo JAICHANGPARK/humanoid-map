@@ -4,12 +4,14 @@ import { ExternalLink, MapPin, Search, SlidersHorizontal, X } from 'lucide-react
 import {
   LAYER_META,
   type ChoroplethMetric,
+  type DeploymentRecord,
   type GeoJsonFC,
   type HumanoidDatasetBundle,
   type InstitutionRecord,
   type LayerKey,
   type PaperRecord,
   type SelectedEntity,
+  type StockRecord,
 } from '../types/data';
 import {
   buildCityHubs,
@@ -20,6 +22,7 @@ import {
 } from '../utils/atlasMetrics';
 import { DetailDrawer } from './DetailDrawer';
 import { CountryFlag } from './CountryFlag';
+import { SECTOR_META, StockSparkline, formatPrice } from './StocksSection';
 
 interface WorldMapViewProps {
   data: HumanoidDatasetBundle;
@@ -43,11 +46,14 @@ interface WorldMapViewProps {
 const ALL_LAYERS: LayerKey[] = [
   'city_hub',
   'robot_oem',
+  'deployment',
+  'stock',
   'supply_chain',
   'institution',
   'opensource',
   'investment',
   'policy',
+  'company',
   'country',
 ];
 
@@ -68,6 +74,10 @@ type HoverState =
       robots: number;
       insts: number;
       funding: number;
+      stocksCount: number;
+      stocksAvg1y: number | null;
+      sampleTickers: string;
+      deploymentsCount: number;
       sampleRobots: string;
     }
   | {
@@ -85,6 +95,9 @@ type HoverState =
       detail: string;
       color: string;
       imageUrl?: string;
+      countryCode?: string;
+      stock?: StockRecord;
+      deployment?: DeploymentRecord;
     };
 
 function featureId(props: Record<string, any>): string {
@@ -212,14 +225,18 @@ export function WorldMapView({
     country: false,
     city_hub: true,
     robot_oem: true,
+    deployment: true,
+    stock: true,
     supply_chain: true,
     institution: true,
     opensource: true,
     investment: true,
     policy: true,
+    company: false,
   });
   const [regionFilter, setRegionFilter] = useState('ALL');
   const [formFactorFilter, setFormFactorFilter] = useState('ALL');
+  const [stockSectorFilter, setStockSectorFilter] = useState('ALL');
   const [instTypeFilter, setInstTypeFilter] = useState<'ALL' | 'education' | 'company' | 'facility' | 'other'>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [isGlobe, setIsGlobe] = useState(true);
@@ -278,6 +295,8 @@ export function WorldMapView({
           institutions_count: h.institutions_count,
           opensource_count: h.opensource_count,
           investments_count: h.investments_count,
+          stocks_count: h.stocks_count,
+          deployments_count: h.deployments_count,
           humanoid_papers: h.humanoid_papers,
           funding_usd_m: h.funding_usd_m,
           top_entities: h.top_entities.join(', '),
@@ -287,6 +306,7 @@ export function WorldMapView({
   }, [cityHubs, enabledLayers.city_hub, regionFilter, countryRegionMap]);
 
   const filteredGeo = useMemo<GeoJsonFC>(() => {
+    const coordCount = new Map<string, number>();
     const features = data.allLayersGeo.features
       .filter((f) => {
         const p = f.properties || {};
@@ -299,6 +319,9 @@ export function WorldMapView({
         }
         if (layer === 'robot_oem' && formFactorFilter !== 'ALL') {
           if (p.form_factor !== formFactorFilter) return false;
+        }
+        if (layer === 'stock' && stockSectorFilter !== 'ALL') {
+          if (p.sector !== stockSectorFilter) return false;
         }
         if (layer === 'institution' && instTypeFilter !== 'ALL') {
           const it = String(p.type || '');
@@ -321,8 +344,23 @@ export function WorldMapView({
           layer === 'country' && (locale === 'ar' || locale === 'he' || locale === 'fa')
             ? p.country_code
             : localized;
+        let coords: [number, number] = f.geometry.coordinates;
+        if (layer === 'stock' || layer === 'deployment') {
+          const key = `${layer}:${coords[0].toFixed(4)}:${coords[1].toFixed(4)}`;
+          const idx = coordCount.get(key) || 0;
+          coordCount.set(key, idx + 1);
+          if (idx > 0) {
+            const angle = idx * 2.399963229728653;
+            const radius = 0.022 * Math.sqrt(idx);
+            coords = [
+              coords[0] + Math.cos(angle) * radius,
+              coords[1] + Math.sin(angle) * radius,
+            ];
+          }
+        }
         return {
           ...f,
+          geometry: coords === f.geometry.coordinates ? f.geometry : { ...f.geometry, coordinates: coords },
           properties: {
             ...p,
             localized_name: localized,
@@ -332,7 +370,7 @@ export function WorldMapView({
         };
       });
     return { type: 'FeatureCollection', features };
-  }, [data.allLayersGeo, enabledLayers, regionFilter, formFactorFilter, instTypeFilter, countryRegionMap, countryName, locale, t]);
+  }, [data.allLayersGeo, enabledLayers, regionFilter, formFactorFilter, stockSectorFilter, instTypeFilter, countryRegionMap, countryName, locale, t]);
 
   const focusedInsts = useMemo<InstitutionRecord[]>(() => {
     if (!focusedPaper) return [];
@@ -390,11 +428,14 @@ export function WorldMapView({
       country: 0,
       city_hub: cityHubs.length,
       robot_oem: 0,
+      deployment: 0,
+      stock: 0,
       supply_chain: 0,
       institution: 0,
       opensource: 0,
       investment: 0,
       policy: 0,
+      company: 0,
     };
     for (const f of data.allLayersGeo.features) {
       const l = f.properties?.layer as LayerKey;
@@ -426,10 +467,22 @@ export function WorldMapView({
       const layer = p.layer as LayerKey;
       const localized = layer === 'country' ? countryName(p.country_code, p.name_en) : p.name || p.entity || p.title || '';
       const rawEn = p.name_en || p.name || p.entity || p.title || '';
-      const sub = `${p.company || p.org || p.city || p.region || ''} ${countryName(p.country_code || '')}`.trim();
+      const extraText =
+        layer === 'stock'
+          ? `${p.ticker || ''} ${p.exchange || ''} ${p.company || ''} ${p.humanoid_role || ''}`
+          : layer === 'deployment'
+            ? `${p.customer || ''} ${p.site_name || ''} ${p.robot_name || ''}`
+            : layer === 'company'
+              ? `${p.ticker || ''} ${(p.flagship_robots || []).join(' ')}`
+              : '';
+      const sub =
+        layer === 'stock'
+          ? `${p.ticker || ''} · ${p.exchange || ''} · ${countryName(p.country_code || '')}`
+          : `${p.company || p.org || p.city || p.region || ''} ${countryName(p.country_code || '')}`.trim();
       if (
         localized.toLowerCase().includes(q) ||
         rawEn.toLowerCase().includes(q) ||
+        extraText.toLowerCase().includes(q) ||
         sub.toLowerCase().includes(q)
       ) {
         hits.push({
@@ -442,7 +495,7 @@ export function WorldMapView({
           cc: p.country_code || '',
         });
       }
-      if (hits.length >= 15) break;
+      if (hits.length >= 16) break;
     }
     return hits;
   }, [searchQuery, cityHubs, data.allLayersGeo, countryName, t]);
@@ -464,6 +517,10 @@ export function WorldMapView({
     const cOs = currentTheme === 'dark' ? '#FBBF24' : '#B45309';
     const cInv = currentTheme === 'dark' ? '#FB7185' : '#BE123C';
     const cPol = currentTheme === 'dark' ? '#818CF8' : '#4338CA';
+    const cStockPos = currentTheme === 'dark' ? '#34D399' : '#059669';
+    const cStockNeg = currentTheme === 'dark' ? '#FB7185' : '#E11D48';
+    const cDeploy = currentTheme === 'dark' ? '#C084FC' : '#9333EA';
+    const cCompany = currentTheme === 'dark' ? '#38BDF8' : '#0284C7';
     const cHub = currentTheme === 'dark' ? '#60A5FA' : '#1967D2';
     const stroke = currentTheme === 'dark' ? '#11151C' : '#FFFFFF';
     const textInk = currentTheme === 'dark' ? '#E8EDF5' : '#11161F';
@@ -573,6 +630,23 @@ export function WorldMapView({
       map.addSource('humanoid-data', { type: 'geojson', data: pinGeo as any });
 
       map.addLayer({
+        id: 'stock-halo',
+        type: 'circle',
+        source: 'humanoid-data',
+        filter: ['==', ['get', 'layer'], 'stock'],
+        paint: {
+          'circle-color': [
+            'case',
+            ['<', ['to-number', ['coalesce', ['get', 'return_1y_pct'], 0]], 0],
+            cStockNeg,
+            cStockPos,
+          ],
+          'circle-opacity': 0.24,
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 7, 5, 11, 9, 14],
+        },
+      });
+
+      map.addLayer({
         id: 'layer-points',
         type: 'circle',
         source: 'humanoid-data',
@@ -584,6 +658,15 @@ export function WorldMapView({
             cHub,
             'robot_oem',
             cRobot,
+            'deployment',
+            cDeploy,
+            'stock',
+            [
+              'case',
+              ['<', ['to-number', ['coalesce', ['get', 'return_1y_pct'], 0]], 0],
+              cStockNeg,
+              cStockPos,
+            ],
             'supply_chain',
             cSupply,
             'institution',
@@ -594,6 +677,8 @@ export function WorldMapView({
             cInv,
             'policy',
             cPol,
+            'company',
+            cCompany,
             '#64748b',
           ],
           'circle-radius': [
@@ -605,8 +690,11 @@ export function WorldMapView({
               'match',
               ['get', 'layer'],
               'country', 4.5,
+              'deployment', 4.2,
+              'stock', 3.8,
               'investment', 3.4,
               'robot_oem', 3.4,
+              'company', 3.2,
               'supply_chain', 2.8,
               'institution', 2.4,
               'opensource', 2.2,
@@ -618,8 +706,11 @@ export function WorldMapView({
               'match',
               ['get', 'layer'],
               'country', 6.5,
+              'deployment', 7,
+              'stock', 6.8,
               'investment', 6.2,
               'robot_oem', 6,
+              'company', 5.8,
               'supply_chain', 5.4,
               'institution', 4.8,
               'opensource', 4.4,
@@ -631,8 +722,11 @@ export function WorldMapView({
               'match',
               ['get', 'layer'],
               'country', 8,
+              'deployment', 8.5,
+              'stock', 8.2,
               'investment', 8,
               'robot_oem', 7.5,
+              'company', 7.2,
               'supply_chain', 7,
               'institution', 6.4,
               'opensource', 6,
@@ -643,6 +737,27 @@ export function WorldMapView({
           'circle-opacity': 0.92,
           'circle-stroke-width': 1.2,
           'circle-stroke-color': stroke,
+        },
+      });
+
+      map.addLayer({
+        id: 'stock-ticker-labels',
+        type: 'symbol',
+        source: 'humanoid-data',
+        minzoom: 3.6,
+        filter: ['==', ['get', 'layer'], 'stock'],
+        layout: {
+          'text-field': ['get', 'ticker'],
+          'text-size': 10,
+          'text-offset': [0, 1.25],
+          'text-anchor': 'top',
+          'text-font': ['Open Sans Regular', 'Arial Unicode MS Regular'],
+          'text-allow-overlap': false,
+        },
+        paint: {
+          'text-color': textInk,
+          'text-halo-color': stroke,
+          'text-halo-width': 1.4,
         },
       });
 
@@ -729,7 +844,7 @@ export function WorldMapView({
           'text-size': 11,
           'text-offset': [0, 1.35],
           'text-anchor': 'top',
-          'text-font': ['Open Sans Semibold', 'Arial Unicode MS Regular'],
+          'text-font': ['Open Sans Regular', 'Arial Unicode MS Regular'],
           'text-allow-overlap': true,
         },
         paint: {
@@ -875,11 +990,32 @@ export function WorldMapView({
         const layer = (p.layer as LayerKey) || 'robot_oem';
         let detail = '';
         let imageUrl: string | undefined;
+        let stock: StockRecord | undefined;
+        let deployment: DeploymentRecord | undefined;
+        let color = LAYER_META[layer]?.color || '#1D4ED8';
         if (layer === 'robot_oem') {
           const parts = [p.company, p.dof ? `${p.dof} ${t('dof', 'DOF')}` : '', p.estimated_price_usd || ''].filter(Boolean);
           detail = parts.join(' · ');
           const matchedRobot = data.robots.find((r) => r.id === featureId(p));
           imageUrl = p.image_url || matchedRobot?.image_url || undefined;
+        } else if (layer === 'stock') {
+          stock = data.stocks.find((s) => s.id === featureId(p));
+          if (stock) {
+            color = (stock.return_1y_pct ?? 0) < 0 ? '#E11D48' : '#059669';
+            detail = stock.humanoid_role;
+          }
+        } else if (layer === 'deployment') {
+          deployment = data.deployments.find((d) => d.id === featureId(p));
+          if (deployment) {
+            detail = deployment.verified_metrics;
+          }
+        } else if (layer === 'company') {
+          const parts = [
+            p.stage ? stageLabel(String(p.stage)) : '',
+            p.ticker ? String(p.ticker) : '',
+            typeof p.tracked_funding_usd_m === 'number' ? formatUSD(p.tracked_funding_usd_m) : '',
+          ].filter(Boolean);
+          detail = parts.join(' · ');
         } else if (layer === 'supply_chain') {
           detail = `${p.tier || ''} · ${String(p.category || '').replaceAll('_', ' ')}`;
         } else if (layer === 'institution') {
@@ -898,8 +1034,11 @@ export function WorldMapView({
           title: p.localized_name || p.name || p.title || '',
           sub: `${p.localized_layer || layer}${p.city ? ` · ${p.city}` : ''}`,
           detail,
-          color: LAYER_META[layer]?.color || '#1D4ED8',
+          color,
           imageUrl,
+          countryCode: p.country_code || '',
+          stock,
+          deployment,
         });
         return;
       }
@@ -944,6 +1083,13 @@ export function WorldMapView({
           robots: Number(p.tracked_robots_count || 0),
           insts: Number(p.mapped_institutions_count || 0),
           funding: Number(p.tracked_funding_usd_m || 0),
+          stocksCount: Number(p.stocks_count || 0),
+          stocksAvg1y:
+            p.stocks_avg_1y_pct !== null && p.stocks_avg_1y_pct !== undefined && p.stocks_avg_1y_pct !== ''
+              ? Number(p.stocks_avg_1y_pct)
+              : null,
+          sampleTickers: p.sample_tickers || '',
+          deploymentsCount: Number(p.deployments_count || 0),
           sampleRobots: p.sample_robots || '',
         });
         return;
@@ -1024,7 +1170,7 @@ export function WorldMapView({
       map.off('dragstart', handleLeave);
       map.off('click', handleClick);
     };
-  }, [mapReady, cityHubs, onSelect, t, formatNumber, formatUSD]);
+  }, [mapReady, cityHubs, data.robots, data.stocks, data.deployments, onSelect, t, stageLabel, formatNumber, formatUSD]);
 
   // Projection & atmospheric sky switch
   useEffect(() => {
@@ -1051,14 +1197,26 @@ export function WorldMapView({
     return () => cancelAnimationFrame(rafId);
   }, [isGlobe, isSpinning, mapReady]);
 
-  // Fly to selected entity & clear any open hover card
+  // Fly to selected entity, auto-enable its layer if needed, and clear any open hover card
   useEffect(() => {
-    if (selected) setHover(null);
+    if (selected) {
+      setHover(null);
+      if (selected.layer !== 'country') {
+        setEnabledLayers((prev) => (prev[selected.layer] ? prev : { ...prev, [selected.layer]: true }));
+      }
+    }
     const map = mapRef.current;
     if (!map || !selected) return;
     map.flyTo({
       center: [selected.lng, selected.lat],
-      zoom: selected.layer === 'country' ? 3.4 : selected.layer === 'city_hub' ? 5.6 : 6.2,
+      zoom:
+        selected.layer === 'country'
+          ? 3.4
+          : selected.layer === 'city_hub'
+            ? 5.6
+            : selected.layer === 'stock'
+              ? 6.6
+              : 6.2,
       speed: 1.2,
       essential: true,
     });
@@ -1071,6 +1229,7 @@ export function WorldMapView({
   const resetAll = () => {
     setRegionFilter('ALL');
     setFormFactorFilter('ALL');
+    setStockSectorFilter('ALL');
     setInstTypeFilter('ALL');
     setSearchQuery('');
     onClearFocusedPaper?.();
@@ -1081,11 +1240,14 @@ export function WorldMapView({
       country: false,
       city_hub: true,
       robot_oem: true,
+      deployment: true,
+      stock: true,
       supply_chain: true,
       institution: true,
       opensource: true,
       investment: true,
       policy: true,
+      company: false,
     });
     onSelect(null);
     mapRef.current?.flyTo({ center: [42, 26], zoom: 1.7, speed: 1.1 });
@@ -1096,7 +1258,7 @@ export function WorldMapView({
     const w = stageRef.current?.clientWidth || 1000;
     const h = stageRef.current?.clientHeight || 600;
     const cardW = 268;
-    const cardH = hasMedia ? 260 : 190;
+    const cardH = hasMedia ? 260 : 220;
     const left = x + 16 + cardW > w ? Math.max(12, x - cardW - 14) : x + 16;
     const top = y + 16 + cardH > h ? Math.max(12, y - cardH - 12) : Math.max(12, y - 24);
     return { left, top };
@@ -1110,7 +1272,11 @@ export function WorldMapView({
         ? `${t('humanoid_papers', 'Humanoid papers')} (Title/Abs, 2020–2026)`
         : choroplethMetric === 'funding'
           ? t('tracked_funding', 'Tracked funding')
-          : t('layer_robots', 'Robots');
+          : choroplethMetric === 'stocks'
+            ? t('metric_stocks', 'Public robotics stocks')
+            : choroplethMetric === 'deployments'
+              ? t('metric_deployments', 'Factory deployments')
+              : t('layer_robots', 'Robots');
 
   return (
     <div className="atlas-layout">
@@ -1188,6 +1354,8 @@ export function WorldMapView({
             <option value="papers">{t('humanoid_papers', 'Humanoid papers')} (Title/Abs, 2020–2026)</option>
             <option value="funding">{t('tracked_funding', 'Tracked funding')}</option>
             <option value="robots">{t('layer_robots', 'Robots')}</option>
+            <option value="stocks">{t('metric_stocks', 'Public robotics stocks')}</option>
+            <option value="deployments">{t('metric_deployments', 'Factory deployments')}</option>
           </select>
         </div>
 
@@ -1203,6 +1371,14 @@ export function WorldMapView({
           <div className="summary-cell">
             <span className="summary-num num">{formatNumber(data.robots.length)}</span>
             <span className="summary-caption">{t('layer_robots', 'Robots')}</span>
+          </div>
+          <div className="summary-cell">
+            <span className="summary-num num">{formatNumber(data.stocks.length)}</span>
+            <span className="summary-caption">{t('layer_stocks', 'Public stocks')}</span>
+          </div>
+          <div className="summary-cell">
+            <span className="summary-num num">{formatNumber(data.deployments.length)}</span>
+            <span className="summary-caption">{t('layer_deployments', 'Factory deployments')}</span>
           </div>
           <div className="summary-cell">
             <span className="summary-num num">{formatNumber(data.institutions.length)}</span>
@@ -1294,6 +1470,27 @@ export function WorldMapView({
             <option value="android">{t('ff_android', 'Android')}</option>
             <option value="quadruped_cheetahroid">{t('ff_cheetaroid', 'Cheetaroid / quadruped')}</option>
           </select>
+
+          {enabledLayers.stock && (
+            <>
+              <label className="rail-label" htmlFor="stock-sector-filter" style={{ marginTop: 4 }}>
+                {t('stock_sector_filter', 'Stock sector')}
+              </label>
+              <select
+                id="stock-sector-filter"
+                className="native-select"
+                value={stockSectorFilter}
+                onChange={(e) => setStockSectorFilter(e.target.value)}
+              >
+                <option value="ALL">{t('stocks_all_sectors', 'All sectors')}</option>
+                {SECTOR_META.map((sec) => (
+                  <option key={sec.id} value={sec.id}>
+                    {t(sec.key, sec.fallback)}
+                  </option>
+                ))}
+              </select>
+            </>
+          )}
 
           <div className="rail-controls-row" style={{ marginTop: 6, flexWrap: 'wrap' }}>
             <div className="segmented" role="group" aria-label="Projection">
@@ -1507,9 +1704,37 @@ export function WorldMapView({
                     </strong>
                     <span>{t('tracked_funding', 'Funding')}</span>
                   </div>
+                  <div className="hover-stat">
+                    <strong className="num">
+                      {formatNumber(hover.stocksCount)}
+                      {hover.stocksAvg1y !== null && (
+                        <span
+                          className={hover.stocksAvg1y >= 0 ? 'stock-ret-pos' : 'stock-ret-neg'}
+                          style={{ marginInlineStart: 5, fontSize: 11, fontWeight: 600 }}
+                        >
+                          {hover.stocksAvg1y >= 0 ? '+' : ''}
+                          {hover.stocksAvg1y.toFixed(1)}%
+                        </span>
+                      )}
+                    </strong>
+                    <span>{t('layer_stocks', 'Public stocks')}</span>
+                  </div>
+                  <div className="hover-stat">
+                    <strong className="num">{formatNumber(hover.deploymentsCount)}</strong>
+                    <span>{t('layer_deployments', 'Factory deployments')}</span>
+                  </div>
                 </div>
                 <div className="hover-card-foot">
-                  {hover.sampleRobots && <div>{hover.sampleRobots}</div>}
+                  {choroplethMetric === 'stocks' && hover.sampleTickers ? (
+                    <div className="num">{hover.sampleTickers}</div>
+                  ) : hover.sampleRobots ? (
+                    <div>{hover.sampleRobots}</div>
+                  ) : null}
+                  {choroplethMetric !== 'stocks' && hover.sampleTickers && (
+                    <div className="num" style={{ color: 'var(--text-muted)', fontSize: 11.5 }}>
+                      {t('layer_stocks', 'Public stocks')}: {hover.sampleTickers}
+                    </div>
+                  )}
                   <div className="hover-card-hint">{t('click_for_details', 'Click for full profile')}</div>
                 </div>
               </>
@@ -1547,8 +1772,8 @@ export function WorldMapView({
                 <span>{t('layer_institutions', 'Universities')}</span>
               </div>
               <div className="hover-stat">
-                <strong className="num">{formatNumber(hover.hub.opensource_count)}</strong>
-                <span>{t('layer_opensource', 'Open source')}</span>
+                <strong className="num">{formatNumber(hover.hub.stocks_count)}</strong>
+                <span>{t('layer_stocks', 'Public stocks')}</span>
               </div>
               <div className="hover-stat">
                 <strong className="num">
@@ -1559,12 +1784,81 @@ export function WorldMapView({
             </div>
             <div className="hover-card-foot">
               <div>{hover.hub.top_entities.join(', ')}</div>
+              {hover.hub.deployments_count > 0 && (
+                <div className="num" style={{ color: '#7E22CE', fontSize: 11.5, marginTop: 2 }}>
+                  {t('layer_deployments', 'Factory deployments')}: {hover.hub.deployments_count}
+                </div>
+              )}
               <div className="hover-card-hint">{t('click_for_details', 'Click for full profile')}</div>
             </div>
           </div>
         )}
 
-        {hover && hover.kind === 'pin' && (
+        {hover && hover.kind === 'pin' && hover.stock && (
+          <div className="hover-card" style={getHoverStyle(hover.x, hover.y)}>
+            <div className="hover-card-head">
+              <div className="hover-card-title-row">
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, minWidth: 0 }}>
+                  <CountryFlag code={hover.stock.country_code} size="sm" label={countryName(hover.stock.country_code)} />
+                  <h3 className="hover-card-title">{hover.stock.company}</h3>
+                </span>
+                <span className="stock-cc num">{hover.stock.ticker}</span>
+              </div>
+              <div className="hover-card-sub">
+                {hover.stock.exchange} · {hover.stock.city}, {countryName(hover.stock.country_code)}
+              </div>
+            </div>
+            <div className="hover-stock-row">
+              <div>
+                <div className="num" style={{ fontWeight: 700, fontSize: 14, color: 'var(--text)' }}>
+                  {formatPrice(hover.stock.price, hover.stock.currency)}
+                </div>
+                {hover.stock.return_1y_pct !== null && (
+                  <div
+                    className={`num ${hover.stock.return_1y_pct >= 0 ? 'stock-ret-pos' : 'stock-ret-neg'}`}
+                    style={{ fontWeight: 700, fontSize: 12 }}
+                  >
+                    {hover.stock.return_1y_pct >= 0 ? '+' : ''}
+                    {hover.stock.return_1y_pct.toFixed(1)}% (1Y)
+                  </div>
+                )}
+              </div>
+              <StockSparkline
+                values={hover.stock.sparkline_1y}
+                retPct={hover.stock.return_1y_pct}
+                width={96}
+                height={28}
+              />
+            </div>
+            <div className="hover-card-foot">
+              <div>{hover.stock.humanoid_role}</div>
+              <div className="hover-card-hint">{t('click_for_details', 'Click for full profile')}</div>
+            </div>
+          </div>
+        )}
+
+        {hover && hover.kind === 'pin' && !hover.stock && hover.deployment && (
+          <div className="hover-card" style={getHoverStyle(hover.x, hover.y)}>
+            <div className="hover-card-head">
+              <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
+                <CountryFlag code={hover.deployment.country_code} size="sm" label={countryName(hover.deployment.country_code)} />
+                <h3 className="hover-card-title">{hover.deployment.customer}</h3>
+              </div>
+              <div className="hover-card-sub">
+                {hover.deployment.site_name} · {hover.deployment.city}
+              </div>
+            </div>
+            <div className="hover-card-foot">
+              <div style={{ fontWeight: 600, color: 'var(--text)' }}>
+                {hover.deployment.robot_name} ({hover.deployment.oem})
+              </div>
+              <div style={{ marginTop: 3 }}>{hover.deployment.verified_metrics}</div>
+              <div className="hover-card-hint">{t('click_for_details', 'Click for full profile')}</div>
+            </div>
+          </div>
+        )}
+
+        {hover && hover.kind === 'pin' && !hover.stock && !hover.deployment && (
           <div className="hover-card" style={getHoverStyle(hover.x, hover.y, Boolean(hover.imageUrl))}>
             {hover.imageUrl && (
               <img
@@ -1579,6 +1873,9 @@ export function WorldMapView({
             )}
             <div className="hover-card-head" style={{ borderBottom: hover.detail ? undefined : 'none' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
+                {hover.countryCode && (
+                  <CountryFlag code={hover.countryCode} size="sm" label={countryName(hover.countryCode)} />
+                )}
                 <span className="series-dot" style={{ background: hover.color }} />
                 <h3 className="hover-card-title">{hover.title}</h3>
               </div>

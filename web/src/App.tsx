@@ -172,27 +172,15 @@ export function App() {
             deployments={data.deployments}
             locale={locale}
             formatUSD={formatUSD}
-            onLocateCompany={(c) => {
-              const firstRobot = c.robot_ids.length > 0 ? data.robots.find((r) => r.id === c.robot_ids[0]) : undefined;
-              if (firstRobot) {
-                jumpToMap({
-                  layer: 'robot_oem',
-                  id: firstRobot.id,
-                  lat: firstRobot.lat,
-                  lng: firstRobot.lng,
-                  country_code: firstRobot.country_code,
-                });
-              } else {
-                const country = data.countries.find((x) => x.country_code === c.country_code);
-                jumpToMap({
-                  layer: 'country',
-                  id: c.country_code,
-                  lat: country?.lat ?? c.lat,
-                  lng: country?.lng ?? c.lng,
-                  country_code: c.country_code,
-                });
-              }
-            }}
+            onLocateCompany={(c) =>
+              jumpToMap({
+                layer: 'company',
+                id: c.id,
+                lat: c.lat,
+                lng: c.lng,
+                country_code: c.country_code,
+              })
+            }
             onLocate={(r) =>
               jumpToMap({
                 layer: 'robot_oem',
@@ -200,6 +188,15 @@ export function App() {
                 lat: r.lat,
                 lng: r.lng,
                 country_code: r.country_code,
+              })
+            }
+            onLocateDeployment={(d) =>
+              jumpToMap({
+                layer: 'deployment',
+                id: d.id,
+                lat: d.lat,
+                lng: d.lng,
+                country_code: d.country_code,
               })
             }
             onLocateSupplyChain={(s) =>
@@ -290,8 +287,8 @@ export function App() {
             }
             onLocateStock={(s) =>
               jumpToMap({
-                layer: 'country',
-                id: s.country_code,
+                layer: 'stock',
+                id: s.id,
                 lat: s.lat,
                 lng: s.lng,
                 country_code: s.country_code,

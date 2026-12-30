@@ -15,6 +15,7 @@ export type CivLens =
   | 'science'
   | 'production'
   | 'gold'
+  | 'stocks'
   | 'culture';
 
 export type CivBiome =
@@ -34,6 +35,8 @@ export type CivResourceKind =
   | 'lab'
   | 'capital'
   | 'oss'
+  | 'exchange'
+  | 'deployment'
   | 'wonder';
 
 export interface CivEmpire {
@@ -46,6 +49,9 @@ export interface CivEmpire {
   production: number;
   gold: number;
   culture: number;
+  stocksCount: number;
+  stocksAvgReturn: number | null;
+  deploymentsCount: number;
   robots: number;
   papers: number;
   institutions: number;
@@ -72,6 +78,7 @@ export interface CivHex {
     science: number;
     production: number;
     gold: number;
+    stocks: number;
     culture: number;
   };
   yields: {
@@ -139,6 +146,8 @@ export interface CivWorld {
     science: number;
     production: number;
     gold: number;
+    stocks: number;
+    deployments: number;
     culture: number;
   };
 }
@@ -440,10 +449,32 @@ export function buildCivWorld(
   const polys = getLandPolygons();
   const scores = computeCountryActivityScores(data.countries);
 
+  const stockStatsByCC = new Map<string, { count: number; returns: number[] }>();
+  for (const s of data.stocks || []) {
+    let b = stockStatsByCC.get(s.country_code);
+    if (!b) {
+      b = { count: 0, returns: [] };
+      stockStatsByCC.set(s.country_code, b);
+    }
+    b.count += 1;
+    if (typeof s.return_1y_pct === 'number' && Number.isFinite(s.return_1y_pct)) {
+      b.returns.push(s.return_1y_pct);
+    }
+  }
+  const deployByCC = new Map<string, number>();
+  for (const d of data.deployments || []) {
+    deployByCC.set(d.country_code, (deployByCC.get(d.country_code) || 0) + 1);
+  }
+
   // Build empires
   const empires: CivEmpire[] = data.countries
     .map((c) => {
       const [primary, secondary] = paletteForCountry(c.country_code);
+      const sb = stockStatsByCC.get(c.country_code);
+      const stocksAvgReturn =
+        sb && sb.returns.length > 0
+          ? Number((sb.returns.reduce((a, b) => a + b, 0) / sb.returns.length).toFixed(1))
+          : null;
       return {
         countryCode: c.country_code,
         name: countryName(c.country_code, c.name_en),
@@ -454,6 +485,9 @@ export function buildCivWorld(
         production: (c.tracked_robots_count || 0) + (c.tracked_supply_chain_count || 0),
         gold: c.tracked_funding_usd_m || 0,
         culture: (c.tracked_opensource_count || 0) + (c.tracked_policies_count || 0),
+        stocksCount: sb?.count || 0,
+        stocksAvgReturn,
+        deploymentsCount: deployByCC.get(c.country_code) || 0,
         robots: c.tracked_robots_count || 0,
         papers: c.humanoid_works_2020_2026 || 0,
         institutions: c.mapped_institutions_count || 0,
@@ -470,6 +504,7 @@ export function buildCivWorld(
   const maxSci = Math.max(1, ...empires.map((e) => e.science));
   const maxProd = Math.max(1, ...empires.map((e) => e.production));
   const maxGold = Math.max(1, ...empires.map((e) => e.gold));
+  const maxStocks = Math.max(1, ...empires.map((e) => e.stocksCount));
   const maxCult = Math.max(1, ...empires.map((e) => e.culture));
 
   const log100 = (v: number, m: number) =>
@@ -522,6 +557,7 @@ export function buildCivWorld(
           science: emp ? log100(emp.science, maxSci) : 0,
           production: emp ? log100(emp.production, maxProd) : 0,
           gold: emp ? log100(emp.gold, maxGold) : 0,
+          stocks: emp ? log100(emp.stocksCount, maxStocks) : 0,
           culture: emp ? log100(emp.culture, maxCult) : 0,
         },
         yields: { science: 0, production: 0, gold: 0, culture: 0 },
@@ -603,6 +639,7 @@ export function buildCivWorld(
         science: log100(emp.science, maxSci),
         production: log100(emp.production, maxProd),
         gold: log100(emp.gold, maxGold),
+        stocks: log100(emp.stocksCount, maxStocks),
         culture: log100(emp.culture, maxCult),
       };
       countryHexCount.set(emp.countryCode, 1);
@@ -794,6 +831,10 @@ export function buildCivWorld(
       nh.lens.science = Math.min(100, Math.max(nh.lens.science, Math.round((sciY / 9) * 100)));
       nh.lens.production = Math.min(100, Math.max(nh.lens.production, Math.round((prodY / 9) * 100)));
       nh.lens.gold = Math.min(100, Math.max(nh.lens.gold, Math.round((goldY / 9) * 100)));
+      nh.lens.stocks = Math.min(
+        100,
+        Math.max(nh.lens.stocks, hub.stocks_count > 0 ? Math.min(100, 35 + hub.stocks_count * 12) : 0)
+      );
       nh.lens.culture = Math.min(100, Math.max(nh.lens.culture, Math.round((cultY / 9) * 100)));
       if (!nh.cityId && !nh.resource && d === 0 && hub.robots_count >= 2) {
         nh.resource = 'factory';
@@ -805,6 +846,10 @@ export function buildCivWorld(
         nh.resource = 'capital';
       } else if (!nh.cityId && !nh.resource && d === 3 && hub.opensource_count >= 5) {
         nh.resource = 'oss';
+      } else if (!nh.cityId && !nh.resource && d === 5 && hub.stocks_count >= 1) {
+        nh.resource = 'exchange';
+      } else if (!nh.cityId && !nh.resource && hub.deployments_count >= 1) {
+        nh.resource = 'deployment';
       }
     }
     // Elevate city hex itself to max local prominence
@@ -892,6 +937,8 @@ export function buildCivWorld(
     science: data.countries.reduce((s, c) => s + (c.humanoid_works_2020_2026 || 0), 0),
     production: data.robots.length + data.supplyChain.length,
     gold: data.countries.reduce((s, c) => s + (c.tracked_funding_usd_m || 0), 0),
+    stocks: (data.stocks || []).length,
+    deployments: (data.deployments || []).length,
     culture: data.opensource.length + data.policies.length,
   };
 
