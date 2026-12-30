@@ -174,7 +174,7 @@ export function ResearchDocsView({
             onClick={() => setMode('okf')}
           >
             <Network size={13} style={{ verticalAlign: '-2px', marginInlineEnd: 5 }} aria-hidden="true" />
-            {t('docs_mode_okf', 'Knowledge Graph (OKF)')} (34)
+            {t('docs_mode_okf', 'Knowledge Graph (OKF)')} (38)
           </button>
         </div>
 

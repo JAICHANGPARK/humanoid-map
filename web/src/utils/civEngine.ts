@@ -405,13 +405,13 @@ const SEED_SAMPLE_OFFSETS: [number, number][] = [
   [-0.25, 0.25],
 ];
 
-const WONDERS: { cityMatch: string; cc: string; name: string }[] = [
+const WONDERS: { cityMatch: string | string[]; cc: string; name: string }[] = [
   { cityMatch: 'beijing', cc: 'CN', name: 'X-Humanoid Tiangong' },
   { cityMatch: 'shanghai', cc: 'CN', name: 'Zhangjiang Training Ground' },
   { cityMatch: 'shenzhen', cc: 'CN', name: 'Nanshan Robot Valley' },
   { cityMatch: 'hangzhou', cc: 'CN', name: 'Unitree Mass-Fab' },
   { cityMatch: 'san francisco', cc: 'US', name: 'Bay Area Embodied AI' },
-  { cityMatch: 'boston', cc: 'US', name: 'MIT & Boston Dynamics' },
+  { cityMatch: ['boston', 'cambridge'], cc: 'US', name: 'MIT & Boston Dynamics' },
   { cityMatch: 'seoul', cc: 'KR', name: 'K-Humanoid Alliance' },
   { cityMatch: 'zurich', cc: 'CH', name: 'ETH Robotic Systems' },
 ];
@@ -551,12 +551,12 @@ export function buildCivWorld(
     if (!Number.isFinite(tLat) || !Number.isFinite(tLng)) continue;
 
     let chosen: CivHex | null = null;
-    // Pass 1: nearest hex whose polygon touches emp.countryCode without erasing another country's last hex
+    // Pass 1: nearest hex whose polygon touches emp.countryCode without erasing another tracked country's last hex
     let bestPolyD = Infinity;
     for (const hx of hexes) {
       const d = geoDistDeg(tLat, tLng, hx.lat, hx.lng);
       if (d > 2.5 || d >= bestPolyD) continue;
-      if (hx.countryCode && (countryHexCount.get(hx.countryCode) || 0) <= 1) continue;
+      if (hx.countryCode && empireMap.has(hx.countryCode) && (countryHexCount.get(hx.countryCode) || 0) <= 1) continue;
       for (const [ox, oy] of SEED_SAMPLE_OFFSETS) {
         if (lookupCountryAt(hx.lng + ox * HEX_DLNG, hx.lat + oy * HEX_DLAT, polys) === emp.countryCode) {
           bestPolyD = d;
@@ -566,8 +566,8 @@ export function buildCivWorld(
       }
     }
 
-    // Pass 2: tiny city-states omitted from 110m atlas (e.g. SG/HK)
-    if (!chosen) {
+    // Pass 2: tiny city-states omitted from 110m atlas (e.g. SG/HK) that actually have a city hub
+    if (!chosen && leadHub) {
       let bestWater: CivHex | null = null;
       let bestWaterD = Infinity;
       let bestAny: CivHex | null = null;
@@ -631,8 +631,8 @@ export function buildCivWorld(
   // Build Cities with strict same-country, distance-sorted, metro-deduplicated placement
   const orderedHubs: { hub: CityHubRecord; mustPlace: boolean }[] = [];
   const seenHubIds = new Set<string>();
-  const top22 = new Set(empires.slice(0, 22).map((e) => e.countryCode));
-  for (const cc of top22) {
+  const top25 = new Set(empires.slice(0, 25).map((e) => e.countryCode));
+  for (const cc of top25) {
     const lead = leadHubByCC.get(cc);
     if (lead && !seenHubIds.has(lead.id)) {
       orderedHubs.push({ hub: lead, mustPlace: true });
@@ -772,7 +772,11 @@ export function buildCivWorld(
 
     // Check wonder match
     const lc = hub.city.toLowerCase();
-    const wMatch = WONDERS.find((w) => w.cc === hub.country_code && lc.includes(w.cityMatch));
+    const wMatch = WONDERS.find((w) => {
+      if (w.cc !== hub.country_code) return false;
+      const matches = Array.isArray(w.cityMatch) ? w.cityMatch : [w.cityMatch];
+      return matches.some((m) => lc.includes(m));
+    });
     if (wMatch) {
       hx.resource = 'wonder';
       hx.wonderName = wMatch.name;
@@ -856,8 +860,17 @@ export function buildCivWorld(
   }
 
   // Build glowing Trade & Research Corridors between existing cities
-  const findCityByName = (needle: string): CivCity | undefined =>
-    cities.find((c) => c.city.toLowerCase().includes(needle));
+  const corridorAliases: Record<string, string[]> = {
+    boston: ['boston', 'cambridge'],
+  };
+  const findCityByName = (needle: string): CivCity | undefined => {
+    const candidates = corridorAliases[needle] || [needle];
+    for (const q of candidates) {
+      const found = cities.find((c) => c.city.toLowerCase().includes(q));
+      if (found) return found;
+    }
+    return undefined;
+  };
   const routes: CivRoute[] = [];
   for (const [a, b, kind] of CORRIDOR_PAIRS) {
     const ca = findCityByName(a);

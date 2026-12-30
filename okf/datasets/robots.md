@@ -1,14 +1,14 @@
 ---
 type: Dataset
 title: "Robots Catalog Dataset (data/robots.json)"
-description: "전 세계 145종의 휴머노이드·휠드·상체형·안드로이드·치타로이드 로봇 플랫폼 제원과 상용화 단계를 담은 카탈로그."
+description: "전 세계 152종의 휴머노이드·휠드·상체형·안드로이드·치타로이드 로봇 플랫폼 제원과 상용화 단계를 담은 카탈로그."
 resource: https://github.com/JAICHANGPARK/humanoid-map/blob/main/data/robots.json
 tags: [dataset, robots, hardware, catalog, oem]
 generated: { by: "antigravity/gemini", at: "2026-12-30T10:58:58Z" }
 sources:
   - id: robots-json
     resource: https://github.com/JAICHANGPARK/humanoid-map/blob/main/data/robots.json
-    title: "data/robots.json (145 records)"
+    title: "data/robots.json (152 records)"
     author: "team:humanoid-map"
     last_modified: "2026-12-30"
   - id: doc-03
@@ -17,7 +17,7 @@ sources:
     author: "team:humanoid-map"
 ---
 
-`data/robots.json`은 한 행이 **개별 로봇 플랫폼 모델 하나**를 나타내는 카탈로그로, 현역 상용·파일럿·R&D 및 역사적 랜드마크까지 총 **145종**을 수록합니다.[^robots-json]
+`data/robots.json`은 한 행이 **개별 로봇 플랫폼 모델 하나**를 나타내는 카탈로그로, 현역 상용·파일럿·R&D 및 역사적 랜드마크까지 총 **152종**을 수록합니다.[^robots-json]
 
 # Schema
 
@@ -46,5 +46,5 @@ sources:
 - `quadruped_cheetahroid` 태깅 근거: [치타로이드 계보](../taxonomy/cheetaroid-lineage.md) 및 [로보틱스 분류 체계](../taxonomy/robotics-classification.md).
 - 지역별 상세 플랫폼 지형: [중국 생태계](../regions/china-ecosystem.md), [미국·북미](../regions/us-and-north-america.md), [한국·동아시아](../regions/korea-and-east-asia.md).
 
-[^robots-json]: data/robots.json (145 records)
+[^robots-json]: data/robots.json (152 records)
 [^doc-03]: 03. 글로벌 휴머노이드 시장 규모 전망 및 지역별 로봇 카탈로그

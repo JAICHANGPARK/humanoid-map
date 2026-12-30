@@ -24,7 +24,7 @@ sources:
 # Locale Coverage & RTL
 
 - **전체 30개 로케일**: `en, ko, zh-Hans, zh-Hant, ja, de, fr, es, pt, it, nl, sv, no, da, fi, pl, cs, ru, uk, tr, ar, he, fa, hi, bn, vi, th, id, ms, fil`.[^doc-08]
-- **RTL(우→좌) 3개**: `ar`(아랍어), `he`(히브리어), `fa`(페르시아어) — `<html dir="rtl">` 및 CSS Logical Properties(`margin-inline-start`, `inset-inline-end`) 필수.[^doc-08]
+- **RTL(우→좌) 3개**: `ar`(아랍어), `he`(히브리어), `fa`(페르시아어): `<html dir="rtl">` 및 CSS Logical Properties(`margin-inline-start`, `inset-inline-end`) 필수.[^doc-08]
 - **Fallback 체인**: `zh-Hant → zh-Hans → en`, `ms → id → en`, 나머지 로케일 → `en`.[^doc-08]
 
 # Localization & Rendering Rules

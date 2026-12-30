@@ -1,14 +1,14 @@
 ---
 type: Dataset
 title: "Policies & Standards Dataset (data/policies.json)"
-description: "각국 휴머노이드 전략, 안전·윤리 규제, 수출통제, ISO/IEC/ANSI 국제표준 62건을 출처와 함께 정리한 데이터셋."
+description: "각국 휴머노이드 전략, 안전·윤리 규제, 수출통제, ISO/IEC/ANSI 국제표준 72건을 출처와 함께 정리한 데이터셋."
 resource: https://github.com/JAICHANGPARK/humanoid-map/blob/main/data/policies.json
 tags: [dataset, policies, regulations, standards, iso]
 generated: { by: "antigravity/gemini", at: "2026-12-30T10:58:58Z" }
 sources:
   - id: pol-json
     resource: https://github.com/JAICHANGPARK/humanoid-map/blob/main/data/policies.json
-    title: "data/policies.json (62 records)"
+    title: "data/policies.json (72 records)"
     author: "team:humanoid-map"
     last_modified: "2026-12-30"
   - id: doc-05
@@ -17,7 +17,7 @@ sources:
     author: "team:humanoid-map"
 ---
 
-`data/policies.json`은 한 행이 **국가·지역 정책, 법령 규제, 수출통제, 또는 국제·국가표준 1건**을 나타내는 데이터셋으로 총 **62건**이 수록되어 있습니다.[^pol-json]
+`data/policies.json`은 한 행이 **국가·지역 정책, 법령 규제, 수출통제, 또는 국제·국가표준 1건**을 나타내는 데이터셋으로 총 **72건**이 수록되어 있습니다.[^pol-json]
 
 # Schema
 
@@ -40,5 +40,5 @@ sources:
 - 표준 상세 해설: [ISO 휴머노이드 안전 표준](../policies/iso-safety-standards.md).
 - 국가별 비교 및 지정학: [국가·권역별 정책 전략 매트릭스](../policies/national-strategies-matrix.md), [지정학·수출 통제 및 HRI 윤리](../policies/geopolitics-and-export-controls.md).[^doc-05]
 
-[^pol-json]: data/policies.json (62 records)
+[^pol-json]: data/policies.json (72 records)
 [^doc-05]: 05. 글로벌 휴머노이드 로봇 정책, 안전·윤리 규제 및 국제표준

@@ -34,7 +34,7 @@ sources:
    ```bash
    python3 scripts/harvest_news.py
    ```
-4. **큐레이션 데이터 확장(멱등 실행)** — 필요 시:
+4. **큐레이션 데이터 확장(멱등 실행)**: 필요 시:
    ```bash
    python3 scripts/expand_curated_datasets.py
    ```

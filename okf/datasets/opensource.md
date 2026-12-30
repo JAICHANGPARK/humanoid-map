@@ -1,14 +1,14 @@
 ---
 type: Dataset
 title: "Open-Source Repositories Dataset (data/opensource.json)"
-description: "GitHub GraphQL API로 스타·포크·푸시 일자를 라이브 검증한 286개 휴머노이드·로보틱스 오픈소스 저장소 데이터셋."
+description: "GitHub GraphQL API로 스타·포크·푸시 일자를 라이브 검증한 305개 휴머노이드·로보틱스 오픈소스 저장소 데이터셋."
 resource: https://github.com/JAICHANGPARK/humanoid-map/blob/main/data/opensource.json
 tags: [dataset, opensource, github, vla, simulation]
 generated: { by: "antigravity/gemini", at: "2026-12-30T10:58:58Z" }
 sources:
   - id: oss-json
     resource: https://github.com/JAICHANGPARK/humanoid-map/blob/main/data/opensource.json
-    title: "data/opensource.json (286 records)"
+    title: "data/opensource.json (305 records)"
     author: "team:humanoid-map"
     last_modified: "2026-12-30"
   - id: doc-02
@@ -17,7 +17,7 @@ sources:
     author: "team:humanoid-map"
 ---
 
-`data/opensource.json`은 한 행이 **GitHub 오픈소스 저장소 1개**를 나타내는 데이터셋으로, `scripts/harvest_github_repos.py`를 통해 **286개 저장소**의 메타데이터와 스타/포크를 라이브 검증했습니다.[^oss-json]
+`data/opensource.json`은 한 행이 **GitHub 오픈소스 저장소 1개**를 나타내는 데이터셋으로, `scripts/harvest_github_repos.py`를 통해 **305개 저장소**의 메타데이터와 스타/포크를 라이브 검증했습니다.[^oss-json]
 
 # Schema
 
@@ -51,9 +51,10 @@ sources:
 
 # Related Concepts
 
-- 초기 리서치 문서(`docs/02`)는 확장 전 36개 저장소 기준이며 현재 정본은 **286개**입니다.[^doc-02][^oss-json]
+- 초기 리서치 문서(`docs/02`)는 확장 전 36개 저장소 기준이며 현재 정본은 **305개**입니다.[^doc-02][^oss-json]
+- 저장소 간 의존성 및 논문 연결 그래프: [오픈소스 관계 그래프](oss-graph.md).
 - 스택 계층별 해설: [오픈소스 풀스택 생태계](../research/opensource-stack.md).
 - 갱신 절차: [데이터 갱신 파이프라인](../playbooks/data-refresh-pipeline.md).
 
-[^oss-json]: data/opensource.json (286 records)
+[^oss-json]: data/opensource.json (305 records)
 [^doc-02]: 02. 휴머노이드 로봇 오픈소스 생태계 및 리포지토리 가이드

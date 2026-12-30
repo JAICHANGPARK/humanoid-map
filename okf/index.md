@@ -6,7 +6,7 @@ description: "전 세계 휴머노이드 로봇 생태계의 연구·논문, 오
 
 # Global Humanoid Map Knowledge Bundle
 
-* [Datasets](datasets/index.md) - 정본 JSON·GeoJSON·i18n 데이터셋 스키마 및 실측 집계 요약 (12개 개념)
+* [Datasets](datasets/index.md) - 정본 JSON·GeoJSON·i18n 데이터셋 스키마 및 실측 집계 요약 (16개 개념)
 * [Research Reports](research/index.md) - 총괄 아키텍처, 연구 지형, 오픈소스 스택, 시장/BOM, 자본 흐름, 미디어·학회 리포트 (6개 개념)
 * [Regional Analyses](regions/index.md) - 중국 심층 분석 및 북미·동아시아·유럽·신흥 허브 지역별 생태계 비교 (4개 개념)
 * [Policies & Standards](policies/index.md) - ISO 안전 표준, 14개 국가·권역 정책 매트릭스, 지정학·수출통제 및 HRI 윤리 (3개 개념)

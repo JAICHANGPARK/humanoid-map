@@ -24,24 +24,24 @@ sources:
 
 | Entity | Country | Round / Type | Amount ($M) | Valuation ($M) | Date |
 | :--- | :---: | :--- | ---: | ---: | :---: |
-| ABB Robotics (SoftBank Deal) | CH | M&A Announcement | 5,375.0 | — | 2025-10-08 |
-| Hyundai Motor Group (Atlas CapEx) | KR | Corporate Strategic | 2,100.0 | — | 2025-03-24 |
+| ABB Robotics (SoftBank Deal) | CH | M&A Announcement | 5,375.0 |: | 2025-10-08 |
+| Hyundai Motor Group (Atlas CapEx) | KR | Corporate Strategic | 2,100.0 |: | 2025-03-24 |
 | Physical Intelligence | US | Growth | 1,500.0 | 20,600.0 | 2026-12-01 |
 | Skild AI | US | Series C | 1,400.0 | 14,000.0 | 2026-01-14 |
 | NEURA Robotics | DE | Series C (Conditional Target) | 1,400.0 | 7,000.0 | 2026-06-01 |
-| Beijing Robotics Industry Fund | CN | Government Fund | 1,400.0 | — | 2024-01-01 |
-| Shenzhen AI & Robotics Fund | CN | Government Fund | 1,400.0 | — | 2025-03-03 |
-| India National Robotics & IndiaAI | IN | Public Policy Program | 1,200.0 | — | 2025-01-01 |
-| EU Horizon Europe (AI/Data/Robotics) | BE | Public R&D Program | 1,200.0 | — | 2024-01-01 |
+| Beijing Robotics Industry Fund | CN | Government Fund | 1,400.0 |: | 2024-01-01 |
+| Shenzhen AI & Robotics Fund | CN | Government Fund | 1,400.0 |: | 2025-03-03 |
+| India National Robotics & IndiaAI | IN | Public Policy Program | 1,200.0 |: | 2025-01-01 |
+| EU Horizon Europe (AI/Data/Robotics) | BE | Public R&D Program | 1,200.0 |: | 2024-01-01 |
 | Figure AI | US | Series C | 1,000.0 | 39,000.0 | 2025-09-15 |
-| Saudi Aramco Prosperity7 | SA | Sovereign / CVC Fund | 1,000.0 | — | 2024-05-01 |
+| Saudi Aramco Prosperity7 | SA | Sovereign / CVC Fund | 1,000.0 |: | 2024-05-01 |
 | XPeng Robotics (IRON) | CN | External Spin-out | 900.0 | 6,300.0 | 2026-06-01 |
 | Mentee Robotics (Mobileye) | IL | M&A Acquisition | 900.0 | 900.0 | 2026-01-06 |
 
 # Investor Archetypes & Cross-Border Flows
 
-1. **빅테크 & AI 컴퓨트**: `NVIDIA`, `Google`, `OpenAI`, `Microsoft`, `Amazon`, `SoftBank`, `Alibaba`, `Tencent` — 시뮬레이션·파운데이션 모델·데이터 플라이휠 선점 목적.[^doc-04]
-2. **자동차·제조 OEM**: `Tesla`, `Hyundai Motor Group`, `Mercedes-Benz`, `BMW`, `Geely`, `BAIC`, `XPeng`, `SAIC`, `CATL`, `Luxshare` — 자사 공장 실증과 부품 내재화.[^doc-04]
+1. **빅테크 & AI 컴퓨트**: `NVIDIA`, `Google`, `OpenAI`, `Microsoft`, `Amazon`, `SoftBank`, `Alibaba`, `Tencent`: 시뮬레이션·파운데이션 모델·데이터 플라이휠 선점 목적.[^doc-04]
+2. **자동차·제조 OEM**: `Tesla`, `Hyundai Motor Group`, `Mercedes-Benz`, `BMW`, `Geely`, `BAIC`, `XPeng`, `SAIC`, `CATL`, `Luxshare`: 자사 공장 실증과 부품 내재화.[^doc-04]
 3. **국부펀드·공공기금**: `Prosperity7`(SA), 베이징·선전·상하이 산업기금(CN), `K-Humanoid Alliance`(KR), `NRP`(SG), `France 2030`(FR), `ARIA`(GB), `RIG`(DE).[^doc-04]
 4. **주요 크로스보더 흐름**: `US/JP` → `DE`(`NEURA`)·`NO`(`1X`), `SA` → `CN`(`Fourier`), `KR` → `US`(`Boston Dynamics`)·`NO`(`1X`), `Mobileye` → `IL`(`Mentee Robotics`).[^doc-04]
 
