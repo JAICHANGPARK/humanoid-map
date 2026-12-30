@@ -245,14 +245,10 @@ export function WorldMapView({
   const [instTypeFilter, setInstTypeFilter] = useState<'ALL' | 'education' | 'company' | 'facility' | 'other'>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [isGlobe, setIsGlobe] = useState(true);
-  const [isSpinning, setIsSpinning] = useState<boolean>(() => {
-    try {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-    } catch {
-      // ignore
-    }
-    return true;
-  });
+  const [isSpinning, setIsSpinning] = useState<boolean>(true);
+  const [mobileRailOpen, setMobileRailOpen] = useState(false);
+  const [hover, setHover] = useState<HoverState | null>(null);
+  const hoverRef = useRef<HoverState | null>(hover);
 
   useEffect(() => {
     selectedRef.current = selected;
@@ -261,8 +257,10 @@ export function WorldMapView({
   useEffect(() => {
     focusedPaperRef.current = focusedPaper;
   }, [focusedPaper]);
-  const [mobileRailOpen, setMobileRailOpen] = useState(false);
-  const [hover, setHover] = useState<HoverState | null>(null);
+
+  useEffect(() => {
+    hoverRef.current = hover;
+  }, [hover]);
 
   const regions = useMemo(
     () => Array.from(new Set(data.countries.map((c) => c.region))).sort(),
@@ -291,8 +289,8 @@ export function WorldMapView({
   );
 
   const choroplethGeo = useMemo(
-    () => buildWorldChoroplethGeoJSON(data, choroplethMetric, countryName, !isGlobe),
-    [data, choroplethMetric, countryName, isGlobe]
+    () => buildWorldChoroplethGeoJSON(data, choroplethMetric, countryName),
+    [data, choroplethMetric, countryName]
   );
 
   const cityHubGeo = useMemo<GeoJsonFC>(() => {
@@ -904,22 +902,15 @@ export function WorldMapView({
       isPointerDownRef.current = false;
       lastUserActivityRef.current = performance.now();
     };
-    const onMoveStartActivity = () => {
-      if (!isAutoSpinFrameRef.current) {
-        lastUserActivityRef.current = performance.now();
-      }
-    };
 
     map.on('mousedown', onPointerDown);
     map.on('touchstart', onPointerDown);
     map.on('wheel', markActivity);
-    map.on('mousemove', markActivity);
     map.on('dragstart', markActivity);
     map.on('zoomstart', markActivity);
     map.on('pitchstart', markActivity);
     map.on('rotatestart', markActivity);
     map.on('click', markActivity);
-    map.on('movestart', onMoveStartActivity);
     window.addEventListener('mouseup', onPointerUp);
     window.addEventListener('touchend', onPointerUp);
     window.addEventListener('touchcancel', onPointerUp);
@@ -927,6 +918,7 @@ export function WorldMapView({
     map.on('load', () => {
       applyProjectionAndSky(map, true, theme);
       attachLayers(map, choroplethGeo, cityHubGeo, filteredGeo, theme, choroplethMetric);
+      lastUserActivityRef.current = 0;
       setMapReady(true);
     });
     mapRef.current = map;
@@ -1257,17 +1249,16 @@ export function WorldMapView({
     applyProjectionAndSky(map, isGlobe, theme);
   }, [isGlobe, theme, mapReady]);
 
-  // Natural real-Earth idle rotation (West -> East) on 3D globe (honors prefers-reduced-motion)
+  // Natural real-Earth idle rotation (West -> East) on 3D globe
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapReady || !isGlobe || !isSpinning) return;
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
 
-    const IDLE_RESUME_MS = 3200;
-    const BASE_DEG_PER_SEC = 2.2;
-    const EASE_IN_SEC = 1.6;
-    const ZOOM_FULL_SPEED = 2.5;
-    const ZOOM_STOP = 4.5;
+    const IDLE_RESUME_MS = 1400;
+    const BASE_DEG_PER_SEC = 3.6;
+    const EASE_IN_SEC = 0.8;
+    const ZOOM_FULL_SPEED = 2.8;
+    const ZOOM_STOP = 4.8;
 
     let rafId = 0;
     let last = performance.now();
@@ -1284,12 +1275,15 @@ export function WorldMapView({
 
       const idleEnough =
         lastUserActivityRef.current === 0 || now - lastUserActivityRef.current >= IDLE_RESUME_MS;
+      const cameraBusy =
+        Boolean((map as any).isEasing?.()) || map.isZooming() || map.isRotating();
       const eligible =
         !isPointerDownRef.current &&
+        !hoverRef.current &&
         !selectedRef.current &&
         !focusedPaperRef.current &&
         idleEnough &&
-        (!map.isMoving() || isAutoSpinFrameRef.current);
+        !cameraBusy;
 
       const zoomFactor = Math.max(
         0,
@@ -1362,14 +1356,8 @@ export function WorldMapView({
     onClearFocusedPaper?.();
     setChoroplethMetric('activity');
     setIsGlobe(true);
-    let reduced = false;
-    try {
-      reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    } catch {
-      // ignore
-    }
     lastUserActivityRef.current = 0;
-    setIsSpinning(!reduced);
+    setIsSpinning(true);
     setEnabledLayers({
       country: false,
       city_hub: true,
@@ -1799,6 +1787,24 @@ export function WorldMapView({
             >
               ★ {t('mode_civ', 'Civ Map')}
             </button>
+            {isGlobe && (
+              <button
+                type="button"
+                className={`map-mode-btn ${isSpinning ? 'active' : ''}`}
+                aria-pressed={isSpinning}
+                title={t('auto_spin', 'Spin')}
+                onClick={() =>
+                  setIsSpinning((s) => {
+                    const next = !s;
+                    if (next) lastUserActivityRef.current = 0;
+                    return next;
+                  })
+                }
+                style={{ minWidth: 34, paddingInline: 8 }}
+              >
+                {isSpinning ? '⏸' : '↻'}
+              </button>
+            )}
           </div>
         )}
 

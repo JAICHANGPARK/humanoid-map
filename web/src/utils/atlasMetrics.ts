@@ -227,9 +227,21 @@ function metricValueForCountry(
   return v > 0 ? Math.round((Math.log1p(v) / maxRobotsLog) * 100) : 0;
 }
 
-function unwrapRing(ring: number[][]): number[][] {
+function hasAntimeridianJump(ring: number[][]): boolean {
+  for (let i = 1; i < ring.length; i++) {
+    if (Math.abs(ring[i][0] - ring[i - 1][0]) > 180) return true;
+  }
+  return false;
+}
+
+function unwrapRing(ring: number[][], refLng?: number): number[][] {
   if (ring.length === 0) return ring;
-  const out: number[][] = [[ring[0][0], ring[0][1]]];
+  let startLng = ring[0][0];
+  if (refLng !== undefined) {
+    while (startLng - refLng > 180) startLng -= 360;
+    while (startLng - refLng < -180) startLng += 360;
+  }
+  const out: number[][] = [[startLng, ring[0][1]]];
   for (let i = 1; i < ring.length; i++) {
     const prevLng = out[i - 1][0];
     let lng = ring[i][0];
@@ -240,16 +252,116 @@ function unwrapRing(ring: number[][]): number[][] {
   return out;
 }
 
-function sanitizeGeometry(geom: any): any {
+function clipRingHalfPlane(
+  ring: number[][],
+  boundary: number,
+  keepLessThan: boolean
+): number[][] | null {
+  if (ring.length < 4) return null;
+  const open = ring.slice(0, -1);
+  const inside = (x: number) => (keepLessThan ? x <= boundary : x >= boundary);
+  const out: number[][] = [];
+  for (let i = 0; i < open.length; i++) {
+    const prev = open[(i + open.length - 1) % open.length];
+    const curr = open[i];
+    const prevIn = inside(prev[0]);
+    const currIn = inside(curr[0]);
+    if (currIn !== prevIn) {
+      const dx = curr[0] - prev[0];
+      const t = dx === 0 ? 0 : (boundary - prev[0]) / dx;
+      out.push([boundary, prev[1] + t * (curr[1] - prev[1])]);
+    }
+    if (currIn) {
+      out.push([curr[0], curr[1]]);
+    }
+  }
+  if (out.length < 3) return null;
+  const closed: number[][] = [out[0]];
+  for (let i = 1; i < out.length; i++) {
+    if (out[i][0] !== closed[closed.length - 1][0] || out[i][1] !== closed[closed.length - 1][1]) {
+      closed.push(out[i]);
+    }
+  }
+  if (closed.length < 3) return null;
+  const first = closed[0];
+  const last = closed[closed.length - 1];
+  if (first[0] !== last[0] || first[1] !== last[1]) {
+    closed.push([first[0], first[1]]);
+  }
+  return closed.length >= 4 ? closed : null;
+}
+
+function shiftAndClampRing(ring: number[][], deltaLng: number): number[][] {
+  return ring.map(([lng, lat]) => [Math.max(-180, Math.min(180, lng + deltaLng)), lat]);
+}
+
+function clipPolygonAtBoundary(
+  poly: number[][][],
+  boundary: number,
+  keepLessThan: boolean,
+  deltaLng: number
+): number[][][] | null {
+  const outer = clipRingHalfPlane(poly[0], boundary, keepLessThan);
+  if (!outer) return null;
+  const rings: number[][][] = [shiftAndClampRing(outer, deltaLng)];
+  for (let h = 1; h < poly.length; h++) {
+    const hole = clipRingHalfPlane(poly[h], boundary, keepLessThan);
+    if (hole) rings.push(shiftAndClampRing(hole, deltaLng));
+  }
+  return rings;
+}
+
+function splitPolygonAtAntimeridian(poly: number[][][]): number[][][][] {
+  if (!poly.length || !poly.some(hasAntimeridianJump)) return [poly];
+  const unwrappedOuter = unwrapRing(poly[0]);
+  const refLng = unwrappedOuter[0][0];
+  const unwrappedPoly: number[][][] = [
+    unwrappedOuter,
+    ...poly.slice(1).map((h) => unwrapRing(h, refLng)),
+  ];
+
+  let minX = Infinity;
+  let maxX = -Infinity;
+  for (const [lng] of unwrappedOuter) {
+    if (lng < minX) minX = lng;
+    if (lng > maxX) maxX = lng;
+  }
+
+  if (minX >= -180 && maxX <= 180) return [unwrappedPoly];
+  if (minX >= 180) return [unwrappedPoly.map((r) => shiftAndClampRing(r, -360))];
+  if (maxX <= -180) return [unwrappedPoly.map((r) => shiftAndClampRing(r, 360))];
+
+  const pieces: number[][][][] = [];
+  if (maxX > 180) {
+    const east = clipPolygonAtBoundary(unwrappedPoly, 180, true, 0);
+    const west = clipPolygonAtBoundary(unwrappedPoly, 180, false, -360);
+    if (east) pieces.push(east);
+    if (west) pieces.push(west);
+  } else if (minX < -180) {
+    const west = clipPolygonAtBoundary(unwrappedPoly, -180, false, 0);
+    const east = clipPolygonAtBoundary(unwrappedPoly, -180, true, 360);
+    if (west) pieces.push(west);
+    if (east) pieces.push(east);
+  }
+  return pieces.length > 0 ? pieces : [unwrappedPoly];
+}
+
+function splitAntimeridianGeometry(geom: any): any {
   if (!geom) return geom;
   if (geom.type === 'Polygon') {
-    return { ...geom, coordinates: geom.coordinates.map(unwrapRing) };
+    const pieces = splitPolygonAtAntimeridian(geom.coordinates);
+    return pieces.length === 1
+      ? { type: 'Polygon', coordinates: pieces[0] }
+      : { type: 'MultiPolygon', coordinates: pieces };
   }
   if (geom.type === 'MultiPolygon') {
-    return {
-      ...geom,
-      coordinates: geom.coordinates.map((poly: number[][][]) => poly.map(unwrapRing)),
-    };
+    const allPieces: number[][][][] = [];
+    for (const poly of geom.coordinates as number[][][][]) {
+      allPieces.push(...splitPolygonAtAntimeridian(poly));
+    }
+    return allPieces.length === 1
+      ? { type: 'Polygon', coordinates: allPieces[0] }
+      : { type: 'MultiPolygon', coordinates: allPieces };
   }
   return geom;
 }
@@ -258,7 +370,7 @@ export function buildWorldChoroplethGeoJSON(
   data: HumanoidDatasetBundle,
   metric: ChoroplethMetric,
   countryName: (cc: string, fallbackEn?: string) => string,
-  unwrapForMercator = true
+  _unwrapForMercator = true
 ) {
   const topology = worldAtlasRaw as unknown as Topology<{ countries: GeometryCollection }>;
   const fc = feature(topology, topology.objects.countries) as any;
@@ -347,7 +459,7 @@ export function buildWorldChoroplethGeoJSON(
       return {
         type: 'Feature',
         id: Number(rawId) || idx + 1000,
-        geometry: unwrapForMercator ? sanitizeGeometry(f.geometry) : f.geometry,
+        geometry: splitAntimeridianGeometry(f.geometry),
         properties: {
           country_code: cc,
           localized_name: localized,
