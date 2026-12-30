@@ -1,0 +1,4 @@
+Skill: literature-search-arxiv
+Notified at: 2026-12-30T18:04:29+09:00
+Terms URL: https://info.arxiv.org/help/api/index.html
+Notice: Users must review arXiv's API Terms of Use at https://info.arxiv.org/help/api/index.html and always check the individual license (e.g., CC BY, arXiv non-exclusive license) of any papers retrieved via this skill for usage, redistribution, or attribution restrictions. Respect the maximum request rate of 1 request every 3 seconds.

@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Humanoid Map 30-Language UI Strings Schema",
+  "version": "1.0.0",
+  "description": "Canonical namespace contract for next-intl / react-i18next message bundles across 30 locales.",
+  "namespaces": {
+    "nav": {
+      "app_title": "string — Product brand title",
+      "explore_map": "string — Primary interactive globe/map route",
+      "research": "string — Academic papers & institution affiliations route",
+      "opensource": "string — Open-source repositories explorer route",
+      "market": "string — Market size forecasts & BOM curve route",
+      "investments": "string — Funding rounds & sovereign funds route",
+      "policies": "string — National strategies & ISO standards route",
+      "media": "string — YouTube, podcasts, newsletters & conferences route",
+      "glossary": "string — Multilingual robotics taxonomy & glossary route"
+    },
+    "layers": {
+      "layer_countries": "string — Country macro choropleth layer toggle",
+      "layer_robots": "string — Humanoid OEM & robot hardware pin layer toggle",
+      "layer_institutions": "string — Universities & research labs layer toggle",
+      "layer_opensource": "string — Open-source repositories layer toggle",
+      "layer_investments": "string — Funding rounds & capital flow arcs toggle",
+      "layer_policies": "string — Policies, alliances & regulatory zones toggle",
+      "layer_media": "string — Conferences & media hubs layer toggle"
+    },
+    "filters": {
+      "search_placeholder": "string",
+      "region_all": "string",
+      "form_factor": "string",
+      "stage_commercial": "string",
+      "stage_pilot": "string",
+      "stage_rd": "string",
+      "year_range": "string",
+      "reset_filters": "string"
+    },
+    "metrics": {
+      "market_size_2035": "string",
+      "total_funding_usd": "string",
+      "humanoid_papers_count": "string",
+      "active_oems": "string",
+      "open_source_repos": "string",
+      "dof": "string",
+      "payload_kg": "string",
+      "height_cm": "string",
+      "weight_kg": "string",
+      "estimated_price_usd": "string"
+    },
+    "country_panel": {
+      "overview_tab": "string",
+      "robots_tab": "string",
+      "research_tab": "string",
+      "investment_tab": "string",
+      "policy_tab": "string",
+      "data_as_of": "string",
+      "source_citation": "string"
+    },
+    "glossary": {
+      "term_definition": "string",
+      "term_category": "string",
+      "related_terms": "string",
+      "note_regional_term": "string"
+    }
+  },
+  "formatting_rules": {
+    "currency": "Store raw USD numeric values in JSON; format via Intl.NumberFormat(locale, { style: 'currency', currency }) on client.",
+    "units": "Store SI metric values (cm, kg, m/s, N*m); optionally display imperial via locale toggle.",
+    "dates": "ISO-8601 (YYYY-MM-DD); format via Intl.DateTimeFormat(locale).",
+    "bidi": "Set HTML dir='rtl' and logical CSS properties (margin-inline-start) for ar, he, fa.",
+    "fallback_chain": "zh-Hant -> zh-Hans -> en; ms -> id -> en; all others -> en."
+  }
+}

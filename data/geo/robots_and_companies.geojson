@@ -1,0 +1,1535 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.6171,
+          30.2223
+        ]
+      },
+      "properties": {
+        "id": "tesla-optimus",
+        "name": "Optimus Gen 2 / Gen 3",
+        "company": "Tesla",
+        "country_code": "US",
+        "city": "Austin, TX",
+        "lat": 30.2223,
+        "lng": -97.6171,
+        "form_factor": "bipedal_humanoid",
+        "dof": 50,
+        "height_cm": 173,
+        "weight_kg": 57,
+        "payload_kg": 20,
+        "estimated_price_usd": "20000-30000 (target)",
+        "commercialization_stage": "pilot",
+        "official_url": "https://www.tesla.com/AI",
+        "video_url": "https://www.youtube.com/@tesla",
+        "notes": "Planetary roller screws in legs, 22-DOF cable-driven hands, FSD-derived end-to-end neural stack.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -121.8863,
+          37.3382
+        ]
+      },
+      "properties": {
+        "id": "figure-03",
+        "name": "Figure 02 / Figure 03",
+        "company": "Figure AI",
+        "country_code": "US",
+        "city": "San Jose, CA",
+        "lat": 37.3382,
+        "lng": -121.8863,
+        "form_factor": "bipedal_humanoid",
+        "dof": 48,
+        "height_cm": 170,
+        "weight_kg": 70,
+        "payload_kg": 20,
+        "estimated_price_usd": null,
+        "commercialization_stage": "pilot",
+        "official_url": "https://www.figure.ai/",
+        "video_url": "https://www.youtube.com/@Figure_Robot",
+        "notes": "Deployed in BMW Spartanburg pilots; runs in-house Helix VLA model.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.261,
+          42.4066
+        ]
+      },
+      "properties": {
+        "id": "bd-atlas-electric",
+        "name": "Atlas (Electric)",
+        "company": "Boston Dynamics (Hyundai Motor Group)",
+        "country_code": "US",
+        "city": "Waltham, MA",
+        "lat": 42.4066,
+        "lng": -71.261,
+        "form_factor": "bipedal_humanoid",
+        "dof": 56,
+        "height_cm": 175,
+        "weight_kg": 90,
+        "payload_kg": 50,
+        "estimated_price_usd": null,
+        "commercialization_stage": "pilot",
+        "official_url": "https://bostondynamics.com/atlas/",
+        "video_url": "https://www.youtube.com/@BostonDynamics",
+        "notes": "All-electric successor to hydraulic Atlas with 360-degree rotating joints; scaling into Hyundai factories.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.1066,
+          44.5415
+        ]
+      },
+      "properties": {
+        "id": "agility-digit",
+        "name": "Digit",
+        "company": "Agility Robotics",
+        "country_code": "US",
+        "city": "Tangent, OR",
+        "lat": 44.5415,
+        "lng": -123.1066,
+        "form_factor": "bipedal_humanoid",
+        "dof": 30,
+        "height_cm": 175,
+        "weight_kg": 65,
+        "payload_kg": 16,
+        "estimated_price_usd": "RaaS",
+        "commercialization_stage": "commercial",
+        "official_url": "https://agilityrobotics.com/",
+        "video_url": "https://www.youtube.com/@AgilityRobotics",
+        "notes": "Deployed commercially in GXO Logistics warehouses under Robots-as-a-Service (RaaS).",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -97.7431,
+          30.2672
+        ]
+      },
+      "properties": {
+        "id": "apptronik-apollo",
+        "name": "Apollo",
+        "company": "Apptronik",
+        "country_code": "US",
+        "city": "Austin, TX",
+        "lat": 30.2672,
+        "lng": -97.7431,
+        "form_factor": "bipedal_humanoid",
+        "dof": 30,
+        "height_cm": 173,
+        "weight_kg": 73,
+        "payload_kg": 25,
+        "estimated_price_usd": "~50000 (target)",
+        "commercialization_stage": "pilot",
+        "official_url": "https://apptronik.com/",
+        "video_url": "https://www.youtube.com/@Apptronik",
+        "notes": "Mercedes-Benz, GXO Logistics, and Google DeepMind robotics partner.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.143,
+          37.4419
+        ]
+      },
+      "properties": {
+        "id": "kscale-kbot",
+        "name": "K-Bot",
+        "company": "K-Scale Labs",
+        "country_code": "US",
+        "city": "Palo Alto, CA",
+        "lat": 37.4419,
+        "lng": -122.143,
+        "form_factor": "bipedal_humanoid",
+        "dof": 24,
+        "height_cm": 140,
+        "weight_kg": 35,
+        "payload_kg": 10,
+        "estimated_price_usd": "8999-15000",
+        "commercialization_stage": "pilot",
+        "official_url": "https://github.com/kscalelabs/kbot",
+        "video_url": "https://github.com/kscalelabs/kbot",
+        "notes": "Open-source full-size developer humanoid ecosystem.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.2585,
+          37.8719
+        ]
+      },
+      "properties": {
+        "id": "berkeley-humanoid-platform",
+        "name": "Berkeley Humanoid / Lite",
+        "company": "UC Berkeley (Hybrid Robotics)",
+        "country_code": "US",
+        "city": "Berkeley, CA",
+        "lat": 37.8719,
+        "lng": -122.2585,
+        "form_factor": "bipedal_humanoid",
+        "dof": 22,
+        "height_cm": 85,
+        "weight_kg": 16,
+        "payload_kg": null,
+        "estimated_price_usd": "5000-15000 (BOM)",
+        "commercialization_stage": "rd",
+        "official_url": "https://github.com/HybridRobotics/berkeley-humanoid-lite",
+        "video_url": "https://github.com/HybridRobotics/berkeley-humanoid-lite",
+        "notes": "Open hardware & RL locomotion benchmark platform for academic labs.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.0942,
+          42.3601
+        ]
+      },
+      "properties": {
+        "id": "mit-cheetah",
+        "name": "MIT Cheetah 3 / Mini Cheetah",
+        "company": "MIT Biomimetic Robotics Lab",
+        "country_code": "US",
+        "city": "Cambridge, MA",
+        "lat": 42.3601,
+        "lng": -71.0942,
+        "form_factor": "quadruped_cheetahroid",
+        "dof": 12,
+        "height_cm": 50,
+        "weight_kg": 45,
+        "payload_kg": null,
+        "estimated_price_usd": null,
+        "commercialization_stage": "rd",
+        "official_url": "https://biomimetics.mit.edu/",
+        "video_url": "https://www.youtube.com/@MITBiomimeticRoboticsLab",
+        "notes": "Reference icon of cheetah-inspired quadrupeds; pioneered QDD actuators and Convex MPC used in modern humanoids.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.261,
+          42.4066
+        ]
+      },
+      "properties": {
+        "id": "bd-spot",
+        "name": "Spot",
+        "company": "Boston Dynamics",
+        "country_code": "US",
+        "city": "Waltham, MA",
+        "lat": 42.4066,
+        "lng": -71.261,
+        "form_factor": "quadruped_cheetahroid",
+        "dof": 12,
+        "height_cm": 61,
+        "weight_kg": 32.5,
+        "payload_kg": 14,
+        "estimated_price_usd": "74500+",
+        "commercialization_stage": "commercial",
+        "official_url": "https://bostondynamics.com/products/spot/",
+        "video_url": "https://www.youtube.com/@BostonDynamics",
+        "notes": "Reference commercial quadruped platform deployed globally in inspection and safety.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.1931,
+          30.1869
+        ]
+      },
+      "properties": {
+        "id": "unitree-g1",
+        "name": "Unitree G1",
+        "company": "Unitree Robotics",
+        "country_code": "CN",
+        "city": "Hangzhou",
+        "lat": 30.1869,
+        "lng": 120.1931,
+        "form_factor": "bipedal_humanoid",
+        "dof": 43,
+        "height_cm": 127,
+        "weight_kg": 35,
+        "payload_kg": 3,
+        "estimated_price_usd": "16000+",
+        "commercialization_stage": "commercial",
+        "official_url": "https://www.unitree.com/g1",
+        "video_url": "https://www.youtube.com/@UnitreeRobotics",
+        "notes": "Global volume leader and de facto research/developer humanoid platform (EDU variants up to 43 DOF).",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.1931,
+          30.1869
+        ]
+      },
+      "properties": {
+        "id": "unitree-h1",
+        "name": "Unitree H1 / H1-2",
+        "company": "Unitree Robotics",
+        "country_code": "CN",
+        "city": "Hangzhou",
+        "lat": 30.1869,
+        "lng": 120.1931,
+        "form_factor": "bipedal_humanoid",
+        "dof": 27,
+        "height_cm": 180,
+        "weight_kg": 47,
+        "payload_kg": 21,
+        "estimated_price_usd": "90000",
+        "commercialization_stage": "commercial",
+        "official_url": "https://www.unitree.com/h1",
+        "video_url": "https://www.youtube.com/@UnitreeRobotics",
+        "notes": "Full-size electric bipedal humanoid achieving 3.3 m/s running speeds.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.1931,
+          30.1869
+        ]
+      },
+      "properties": {
+        "id": "unitree-go2",
+        "name": "Unitree Go2",
+        "company": "Unitree Robotics",
+        "country_code": "CN",
+        "city": "Hangzhou",
+        "lat": 30.1869,
+        "lng": 120.1931,
+        "form_factor": "quadruped_cheetahroid",
+        "dof": 12,
+        "height_cm": 40,
+        "weight_kg": 15,
+        "payload_kg": 8,
+        "estimated_price_usd": "1600-3500",
+        "commercialization_stage": "commercial",
+        "official_url": "https://www.unitree.com/go2",
+        "video_url": "https://www.youtube.com/@UnitreeRobotics",
+        "notes": "Mass-produced low-cost QDD quadruped democratizing legged RL research.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4737,
+          31.2304
+        ]
+      },
+      "properties": {
+        "id": "agibot-a2",
+        "name": "AgiBot A2 / G1",
+        "company": "AgiBot (Zhiyuan Robotics)",
+        "country_code": "CN",
+        "city": "Shanghai",
+        "lat": 31.2304,
+        "lng": 121.4737,
+        "form_factor": "bipedal_humanoid",
+        "dof": 49,
+        "height_cm": 175,
+        "weight_kg": 55,
+        "payload_kg": 5,
+        "estimated_price_usd": null,
+        "commercialization_stage": "commercial",
+        "official_url": "https://www.agibot.com/",
+        "video_url": "https://www.youtube.com/@AgiBot_Official",
+        "notes": "High-volume Chinese humanoid family paired with open AgiBot-World dataset and GO-1 VLA.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.0579,
+          22.5431
+        ]
+      },
+      "properties": {
+        "id": "ubtech-walker-s1",
+        "name": "Walker S1 / S2",
+        "company": "UBTECH Robotics",
+        "country_code": "CN",
+        "city": "Shenzhen",
+        "lat": 22.5431,
+        "lng": 114.0579,
+        "form_factor": "bipedal_humanoid",
+        "dof": 41,
+        "height_cm": 172,
+        "weight_kg": 76,
+        "payload_kg": 15,
+        "estimated_price_usd": null,
+        "commercialization_stage": "pilot",
+        "official_url": "https://www.ubtrobot.com/",
+        "video_url": "https://www.youtube.com/@UBTECHRobotics",
+        "notes": "Publicly traded (HKEX: 9880); piloted in NIO, Geely, BYD, Zeekr, and Audi-FAW plants.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.592,
+          31.2015
+        ]
+      },
+      "properties": {
+        "id": "fourier-gr2",
+        "name": "Fourier GR-1 / GR-2",
+        "company": "Fourier Intelligence",
+        "country_code": "CN",
+        "city": "Shanghai",
+        "lat": 31.2015,
+        "lng": 121.592,
+        "form_factor": "bipedal_humanoid",
+        "dof": 53,
+        "height_cm": 175,
+        "weight_kg": 63,
+        "payload_kg": 5,
+        "estimated_price_usd": null,
+        "commercialization_stage": "commercial",
+        "official_url": "https://www.fftai.com/",
+        "video_url": "https://www.fftai.com/",
+        "notes": "Rehabilitation robotics leader scaling general-purpose humanoids with custom FSA actuators.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3168,
+          39.984
+        ]
+      },
+      "properties": {
+        "id": "galbot-g1",
+        "name": "Galbot G1",
+        "company": "Galbot (Galaxy General Robot)",
+        "country_code": "CN",
+        "city": "Beijing",
+        "lat": 39.984,
+        "lng": 116.3168,
+        "form_factor": "wheeled_humanoid",
+        "dof": 37,
+        "height_cm": 173,
+        "weight_kg": 85,
+        "payload_kg": 10,
+        "estimated_price_usd": null,
+        "commercialization_stage": "commercial",
+        "official_url": "https://www.galbot.com/",
+        "video_url": "https://www.galbot.com/",
+        "notes": "Wheeled dual-arm embodied AI robot deployed in pharmacies, retail, and automotive lines.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.3264,
+          40.0003
+        ]
+      },
+      "properties": {
+        "id": "robotera-l7",
+        "name": "STAR1 / L7 / Q5",
+        "company": "RobotEra (Xingdong Era)",
+        "country_code": "CN",
+        "city": "Beijing",
+        "lat": 40.0003,
+        "lng": 116.3264,
+        "form_factor": "bipedal_humanoid",
+        "dof": 55,
+        "height_cm": 171,
+        "weight_kg": 65,
+        "payload_kg": 20,
+        "estimated_price_usd": null,
+        "commercialization_stage": "pilot",
+        "official_url": "https://www.robotera.com/",
+        "video_url": "https://github.com/roboterax/humanoid-gym",
+        "notes": "Tsinghua IIIS spin-out; creator of Humanoid-Gym and high-speed STAR1 biped.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.972,
+          22.583
+        ]
+      },
+      "properties": {
+        "id": "limx-oli",
+        "name": "Oli / CL-1 / TRON 1",
+        "company": "LimX Dynamics",
+        "country_code": "CN",
+        "city": "Shenzhen",
+        "lat": 22.583,
+        "lng": 113.972,
+        "form_factor": "bipedal_humanoid",
+        "dof": 31,
+        "height_cm": 165,
+        "weight_kg": 55,
+        "payload_kg": 10,
+        "estimated_price_usd": "15000 (TRON 1)",
+        "commercialization_stage": "pilot",
+        "official_url": "https://www.limxdynamics.com/",
+        "video_url": "https://www.limxdynamics.com/",
+        "notes": "Multi-modal legged robotics (point-foot/wheeled/biped TRON 1 and full-size Oli).",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.332,
+          39.9912
+        ]
+      },
+      "properties": {
+        "id": "booster-t1",
+        "name": "Booster T1 / K1",
+        "company": "Booster Robotics",
+        "country_code": "CN",
+        "city": "Beijing",
+        "lat": 39.9912,
+        "lng": 116.332,
+        "form_factor": "bipedal_humanoid",
+        "dof": 23,
+        "height_cm": 120,
+        "weight_kg": 30,
+        "payload_kg": null,
+        "estimated_price_usd": "~30000",
+        "commercialization_stage": "commercial",
+        "official_url": "https://www.boosterobotics.com/",
+        "video_url": "https://www.boosterobotics.com/",
+        "notes": "Widely adopted RoboCup Humanoid League and developer/education platform.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.9304,
+          22.5333
+        ]
+      },
+      "properties": {
+        "id": "engineai-se01",
+        "name": "SE01 / PM01 / T800",
+        "company": "EngineAI",
+        "country_code": "CN",
+        "city": "Shenzhen",
+        "lat": 22.5333,
+        "lng": 113.9304,
+        "form_factor": "bipedal_humanoid",
+        "dof": 32,
+        "height_cm": 170,
+        "weight_kg": 55,
+        "payload_kg": 10,
+        "estimated_price_usd": "12000 (PM01)",
+        "commercialization_stage": "commercial",
+        "official_url": "https://www.engineai.com.cn/",
+        "video_url": "https://www.engineai.com.cn/",
+        "notes": "Known for remarkably human-like straight-knee walking gait on SE01 and low-cost PM01.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          113.2644,
+          23.1291
+        ]
+      },
+      "properties": {
+        "id": "xpeng-iron",
+        "name": "XPeng IRON",
+        "company": "XPeng Robotics",
+        "country_code": "CN",
+        "city": "Guangzhou",
+        "lat": 23.1291,
+        "lng": 113.2644,
+        "form_factor": "bipedal_humanoid",
+        "dof": 76,
+        "height_cm": 178,
+        "weight_kg": 70,
+        "payload_kg": null,
+        "estimated_price_usd": null,
+        "commercialization_stage": "pilot",
+        "official_url": "https://www.xpeng.com/",
+        "video_url": "https://www.xpeng.com/",
+        "notes": "Powered by XPeng Turing AI chip and 15-DOF hands; piloted on EV manufacturing lines.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.608,
+          31.1869
+        ]
+      },
+      "properties": {
+        "id": "openloong-qinglong",
+        "name": "Qinglong (OpenLoong)",
+        "company": "Shanghai Humanoid Robotics Innovation Center",
+        "country_code": "CN",
+        "city": "Shanghai",
+        "lat": 31.1869,
+        "lng": 121.608,
+        "form_factor": "bipedal_humanoid",
+        "dof": 43,
+        "height_cm": 185,
+        "weight_kg": 80,
+        "payload_kg": 40,
+        "estimated_price_usd": "Open Source",
+        "commercialization_stage": "rd",
+        "official_url": "https://github.com/loongOpen/OpenLoong-Dyn-Control",
+        "video_url": "https://github.com/loongOpen/OpenLoong-Dyn-Control",
+        "notes": "Flagship Chinese national open-source full-size humanoid reference platform.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.507,
+          39.7932
+        ]
+      },
+      "properties": {
+        "id": "tiangong",
+        "name": "Tiangong (天工)",
+        "company": "Beijing Humanoid Robot Innovation Center",
+        "country_code": "CN",
+        "city": "Beijing",
+        "lat": 39.7932,
+        "lng": 116.507,
+        "form_factor": "bipedal_humanoid",
+        "dof": 42,
+        "height_cm": 163,
+        "weight_kg": 43,
+        "payload_kg": null,
+        "estimated_price_usd": null,
+        "commercialization_stage": "rd",
+        "official_url": "https://www.worldrobotconference.com/",
+        "video_url": "https://www.worldrobotconference.com/",
+        "notes": "National-level embodied AI humanoid platform demonstrating marathon and blind-stair running.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.49,
+          31.2304
+        ]
+      },
+      "properties": {
+        "id": "kepler-forerunner",
+        "name": "Forerunner K2",
+        "company": "Kepler Exploration Robotics",
+        "country_code": "CN",
+        "city": "Shanghai",
+        "lat": 31.2304,
+        "lng": 121.49,
+        "form_factor": "bipedal_humanoid",
+        "dof": 52,
+        "height_cm": 175,
+        "weight_kg": 75,
+        "payload_kg": 30,
+        "estimated_price_usd": "20000-30000 (target)",
+        "commercialization_stage": "pilot",
+        "official_url": "https://www.gotokepler.com/",
+        "video_url": "https://www.gotokepler.com/",
+        "notes": "Industrial humanoid using planetary roller screws targeting logistics and manufacturing.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.3629,
+          36.3736
+        ]
+      },
+      "properties": {
+        "id": "rainbow-rby1",
+        "name": "RB-Y1",
+        "company": "Rainbow Robotics (Samsung subsidiary)",
+        "country_code": "KR",
+        "city": "Daejeon",
+        "lat": 36.3736,
+        "lng": 127.3629,
+        "form_factor": "wheeled_humanoid",
+        "dof": 24,
+        "height_cm": 140,
+        "weight_kg": 131,
+        "payload_kg": 6,
+        "estimated_price_usd": "~70000-100000",
+        "commercialization_stage": "commercial",
+        "official_url": "https://www.rainbow-robotics.com/",
+        "video_url": "https://www.youtube.com/@rainbowrobotics",
+        "notes": "Dual-arm wheeled humanoid heavily adopted by AI robotics research labs globally; HUBO lineage.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.8832,
+          37.4198
+        ]
+      },
+      "properties": {
+        "id": "robotis-ai-worker",
+        "name": "AI Worker / AI Sapiens",
+        "company": "ROBOTIS",
+        "country_code": "KR",
+        "city": "Seoul",
+        "lat": 37.4198,
+        "lng": 126.8832,
+        "form_factor": "wheeled_humanoid",
+        "dof": 32,
+        "height_cm": 170,
+        "weight_kg": null,
+        "payload_kg": null,
+        "estimated_price_usd": null,
+        "commercialization_stage": "pilot",
+        "official_url": "https://www.robotis.com/",
+        "video_url": "https://www.youtube.com/@ROBOTIS",
+        "notes": "DYNAMIXEL-powered physical AI robot deployed in logistics packing (Olive Young pilots).",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.1776,
+          37.2411
+        ]
+      },
+      "properties": {
+        "id": "wirobotics-allex",
+        "name": "ALLEX",
+        "company": "WIRobotics",
+        "country_code": "KR",
+        "city": "Yongin",
+        "lat": 37.2411,
+        "lng": 127.1776,
+        "form_factor": "upper_body_humanoid",
+        "dof": 30,
+        "height_cm": null,
+        "weight_kg": null,
+        "payload_kg": null,
+        "estimated_price_usd": null,
+        "commercialization_stage": "rd",
+        "official_url": "https://www.wirobotics.com/",
+        "video_url": "https://www.wirobotics.com/",
+        "notes": "High-compliance 15-DOF hand humanoid unveiled at CES 2026 with open Isaac/MuJoCo sim models.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.049,
+          37.5046
+        ]
+      },
+      "properties": {
+        "id": "holiday-friday",
+        "name": "Friday",
+        "company": "Holiday Robotics",
+        "country_code": "KR",
+        "city": "Seoul",
+        "lat": 37.5046,
+        "lng": 127.049,
+        "form_factor": "bipedal_humanoid",
+        "dof": null,
+        "height_cm": null,
+        "weight_kg": null,
+        "payload_kg": null,
+        "estimated_price_usd": null,
+        "commercialization_stage": "rd",
+        "official_url": "https://www.holiday-robotics.com/",
+        "video_url": "https://www.holiday-robotics.com/",
+        "notes": "Tactile, dexterous industrial humanoid backed by KRW 155B Series A.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.835,
+          37.2974
+        ]
+      },
+      "properties": {
+        "id": "aeirobot-alice",
+        "name": "Alice 4 / Alice M1",
+        "company": "AeiRobot",
+        "country_code": "KR",
+        "city": "Ansan",
+        "lat": 37.2974,
+        "lng": 126.835,
+        "form_factor": "bipedal_humanoid",
+        "dof": null,
+        "height_cm": 160,
+        "weight_kg": null,
+        "payload_kg": null,
+        "estimated_price_usd": null,
+        "commercialization_stage": "pilot",
+        "official_url": "https://www.aeirobot.com/",
+        "video_url": "https://www.aeirobot.com/",
+        "notes": "K-Humanoid Alliance member piloting in shipbuilding and heavy construction.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.3604,
+          36.3721
+        ]
+      },
+      "properties": {
+        "id": "kaist-hound",
+        "name": "KAIST Hound",
+        "company": "KAIST (DRCD Lab)",
+        "country_code": "KR",
+        "city": "Daejeon",
+        "lat": 36.3721,
+        "lng": 127.3604,
+        "form_factor": "quadruped_cheetahroid",
+        "dof": 12,
+        "height_cm": 60,
+        "weight_kg": 45,
+        "payload_kg": null,
+        "estimated_price_usd": null,
+        "commercialization_stage": "rd",
+        "official_url": "https://drcd.kaist.ac.kr/",
+        "video_url": "https://www.youtube.com/results?search_query=KAIST+Hound+100m",
+        "notes": "Guinness World Record electric quadruped sprinter (100m sprint, 6.5 m/s treadmill).",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.941,
+          37.5509
+        ]
+      },
+      "properties": {
+        "id": "sogang-cheetaroid",
+        "name": "Cheetaroid (치타로이드)",
+        "company": "Sogang University (Exo-Biomechanics Lab)",
+        "country_code": "KR",
+        "city": "Seoul",
+        "lat": 37.5509,
+        "lng": 126.941,
+        "form_factor": "quadruped_cheetahroid",
+        "dof": 12,
+        "height_cm": null,
+        "weight_kg": null,
+        "payload_kg": null,
+        "estimated_price_usd": null,
+        "commercialization_stage": "rd",
+        "official_url": "https://www.sogang.ac.kr/",
+        "video_url": "https://www.youtube.com/results?search_query=%EC%B9%98%ED%83%80%EB%A1%9C%EC%9D%B4%EB%93%9C+%EC%84%9C%EA%B0%95%EB%8C%80",
+        "notes": "Korean disaster-response bio-inspired quadruped project that popularized the term 'Cheetaroid' in Korea.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.6503,
+          35.6762
+        ]
+      },
+      "properties": {
+        "id": "kawasaki-kaleido",
+        "name": "Kaleido 8 / Kaleido 9",
+        "company": "Kawasaki Heavy Industries",
+        "country_code": "JP",
+        "city": "Kobe / Tokyo",
+        "lat": 35.6762,
+        "lng": 139.6503,
+        "form_factor": "bipedal_humanoid",
+        "dof": 34,
+        "height_cm": 178,
+        "weight_kg": 83,
+        "payload_kg": 30,
+        "estimated_price_usd": null,
+        "commercialization_stage": "rd",
+        "official_url": "https://kawasakirobotics.com/",
+        "video_url": "https://www.youtube.com/results?search_query=Kawasaki+Kaleido+9",
+        "notes": "Rugged industrial and disaster-rescue humanoid with VR teleoperation.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.1566,
+          35.0504
+        ]
+      },
+      "properties": {
+        "id": "toyota-punyo",
+        "name": "Punyo / T-HR3",
+        "company": "Toyota Research Institute (TRI) / Toyota",
+        "country_code": "JP",
+        "city": "Toyota / Tokyo",
+        "lat": 35.0504,
+        "lng": 137.1566,
+        "form_factor": "upper_body_humanoid",
+        "dof": null,
+        "height_cm": null,
+        "weight_kg": null,
+        "payload_kg": null,
+        "estimated_price_usd": null,
+        "commercialization_stage": "rd",
+        "official_url": "https://punyo.tech/",
+        "video_url": "https://punyo.tech/",
+        "notes": "Soft bubble-padded whole-body manipulation robot researching safe contact-rich home tasks.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.1325,
+          36.063
+        ]
+      },
+      "properties": {
+        "id": "aist-hrp5p",
+        "name": "HRP-5P",
+        "company": "AIST (Japan)",
+        "country_code": "JP",
+        "city": "Tsukuba",
+        "lat": 36.063,
+        "lng": 140.1325,
+        "form_factor": "bipedal_humanoid",
+        "dof": 37,
+        "height_cm": 182,
+        "weight_kg": 101,
+        "payload_kg": null,
+        "estimated_price_usd": null,
+        "commercialization_stage": "rd",
+        "official_url": "https://www.aist.go.jp/",
+        "video_url": "https://www.youtube.com/results?search_query=AIST+HRP-5P",
+        "notes": "Heavy-duty construction humanoid (drywall installation) continuing Japan's HRP lineage.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.7195,
+          35.709
+        ]
+      },
+      "properties": {
+        "id": "tokyo-robotics-torobo",
+        "name": "Torobo",
+        "company": "Tokyo Robotics",
+        "country_code": "JP",
+        "city": "Tokyo",
+        "lat": 35.709,
+        "lng": 139.7195,
+        "form_factor": "wheeled_humanoid",
+        "dof": 24,
+        "height_cm": 150,
+        "weight_kg": 80,
+        "payload_kg": 5,
+        "estimated_price_usd": null,
+        "commercialization_stage": "commercial",
+        "official_url": "https://robotics.tokyo/",
+        "video_url": "https://robotics.tokyo/",
+        "notes": "Waseda spin-out torque-controlled dual-arm humanoid widely used in Japanese AI research.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.2869,
+          48.5382
+        ]
+      },
+      "properties": {
+        "id": "neura-4ne1",
+        "name": "4NE-1",
+        "company": "NEURA Robotics",
+        "country_code": "DE",
+        "city": "Metzingen",
+        "lat": 48.5382,
+        "lng": 9.2869,
+        "form_factor": "bipedal_humanoid",
+        "dof": 55,
+        "height_cm": 180,
+        "weight_kg": 80,
+        "payload_kg": 15,
+        "estimated_price_usd": null,
+        "commercialization_stage": "pilot",
+        "official_url": "https://neura-robotics.com/",
+        "video_url": "https://www.youtube.com/@NEURARobotics",
+        "notes": "Europe's flagship cognitive humanoid integrating force/vision/voice sensors.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.6577,
+          59.434
+        ]
+      },
+      "properties": {
+        "id": "1x-neo",
+        "name": "NEO",
+        "company": "1X Technologies",
+        "country_code": "NO",
+        "city": "Moss",
+        "lat": 59.434,
+        "lng": 10.6577,
+        "form_factor": "bipedal_humanoid",
+        "dof": 37,
+        "height_cm": 165,
+        "weight_kg": 30,
+        "payload_kg": 20,
+        "estimated_price_usd": null,
+        "commercialization_stage": "pilot",
+        "official_url": "https://www.1x.tech/",
+        "video_url": "https://www.youtube.com/@1x-tech",
+        "notes": "Lightweight tendon-driven soft-exterior humanoid built for safe home assistance; backed by OpenAI.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.1278,
+          51.5074
+        ]
+      },
+      "properties": {
+        "id": "humanoid-hmnd01",
+        "name": "HMND 01 (Alpha Wheeled & Bipedal)",
+        "company": "Humanoid",
+        "country_code": "GB",
+        "city": "London",
+        "lat": 51.5074,
+        "lng": -0.1278,
+        "form_factor": "wheeled_humanoid",
+        "dof": 29,
+        "height_cm": 179,
+        "weight_kg": 70,
+        "payload_kg": 15,
+        "estimated_price_usd": null,
+        "commercialization_stage": "pilot",
+        "official_url": "https://thehumanoid.ai/",
+        "video_url": "https://thehumanoid.ai/",
+        "notes": "Modular industrial humanoid piloted with Siemens and Schaeffler using KinetIQ stack.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -5.0663,
+          50.1526
+        ]
+      },
+      "properties": {
+        "id": "ea-ameca",
+        "name": "Ameca",
+        "company": "Engineered Arts",
+        "country_code": "GB",
+        "city": "Falmouth",
+        "lat": 50.1526,
+        "lng": -5.0663,
+        "form_factor": "android",
+        "dof": 52,
+        "height_cm": 187,
+        "weight_kg": 49,
+        "payload_kg": null,
+        "estimated_price_usd": "100000+",
+        "commercialization_stage": "commercial",
+        "official_url": "https://www.engineeredarts.co.uk/",
+        "video_url": "https://www.youtube.com/@EngineeredArtsLtd",
+        "notes": "World-renowned expressive social android for HRI, museums, and multimodal LLM demos.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -123.1207,
+          49.2827
+        ]
+      },
+      "properties": {
+        "id": "sanctuary-phoenix",
+        "name": "Phoenix",
+        "company": "Sanctuary AI",
+        "country_code": "CA",
+        "city": "Vancouver",
+        "lat": 49.2827,
+        "lng": -123.1207,
+        "form_factor": "wheeled_humanoid",
+        "dof": 69,
+        "height_cm": 170,
+        "weight_kg": 70,
+        "payload_kg": 25,
+        "estimated_price_usd": null,
+        "commercialization_stage": "pilot",
+        "official_url": "https://www.sanctuary.ai/",
+        "video_url": "https://www.youtube.com/@SanctuaryAI",
+        "notes": "Powered by Carbon AI and ultra-dexterous hydraulic/tactile hands.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.1686,
+          41.3874
+        ]
+      },
+      "properties": {
+        "id": "pal-talos",
+        "name": "TALOS / Kangaroo / REEM-C",
+        "company": "PAL Robotics",
+        "country_code": "ES",
+        "city": "Barcelona",
+        "lat": 41.3874,
+        "lng": 2.1686,
+        "form_factor": "bipedal_humanoid",
+        "dof": 32,
+        "height_cm": 175,
+        "weight_kg": 95,
+        "payload_kg": 6,
+        "estimated_price_usd": null,
+        "commercialization_stage": "commercial",
+        "official_url": "https://pal-robotics.com/",
+        "video_url": "https://pal-robotics.com/",
+        "notes": "Long-standing European torque-controlled research humanoid supplier.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.9022,
+          44.4744
+        ]
+      },
+      "properties": {
+        "id": "iit-ergocub",
+        "name": "iCub / ergoCub / Centauro",
+        "company": "Istituto Italiano di Tecnologia (IIT)",
+        "country_code": "IT",
+        "city": "Genoa",
+        "lat": 44.4744,
+        "lng": 8.9022,
+        "form_factor": "bipedal_humanoid",
+        "dof": 53,
+        "height_cm": 150,
+        "weight_kg": 56,
+        "payload_kg": 10,
+        "estimated_price_usd": "Open Source",
+        "commercialization_stage": "rd",
+        "official_url": "https://icub.iit.it/",
+        "video_url": "https://www.youtube.com/@IITalk",
+        "notes": "Europe's most influential open-source cognitive humanoid lineage.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9.2869,
+          45.7024
+        ]
+      },
+      "properties": {
+        "id": "oversonic-rotiro",
+        "name": "RoBee",
+        "company": "Oversonic Robotics",
+        "country_code": "IT",
+        "city": "Besana in Brianza",
+        "lat": 45.7024,
+        "lng": 9.2869,
+        "form_factor": "wheeled_humanoid",
+        "dof": 40,
+        "height_cm": 185,
+        "weight_kg": 75,
+        "payload_kg": 5,
+        "estimated_price_usd": null,
+        "commercialization_stage": "pilot",
+        "official_url": "https://www.oversonicrobotics.com/",
+        "video_url": "https://www.oversonicrobotics.com/",
+        "notes": "European certified cognitive humanoid deployed in industrial and healthcare sites.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.3522,
+          48.8566
+        ]
+      },
+      "properties": {
+        "id": "enchanted-mirokai",
+        "name": "Mirokaï",
+        "company": "Enchanted Tools",
+        "country_code": "FR",
+        "city": "Paris",
+        "lat": 48.8566,
+        "lng": 2.3522,
+        "form_factor": "wheeled_humanoid",
+        "dof": null,
+        "height_cm": 123,
+        "weight_kg": 26,
+        "payload_kg": 3,
+        "estimated_price_usd": "~30000",
+        "commercialization_stage": "commercial",
+        "official_url": "https://enchanted.tools/",
+        "video_url": "https://enchanted.tools/",
+        "notes": "Rolling-ball-base stylized humanoid targeting hospitals, hospitality, and retail.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.5792,
+          44.8378
+        ]
+      },
+      "properties": {
+        "id": "pollen-reachy2",
+        "name": "Reachy 2",
+        "company": "Pollen Robotics (Hugging Face)",
+        "country_code": "FR",
+        "city": "Bordeaux",
+        "lat": 44.8378,
+        "lng": -0.5792,
+        "form_factor": "wheeled_humanoid",
+        "dof": 24,
+        "height_cm": 160,
+        "weight_kg": 45,
+        "payload_kg": 3,
+        "estimated_price_usd": "~70000",
+        "commercialization_stage": "commercial",
+        "official_url": "https://www.pollen-robotics.com/",
+        "video_url": "https://www.youtube.com/@HuggingFace",
+        "notes": "Open-source dual-arm mobile humanoid tightly integrated with LeRobot.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.5417,
+          47.3769
+        ]
+      },
+      "properties": {
+        "id": "anybotics-anymal",
+        "name": "ANYmal",
+        "company": "ANYbotics (ETH Zurich spin-out)",
+        "country_code": "CH",
+        "city": "Zurich",
+        "lat": 47.3769,
+        "lng": 8.5417,
+        "form_factor": "quadruped_cheetahroid",
+        "dof": 12,
+        "height_cm": 80,
+        "weight_kg": 50,
+        "payload_kg": 10,
+        "estimated_price_usd": "100000+",
+        "commercialization_stage": "commercial",
+        "official_url": "https://www.anybotics.com/",
+        "video_url": "https://www.youtube.com/@ETHRoboticSystemsLab",
+        "notes": "European industrial quadruped inspection leader from ETH RSL research.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          17.0385,
+          51.1079
+        ]
+      },
+      "properties": {
+        "id": "clone-alpha",
+        "name": "Clone Alpha / Protoclone",
+        "company": "Clone Robotics",
+        "country_code": "PL",
+        "city": "Wroclaw",
+        "lat": 51.1079,
+        "lng": 17.0385,
+        "form_factor": "android",
+        "dof": 200,
+        "height_cm": 180,
+        "weight_kg": null,
+        "payload_kg": null,
+        "estimated_price_usd": null,
+        "commercialization_stage": "rd",
+        "official_url": "https://clonerobotics.com/",
+        "video_url": "https://clonerobotics.com/",
+        "notes": "Biomimetic hydraulic artificial-muscle (Myofiber) musculoskeletal android.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          34.7818,
+          32.0853
+        ]
+      },
+      "properties": {
+        "id": "mentee-menteebot",
+        "name": "MenteeBot",
+        "company": "Mentee Robotics (Mobileye)",
+        "country_code": "IL",
+        "city": "Tel Aviv",
+        "lat": 32.0853,
+        "lng": 34.7818,
+        "form_factor": "bipedal_humanoid",
+        "dof": null,
+        "height_cm": 175,
+        "weight_kg": 70,
+        "payload_kg": 25,
+        "estimated_price_usd": null,
+        "commercialization_stage": "pilot",
+        "official_url": "https://www.menteebotics.com/",
+        "video_url": "https://www.menteebotics.com/",
+        "notes": "Acquired by Mobileye for $900M in 2026; targets warehouse and home assistance.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          46.6753,
+          24.7136
+        ]
+      },
+      "properties": {
+        "id": "qss-sara-muhammad",
+        "name": "Sara & Muhammad",
+        "company": "QSS AI & Robots",
+        "country_code": "SA",
+        "city": "Riyadh",
+        "lat": 24.7136,
+        "lng": 46.6753,
+        "form_factor": "android",
+        "dof": null,
+        "height_cm": 170,
+        "weight_kg": null,
+        "payload_kg": null,
+        "estimated_price_usd": null,
+        "commercialization_stage": "pilot",
+        "official_url": "https://qltyss.com/",
+        "video_url": "https://qltyss.com/",
+        "notes": "First Saudi-made female (Sara) and male (Muhammad) bilingual Arabic/English humanoids.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.8567,
+          18.5204
+        ]
+      },
+      "properties": {
+        "id": "muks-spaceo",
+        "name": "Spaceo M1",
+        "company": "Muks Robotics",
+        "country_code": "IN",
+        "city": "Pune",
+        "lat": 18.5204,
+        "lng": 73.8567,
+        "form_factor": "wheeled_humanoid",
+        "dof": null,
+        "height_cm": 175,
+        "weight_kg": null,
+        "payload_kg": null,
+        "estimated_price_usd": null,
+        "commercialization_stage": "pilot",
+        "official_url": "https://muksrobotics.com/",
+        "video_url": "https://www.youtube.com/results?search_query=Muks+Robotics+Spaceo",
+        "notes": "Indian general-purpose AI service and industrial humanoid powered by FusionMax.",
+        "layer": "robot_oem"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.391,
+          28.5355
+        ]
+      },
+      "properties": {
+        "id": "addverb-humanoid",
+        "name": "Addverb Humanoid (R&D)",
+        "company": "Addverb Technologies",
+        "country_code": "IN",
+        "city": "Noida",
+        "lat": 28.5355,
+        "lng": 77.391,
+        "form_factor": "bipedal_humanoid",
+        "dof": null,
+        "height_cm": null,
+        "weight_kg": null,
+        "payload_kg": null,
+        "estimated_price_usd": null,
+        "commercialization_stage": "rd",
+        "official_url": "https://addverb.com/",
+        "video_url": "https://addverb.com/",
+        "notes": "India's largest warehouse robotics firm (Reliance-backed) developing industrial humanoids.",
+        "layer": "robot_oem"
+      }
+    }
+  ]
+}

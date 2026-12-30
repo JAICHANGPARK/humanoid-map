@@ -1,0 +1,17 @@
+# Dependencies & build outputs
+node_modules/
+web/node_modules/
+web/dist/
+web/public/content/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+*.swp
+.env
+.env.*

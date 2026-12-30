@@ -1,0 +1,4 @@
+Skill: literature-search-openalex
+Notified at: 2026-12-30T18:04:29+09:00
+Terms URL: https://help.openalex.org/
+Notice: Users must review OpenAlex's terms of use at https://help.openalex.org/ and always check the individual license of any scholarly papers retrieved via this skill for usage, redistribution, or attribution restrictions. OpenAlex metadata is generally CC0, while linked full-text works retain publisher/author licenses.

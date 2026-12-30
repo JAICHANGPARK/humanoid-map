@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""Validate all JSON, GeoJSON, referential integrity, and 30-language i18n files."""
+
+from __future__ import annotations
+
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT / "data"
+GEO_DIR = DATA_DIR / "geo"
+I18N_DIR = ROOT / "i18n"
+
+
+def load_json(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def check_lat_lng(lat: Any, lng: Any, label: str, errors: list[str]) -> None:
+    if not isinstance(lat, (int, float)) or not isinstance(lng, (int, float)):
+        errors.append(f"{label}: missing numeric lat/lng ({lat}, {lng})")
+        return
+    if not (-90 <= lat <= 90):
+        errors.append(f"{label}: lat out of bounds: {lat}")
+    if not (-180 <= lng <= 180):
+        errors.append(f"{label}: lng out of bounds: {lng}")
+
+
+def main() -> None:
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    # 1. Load & verify core JSON files
+    core_files = [
+        "countries.json",
+        "robots.json",
+        "institutions.json",
+        "papers.json",
+        "opensource.json",
+        "investments.json",
+        "policies.json",
+        "media_channels.json",
+        "glossary.json",
+    ]
+    loaded: dict[str, list[dict[str, Any]]] = {}
+    for fname in core_files:
+        p = DATA_DIR / fname
+        if not p.exists():
+            errors.append(f"Missing required data file: {p}")
+            continue
+        try:
+            obj = load_json(p)
+        except json.JSONDecodeError as e:
+            errors.append(f"Invalid JSON in {fname}: {e}")
+            continue
+        if not isinstance(obj, list) or len(obj) == 0:
+            errors.append(f"{fname}: expected non-empty JSON array")
+            continue
+        loaded[fname] = obj
+
+    # 2. Country codes & coordinates
+    country_codes: set[str] = set()
+    for c in loaded.get("countries.json", []):
+        cc = c.get("country_code", "")
+        if len(cc) != 2 or not cc.isupper():
+            errors.append(f"countries.json: invalid ISO-2 code '{cc}'")
+        country_codes.add(cc)
+        check_lat_lng(c.get("lat"), c.get("lng"), f"countries:{cc}", errors)
+
+    for fname in ["robots.json", "institutions.json", "opensource.json", "investments.json", "policies.json"]:
+        for rec in loaded.get(fname, []):
+            label = f"{fname}:{rec.get('id') or rec.get('openalex_id')}"
+            cc = rec.get("country_code", "")
+            if len(cc) != 2 or not cc.isupper():
+                errors.append(f"{label}: invalid country_code '{cc}'")
+            elif cc not in country_codes and fname != "institutions.json":
+                warnings.append(f"{label}: country_code '{cc}' not in countries.json")
+            check_lat_lng(rec.get("lat"), rec.get("lng"), label, errors)
+
+    for m in loaded.get("media_channels.json", []):
+        cc = m.get("country_code", "")
+        if len(cc) != 2 or not cc.isupper():
+            errors.append(f"media_channels:{m.get('id')}: invalid country_code '{cc}'")
+        if "lat" in m and "lng" in m:
+            check_lat_lng(m["lat"], m["lng"], f"media_channels:{m.get('id')}", errors)
+
+    # 3. GeoJSON RFC 7946 validation ([lng, lat] order)
+    geo_files = [
+        "institutions.geojson",
+        "countries.geojson",
+        "robots_and_companies.geojson",
+        "global_all_layers.geojson",
+    ]
+    geo_counts: dict[str, int] = {}
+    for gname in geo_files:
+        p = GEO_DIR / gname
+        if not p.exists():
+            errors.append(f"Missing GeoJSON: {p}")
+            continue
+        fc = load_json(p)
+        if fc.get("type") != "FeatureCollection" or not isinstance(fc.get("features"), list):
+            errors.append(f"{gname}: invalid FeatureCollection")
+            continue
+        feats = fc["features"]
+        geo_counts[gname] = len(feats)
+        for idx, f in enumerate(feats):
+            geom = f.get("geometry") or {}
+            coords = geom.get("coordinates") or []
+            props = f.get("properties") or {}
+            if geom.get("type") != "Point" or len(coords) != 2:
+                errors.append(f"{gname}[{idx}]: invalid Point geometry")
+                continue
+            lng, lat = coords[0], coords[1]
+            check_lat_lng(lat, lng, f"{gname}[{idx}]", errors)
+            # Detect accidental [lat, lng] swap when explicit lat/lng exist in properties
+            if "lat" in props and "lng" in props:
+                if abs(lng - props["lng"]) > 1e-4 or abs(lat - props["lat"]) > 1e-4:
+                    errors.append(f"{gname}[{idx}]: coordinate order mismatch vs properties lat/lng")
+
+    # 4. Paper checks & institution links
+    inst_ids = {i["openalex_id"] for i in loaded.get("institutions.json", [])}
+    paper_sources = Counter()
+    linked_papers = 0
+    for p in loaded.get("papers.json", []):
+        paper_sources[p.get("source", "unknown")] += 1
+        if any(iid in inst_ids for iid in p.get("institution_ids", [])):
+            linked_papers += 1
+        if not p.get("url"):
+            errors.append(f"papers:{p.get('id')}: missing url")
+
+    # 5. 30-language i18n completeness
+    locales_obj = load_json(I18N_DIR / "locales.json")
+    locale_codes = [l["code"] for l in locales_obj.get("locales", [])]
+    if len(locale_codes) != 30 or len(set(locale_codes)) != 30:
+        errors.append(f"i18n/locales.json: expected exactly 30 unique locales, got {len(locale_codes)} ({len(set(locale_codes))} unique)")
+
+    gl30 = load_json(I18N_DIR / "glossary-30lang.json")
+    for section in ["ui_labels", "terms"]:
+        block = gl30.get(section, {})
+        if not block:
+            errors.append(f"i18n/glossary-30lang.json: empty section '{section}'")
+        for key, translations in block.items():
+            missing = [lc for lc in locale_codes if not str(translations.get(lc, "")).strip()]
+            if missing:
+                errors.append(f"i18n:{section}.{key} missing locales: {missing}")
+
+    # 6. Summary report
+    print("=== HUMANOID-MAP DATA VALIDATION SUMMARY ===")
+    for fname in core_files:
+        print(f"  data/{fname:<24} : {len(loaded.get(fname, [])):>4} records")
+    print(f"  papers by source              : {dict(paper_sources)}")
+    print(f"  papers linked to mapped insts : {linked_papers}")
+    for gname, cnt in geo_counts.items():
+        print(f"  data/geo/{gname:<29} : {cnt:>4} features")
+    print(f"  i18n locales                  : {len(locale_codes)} unique")
+    print(f"  i18n ui_labels x 30 locales   : {len(gl30.get('ui_labels', {}))} keys")
+    print(f"  i18n terms x 30 locales       : {len(gl30.get('terms', {}))} keys")
+
+    if "global_all_layers.geojson" in geo_counts:
+        all_fc = load_json(GEO_DIR / "global_all_layers.geojson")
+        layer_counts = Counter(f["properties"].get("layer") for f in all_fc["features"])
+        print(f"  global_all_layers breakdown   : {dict(layer_counts)}")
+
+    if warnings:
+        print(f"\nWARNINGS ({len(warnings)}):")
+        for w in warnings:
+            print(f"  ! {w}")
+
+    if errors:
+        print(f"\nERRORS ({len(errors)}):", file=sys.stderr)
+        for e in errors:
+            print(f"  X {e}", file=sys.stderr)
+        sys.exit(1)
+
+    print("\nVALIDATION PASSED (0 errors).")
+
+
+if __name__ == "__main__":
+    main()

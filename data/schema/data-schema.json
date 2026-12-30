@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Humanoid Map Canonical Data Schema",
+  "version": "1.0.0",
+  "as_of_date": "2026-12-30",
+  "conventions": {
+    "coordinates_json": "Explicit numeric fields lat (-90..90) and lng (-180..180) in WGS84.",
+    "coordinates_geojson": "RFC 7946 Point coordinates MUST be [lng, lat].",
+    "country_codes": "ISO 3166-1 alpha-2 uppercase (e.g., US, CN, KR, JP, DE).",
+    "i18n_binding": "Each record carries a language-neutral English canonical name, optional native_name, and stable i18n_key referencing i18n/{locale}.json.",
+    "provenance": "Market/funding/spec figures include as_of_date and sources[] URLs; estimates are explicitly tagged."
+  },
+  "collections": {
+    "countries.json": {
+      "required_fields": ["country_code", "iso3", "name_en", "region", "lat", "lng", "market_tier", "policy_maturity", "as_of_date"]
+    },
+    "robots.json": {
+      "required_fields": ["id", "name", "company", "country_code", "city", "lat", "lng", "form_factor", "commercialization_stage", "official_url"]
+    },
+    "institutions.json": {
+      "required_fields": ["openalex_id", "name", "country_code", "city", "lat", "lng", "type"]
+    },
+    "papers.json": {
+      "required_fields": ["id", "title", "year", "url", "category", "authors", "institution_ids", "country_codes", "source"]
+    },
+    "opensource.json": {
+      "required_fields": ["id", "name", "repo_url", "category", "license", "org", "country_code", "lat", "lng"]
+    },
+    "investments.json": {
+      "required_fields": ["id", "entity", "country_code", "city", "lat", "lng", "round_type", "date", "source_url"]
+    },
+    "policies.json": {
+      "required_fields": ["id", "title", "country_code", "lat", "lng", "policy_type", "year", "status", "source_url"]
+    },
+    "media_channels.json": {
+      "required_fields": ["id", "name", "platform", "category", "country_code", "url", "language"]
+    },
+    "glossary.json": {
+      "required_fields": ["id", "i18n_key", "term_en", "term_ko", "category", "definition_en", "definition_ko", "is_standard_iso"]
+    }
+  }
+}

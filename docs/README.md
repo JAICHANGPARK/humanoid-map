@@ -1,0 +1,46 @@
+# Global Humanoid Map — 전체 리서치 문서 인덱스 (`docs/`)
+
+> 라이브 웹 서비스 (GitHub Pages): **https://jaichangpark.github.io/humanoid-map/**  
+> GitHub 저장소: **https://github.com/JAICHANGPARK/humanoid-map**  
+> 데이터 기준일(`as_of_date`): `2026-12-30`
+
+이 폴더에는 **전 세계 휴머노이드 로봇 생태계 지도** 구축을 위해 수행한 모든 사전 딥리서치 보고서, 출처·데이터 사전, 분류 체계가 정리되어 있습니다.
+
+## 1. 리서치 보고서 목록
+
+| 번호 | 문서 | 핵심 내용 |
+| :---: | :--- | :--- |
+| 00 | [00-executive-summary-and-architecture.md](./00-executive-summary-and-architecture.md) | 총괄 요약, 6개 레이어 지도 설계, GeoJSON 아키텍처, 30개 언어 i18n 전략 |
+| 01 | [01-research-landscape-and-papers.md](./01-research-landscape-and-papers.md) | OpenAlex/arXiv 실측 국가·기관별 논문 통계, Top 20 대학·연구소 좌표, 인용 논문 URL |
+| 02 | [02-opensource-and-repositories.md](./02-opensource-and-repositories.md) | 오픈 하드웨어, 시뮬레이션/RL, WBC, VLA, 데이터셋, 텔레옵 36개 저장소 |
+| 03 | [03-global-market-size-and-robots.md](./03-global-market-size-and-robots.md) | Goldman Sachs·Morgan Stanley·TrendForce 시장 전망, BOM 구조, 51개 로봇 디렉토리 |
+| 04 | [04-global-investment-and-funding.md](./04-global-investment-and-funding.md) | 글로벌 메가 라운드·M&A·IPO·국부펀드 36건 및 크로스보더 자본 흐름 |
+| 05 | [05-global-policies-and-regulations.md](./05-global-policies-and-regulations.md) | 각국 정책(중국 MIIT, 한국 K-휴머노이드, EU 2023/1230 등) 및 `ISO 10218:2025` / `ISO 25785-1` |
+| 06 | [06-social-youtube-and-media-hub.md](./06-social-youtube-and-media-hub.md) | 공식 OEM·연구소 YouTube, 팟캐스트, 뉴스레터, 커뮤니티, Tier-1 학회/서밋 42개 |
+| 07 | [07-robotics-taxonomy-and-glossary.md](./07-robotics-taxonomy-and-glossary.md) | 로봇·로보틱스·휴머노이드·안드로이드·**치타로이드(Cheetaroid)** 분류 체계 및 다국어 전략 |
+| 08 | [08-data-dictionary-and-sources.md](./08-data-dictionary-and-sources.md) | JSON/GeoJSON 전체 데이터 사전, OpenAlex/arXiv 수집 쿼리·약관, 30개 언어 로케일 매트릭스 |
+
+## 2. 데이터셋 요약 (`data/`, `i18n/`)
+
+| 항목 | 건수 | 연동 파일 |
+| :--- | ---: | :--- |
+| 국가 (Macro Indicators) | 28 | `../data/countries.json`, `../data/geo/countries.geojson` |
+| 휴머노이드 & 치타로이드 참조 로봇 | 51 | `../data/robots.json`, `../data/geo/robots_and_companies.geojson` |
+| 대학 및 연구소 (OpenAlex ROR + WGS84) | 100 | `../data/institutions.json`, `../data/geo/institutions.geojson` |
+| 논문 (Curated 12 + OpenAlex 127 + arXiv 51) | 190 | `../data/papers.json` |
+| 오픈소스 리포지토리 | 36 | `../data/opensource.json` |
+| 투자 라운드 · M&A · IPO · 공공 프로그램 | 36 | `../data/investments.json` |
+| 정책 · 규제 · 국제표준 | 26 | `../data/policies.json` |
+| 소셜 · YouTube · 팟캐스트 · 학회 | 42 | `../data/media_channels.json` |
+| 로보틱스 용어사전 | 36 | `../data/glossary.json` |
+| 지원 언어 (RTL 3개 포함) | 30 | `../i18n/locales.json`, `../i18n/glossary-30lang.json` |
+| 통합 GeoJSON 피처 | 277 | `../data/geo/global_all_layers.geojson` |
+
+## 3. 자동 검증 및 재현
+
+```bash
+python3 scripts/build_research_datasets.py
+python3 scripts/validate_data.py
+```
+
+라이브 웹 서비스(`web/`) 빌드 시 `scripts/sync_web_assets.py`가 `data/`, `i18n/`, `docs/`를 단일 진실 공급원(Single Source of Truth)으로 삼아 자동 동기화합니다.

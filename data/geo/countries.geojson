@@ -1,0 +1,1057 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -98.5795,
+          39.8283
+        ]
+      },
+      "properties": {
+        "country_code": "US",
+        "iso3": "USA",
+        "name_en": "United States",
+        "native_name": "United States",
+        "region": "North America",
+        "lat": 39.8283,
+        "lng": -98.5795,
+        "market_tier": "Tier 1 Leader",
+        "policy_maturity": "market_led",
+        "flagship_initiatives": [
+          "NSF/DARPA Physical AI",
+          "ANSI/A3 R15.06-2025",
+          "Private Mega-VC Ecosystem"
+        ],
+        "as_of_date": "2026-12-30",
+        "humanoid_works_2020_2026": 11857,
+        "locomotion_works_2020_2026": 4973,
+        "manipulation_works_2020_2026": 13879,
+        "mapped_institutions_count": 26,
+        "tracked_robots_count": 9,
+        "tracked_companies_count": 9,
+        "tracked_opensource_count": 19,
+        "tracked_policies_count": 1,
+        "tracked_funding_rounds_count": 9,
+        "tracked_funding_usd_m": 6810.0,
+        "layer": "country"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          104.1954,
+          35.8617
+        ]
+      },
+      "properties": {
+        "country_code": "CN",
+        "iso3": "CHN",
+        "name_en": "China",
+        "native_name": "中国",
+        "region": "East Asia",
+        "lat": 35.8617,
+        "lng": 104.1954,
+        "market_tier": "Tier 1 Leader",
+        "policy_maturity": "state_driven",
+        "flagship_initiatives": [
+          "MIIT Guiding Opinions",
+          "Humanoid Standard System (2028)",
+          "Beijing/Shanghai Innovation Centers"
+        ],
+        "as_of_date": "2026-12-30",
+        "humanoid_works_2020_2026": 12674,
+        "locomotion_works_2020_2026": 8064,
+        "manipulation_works_2020_2026": 24264,
+        "mapped_institutions_count": 28,
+        "tracked_robots_count": 15,
+        "tracked_companies_count": 13,
+        "tracked_opensource_count": 4,
+        "tracked_policies_count": 3,
+        "tracked_funding_rounds_count": 13,
+        "tracked_funding_usd_m": 2928.0,
+        "layer": "country"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.7669,
+          36.5041
+        ]
+      },
+      "properties": {
+        "country_code": "KR",
+        "iso3": "KOR",
+        "name_en": "South Korea",
+        "native_name": "대한민국",
+        "region": "East Asia",
+        "lat": 36.5041,
+        "lng": 127.7669,
+        "market_tier": "Tier 1 Challenger",
+        "policy_maturity": "consortium_led",
+        "flagship_initiatives": [
+          "K-Humanoid Alliance (KRW 1T+)",
+          "2026 Humanoid Safety Guidelines",
+          "Hyundai/Samsung Ecosystem"
+        ],
+        "as_of_date": "2026-12-30",
+        "humanoid_works_2020_2026": 2354,
+        "locomotion_works_2020_2026": 960,
+        "manipulation_works_2020_2026": 2973,
+        "mapped_institutions_count": 2,
+        "tracked_robots_count": 7,
+        "tracked_companies_count": 7,
+        "tracked_opensource_count": 1,
+        "tracked_policies_count": 2,
+        "tracked_funding_rounds_count": 3,
+        "tracked_funding_usd_m": 1005.0,
+        "layer": "country"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          138.2529,
+          36.2048
+        ]
+      },
+      "properties": {
+        "country_code": "JP",
+        "iso3": "JPN",
+        "name_en": "Japan",
+        "native_name": "日本",
+        "region": "East Asia",
+        "lat": 36.2048,
+        "lng": 138.2529,
+        "market_tier": "Tier 1 Supply Chain & R&D",
+        "policy_maturity": "society_centric",
+        "flagship_initiatives": [
+          "Moonshot Goal 3",
+          "NEDO Robotics",
+          "Precision Actuator Dominance"
+        ],
+        "as_of_date": "2026-12-30",
+        "humanoid_works_2020_2026": 4061,
+        "locomotion_works_2020_2026": 3228,
+        "manipulation_works_2020_2026": 5592,
+        "mapped_institutions_count": 5,
+        "tracked_robots_count": 4,
+        "tracked_companies_count": 4,
+        "tracked_opensource_count": 0,
+        "tracked_policies_count": 1,
+        "tracked_funding_rounds_count": 1,
+        "tracked_funding_usd_m": 200.0,
+        "layer": "country"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.4515,
+          51.1657
+        ]
+      },
+      "properties": {
+        "country_code": "DE",
+        "iso3": "DEU",
+        "name_en": "Germany",
+        "native_name": "Deutschland",
+        "region": "Europe",
+        "lat": 51.1657,
+        "lng": 10.4515,
+        "market_tier": "Tier 1 Europe Hub",
+        "policy_maturity": "coordinated_rd",
+        "flagship_initiatives": [
+          "Robotics Institute Germany (RIG)",
+          "EU Machinery Regulation 2023/1230",
+          "Industry 4.0/5.0"
+        ],
+        "as_of_date": "2026-12-30",
+        "humanoid_works_2020_2026": 4844,
+        "locomotion_works_2020_2026": 1296,
+        "manipulation_works_2020_2026": 5481,
+        "mapped_institutions_count": 4,
+        "tracked_robots_count": 1,
+        "tracked_companies_count": 1,
+        "tracked_opensource_count": 0,
+        "tracked_policies_count": 1,
+        "tracked_funding_rounds_count": 2,
+        "tracked_funding_usd_m": 1422.0,
+        "layer": "country"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -2.0,
+          54.0
+        ]
+      },
+      "properties": {
+        "country_code": "GB",
+        "iso3": "GBR",
+        "name_en": "United Kingdom",
+        "native_name": "United Kingdom",
+        "region": "Europe",
+        "lat": 54.0,
+        "lng": -2.0,
+        "market_tier": "Tier 2 R&D & AI Hub",
+        "policy_maturity": "rd_translation",
+        "flagship_initiatives": [
+          "ARIA Robot Dexterity & Locomotion",
+          "Google DeepMind London",
+          "UK Industrial Strategy"
+        ],
+        "as_of_date": "2026-12-30",
+        "humanoid_works_2020_2026": 5227,
+        "locomotion_works_2020_2026": 1269,
+        "manipulation_works_2020_2026": 4334,
+        "mapped_institutions_count": 9,
+        "tracked_robots_count": 2,
+        "tracked_companies_count": 2,
+        "tracked_opensource_count": 3,
+        "tracked_policies_count": 1,
+        "tracked_funding_rounds_count": 1,
+        "tracked_funding_usd_m": 50.0,
+        "layer": "country"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.2137,
+          46.2276
+        ]
+      },
+      "properties": {
+        "country_code": "FR",
+        "iso3": "FRA",
+        "name_en": "France",
+        "native_name": "France",
+        "region": "Europe",
+        "lat": 46.2276,
+        "lng": 2.2137,
+        "market_tier": "Tier 2 Open Source & AI Hub",
+        "policy_maturity": "sovereign_rd",
+        "flagship_initiatives": [
+          "France 2030",
+          "PEPR Robotics",
+          "Hugging Face LeRobot Ecosystem"
+        ],
+        "as_of_date": "2026-12-30",
+        "humanoid_works_2020_2026": 2717,
+        "locomotion_works_2020_2026": 729,
+        "manipulation_works_2020_2026": 1792,
+        "mapped_institutions_count": 4,
+        "tracked_robots_count": 2,
+        "tracked_companies_count": 2,
+        "tracked_opensource_count": 6,
+        "tracked_policies_count": 1,
+        "tracked_funding_rounds_count": 1,
+        "tracked_funding_usd_m": 37.0,
+        "layer": "country"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.5674,
+          41.8719
+        ]
+      },
+      "properties": {
+        "country_code": "IT",
+        "iso3": "ITA",
+        "name_en": "Italy",
+        "native_name": "Italia",
+        "region": "Europe",
+        "lat": 41.8719,
+        "lng": 12.5674,
+        "market_tier": "Tier 2 Research Hub",
+        "policy_maturity": "coordinated_rd",
+        "flagship_initiatives": [
+          "IIT iCub / ergoCub",
+          "PNRR Robotics",
+          "EU Horizon Europe"
+        ],
+        "as_of_date": "2026-12-30",
+        "humanoid_works_2020_2026": 3639,
+        "locomotion_works_2020_2026": 952,
+        "manipulation_works_2020_2026": 3139,
+        "mapped_institutions_count": 3,
+        "tracked_robots_count": 2,
+        "tracked_companies_count": 2,
+        "tracked_opensource_count": 1,
+        "tracked_policies_count": 1,
+        "tracked_funding_rounds_count": 0,
+        "tracked_funding_usd_m": 0.0,
+        "layer": "country"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.2275,
+          46.8182
+        ]
+      },
+      "properties": {
+        "country_code": "CH",
+        "iso3": "CHE",
+        "name_en": "Switzerland",
+        "native_name": "Schweiz / Suisse",
+        "region": "Europe",
+        "lat": 46.8182,
+        "lng": 8.2275,
+        "market_tier": "Tier 2 Research & Standards Hub",
+        "policy_maturity": "standards_and_rd",
+        "flagship_initiatives": [
+          "ETH RSL / EPFL",
+          "ISO/TC 299 HQ (Geneva)",
+          "Precision Drive Supply Chain"
+        ],
+        "as_of_date": "2026-12-30",
+        "humanoid_works_2020_2026": 1290,
+        "locomotion_works_2020_2026": 518,
+        "manipulation_works_2020_2026": 1163,
+        "mapped_institutions_count": 2,
+        "tracked_robots_count": 1,
+        "tracked_companies_count": 1,
+        "tracked_opensource_count": 1,
+        "tracked_policies_count": 3,
+        "tracked_funding_rounds_count": 0,
+        "tracked_funding_usd_m": 0.0,
+        "layer": "country"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          8.4689,
+          60.472
+        ]
+      },
+      "properties": {
+        "country_code": "NO",
+        "iso3": "NOR",
+        "name_en": "Norway",
+        "native_name": "Norge",
+        "region": "Europe",
+        "lat": 60.472,
+        "lng": 8.4689,
+        "market_tier": "Tier 2 Commercial Pioneer",
+        "policy_maturity": "market_led",
+        "flagship_initiatives": [
+          "1X Technologies (NEO)",
+          "EU/EEA Safety Alignment"
+        ],
+        "as_of_date": "2026-12-30",
+        "humanoid_works_2020_2026": 543,
+        "locomotion_works_2020_2026": 136,
+        "manipulation_works_2020_2026": 301,
+        "mapped_institutions_count": 0,
+        "tracked_robots_count": 1,
+        "tracked_companies_count": 1,
+        "tracked_opensource_count": 0,
+        "tracked_policies_count": 0,
+        "tracked_funding_rounds_count": 1,
+        "tracked_funding_usd_m": 100.0,
+        "layer": "country"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.7492,
+          40.4637
+        ]
+      },
+      "properties": {
+        "country_code": "ES",
+        "iso3": "ESP",
+        "name_en": "Spain",
+        "native_name": "España",
+        "region": "Europe",
+        "lat": 40.4637,
+        "lng": -3.7492,
+        "market_tier": "Tier 2 Research & OEM",
+        "policy_maturity": "eu_aligned",
+        "flagship_initiatives": [
+          "PAL Robotics (Barcelona)",
+          "CSIC-UPC IRI"
+        ],
+        "as_of_date": "2026-12-30",
+        "humanoid_works_2020_2026": 1679,
+        "locomotion_works_2020_2026": 372,
+        "manipulation_works_2020_2026": 1343,
+        "mapped_institutions_count": 0,
+        "tracked_robots_count": 1,
+        "tracked_companies_count": 1,
+        "tracked_opensource_count": 0,
+        "tracked_policies_count": 1,
+        "tracked_funding_rounds_count": 0,
+        "tracked_funding_usd_m": 0.0,
+        "layer": "country"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.2913,
+          52.1326
+        ]
+      },
+      "properties": {
+        "country_code": "NL",
+        "iso3": "NLD",
+        "name_en": "Netherlands",
+        "native_name": "Nederland",
+        "region": "Europe",
+        "lat": 52.1326,
+        "lng": 5.2913,
+        "market_tier": "Tier 2 Research Hub",
+        "policy_maturity": "eu_aligned",
+        "flagship_initiatives": [
+          "TU Delft / Twente / Eindhoven",
+          "NL AIC"
+        ],
+        "as_of_date": "2026-12-30",
+        "humanoid_works_2020_2026": 1675,
+        "locomotion_works_2020_2026": 420,
+        "manipulation_works_2020_2026": 845,
+        "mapped_institutions_count": 3,
+        "tracked_robots_count": 0,
+        "tracked_companies_count": 0,
+        "tracked_opensource_count": 0,
+        "tracked_policies_count": 1,
+        "tracked_funding_rounds_count": 0,
+        "tracked_funding_usd_m": 0.0,
+        "layer": "country"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          19.1451,
+          51.9194
+        ]
+      },
+      "properties": {
+        "country_code": "PL",
+        "iso3": "POL",
+        "name_en": "Poland",
+        "native_name": "Polska",
+        "region": "Europe",
+        "lat": 51.9194,
+        "lng": 19.1451,
+        "market_tier": "Tier 3 Emerging",
+        "policy_maturity": "eu_aligned",
+        "flagship_initiatives": [
+          "Clone Robotics (Biomimetic Androids)",
+          "EU Robotics Manufacturing Base"
+        ],
+        "as_of_date": "2026-12-30",
+        "humanoid_works_2020_2026": 808,
+        "locomotion_works_2020_2026": 150,
+        "manipulation_works_2020_2026": 281,
+        "mapped_institutions_count": 0,
+        "tracked_robots_count": 1,
+        "tracked_companies_count": 1,
+        "tracked_opensource_count": 0,
+        "tracked_policies_count": 0,
+        "tracked_funding_rounds_count": 0,
+        "tracked_funding_usd_m": 0.0,
+        "layer": "country"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          18.6435,
+          60.1282
+        ]
+      },
+      "properties": {
+        "country_code": "SE",
+        "iso3": "SWE",
+        "name_en": "Sweden",
+        "native_name": "Sverige",
+        "region": "Europe",
+        "lat": 60.1282,
+        "lng": 18.6435,
+        "market_tier": "Tier 2 Industrial Automation",
+        "policy_maturity": "eu_aligned",
+        "flagship_initiatives": [
+          "ABB Robotics Heritage",
+          "KTH Royal Institute of Technology"
+        ],
+        "as_of_date": "2026-12-30",
+        "humanoid_works_2020_2026": 1055,
+        "locomotion_works_2020_2026": 100,
+        "manipulation_works_2020_2026": 963,
+        "mapped_institutions_count": 1,
+        "tracked_robots_count": 0,
+        "tracked_companies_count": 0,
+        "tracked_opensource_count": 0,
+        "tracked_policies_count": 0,
+        "tracked_funding_rounds_count": 0,
+        "tracked_funding_usd_m": 0.0,
+        "layer": "country"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.7482,
+          61.9241
+        ]
+      },
+      "properties": {
+        "country_code": "FI",
+        "iso3": "FIN",
+        "name_en": "Finland",
+        "native_name": "Suomi",
+        "region": "Europe",
+        "lat": 61.9241,
+        "lng": 25.7482,
+        "market_tier": "Tier 3 Research",
+        "policy_maturity": "eu_aligned",
+        "flagship_initiatives": [
+          "Aalto University Robotics",
+          "Industrial Automation R&D"
+        ],
+        "as_of_date": "2026-12-30",
+        "humanoid_works_2020_2026": 733,
+        "locomotion_works_2020_2026": 46,
+        "manipulation_works_2020_2026": 490,
+        "mapped_institutions_count": 0,
+        "tracked_robots_count": 0,
+        "tracked_companies_count": 0,
+        "tracked_opensource_count": 0,
+        "tracked_policies_count": 0,
+        "tracked_funding_rounds_count": 0,
+        "tracked_funding_usd_m": 0.0,
+        "layer": "country"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.4699,
+          50.5039
+        ]
+      },
+      "properties": {
+        "country_code": "BE",
+        "iso3": "BEL",
+        "name_en": "Belgium",
+        "native_name": "België / Belgique",
+        "region": "Europe",
+        "lat": 50.5039,
+        "lng": 4.4699,
+        "market_tier": "Tier 2 Regulatory Hub",
+        "policy_maturity": "eu_regulator",
+        "flagship_initiatives": [
+          "EU Institutions (Brussels)",
+          "Machinery Reg 2023/1230",
+          "euRobotics"
+        ],
+        "as_of_date": "2026-12-30",
+        "humanoid_works_2020_2026": 459,
+        "locomotion_works_2020_2026": 171,
+        "manipulation_works_2020_2026": 396,
+        "mapped_institutions_count": 0,
+        "tracked_robots_count": 0,
+        "tracked_companies_count": 0,
+        "tracked_opensource_count": 0,
+        "tracked_policies_count": 2,
+        "tracked_funding_rounds_count": 0,
+        "tracked_funding_usd_m": 0.0,
+        "layer": "country"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -106.3468,
+          56.1304
+        ]
+      },
+      "properties": {
+        "country_code": "CA",
+        "iso3": "CAN",
+        "name_en": "Canada",
+        "native_name": "Canada",
+        "region": "North America",
+        "lat": 56.1304,
+        "lng": -106.3468,
+        "market_tier": "Tier 2 AI & Humanoid",
+        "policy_maturity": "public_private",
+        "flagship_initiatives": [
+          "Pan-Canadian AI Strategy",
+          "Sanctuary AI (Vancouver)",
+          "University of Toronto / Waterloo"
+        ],
+        "as_of_date": "2026-12-30",
+        "humanoid_works_2020_2026": 2146,
+        "locomotion_works_2020_2026": 636,
+        "manipulation_works_2020_2026": 1836,
+        "mapped_institutions_count": 3,
+        "tracked_robots_count": 1,
+        "tracked_companies_count": 1,
+        "tracked_opensource_count": 0,
+        "tracked_policies_count": 1,
+        "tracked_funding_rounds_count": 1,
+        "tracked_funding_usd_m": 58.5,
+        "layer": "country"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8198,
+          1.3521
+        ]
+      },
+      "properties": {
+        "country_code": "SG",
+        "iso3": "SGP",
+        "name_en": "Singapore",
+        "native_name": "Singapore",
+        "region": "Southeast Asia",
+        "lat": 1.3521,
+        "lng": 103.8198,
+        "market_tier": "Tier 2 Testbed & Research Hub",
+        "policy_maturity": "state_testbed",
+        "flagship_initiatives": [
+          "National Robotics Programme (NRP)",
+          "Open-RMF",
+          "NUS / NTU"
+        ],
+        "as_of_date": "2026-12-30",
+        "humanoid_works_2020_2026": 1156,
+        "locomotion_works_2020_2026": 360,
+        "manipulation_works_2020_2026": 1876,
+        "mapped_institutions_count": 2,
+        "tracked_robots_count": 0,
+        "tracked_companies_count": 0,
+        "tracked_opensource_count": 1,
+        "tracked_policies_count": 1,
+        "tracked_funding_rounds_count": 1,
+        "tracked_funding_usd_m": 300.0,
+        "layer": "country"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.9605,
+          23.6978
+        ]
+      },
+      "properties": {
+        "country_code": "TW",
+        "iso3": "TWN",
+        "name_en": "Taiwan",
+        "native_name": "臺灣",
+        "region": "East Asia",
+        "lat": 23.6978,
+        "lng": 120.9605,
+        "market_tier": "Tier 1 Component & Chip Hub",
+        "policy_maturity": "industrial_policy",
+        "flagship_initiatives": [
+          "TSMC AI Compute",
+          "Foxconn/Delta Robotics Supply Chain",
+          "Precision Bearings/Sensors"
+        ],
+        "as_of_date": "2026-12-30",
+        "humanoid_works_2020_2026": 629,
+        "locomotion_works_2020_2026": 215,
+        "manipulation_works_2020_2026": 814,
+        "mapped_institutions_count": 0,
+        "tracked_robots_count": 0,
+        "tracked_companies_count": 0,
+        "tracked_opensource_count": 0,
+        "tracked_policies_count": 1,
+        "tracked_funding_rounds_count": 0,
+        "tracked_funding_usd_m": 0.0,
+        "layer": "country"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.1694,
+          22.3193
+        ]
+      },
+      "properties": {
+        "country_code": "HK",
+        "iso3": "HKG",
+        "name_en": "Hong Kong",
+        "native_name": "香港",
+        "region": "East Asia",
+        "lat": 22.3193,
+        "lng": 114.1694,
+        "market_tier": "Tier 2 Research & Capital Hub",
+        "policy_maturity": "rd_hub",
+        "flagship_initiatives": [
+          "CUHK / HKUST / HKU Robotics",
+          "HKEX Listing Venue (UBTECH)"
+        ],
+        "as_of_date": "2026-12-30",
+        "humanoid_works_2020_2026": 1518,
+        "locomotion_works_2020_2026": 415,
+        "manipulation_works_2020_2026": 2533,
+        "mapped_institutions_count": 4,
+        "tracked_robots_count": 0,
+        "tracked_companies_count": 0,
+        "tracked_opensource_count": 0,
+        "tracked_policies_count": 0,
+        "tracked_funding_rounds_count": 0,
+        "tracked_funding_usd_m": 0.0,
+        "layer": "country"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.9629,
+          20.5937
+        ]
+      },
+      "properties": {
+        "country_code": "IN",
+        "iso3": "IND",
+        "name_en": "India",
+        "native_name": "भारत",
+        "region": "South Asia",
+        "lat": 20.5937,
+        "lng": 78.9629,
+        "market_tier": "Tier 2 Emerging Hub",
+        "policy_maturity": "emerging_strategy",
+        "flagship_initiatives": [
+          "MeitY National Robotics Strategy",
+          "IndiaAI Mission",
+          "IITs / Addverb / Muks"
+        ],
+        "as_of_date": "2026-12-30",
+        "humanoid_works_2020_2026": 2586,
+        "locomotion_works_2020_2026": 932,
+        "manipulation_works_2020_2026": 1922,
+        "mapped_institutions_count": 0,
+        "tracked_robots_count": 2,
+        "tracked_companies_count": 2,
+        "tracked_opensource_count": 0,
+        "tracked_policies_count": 1,
+        "tracked_funding_rounds_count": 1,
+        "tracked_funding_usd_m": 1200.0,
+        "layer": "country"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          133.7751,
+          -25.2744
+        ]
+      },
+      "properties": {
+        "country_code": "AU",
+        "iso3": "AUS",
+        "name_en": "Australia",
+        "native_name": "Australia",
+        "region": "Oceania",
+        "lat": -25.2744,
+        "lng": 133.7751,
+        "market_tier": "Tier 2 Field Robotics",
+        "policy_maturity": "national_strategy",
+        "flagship_initiatives": [
+          "National Robotics Strategy",
+          "CSIRO Data61",
+          "QUT Centre for Robotics"
+        ],
+        "as_of_date": "2026-12-30",
+        "humanoid_works_2020_2026": 1713,
+        "locomotion_works_2020_2026": 276,
+        "manipulation_works_2020_2026": 1367,
+        "mapped_institutions_count": 0,
+        "tracked_robots_count": 0,
+        "tracked_companies_count": 0,
+        "tracked_opensource_count": 0,
+        "tracked_policies_count": 1,
+        "tracked_funding_rounds_count": 0,
+        "tracked_funding_usd_m": 0.0,
+        "layer": "country"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          34.8516,
+          31.0461
+        ]
+      },
+      "properties": {
+        "country_code": "IL",
+        "iso3": "ISR",
+        "name_en": "Israel",
+        "native_name": "ישראל",
+        "region": "MENA",
+        "lat": 31.0461,
+        "lng": 34.8516,
+        "market_tier": "Tier 2 Deep-Tech & AI",
+        "policy_maturity": "startup_ecosystem",
+        "flagship_initiatives": [
+          "Mentee Robotics ($900M Mobileye Acq.)",
+          "Technion / Tel Aviv Univ."
+        ],
+        "as_of_date": "2026-12-30",
+        "humanoid_works_2020_2026": 365,
+        "locomotion_works_2020_2026": 107,
+        "manipulation_works_2020_2026": 237,
+        "mapped_institutions_count": 1,
+        "tracked_robots_count": 1,
+        "tracked_companies_count": 1,
+        "tracked_opensource_count": 0,
+        "tracked_policies_count": 1,
+        "tracked_funding_rounds_count": 1,
+        "tracked_funding_usd_m": 900.0,
+        "layer": "country"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          45.0792,
+          23.8859
+        ]
+      },
+      "properties": {
+        "country_code": "SA",
+        "iso3": "SAU",
+        "name_en": "Saudi Arabia",
+        "native_name": "المملكة العربية السعودية",
+        "region": "MENA",
+        "lat": 23.8859,
+        "lng": 45.0792,
+        "market_tier": "Tier 2 Sovereign Capital & Pilot",
+        "policy_maturity": "sovereign_driven",
+        "flagship_initiatives": [
+          "Vision 2030 / NEOM",
+          "Aramco Prosperity7",
+          "QSS Sara & Muhammad"
+        ],
+        "as_of_date": "2026-12-30",
+        "humanoid_works_2020_2026": 573,
+        "locomotion_works_2020_2026": 47,
+        "manipulation_works_2020_2026": 209,
+        "mapped_institutions_count": 1,
+        "tracked_robots_count": 1,
+        "tracked_companies_count": 1,
+        "tracked_opensource_count": 0,
+        "tracked_policies_count": 1,
+        "tracked_funding_rounds_count": 1,
+        "tracked_funding_usd_m": 1000.0,
+        "layer": "country"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          53.8478,
+          23.4241
+        ]
+      },
+      "properties": {
+        "country_code": "AE",
+        "iso3": "ARE",
+        "name_en": "United Arab Emirates",
+        "native_name": "الإمارات العربية المتحدة",
+        "region": "MENA",
+        "lat": 23.4241,
+        "lng": 53.8478,
+        "market_tier": "Tier 2 Sovereign Capital & AI Hub",
+        "policy_maturity": "sovereign_driven",
+        "flagship_initiatives": [
+          "UAE AI Strategy 2031",
+          "MBZUAI Robotics",
+          "G42 / Smart City Pilots"
+        ],
+        "as_of_date": "2026-12-30",
+        "humanoid_works_2020_2026": 418,
+        "locomotion_works_2020_2026": 100,
+        "manipulation_works_2020_2026": 486,
+        "mapped_institutions_count": 0,
+        "tracked_robots_count": 0,
+        "tracked_companies_count": 0,
+        "tracked_opensource_count": 0,
+        "tracked_policies_count": 1,
+        "tracked_funding_rounds_count": 0,
+        "tracked_funding_usd_m": 0.0,
+        "layer": "country"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.2433,
+          38.9637
+        ]
+      },
+      "properties": {
+        "country_code": "TR",
+        "iso3": "TUR",
+        "name_en": "Türkiye",
+        "native_name": "Türkiye",
+        "region": "MENA & Europe",
+        "lat": 38.9637,
+        "lng": 35.2433,
+        "market_tier": "Tier 3 Emerging R&D",
+        "policy_maturity": "emerging",
+        "flagship_initiatives": [
+          "Active Academic Robotics Output",
+          "AKINROBOTICS / Industrial Hubs"
+        ],
+        "as_of_date": "2026-12-30",
+        "humanoid_works_2020_2026": 1615,
+        "locomotion_works_2020_2026": 353,
+        "manipulation_works_2020_2026": 499,
+        "mapped_institutions_count": 0,
+        "tracked_robots_count": 0,
+        "tracked_companies_count": 0,
+        "tracked_opensource_count": 0,
+        "tracked_policies_count": 0,
+        "tracked_funding_rounds_count": 0,
+        "tracked_funding_usd_m": 0.0,
+        "layer": "country"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -51.9253,
+          -14.235
+        ]
+      },
+      "properties": {
+        "country_code": "BR",
+        "iso3": "BRA",
+        "name_en": "Brazil",
+        "native_name": "Brasil",
+        "region": "Latin America",
+        "lat": -14.235,
+        "lng": -51.9253,
+        "market_tier": "Tier 3 Emerging",
+        "policy_maturity": "emerging",
+        "flagship_initiatives": [
+          "USP / Unicamp Robotics Labs",
+          "Industrial Automation Adoption"
+        ],
+        "as_of_date": "2026-12-30",
+        "humanoid_works_2020_2026": 800,
+        "locomotion_works_2020_2026": 295,
+        "manipulation_works_2020_2026": 496,
+        "mapped_institutions_count": 0,
+        "tracked_robots_count": 0,
+        "tracked_companies_count": 0,
+        "tracked_opensource_count": 0,
+        "tracked_policies_count": 0,
+        "tracked_funding_rounds_count": 0,
+        "tracked_funding_usd_m": 0.0,
+        "layer": "country"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -102.5528,
+          23.6345
+        ]
+      },
+      "properties": {
+        "country_code": "MX",
+        "iso3": "MEX",
+        "name_en": "Mexico",
+        "native_name": "México",
+        "region": "Latin America",
+        "lat": 23.6345,
+        "lng": -102.5528,
+        "market_tier": "Tier 3 Manufacturing Deployment",
+        "policy_maturity": "emerging",
+        "flagship_initiatives": [
+          "Nearshoring Auto/Electronics Manufacturing Hub"
+        ],
+        "as_of_date": "2026-12-30",
+        "humanoid_works_2020_2026": 423,
+        "locomotion_works_2020_2026": 241,
+        "manipulation_works_2020_2026": 276,
+        "mapped_institutions_count": 0,
+        "tracked_robots_count": 0,
+        "tracked_companies_count": 0,
+        "tracked_opensource_count": 0,
+        "tracked_policies_count": 0,
+        "tracked_funding_rounds_count": 0,
+        "tracked_funding_usd_m": 0.0,
+        "layer": "country"
+      }
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+export type LayerKey =
+  | 'country'
+  | 'robot_oem'
+  | 'institution'
+  | 'opensource'
+  | 'investment'
+  | 'policy';
+
+export type ViewTab =
+  | 'map'
+  | 'robots'
+  | 'research'
+  | 'opensource'
+  | 'capital'
+  | 'media'
+  | 'docs';
+
+export interface CountryRecord {
+  country_code: string;
+  iso3: string;
+  name_en: string;
+  native_name?: string;
+  region: string;
+  lat: number;
+  lng: number;
+  market_tier: string;
+  policy_maturity: string;
+  flagship_initiatives: string[];
+  humanoid_works_2020_2026: number;
+  locomotion_works_2020_2026: number;
+  manipulation_works_2020_2026: number;
+  mapped_institutions_count: number;
+  tracked_robots_count: number;
+  tracked_companies_count: number;
+  tracked_opensource_count: number;
+  tracked_policies_count: number;
+  tracked_funding_rounds_count: number;
+  tracked_funding_usd_m: number;
+  as_of_date: string;
+}
+
+export interface RobotRecord {
+  id: string;
+  name: string;
+  company: string;
+  country_code: string;
+  city: string;
+  lat: number;
+  lng: number;
+  form_factor: string;
+  dof: number | null;
+  height_cm: number | null;
+  weight_kg: number | null;
+  payload_kg: number | null;
+  estimated_price_usd: string | null;
+  commercialization_stage: string;
+  official_url: string;
+  video_url?: string;
+  notes?: string;
+}
+
+export interface InstitutionRecord {
+  openalex_id: string;
+  ror: string | null;
+  name: string;
+  country_code: string;
+  city: string;
+  country_name?: string;
+  lat: number;
+  lng: number;
+  type: string;
+  humanoid_works_2020_2026: number;
+  locomotion_works_2020_2026: number;
+  total_works_count: number;
+  total_cited_by_count: number;
+  notable_labs: string[];
+  notable_researchers: string[];
+  homepage_url: string | null;
+}
+
+export interface PaperRecord {
+  id: string;
+  title: string;
+  year: number | null;
+  published_date: string | null;
+  citations: number | null;
+  url: string;
+  doi: string | null;
+  arxiv_id: string | null;
+  category: string;
+  authors: string[];
+  institution_ids: string[];
+  country_codes: string[];
+  source: 'curated_landmark' | 'openalex' | 'arxiv' | string;
+}
+
+export interface OpenSourceRecord {
+  id: string;
+  name: string;
+  repo_url: string;
+  category: string;
+  license: string;
+  org: string;
+  country_code: string;
+  city: string;
+  lat: number;
+  lng: number;
+  language: string;
+  platforms: string[];
+  summary: string;
+}
+
+export interface InvestmentRecord {
+  id: string;
+  entity: string;
+  country_code: string;
+  city: string;
+  lat: number;
+  lng: number;
+  round_type: string;
+  amount_usd_m: number | null;
+  valuation_usd_m: number | null;
+  date: string;
+  lead_investors: string[];
+  source_url: string;
+}
+
+export interface PolicyRecord {
+  id: string;
+  title: string;
+  country_code: string;
+  lat: number;
+  lng: number;
+  policy_type: string;
+  year: number;
+  status: string;
+  summary: string;
+  source_url: string;
+}
+
+export interface MediaChannelRecord {
+  id: string;
+  name: string;
+  platform: string;
+  category: string;
+  country_code: string;
+  city?: string;
+  lat?: number;
+  lng?: number;
+  language: string;
+  url: string;
+  notes: string;
+}
+
+export interface GlossaryRecord {
+  id: string;
+  i18n_key: string;
+  term_en: string;
+  term_ko: string;
+  category: string;
+  is_standard_iso: boolean;
+  iso_ref: string | null;
+  regional_note?: string;
+  definition_en: string;
+  definition_ko: string;
+  related_terms: string[];
+}
+
+export interface LocaleMeta {
+  code: string;
+  name_en: string;
+  name_native: string;
+  script: string;
+  dir: 'ltr' | 'rtl';
+  region: string;
+  fallback: string;
+}
+
+export interface LocalesFile {
+  default_locale: string;
+  rtl_locales: string[];
+  total_locales: number;
+  locales: LocaleMeta[];
+}
+
+export interface Glossary30LangFile {
+  locale_count: number;
+  locales: string[];
+  ui_labels: Record<string, Record<string, string>>;
+  terms: Record<string, Record<string, string>>;
+}
+
+export interface DocManifestEntry {
+  filename: string;
+  title: string;
+  size_bytes: number;
+}
+
+export interface SelectedEntity {
+  layer: LayerKey;
+  id: string;
+  lat: number;
+  lng: number;
+  country_code: string;
+}
+
+export interface GeoJsonPointFeature {
+  type: 'Feature';
+  geometry: {
+    type: 'Point';
+    coordinates: [number, number];
+  };
+  properties: Record<string, any>;
+}
+
+export interface GeoJsonFC {
+  type: 'FeatureCollection';
+  features: GeoJsonPointFeature[];
+}
+
+export interface HumanoidDatasetBundle {
+  countries: CountryRecord[];
+  robots: RobotRecord[];
+  institutions: InstitutionRecord[];
+  papers: PaperRecord[];
+  opensource: OpenSourceRecord[];
+  investments: InvestmentRecord[];
+  policies: PolicyRecord[];
+  media: MediaChannelRecord[];
+  glossary: GlossaryRecord[];
+  allLayersGeo: GeoJsonFC;
+  localesFile: LocalesFile;
+  glossary30: Glossary30LangFile;
+  docsManifest: DocManifestEntry[];
+}
+
+export const LAYER_META: Record<
+  LayerKey,
+  { color: string; glow: string; labelKey: string; fallbackLabel: string }
+> = {
+  country: {
+    color: '#38bdf8',
+    glow: 'rgba(56, 189, 248, 0.35)',
+    labelKey: 'layer_countries',
+    fallbackLabel: 'Countries',
+  },
+  robot_oem: {
+    color: '#a855f7',
+    glow: 'rgba(168, 85, 247, 0.35)',
+    labelKey: 'layer_robots',
+    fallbackLabel: 'Humanoid Robots',
+  },
+  institution: {
+    color: '#10b981',
+    glow: 'rgba(16, 185, 129, 0.35)',
+    labelKey: 'layer_institutions',
+    fallbackLabel: 'Universities & Labs',
+  },
+  opensource: {
+    color: '#f59e0b',
+    glow: 'rgba(245, 158, 11, 0.35)',
+    labelKey: 'layer_opensource',
+    fallbackLabel: 'Open Source',
+  },
+  investment: {
+    color: '#f43f5e',
+    glow: 'rgba(244, 63, 94, 0.35)',
+    labelKey: 'layer_investments',
+    fallbackLabel: 'Investments',
+  },
+  policy: {
+    color: '#6366f1',
+    glow: 'rgba(99, 102, 241, 0.35)',
+    labelKey: 'layer_policies',
+    fallbackLabel: 'Policies & Standards',
+  },
+};

@@ -1,0 +1,5156 @@
+[
+  {
+    "id": "curated-mit-cheetah-mpc-2018",
+    "title": "Dynamic Locomotion in the MIT Cheetah 3 Through Convex Model-Predictive Control",
+    "year": 2018,
+    "published_date": "2018-10-01",
+    "citations": 1400,
+    "url": "https://doi.org/10.1109/IROS.2018.8594448",
+    "doi": "10.1109/IROS.2018.8594448",
+    "arxiv_id": null,
+    "category": "quadruped_qdd_mpc",
+    "authors": [
+      "Jared Di Carlo",
+      "Patrick M. Wensing",
+      "Benjamin Katz",
+      "Gerardo Bledt",
+      "Sangbae Kim"
+    ],
+    "institution_ids": [
+      "I63966007"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "curated_landmark"
+  },
+  {
+    "id": "curated-mini-cheetah-2019",
+    "title": "Mini Cheetah: A Platform for Pushing the Limits of Dynamic Quadruped Control",
+    "year": 2019,
+    "published_date": "2019-05-01",
+    "citations": 950,
+    "url": "https://doi.org/10.1109/ICRA.2019.8793865",
+    "doi": "10.1109/ICRA.2019.8793865",
+    "arxiv_id": null,
+    "category": "quadruped_qdd_mpc",
+    "authors": [
+      "Benjamin Katz",
+      "Jared Di Carlo",
+      "Sangbae Kim"
+    ],
+    "institution_ids": [
+      "I63966007"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "curated_landmark"
+  },
+  {
+    "id": "curated-eth-anymal-rl-2019",
+    "title": "Learning agile and dynamic motor skills for legged robots",
+    "year": 2019,
+    "published_date": "2019-01-16",
+    "citations": 1800,
+    "url": "https://doi.org/10.1126/scirobotics.aau5872",
+    "doi": "10.1126/scirobotics.aau5872",
+    "arxiv_id": "1901.08652",
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Jemin Hwangbo",
+      "Joonho Lee",
+      "Alexey Dosovitskiy",
+      "Dario Bellicoso",
+      "Vassilios Tsounis",
+      "Vladlen Koltun",
+      "Marco Hutter"
+    ],
+    "institution_ids": [
+      "I35440088",
+      "I157485424"
+    ],
+    "country_codes": [
+      "CH",
+      "KR"
+    ],
+    "source": "curated_landmark"
+  },
+  {
+    "id": "curated-kaist-hound-2023",
+    "title": "HOUND: A High-Speed Quadruped Robot with Mixed-Integer Actuator Optimization",
+    "year": 2023,
+    "published_date": "2023-12-01",
+    "citations": 50,
+    "url": "https://arxiv.org/abs/2312.16368",
+    "doi": null,
+    "arxiv_id": "2312.16368",
+    "category": "quadruped_qdd_mpc",
+    "authors": [
+      "Young-Ha Shin",
+      "Seungwoo Hong",
+      "Sangwoo Woo",
+      "Jonghun Choe",
+      "Harim Son",
+      "Gisu Kim",
+      "Joon-Ha Kim",
+      "Kangkyu Lee",
+      "Juyong Lee",
+      "Hae-Won Park"
+    ],
+    "institution_ids": [
+      "I157485424"
+    ],
+    "country_codes": [
+      "KR"
+    ],
+    "source": "curated_landmark"
+  },
+  {
+    "id": "curated-oxe-2023",
+    "title": "Open X-Embodiment: Robotic Learning Datasets and RT-X Models",
+    "year": 2023,
+    "published_date": "2023-10-13",
+    "citations": 1200,
+    "url": "https://arxiv.org/abs/2310.08864",
+    "doi": null,
+    "arxiv_id": "2310.08864",
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Open X-Embodiment Collaboration"
+    ],
+    "institution_ids": [
+      "I1291425158",
+      "I97018004",
+      "I95457486",
+      "I74973139"
+    ],
+    "country_codes": [
+      "US",
+      "GB",
+      "DE",
+      "JP",
+      "KR"
+    ],
+    "source": "curated_landmark"
+  },
+  {
+    "id": "curated-openvla-2024",
+    "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+    "year": 2024,
+    "published_date": "2024-06-13",
+    "citations": 650,
+    "url": "https://arxiv.org/abs/2406.09246",
+    "doi": null,
+    "arxiv_id": "2406.09246",
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Moo Jin Kim",
+      "Karl Pertsch",
+      "Siddharth Karamcheti",
+      "Ted Xiao",
+      "Chelsea Finn",
+      "Sergey Levine"
+    ],
+    "institution_ids": [
+      "I97018004",
+      "I95457486"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "curated_landmark"
+  },
+  {
+    "id": "curated-pi0-2024",
+    "title": "pi0: A Vision-Language-Action Flow Model for General Robot Control",
+    "year": 2024,
+    "published_date": "2024-10-31",
+    "citations": 450,
+    "url": "https://arxiv.org/abs/2410.24164",
+    "doi": null,
+    "arxiv_id": "2410.24164",
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Kevin Black",
+      "Noah Brown",
+      "Danny Driess",
+      "Chelsea Finn",
+      "Sergey Levine"
+    ],
+    "institution_ids": [
+      "I95457486",
+      "I97018004"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "curated_landmark"
+  },
+  {
+    "id": "curated-humanplus-2024",
+    "title": "HumanPlus: Humanoid Shadowing and Imitation from Humans",
+    "year": 2024,
+    "published_date": "2024-06-14",
+    "citations": 180,
+    "url": "https://arxiv.org/abs/2406.10454",
+    "doi": null,
+    "arxiv_id": "2406.10454",
+    "category": "humanoid_wbc_teleop",
+    "authors": [
+      "Zipeng Fu",
+      "Qingqing Zhao",
+      "Qi Wu",
+      "Gordon Wetzstein",
+      "Chelsea Finn"
+    ],
+    "institution_ids": [
+      "I97018004"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "curated_landmark"
+  },
+  {
+    "id": "curated-omnih2o-2024",
+    "title": "OmniH2O: Universal and Dexterous Human-to-Humanoid Whole-Body Teleoperation and Learning",
+    "year": 2024,
+    "published_date": "2024-06-13",
+    "citations": 160,
+    "url": "https://arxiv.org/abs/2406.08858",
+    "doi": null,
+    "arxiv_id": "2406.08858",
+    "category": "humanoid_wbc_teleop",
+    "authors": [
+      "Tairan He",
+      "Zhengyi Luo",
+      "Xuewen He",
+      "Wenli Xiao",
+      "Chong Zhang",
+      "Weinan Zhang",
+      "Kris Kitani",
+      "Changliu Liu",
+      "Guanya Shi"
+    ],
+    "institution_ids": [
+      "I74973139",
+      "I183067930"
+    ],
+    "country_codes": [
+      "US",
+      "CN"
+    ],
+    "source": "curated_landmark"
+  },
+  {
+    "id": "curated-asap-2025",
+    "title": "ASAP: Aligning Simulation and Real-World Physics for Learning Agile Humanoid Whole-Body Skills",
+    "year": 2025,
+    "published_date": "2025-02-03",
+    "citations": 90,
+    "url": "https://arxiv.org/abs/2502.01143",
+    "doi": null,
+    "arxiv_id": "2502.01143",
+    "category": "humanoid_wbc_teleop",
+    "authors": [
+      "Tairan He",
+      "Jiawei Gao",
+      "Wenli Xiao",
+      "Yuanhang Zhang",
+      "Zi Wang",
+      "Jiashun Wang",
+      "Zhengyi Luo",
+      "Guanqi He",
+      "Nikhil Sobanbabu",
+      "Chaoyi Pan",
+      "Zejia Yi",
+      "Guannan Qu",
+      "Kris Kitani",
+      "Jessica Hodgins",
+      "Linxi Fan",
+      "Yuke Zhu",
+      "Changliu Liu",
+      "Guanya Shi"
+    ],
+    "institution_ids": [
+      "I74973139"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "curated_landmark"
+  },
+  {
+    "id": "curated-agibot-world-2025",
+    "title": "AgiBot World Colosseo: A Large-scale Manipulation Platform for Scalable and Intelligent Embodied Systems",
+    "year": 2025,
+    "published_date": "2025-03-09",
+    "citations": 70,
+    "url": "https://arxiv.org/abs/2503.06669",
+    "doi": null,
+    "arxiv_id": "2503.06669",
+    "category": "vla_embodied_ai",
+    "authors": [
+      "AgiBot World Contributors",
+      "Hongyang Li"
+    ],
+    "institution_ids": [
+      "I183067930"
+    ],
+    "country_codes": [
+      "CN"
+    ],
+    "source": "curated_landmark"
+  },
+  {
+    "id": "curated-gr00t-n1-2025",
+    "title": "GR00T N1: An Open Foundation Model for Generalist Humanoid Robots",
+    "year": 2025,
+    "published_date": "2025-03-18",
+    "citations": 110,
+    "url": "https://arxiv.org/abs/2503.14734",
+    "doi": null,
+    "arxiv_id": "2503.14734",
+    "category": "vla_embodied_ai",
+    "authors": [
+      "NVIDIA GEAR Team",
+      "Linxi Fan",
+      "Yuke Zhu"
+    ],
+    "institution_ids": [
+      "I1304085615"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "curated_landmark"
+  },
+  {
+    "id": "openalex-W4327810158",
+    "title": "GPT-4 Technical Report",
+    "year": 2023,
+    "published_date": "2023-03-15",
+    "citations": 60083,
+    "url": "https://doi.org/10.48550/arxiv.2303.08774",
+    "doi": "10.48550/arxiv.2303.08774",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "OpenAI",
+      "Joshua Achiam",
+      "Steven Adler",
+      "Sandhini Agarwal",
+      "Lama Ahmad",
+      "Ilge Akkaya",
+      "Florencia Leoni Aleman",
+      "Diogo Almeida",
+      "Janko Altenschmidt",
+      "Sam Altman",
+      "Shyamal Anadkat",
+      "Red Avila"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4387835442",
+    "title": "Generative Agents: Interactive Simulacra of Human Behavior",
+    "year": 2023,
+    "published_date": "2023-10-29",
+    "citations": 10500,
+    "url": "https://doi.org/10.1145/3586183.3606763",
+    "doi": "10.1145/3586183.3606763",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Joon-Sung Park",
+      "Joseph C. O'Brien",
+      "Carrie Jun Cai",
+      "Meredith Ringel Morris",
+      "Percy Liang",
+      "Michael S. Bernstein"
+    ],
+    "institution_ids": [
+      "I97018004",
+      "I1291425158"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W3194730353",
+    "title": "Deep Learning: A Comprehensive Overview on Techniques, Taxonomy, Applications and Research Directions",
+    "year": 2021,
+    "published_date": "2021-08-18",
+    "citations": 3911,
+    "url": "https://doi.org/10.1007/s42979-021-00815-1",
+    "doi": "10.1007/s42979-021-00815-1",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Iqbal Hasan Sarker"
+    ],
+    "institution_ids": [
+      "I102782458",
+      "I57093077"
+    ],
+    "country_codes": [
+      "BD",
+      "AU"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4414674749",
+    "title": "$π_{0.5}$: a Vision-Language-Action Model with Open-World Generalization",
+    "year": 2025,
+    "published_date": "2025-10-07",
+    "citations": 3369,
+    "url": "https://doi.org/10.48550/arxiv.2504.16054",
+    "doi": "10.48550/arxiv.2504.16054",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Physical Intelligence",
+      "Kevin Black",
+      "Noah Brown",
+      "James Darpinian",
+      "Karan Dhabalia",
+      "Danny Driess",
+      "A. Esmail",
+      "Michael Equi",
+      "Chelsea Finn",
+      "Niccolo Fusai",
+      "Manuel Y. Galliker",
+      "Dibya Ghosh"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4280571816",
+    "title": "Robot Operating System 2: Design, architecture, and uses in the wild",
+    "year": 2022,
+    "published_date": "2022-05-11",
+    "citations": 3106,
+    "url": "https://doi.org/10.1126/scirobotics.abm6074",
+    "doi": "10.1126/scirobotics.abm6074",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Steve Macenski",
+      "Tully B. Foote",
+      "Brian P. Gerkey",
+      "Chris Lalancette",
+      "William Woodall"
+    ],
+    "institution_ids": [],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W3193576605",
+    "title": "Isaac Gym: High Performance GPU-Based Physics Simulation For Robot Learning",
+    "year": 2021,
+    "published_date": "2021-08-24",
+    "citations": 2682,
+    "url": "https://doi.org/10.48550/arxiv.2108.10470",
+    "doi": "10.48550/arxiv.2108.10470",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Viktor Makoviychuk",
+      "Lukasz Wawrzyniak",
+      "Yunrong Guo",
+      "Michelle Lu",
+      "Kier Storey",
+      "Miles Macklin",
+      "David Hoeller",
+      "Nikita Rudin",
+      "Arthur Allshire",
+      "Ankur Handa",
+      "Gavriel State"
+    ],
+    "institution_ids": [
+      "I1304085615",
+      "I35440088",
+      "I185261750",
+      "I4210127875"
+    ],
+    "country_codes": [
+      "GB",
+      "CH",
+      "CA",
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4391006361",
+    "title": "A meta systematic review of artificial intelligence in higher education: a call for increased ethics, collaboration, and rigour",
+    "year": 2024,
+    "published_date": "2024-01-19",
+    "citations": 2562,
+    "url": "https://doi.org/10.1186/s41239-023-00436-z",
+    "doi": "10.1186/s41239-023-00436-z",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Melissa Bond",
+      "Hassan Khosravi",
+      "Maarten F. de Laat",
+      "Nina Bergdahl",
+      "Violeta Negrea",
+      "Emily Oxley",
+      "Phuong Pham",
+      "Sin Wang Chong",
+      "George Siemens"
+    ],
+    "institution_ids": [
+      "I45129253"
+    ],
+    "country_codes": [
+      "GB",
+      "NO",
+      "AU",
+      "SE"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4206484811",
+    "title": "A Metaverse: Taxonomy, Components, Applications, and Open Challenges",
+    "year": 2022,
+    "published_date": "2022-01-01",
+    "citations": 2487,
+    "url": "https://doi.org/10.1109/access.2021.3140175",
+    "doi": "10.1109/access.2021.3140175",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Sangmin Park",
+      "Young‐Gab Kim"
+    ],
+    "institution_ids": [
+      "I197347611",
+      "I28777354"
+    ],
+    "country_codes": [
+      "KR"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4386075660",
+    "title": "Objaverse: A Universe of Annotated 3D Objects",
+    "year": 2023,
+    "published_date": "2023-06-01",
+    "citations": 2378,
+    "url": "https://doi.org/10.1109/cvpr52729.2023.01263",
+    "doi": "10.1109/cvpr52729.2023.01263",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Matt Deitke",
+      "Dustin Schwenk",
+      "Jordi Salvador",
+      "Luca Weihs",
+      "Oscar Michel",
+      "Eli VanderBilt",
+      "Ludwig Schmidt",
+      "Kiana Ehsanit",
+      "Aniruddha Kembhavi",
+      "Ali Farhadi"
+    ],
+    "institution_ids": [
+      "I201448701",
+      "I4210156221"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W3126686235",
+    "title": "The Road Towards 6G: A Comprehensive Survey",
+    "year": 2021,
+    "published_date": "2021-01-01",
+    "citations": 2216,
+    "url": "https://doi.org/10.1109/ojcoms.2021.3057679",
+    "doi": "10.1109/ojcoms.2021.3057679",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Wei Jiang",
+      "Bin Han",
+      "Mohammad Asif Habibi",
+      "Hans Dieter Schotten"
+    ],
+    "institution_ids": [
+      "I33256026",
+      "I153267046"
+    ],
+    "country_codes": [
+      "DE"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4386065887",
+    "title": "Magic3D: High-Resolution Text-to-3D Content Creation",
+    "year": 2023,
+    "published_date": "2023-06-01",
+    "citations": 2059,
+    "url": "https://doi.org/10.1109/cvpr52729.2023.00037",
+    "doi": "10.1109/cvpr52729.2023.00037",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Chen-Hsuan Lin",
+      "Jun Gao",
+      "Luming Tang",
+      "Towaki Takikawa",
+      "Xiaohui Zeng",
+      "Xun Huang",
+      "Karsten Kreis",
+      "Sanja Fidler",
+      "Ming-Yu Liu",
+      "Tsung-Yi Lin"
+    ],
+    "institution_ids": [
+      "I4210127875"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W3205626500",
+    "title": "A Survey of Deep Active Learning",
+    "year": 2021,
+    "published_date": "2021-10-08",
+    "citations": 2054,
+    "url": "https://doi.org/10.1145/3472291",
+    "doi": "10.1145/3472291",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Pengzhen Ren",
+      "Yun Xiao",
+      "Xiaojun Chang",
+      "Po-Yao Huang",
+      "Zhihui Li",
+      "Brij Bhooshan Gupta",
+      "Xiaojiang Chen",
+      "Xin Wang"
+    ],
+    "institution_ids": [
+      "I37802460",
+      "I74973139"
+    ],
+    "country_codes": [
+      "CN",
+      "AU",
+      "US",
+      "IN"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4417261359",
+    "title": "V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning",
+    "year": 2025,
+    "published_date": "2025-06-11",
+    "citations": 2008,
+    "url": "https://doi.org/10.48550/arxiv.2506.09985",
+    "doi": "10.48550/arxiv.2506.09985",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Mido Assran",
+      "Adrien Bardes",
+      "David Fan",
+      "Quentin Garrido",
+      "Russell Howes",
+      "Mojtaba",
+      "Komeili",
+      "Matthew J. Muckley",
+      "Ammar Rizvi",
+      "Claire Roberts",
+      "Koustuv Sinha",
+      "Artem Zholus"
+    ],
+    "institution_ids": [
+      "I4210164802",
+      "I45683168"
+    ],
+    "country_codes": [
+      "CA"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4404112583",
+    "title": "All One Needs to Know about Metaverse: A Complete Survey on Technological Singularity, Virtual Ecosystem, and Research Agenda",
+    "year": 2024,
+    "published_date": "2024-11-06",
+    "citations": 1959,
+    "url": "https://doi.org/10.1561/1100000095",
+    "doi": "10.1561/1100000095",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Lik‐Hang Lee",
+      "Tristan Camille Braud",
+      "Pengyuan Zhou",
+      "Lin Wang",
+      "Dianlei Xu",
+      "Zijun Lin",
+      "Abhishek Kumar",
+      "Carlos Bermejo",
+      "Pan Hui"
+    ],
+    "institution_ids": [
+      "I14243506",
+      "I200769079",
+      "I4405261251"
+    ],
+    "country_codes": [
+      "HK",
+      "DK",
+      "CN",
+      "FI",
+      "GB"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4225716729",
+    "title": "AI-Based Modeling: Techniques, Applications and Research Issues Towards Automation, Intelligent and Smart Systems",
+    "year": 2022,
+    "published_date": "2022-02-10",
+    "citations": 1936,
+    "url": "https://doi.org/10.1007/s42979-022-01043-x",
+    "doi": "10.1007/s42979-022-01043-x",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Iqbal Hasan Sarker"
+    ],
+    "institution_ids": [
+      "I102782458",
+      "I57093077"
+    ],
+    "country_codes": [
+      "BD",
+      "AU"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W3203241482",
+    "title": "Artificial intelligence in the construction industry: A review of present status, opportunities and future challenges",
+    "year": 2021,
+    "published_date": "2021-10-06",
+    "citations": 1742,
+    "url": "https://doi.org/10.1016/j.jobe.2021.103299",
+    "doi": "10.1016/j.jobe.2021.103299",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Sofiat Abioye",
+      "Lukumon O. Oyedele",
+      "Lukman Akanbi",
+      "Anuoluwapo Ajayi",
+      "Juan Manuel Dávila Delgado",
+      "Muhammad Bilal",
+      "Olúgbénga O. Akinadé",
+      "Ashraf A. Ahmed"
+    ],
+    "institution_ids": [
+      "I178535277"
+    ],
+    "country_codes": [
+      "GB",
+      "NG"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W3091507139",
+    "title": "Mastering Atari with Discrete World Models",
+    "year": 2021,
+    "published_date": "2021-05-03",
+    "citations": 1740,
+    "url": "https://doi.org/10.48550/arxiv.2010.02193",
+    "doi": "10.48550/arxiv.2010.02193",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Danijar Hafner",
+      "Timothy P. Lillicrap",
+      "Mohammad Norouzi",
+      "Jimmy Lei Ba"
+    ],
+    "institution_ids": [
+      "I1291425158",
+      "I185261750",
+      "I40120149",
+      "I4210090411"
+    ],
+    "country_codes": [
+      "US",
+      "CA",
+      "GB"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4293229829",
+    "title": "Unlocking the value of artificial intelligence in human resource management through AI capability framework",
+    "year": 2022,
+    "published_date": "2022-03-23",
+    "citations": 1695,
+    "url": "https://doi.org/10.1016/j.hrmr.2022.100899",
+    "doi": "10.1016/j.hrmr.2022.100899",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Soumyadeb Chowdhury",
+      "Prasanta Kumar Dey",
+      "Sian Joel-Edgar",
+      "Sudeshna Bhattacharya",
+      "Oscar Rodríguez-Espíndola",
+      "Amélie Abadie",
+      "Linh Truong"
+    ],
+    "institution_ids": [
+      "I169199633",
+      "I12912129"
+    ],
+    "country_codes": [
+      "FR",
+      "GB",
+      "US",
+      "MA"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W3189223768",
+    "title": "Review on model predictive control: an engineering perspective",
+    "year": 2021,
+    "published_date": "2021-08-11",
+    "citations": 1666,
+    "url": "https://doi.org/10.1007/s00170-021-07682-3",
+    "doi": "10.1007/s00170-021-07682-3",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Max Schwenzer",
+      "Muzaffer Ay",
+      "Thomas Bergs",
+      "Dirk Abel"
+    ],
+    "institution_ids": [
+      "I887968799"
+    ],
+    "country_codes": [
+      "DE"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W3119676664",
+    "title": "Understanding anthropomorphism in service provision: a meta-analysis of physical robots, chatbots, and other AI",
+    "year": 2021,
+    "published_date": "2021-01-06",
+    "citations": 1649,
+    "url": "https://doi.org/10.1007/s11747-020-00762-y",
+    "doi": "10.1007/s11747-020-00762-y",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Markus Blut",
+      "Cheng Wang",
+      "Nancy V. Wünderlich",
+      "Christian Brock"
+    ],
+    "institution_ids": [
+      "I190082696",
+      "I69356397",
+      "I206945453",
+      "I4665924"
+    ],
+    "country_codes": [
+      "GB",
+      "CN",
+      "DE"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4405114800",
+    "title": "A Survey of AI-Generated Content (AIGC)",
+    "year": 2025,
+    "published_date": "2025-01-22",
+    "citations": 1631,
+    "url": "https://doi.org/10.1145/3704262",
+    "doi": "10.1145/3704262",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Yihan Cao",
+      "Siyu Li",
+      "Yixin Liu",
+      "Zhiling Yan",
+      "Yutong Dai",
+      "Philip S. Yu",
+      "Lichao Sun"
+    ],
+    "institution_ids": [
+      "I186143895"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4366091323",
+    "title": "Deep learning modelling techniques: current progress, applications, advantages, and challenges",
+    "year": 2023,
+    "published_date": "2023-04-17",
+    "citations": 1602,
+    "url": "https://doi.org/10.1007/s10462-023-10466-8",
+    "doi": "10.1007/s10462-023-10466-8",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Shams Forruque Ahmed",
+      "Md. Sakib Bin Alam",
+      "Maruf Hassan",
+      "Mahtabin Rodela Rozbu",
+      "Taoseef Ishtiak",
+      "Nazifa Rafa",
+      "M. Mofijur",
+      "A. B. M. Shawkat Ali",
+      "Amir H. Gandomi"
+    ],
+    "institution_ids": [
+      "I74973139",
+      "I241749"
+    ],
+    "country_codes": [
+      "BD",
+      "TH",
+      "US",
+      "CA",
+      "GB",
+      "AU",
+      "SA",
+      "FJ",
+      "HU"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4386113271",
+    "title": "Plug-and-Play Diffusion Features for Text-Driven Image-to-Image Translation",
+    "year": 2023,
+    "published_date": "2023-06-01",
+    "citations": 1582,
+    "url": "https://doi.org/10.1109/cvpr52729.2023.00191",
+    "doi": "10.1109/cvpr52729.2023.00191",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Narek Tumanyan",
+      "Michal Geyer",
+      "Shai Bagon",
+      "Tali Dekel"
+    ],
+    "institution_ids": [
+      "I53964585"
+    ],
+    "country_codes": [
+      "IL"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W3200962355",
+    "title": "Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning",
+    "year": 2022,
+    "published_date": "2022-01-11",
+    "citations": 1565,
+    "url": "https://doi.org/10.3929/ethz-b-000554960",
+    "doi": "10.3929/ethz-b-000554960",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Nikita Rudin",
+      "David Hoeller",
+      "Philipp Reist",
+      "Marco Hutter"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4386076027",
+    "title": "GLIGEN: Open-Set Grounded Text-to-Image Generation",
+    "year": 2023,
+    "published_date": "2023-06-01",
+    "citations": 1562,
+    "url": "https://doi.org/10.1109/cvpr52729.2023.02156",
+    "doi": "10.1109/cvpr52729.2023.02156",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Yuheng Li",
+      "Haotian Liu",
+      "Qingyang Wu",
+      "Fangzhou Mu",
+      "Jianwei Yang",
+      "Jianfeng Gao",
+      "Chunyuan Li",
+      "Yong Jae Lee"
+    ],
+    "institution_ids": [
+      "I135310074",
+      "I78577930"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W3133648073",
+    "title": "FAST-LIO: A Fast, Robust LiDAR-Inertial Odometry Package by Tightly-Coupled Iterated Kalman Filter",
+    "year": 2021,
+    "published_date": "2021-03-08",
+    "citations": 1539,
+    "url": "https://doi.org/10.1109/lra.2021.3064227",
+    "doi": "10.1109/lra.2021.3064227",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Wei Dong Xu",
+      "Fu Zhang"
+    ],
+    "institution_ids": [
+      "I889458895"
+    ],
+    "country_codes": [
+      "HK"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W3135991645",
+    "title": "Sensor and Sensor Fusion Technology in Autonomous Vehicles: A Review",
+    "year": 2021,
+    "published_date": "2021-03-18",
+    "citations": 1517,
+    "url": "https://doi.org/10.3390/s21062140",
+    "doi": "10.3390/s21062140",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "De Jong Yeong",
+      "Gustavo Velasco-Hernandez",
+      "John Barry",
+      "Joseph Walsh"
+    ],
+    "institution_ids": [
+      "I4210100923",
+      "I4210130076"
+    ],
+    "country_codes": [
+      "IE"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4406191642",
+    "title": "Cosmos World Foundation Model Platform for Physical AI",
+    "year": 2025,
+    "published_date": "2025-01-07",
+    "citations": 1428,
+    "url": "https://doi.org/10.48550/arxiv.2501.03575",
+    "doi": "10.48550/arxiv.2501.03575",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "NVIDIA",
+      ":",
+      "Niket Agarwal",
+      "Arslan Ali",
+      "Maciej Bala",
+      "Yogesh Balaji",
+      "Erik Barker",
+      "Tiffany Cai",
+      "Prithvijit Chattopadhyay",
+      "Yongxin Chen",
+      "Yin Cui",
+      "Yifan Ding"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W3130071898",
+    "title": "Plant diseases and pests detection based on deep learning: a review",
+    "year": 2021,
+    "published_date": "2021-02-24",
+    "citations": 1397,
+    "url": "https://doi.org/10.1186/s13007-021-00722-9",
+    "doi": "10.1186/s13007-021-00722-9",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Jun Liu",
+      "Xuewei Wang"
+    ],
+    "institution_ids": [
+      "I4210136047"
+    ],
+    "country_codes": [
+      "CN"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W3121342653",
+    "title": "Challenges of real-world reinforcement learning: definitions, benchmarks and analysis",
+    "year": 2021,
+    "published_date": "2021-04-22",
+    "citations": 1378,
+    "url": "https://doi.org/10.1007/s10994-021-05961-4",
+    "doi": "10.1007/s10994-021-05961-4",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Gabriel Dulac-Arnold",
+      "Nir Levine",
+      "Daniel J. Mankowitz",
+      "Jerry Li",
+      "Cosmin Păduraru",
+      "Sven Gowal",
+      "Todd Hester"
+    ],
+    "institution_ids": [
+      "I1291425158",
+      "I4210090411"
+    ],
+    "country_codes": [
+      "US",
+      "GB"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W3038822267",
+    "title": "Model-based Reinforcement Learning: A Survey",
+    "year": 2023,
+    "published_date": "2023-01-04",
+    "citations": 1375,
+    "url": "https://doi.org/10.1561/2200000086",
+    "doi": "10.1561/2200000086",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Thomas M. Moerland",
+      "Joost Broekens",
+      "Aske Plaat",
+      "Catholijn M. Jonker"
+    ],
+    "institution_ids": [
+      "I121797337",
+      "I98358874"
+    ],
+    "country_codes": [
+      "NL"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W3187722890",
+    "title": "What Matters in Learning from Offline Human Demonstrations for Robot Manipulation",
+    "year": 2022,
+    "published_date": "2022-01-11",
+    "citations": 1363,
+    "url": "https://doi.org/10.48550/arxiv.2108.03298",
+    "doi": "10.48550/arxiv.2108.03298",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Ajay Mandlekar",
+      "Danfei Xu",
+      "Josiah Wong",
+      "Soroush Nasiriany",
+      "Chen Wang",
+      "Rohun Kulkarni",
+      "Li Fei-Fei",
+      "Silvio Savarese",
+      "Yuke Zhu",
+      "Roberto Martín-Martín"
+    ],
+    "institution_ids": [
+      "I97018004",
+      "I86519309"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4402354045",
+    "title": "3D Diffusion Policy: Generalizable Visuomotor Policy Learning via Simple 3D Representations",
+    "year": 2024,
+    "published_date": "2024-07-15",
+    "citations": 1291,
+    "url": "https://doi.org/10.15607/rss.2024.xx.067",
+    "doi": "10.15607/rss.2024.xx.067",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Yanjie Ze",
+      "Gu Zhang",
+      "Kangning Zhang",
+      "Chenyuan Hu",
+      "Muhan Wang",
+      "Huazhe Xu"
+    ],
+    "institution_ids": [
+      "I4405259049",
+      "I183067930",
+      "I99065089"
+    ],
+    "country_codes": [
+      "CN"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4387839203",
+    "title": "Eureka: Human-Level Reward Design via Coding Large Language Models",
+    "year": 2024,
+    "published_date": "2024-05-31",
+    "citations": 1278,
+    "url": "https://doi.org/10.48550/arxiv.2310.12931",
+    "doi": "10.48550/arxiv.2310.12931",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Yecheng Jason Ma",
+      "William Liang",
+      "Guanzhi Wang",
+      "De-An Huang",
+      "Osbert Bastani",
+      "Dinesh Jayaraman",
+      "Yuke Zhu",
+      "Linxi Fan",
+      "Animashree Anandkumar"
+    ],
+    "institution_ids": [
+      "I4210127875",
+      "I79576946",
+      "I122411786",
+      "I86519309"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4412203333",
+    "title": "A Survey on the Memory Mechanism of Large Language Model-based Agents",
+    "year": 2025,
+    "published_date": "2025-09-10",
+    "citations": 1255,
+    "url": "https://doi.org/10.1145/3748302",
+    "doi": "10.1145/3748302",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Zeyu Zhang",
+      "Quanyu Dai",
+      "Xiaohe Bo",
+      "Chen Ma",
+      "Rui Ling Li",
+      "Xu Chen",
+      "Jieming Zhu",
+      "Zhenhua Dong",
+      "Ji-Rong Wen"
+    ],
+    "institution_ids": [
+      "I78988378"
+    ],
+    "country_codes": [
+      "CN"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W7130552073",
+    "title": "World Action Models are Zero-shot Policies",
+    "year": 2026,
+    "published_date": "2026-02-17",
+    "citations": 1211,
+    "url": "https://doi.org/10.48550/arxiv.2602.15922",
+    "doi": "10.48550/arxiv.2602.15922",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Seonghyeon Ye",
+      "Yunhao Ge",
+      "Kaiyuan Zheng",
+      "Shenyuan Gao",
+      "Sihyun Yu",
+      "George Kurian",
+      "Suneel Indupuru",
+      "You Liang Tan",
+      "Chuning Zhu",
+      "Jiannan Xiang",
+      "Ayaan Malik",
+      "Kyungmin Lee"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4392866787",
+    "title": "In search of artificial intelligence (AI) literacy in teacher education: A scoping review",
+    "year": 2024,
+    "published_date": "2024-03-14",
+    "citations": 1197,
+    "url": "https://doi.org/10.1016/j.caeo.2024.100169",
+    "doi": "10.1016/j.caeo.2024.100169",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Katarina Sperling",
+      "Carl-Johan Stenberg",
+      "Cormac McGrath",
+      "Anna Åkerfeldt",
+      "Fredrik Heintz",
+      "Linnéa Stenliden"
+    ],
+    "institution_ids": [
+      "I102134673",
+      "I161593684"
+    ],
+    "country_codes": [
+      "SE"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4403364995",
+    "title": "RDT-1B: a Diffusion Foundation Model for Bimanual Manipulation",
+    "year": 2025,
+    "published_date": "2025-05-01",
+    "citations": 1187,
+    "url": "https://doi.org/10.48550/arxiv.2410.07864",
+    "doi": "10.48550/arxiv.2410.07864",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Songming Liu",
+      "Lingxuan Wu",
+      "Li, Bangguo",
+      "Hengkai Tan",
+      "Huayu Chen",
+      "Zhengyi Wang",
+      "Ke Xu",
+      "Hang Su",
+      "Jun Zhu"
+    ],
+    "institution_ids": [
+      "I99065089"
+    ],
+    "country_codes": [
+      "CN"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4389934892",
+    "title": "Systematic review and meta-analysis of AI-based conversational agents for promoting mental health and well-being",
+    "year": 2023,
+    "published_date": "2023-12-19",
+    "citations": 1172,
+    "url": "https://doi.org/10.1038/s41746-023-00979-5",
+    "doi": "10.1038/s41746-023-00979-5",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Han Zao Li",
+      "Renwen Zhang",
+      "Yi‐Chieh Lee",
+      "Robert E. Kraut",
+      "David C. Mohr"
+    ],
+    "institution_ids": [
+      "I165932596",
+      "I74973139"
+    ],
+    "country_codes": [
+      "SG",
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4307868887",
+    "title": "A Generalist Agent",
+    "year": 2022,
+    "published_date": "2022-11-01",
+    "citations": 1162,
+    "url": "https://doi.org/10.48550/arxiv.2205.06175",
+    "doi": "10.48550/arxiv.2205.06175",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Scott Reed",
+      "Konrad Żołna",
+      "Emilio Parisotto",
+      "Sergio Gómez Colmenarejo",
+      "Novikov, Alexander",
+      "Gabriel Barth-Maron",
+      "Mai Giménez",
+      "Yury Sulsky",
+      "Kay, Jackie",
+      "Jost Tobias Springenberg",
+      "Tom Eccles",
+      "Jake Bruce"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4312045746",
+    "title": "Point-E: A System for Generating 3D Point Clouds from Complex Prompts",
+    "year": 2022,
+    "published_date": "2022-12-16",
+    "citations": 1155,
+    "url": "https://doi.org/10.48550/arxiv.2212.08751",
+    "doi": "10.48550/arxiv.2212.08751",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Alex Nichol",
+      "Heewoo Jun",
+      "Prafulla Dhariwal",
+      "Pamela Mishkin",
+      "Mark I-Cheng Chen"
+    ],
+    "institution_ids": [
+      "I4210161460"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4414898213",
+    "title": "SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics",
+    "year": 2025,
+    "published_date": "2025-06-02",
+    "citations": 1154,
+    "url": "https://doi.org/10.48550/arxiv.2506.01844",
+    "doi": "10.48550/arxiv.2506.01844",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Mustafa Shukor",
+      "Dana Aubakirova",
+      "Francesco Capuano",
+      "Pepijn Kooijmans",
+      "Steven Palma",
+      "Adil Zouitine",
+      "Michel Aractingi",
+      "Caroline Pascal",
+      "Martino Russi",
+      "Andrés Marafioti",
+      "Simon Alibert",
+      "Matthieu Cord"
+    ],
+    "institution_ids": [
+      "I11559806",
+      "I220619192",
+      "I39804081",
+      "I4387154989"
+    ],
+    "country_codes": [
+      "FR",
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4387964172",
+    "title": "TD-MPC2: Scalable, Robust World Models for Continuous Control",
+    "year": 2024,
+    "published_date": "2024-05-31",
+    "citations": 1153,
+    "url": "https://doi.org/10.48550/arxiv.2310.16828",
+    "doi": "10.48550/arxiv.2310.16828",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Nicklas Hansen",
+      "Hao Su",
+      "Xiaolong Wang"
+    ],
+    "institution_ids": [
+      "I36258959"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4386833262",
+    "title": "Barriers and facilitators to utilizing digital health technologies by healthcare professionals",
+    "year": 2023,
+    "published_date": "2023-09-18",
+    "citations": 1133,
+    "url": "https://doi.org/10.1038/s41746-023-00899-4",
+    "doi": "10.1038/s41746-023-00899-4",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Israel Júnior Borges do Nascimento",
+      "Hebatullah Mohamed Abdulazeem",
+      "Lenny Thinagaran Vasanthan",
+      "Edson Zangiacomí Martínez",
+      "Miriane Lucindo Zucoloto",
+      "Lasse Østengaard",
+      "Natasha Azzopardi Muscat",
+      "Tomas Zapata",
+      "David Novillo-Ortiz"
+    ],
+    "institution_ids": [
+      "I62916508"
+    ],
+    "country_codes": [
+      "US",
+      "DK",
+      "DE",
+      "IN",
+      "BR"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4402354127",
+    "title": "Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots",
+    "year": 2024,
+    "published_date": "2024-07-15",
+    "citations": 1108,
+    "url": "https://doi.org/10.15607/rss.2024.xx.045",
+    "doi": "10.15607/rss.2024.xx.045",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Cheng Chi",
+      "Zhenjia Xu",
+      "Chuer Pan",
+      "Eric A. Cousineau",
+      "Benjamin Burchfiel",
+      "Siyuan Feng",
+      "Russ Tedrake",
+      "Shuran Song"
+    ],
+    "institution_ids": [
+      "I78577930",
+      "I97018004",
+      "I4391768151"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4401988281",
+    "title": "Will generative AI replace teachers in higher education? A study of teacher and student perceptions",
+    "year": 2024,
+    "published_date": "2024-08-29",
+    "citations": 1107,
+    "url": "https://doi.org/10.1016/j.stueduc.2024.101395",
+    "doi": "10.1016/j.stueduc.2024.101395",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Cecilia Ka Yuk Chan",
+      "Louisa H.Y. Tsi"
+    ],
+    "institution_ids": [
+      "I889458895"
+    ],
+    "country_codes": [
+      "HK"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4311843323",
+    "title": "The Roles of Personality Traits, AI Anxiety, and Demographic Factors in Attitudes toward Artificial Intelligence",
+    "year": 2022,
+    "published_date": "2022-12-07",
+    "citations": 1105,
+    "url": "https://doi.org/10.1080/10447318.2022.2151730",
+    "doi": "10.1080/10447318.2022.2151730",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Feridun Kaya",
+      "Fatih Aydın",
+      "Astrid Schepman",
+      "Paul Rodway",
+      "Okan Yetişensoy",
+      "Meva Demir Kaya"
+    ],
+    "institution_ids": [
+      "I64134780",
+      "I12700597",
+      "I137265193",
+      "I140940799"
+    ],
+    "country_codes": [
+      "TR",
+      "GB"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W3147517805",
+    "title": "Human- versus Artificial Intelligence",
+    "year": 2021,
+    "published_date": "2021-03-25",
+    "citations": 1096,
+    "url": "https://doi.org/10.3389/frai.2021.622364",
+    "doi": "10.3389/frai.2021.622364",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "J.E. Korteling",
+      "G. C. van de Boer-Visschedijk",
+      "Romy Blankendaal",
+      "Rudy Boonekamp",
+      "Aletta R. Eikelboom"
+    ],
+    "institution_ids": [
+      "I148297040"
+    ],
+    "country_codes": [
+      "NL"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4220926968",
+    "title": "Artificial intelligence and knowledge management: A partnership between human and AI",
+    "year": 2022,
+    "published_date": "2022-03-25",
+    "citations": 1081,
+    "url": "https://doi.org/10.1016/j.bushor.2022.03.002",
+    "doi": "10.1016/j.bushor.2022.03.002",
+    "arxiv_id": null,
+    "category": "humanoid_general",
+    "authors": [
+      "Mohammad Hossein Jarrahi",
+      "David A. Askay",
+      "Ali Eshraghi",
+      "Preston Smith"
+    ],
+    "institution_ids": [
+      "I114027177",
+      "I149919469",
+      "I129604602"
+    ],
+    "country_codes": [
+      "US",
+      "AU"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4402402057",
+    "title": "A Review of Safe Reinforcement Learning: Methods, Theories, and Applications",
+    "year": 2024,
+    "published_date": "2024-09-10",
+    "citations": 1071,
+    "url": "https://doi.org/10.1109/tpami.2024.3457538",
+    "doi": "10.1109/tpami.2024.3457538",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Shangding Gu",
+      "Long Yang",
+      "Yali Du",
+      "Guang Chen",
+      "Florian Walter",
+      "Yi-Xiang Wang",
+      "Alois Knoll"
+    ],
+    "institution_ids": [
+      "I95457486",
+      "I20231570",
+      "I116953780",
+      "I62916508",
+      "I45129253"
+    ],
+    "country_codes": [
+      "US",
+      "CN",
+      "GB",
+      "DE"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4390635563",
+    "title": "Mobile ALOHA: Learning Bimanual Mobile Manipulation with Low-Cost Whole-Body Teleoperation",
+    "year": 2025,
+    "published_date": "2025-01-12",
+    "citations": 984,
+    "url": "https://doi.org/10.48550/arxiv.2401.02117",
+    "doi": "10.48550/arxiv.2401.02117",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Zipeng Fu",
+      "Tony Z. Zhao",
+      "Chelsea Finn"
+    ],
+    "institution_ids": [
+      "I97018004"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4224220194",
+    "title": "Deep learning, reinforcement learning, and world models",
+    "year": 2022,
+    "published_date": "2022-04-19",
+    "citations": 766,
+    "url": "https://doi.org/10.1016/j.neunet.2022.03.037",
+    "doi": "10.1016/j.neunet.2022.03.037",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Yutaka Matsuo",
+      "Yann LeCun",
+      "Maneesh Sahani",
+      "Doina Precup",
+      "David Silver",
+      "Masashi Sugiyama",
+      "Eiji Uchibe",
+      "Jun Morimoto"
+    ],
+    "institution_ids": [
+      "I74801974",
+      "I57206974",
+      "I45129253",
+      "I4210090411"
+    ],
+    "country_codes": [
+      "JP",
+      "US",
+      "GB",
+      "CA"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4394872716",
+    "title": "Real-world humanoid locomotion with reinforcement learning",
+    "year": 2024,
+    "published_date": "2024-04-17",
+    "citations": 682,
+    "url": "https://doi.org/10.1126/scirobotics.adi9579",
+    "doi": "10.1126/scirobotics.adi9579",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Ilija Radosavovic",
+      "Tete Xiao",
+      "Bike Zhang",
+      "Trevor Darrell",
+      "Jitendra Malik",
+      "Koushil Sreenath"
+    ],
+    "institution_ids": [
+      "I95457486"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4392763392",
+    "title": "ANYmal parkour: Learning agile navigation for quadrupedal robots",
+    "year": 2024,
+    "published_date": "2024-03-13",
+    "citations": 635,
+    "url": "https://doi.org/10.1126/scirobotics.adi7566",
+    "doi": "10.1126/scirobotics.adi7566",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "David Hoeller",
+      "Nikita Rudin",
+      "Dhionis Sako",
+      "Marco Hutter"
+    ],
+    "institution_ids": [
+      "I35440088"
+    ],
+    "country_codes": [
+      "CH"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4416241902",
+    "title": "BeyondMimic: From motion tracking to versatile humanoid control via guided diffusion",
+    "year": 2026,
+    "published_date": "2026-08-26",
+    "citations": 562,
+    "url": "https://doi.org/10.1126/scirobotics.adx8924",
+    "doi": "10.1126/scirobotics.adx8924",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Qiayuan Liao",
+      "Takara Everest Truong",
+      "Xiaoyu Huang",
+      "Yuman Gao",
+      "Guy Tevet",
+      "Koushil Sreenath",
+      "C. Karen Liu"
+    ],
+    "institution_ids": [
+      "I95457486",
+      "I97018004"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4229044820",
+    "title": "ASE: large-scale reusable adversarial skill embeddings for physically simulated characters",
+    "year": 2022,
+    "published_date": "2022-07-22",
+    "citations": 561,
+    "url": "https://doi.org/10.1145/3528223.3530110",
+    "doi": "10.1145/3528223.3530110",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Xue Bin Peng",
+      "Yunrong Guo",
+      "Lina Halper",
+      "Sergey Levine",
+      "Sanja Fidler"
+    ],
+    "institution_ids": [
+      "I4210127875",
+      "I185261750"
+    ],
+    "country_codes": [
+      "US",
+      "CA"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4404738510",
+    "title": "Deep Reinforcement Learning for Robotics: A Survey of Real-World Successes",
+    "year": 2024,
+    "published_date": "2024-11-26",
+    "citations": 521,
+    "url": "https://doi.org/10.1146/annurev-control-030323-022510",
+    "doi": "10.1146/annurev-control-030323-022510",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Chen Tang",
+      "Ben Abbatematteo",
+      "Jiaheng Hu",
+      "Rohan Chandra",
+      "Roberto Martín-Martín",
+      "Peter Stone"
+    ],
+    "institution_ids": [
+      "I86519309"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4405786155",
+    "title": "Learning Human-to-Humanoid Real-Time Whole-Body Teleoperation",
+    "year": 2024,
+    "published_date": "2024-10-14",
+    "citations": 468,
+    "url": "https://doi.org/10.1109/iros58592.2024.10801984",
+    "doi": "10.1109/iros58592.2024.10801984",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Tairan He",
+      "Zhengyi Luo",
+      "Wenli Xiao",
+      "Chong Zhang",
+      "Kris Kitani",
+      "Changliu Liu",
+      "Guanya Shi"
+    ],
+    "institution_ids": [
+      "I74973139"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4388327689",
+    "title": "RoboGen: Towards Unleashing Infinite Data for Automated Robot Learning via Generative Simulation",
+    "year": 2024,
+    "published_date": "2024-07-08",
+    "citations": 450,
+    "url": "https://doi.org/10.48550/arxiv.2311.01455",
+    "doi": "10.48550/arxiv.2311.01455",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Yufei Wang",
+      "Zhou Xian",
+      "Chen, Feng",
+      "Tsun-Hsuan Johnson Wang",
+      "Yian Wang",
+      "Katerina Fragkiadaki",
+      "Zackory Erickson",
+      "David Held",
+      "Chuang Gan"
+    ],
+    "institution_ids": [
+      "I74973139",
+      "I99065089"
+    ],
+    "country_codes": [
+      "US",
+      "CN"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4402354017",
+    "title": "Expressive Whole-Body Control for Humanoid Robots",
+    "year": 2024,
+    "published_date": "2024-07-15",
+    "citations": 442,
+    "url": "https://doi.org/10.15607/rss.2024.xx.107",
+    "doi": "10.15607/rss.2024.xx.107",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Xuxin Cheng",
+      "Yandong Ji",
+      "Junming Chen",
+      "Ruihan Yang",
+      "Ge Yang",
+      "Xiaolong Wang"
+    ],
+    "institution_ids": [
+      "I36258959"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4378696928",
+    "title": "Perceptive Locomotion Through Nonlinear Model-Predictive Control",
+    "year": 2023,
+    "published_date": "2023-05-29",
+    "citations": 438,
+    "url": "https://doi.org/10.1109/tro.2023.3275384",
+    "doi": "10.1109/tro.2023.3275384",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Ruben Grandia",
+      "Fabian Jenelten",
+      "Shaohui Yang",
+      "Farbod Farshidian",
+      "Marco Hutter"
+    ],
+    "institution_ids": [
+      "I35440088",
+      "I5124864"
+    ],
+    "country_codes": [
+      "CH"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4400342723",
+    "title": "Open-TeleVision: Teleoperation with Immersive Active Visual Feedback",
+    "year": 2025,
+    "published_date": "2025-01-12",
+    "citations": 435,
+    "url": "https://doi.org/10.48550/arxiv.2407.01512",
+    "doi": "10.48550/arxiv.2407.01512",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Xuxin Cheng",
+      "Jialong Li",
+      "Shiqi Yang",
+      "Yang, Ge",
+      "Xiaolong Wang"
+    ],
+    "institution_ids": [
+      "I63966007"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4318953217",
+    "title": "Teleoperation of Humanoid Robots: A Survey",
+    "year": 2023,
+    "published_date": "2023-02-02",
+    "citations": 431,
+    "url": "https://doi.org/10.1109/tro.2023.3236952",
+    "doi": "10.1109/tro.2023.3236952",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Kourosh Darvish",
+      "Luigi Penco",
+      "João Ramos",
+      "Rafael Cisneros",
+      "Jerry E. Pratt",
+      "Eiichi Yoshida",
+      "Serena Ivaldi",
+      "Daniele Pucci"
+    ],
+    "institution_ids": [
+      "I30771326",
+      "I157725225",
+      "I1294671590"
+    ],
+    "country_codes": [
+      "IT",
+      "US",
+      "FR",
+      "JP"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4362672763",
+    "title": "A Survey on Deep Reinforcement Learning Algorithms for Robotic Manipulation",
+    "year": 2023,
+    "published_date": "2023-04-05",
+    "citations": 426,
+    "url": "https://doi.org/10.3390/s23073762",
+    "doi": "10.3390/s23073762",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Dong Han",
+      "Beni E. Mulyana",
+      "Vladimir Stanković",
+      "Samuel Cheng"
+    ],
+    "institution_ids": [
+      "I8692664",
+      "I181647926"
+    ],
+    "country_codes": [
+      "US",
+      "GB"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W3128528928",
+    "title": "Dynamic movement primitives in robotics: A tutorial survey",
+    "year": 2023,
+    "published_date": "2023-09-23",
+    "citations": 422,
+    "url": "https://doi.org/10.1177/02783649231201196",
+    "doi": "10.1177/02783649231201196",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Matteo Saveriano",
+      "Fares J. Abu‐Dakka",
+      "Aljaž Kramberger",
+      "Luka Peternel"
+    ],
+    "institution_ids": [
+      "I62916508",
+      "I98358874"
+    ],
+    "country_codes": [
+      "IT",
+      "DE",
+      "DK",
+      "NL"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4394674699",
+    "title": "Learning agile soccer skills for a bipedal robot with deep reinforcement learning",
+    "year": 2024,
+    "published_date": "2024-04-10",
+    "citations": 420,
+    "url": "https://doi.org/10.1126/scirobotics.adi8022",
+    "doi": "10.1126/scirobotics.adi8022",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Tuomas Haarnoja",
+      "Ben Moran",
+      "Guy Lever",
+      "Sandy H. Huang",
+      "Dhruva Tirumala",
+      "Jan Humplik",
+      "Markus Wulfmeier",
+      "Saran Tunyasuvunakool",
+      "Noah Y. Siegel",
+      "Roland Hafner",
+      "Michael Bloesch",
+      "Kristian Hartikainen"
+    ],
+    "institution_ids": [
+      "I4210090411",
+      "I45129253"
+    ],
+    "country_codes": [
+      "GB"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4220918847",
+    "title": "Biological underpinnings for lifelong learning machines",
+    "year": 2022,
+    "published_date": "2022-03-23",
+    "citations": 416,
+    "url": "https://doi.org/10.1038/s42256-022-00452-0",
+    "doi": "10.1038/s42256-022-00452-0",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Dhireesha Kudithipudi",
+      "Mario Aguilar",
+      "Jonathan William Babb",
+      "Maxim Bazhenov",
+      "Douglas J. Blackiston",
+      "Josh C. Bongard",
+      "Andrew Brna",
+      "Suraj Chakravarthi Raja",
+      "Nick Cheney",
+      "Jeff Clune",
+      "Anurag Reddy Daram",
+      "Stefano Fusi"
+    ],
+    "institution_ids": [
+      "I45438204",
+      "I63966007",
+      "I36258959",
+      "I1174212",
+      "I78577930",
+      "I130701444",
+      "I86519309"
+    ],
+    "country_codes": [
+      "US",
+      "CA",
+      "DK",
+      "GB"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4387682164",
+    "title": "Optimization-Based Control for Dynamic Legged Robots",
+    "year": 2023,
+    "published_date": "2023-10-16",
+    "citations": 396,
+    "url": "https://doi.org/10.1109/tro.2023.3324580",
+    "doi": "10.1109/tro.2023.3324580",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Patrick M. Wensing",
+      "Michael Posa",
+      "Yue Hua Hu",
+      "Adrien Escande",
+      "Nicolas Mansard",
+      "Andrea Del Prete"
+    ],
+    "institution_ids": [
+      "I79576946",
+      "I1294671590"
+    ],
+    "country_codes": [
+      "US",
+      "CA",
+      "FR",
+      "IT"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4225609743",
+    "title": "Physical Inertial Poser (PIP): Physics-aware Real-time Human Motion Tracking from Sparse Inertial Sensors",
+    "year": 2022,
+    "published_date": "2022-06-01",
+    "citations": 364,
+    "url": "https://doi.org/10.1109/cvpr52688.2022.01282",
+    "doi": "10.1109/cvpr52688.2022.01282",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Xinyu Yi",
+      "Yuxiao Zhou",
+      "Marc Habermann",
+      "Soshi Shimada",
+      "Vladislav Golyanik",
+      "Christian Theobalt",
+      "Feng Xu"
+    ],
+    "institution_ids": [
+      "I99065089"
+    ],
+    "country_codes": [
+      "CN",
+      "DE"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4391360623",
+    "title": "Intelligent Robotics—A Systematic Review of Emerging Technologies and Trends",
+    "year": 2024,
+    "published_date": "2024-01-29",
+    "citations": 356,
+    "url": "https://doi.org/10.3390/electronics13030542",
+    "doi": "10.3390/electronics13030542",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Josip Tomo Licardo",
+      "Mihael Domjan",
+      "Tihomir Orehovački"
+    ],
+    "institution_ids": [
+      "I25607154"
+    ],
+    "country_codes": [
+      "HR"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4403741606",
+    "title": "Reinforcement learning for versatile, dynamic, and robust bipedal locomotion control",
+    "year": 2024,
+    "published_date": "2024-10-23",
+    "citations": 328,
+    "url": "https://doi.org/10.1177/02783649241285161",
+    "doi": "10.1177/02783649241285161",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Zhongyu Li",
+      "Xue Bin Peng",
+      "Pieter Abbeel",
+      "Sergey Levine",
+      "Glen Berseth",
+      "Koushil Sreenath"
+    ],
+    "institution_ids": [
+      "I95457486",
+      "I4210164802"
+    ],
+    "country_codes": [
+      "US",
+      "CA"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4306893292",
+    "title": "Deep Whole-Body Control: Learning a Unified Policy for Manipulation and Locomotion",
+    "year": 2023,
+    "published_date": "2023-03-06",
+    "citations": 326,
+    "url": "https://doi.org/10.48550/arxiv.2210.10044",
+    "doi": "10.48550/arxiv.2210.10044",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Zipeng Fu",
+      "Xuxin Cheng",
+      "Deepak Pathak"
+    ],
+    "institution_ids": [
+      "I74973139",
+      "I97018004"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4386721362",
+    "title": "Robot Parkour Learning",
+    "year": 2023,
+    "published_date": "2023-12-02",
+    "citations": 300,
+    "url": "https://doi.org/10.48550/arxiv.2309.05665",
+    "doi": "10.48550/arxiv.2309.05665",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Ziwen Zhuang",
+      "Zipeng Fu",
+      "Wang, Jianren",
+      "Christopher G. Atkeson",
+      "Sören Schwertfeger",
+      "Chelsea Finn",
+      "Hang Zhao"
+    ],
+    "institution_ids": [
+      "I4405259049",
+      "I97018004",
+      "I74973139",
+      "I99065089"
+    ],
+    "country_codes": [
+      "CN",
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4404526366",
+    "title": "MaskedMimic: Unified Physics-Based Character Control Through Masked Motion Inpainting",
+    "year": 2024,
+    "published_date": "2024-11-19",
+    "citations": 295,
+    "url": "https://doi.org/10.1145/3687951",
+    "doi": "10.1145/3687951",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Chen Tessler",
+      "Yunrong Guo",
+      "Ofir Nabati",
+      "Gal Chechik",
+      "Xue Bin Peng"
+    ],
+    "institution_ids": [
+      "I4210127875"
+    ],
+    "country_codes": [
+      "IL",
+      "US",
+      "CA"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W3212380917",
+    "title": "Robot Learning From Randomized Simulations: A Review",
+    "year": 2022,
+    "published_date": "2022-04-11",
+    "citations": 290,
+    "url": "https://doi.org/10.3389/frobt.2022.799893",
+    "doi": "10.3389/frobt.2022.799893",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Fabio Muratore",
+      "Fabio Tozeto Ramos",
+      "Greg Turk",
+      "Wenhao Yu",
+      "Michael Gienger",
+      "Jan Peters"
+    ],
+    "institution_ids": [
+      "I4210127875",
+      "I130701444",
+      "I1291425158"
+    ],
+    "country_codes": [
+      "DE",
+      "AU",
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4413918871",
+    "title": "HOVER: Versatile Neural Whole-Body Controller for Humanoid Robots",
+    "year": 2025,
+    "published_date": "2025-05-19",
+    "citations": 286,
+    "url": "https://doi.org/10.1109/icra55743.2025.11128549",
+    "doi": "10.1109/icra55743.2025.11128549",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Tairan He",
+      "Wenli Xiao",
+      "Toru Lin",
+      "Zhengyi Luo",
+      "Zhenjia Xu",
+      "Zhenyu Jiang",
+      "Jan Kautz",
+      "Changliu Liu",
+      "Guanya Shi",
+      "Xiaolong Wang",
+      "Linxi Fan",
+      "Yuke Zhu"
+    ],
+    "institution_ids": [
+      "I4210127875",
+      "I74973139",
+      "I95457486",
+      "I86519309",
+      "I36258959"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4402354100",
+    "title": "Reconciling Reality through Simulation: A Real-To-Sim-to-Real Approach for Robust Manipulation",
+    "year": 2024,
+    "published_date": "2024-07-15",
+    "citations": 278,
+    "url": "https://doi.org/10.15607/rss.2024.xx.015",
+    "doi": "10.15607/rss.2024.xx.015",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Marcel Villasevil",
+      "Anthony Simeonov",
+      "Zechu Li",
+      "April Chan",
+      "Tao Chen",
+      "Abhishek Kr. Gupta",
+      "Pulkit Agrawal"
+    ],
+    "institution_ids": [
+      "I63966007",
+      "I201448701"
+    ],
+    "country_codes": [
+      "US",
+      "DE"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W3178901079",
+    "title": "VILENS: Visual, Inertial, Lidar, and Leg Odometry for All-Terrain Legged Robots",
+    "year": 2022,
+    "published_date": "2022-08-09",
+    "citations": 278,
+    "url": "https://doi.org/10.1109/tro.2022.3193788",
+    "doi": "10.1109/tro.2022.3193788",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "David Wisth",
+      "Marco Camurri",
+      "Maurice F. Fallon"
+    ],
+    "institution_ids": [
+      "I40120149"
+    ],
+    "country_codes": [
+      "GB"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4405562798",
+    "title": "ExBody2: Advanced Expressive Humanoid Whole-Body Control",
+    "year": 2026,
+    "published_date": "2026-06-01",
+    "citations": 268,
+    "url": "https://doi.org/10.1109/icra57385.2026.11696204",
+    "doi": "10.1109/icra57385.2026.11696204",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Mazeyu Ji",
+      "Xuanbin Peng",
+      "Fangchen Liu",
+      "Jialong Li",
+      "Ge Yang",
+      "Xuxin Cheng",
+      "Xiaolong Wang"
+    ],
+    "institution_ids": [
+      "I36258959",
+      "I95457486",
+      "I63966007"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4401553778",
+    "title": "A survey on integration of large language models with intelligent robots",
+    "year": 2024,
+    "published_date": "2024-08-13",
+    "citations": 265,
+    "url": "https://doi.org/10.1007/s11370-024-00550-5",
+    "doi": "10.1007/s11370-024-00550-5",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Yeseung Kim",
+      "Dohyun Kim",
+      "Jieun Choi",
+      "Jisang Park",
+      "Nayoung Oh",
+      "Daehyung Park"
+    ],
+    "institution_ids": [
+      "I157485424"
+    ],
+    "country_codes": [
+      "KR"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4402354138",
+    "title": "HumanoidBench: Simulated Humanoid Benchmark for Whole-Body Locomotion and Manipulation",
+    "year": 2024,
+    "published_date": "2024-07-15",
+    "citations": 263,
+    "url": "https://doi.org/10.15607/rss.2024.xx.061",
+    "doi": "10.15607/rss.2024.xx.061",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Carmelo Sferrazza",
+      "Dun-Ming Huang",
+      "Xingyu Lin",
+      "Youngwoon Lee",
+      "Pieter Abbeel"
+    ],
+    "institution_ids": [
+      "I95457486"
+    ],
+    "country_codes": [
+      "US",
+      "KR"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W7172656275",
+    "title": "Gymnasium: A Standard Interface for Reinforcement Learning Environments",
+    "year": 2025,
+    "published_date": "2025-01-01",
+    "citations": 261,
+    "url": "https://doi.org/10.52202/085713-4916",
+    "doi": "10.52202/085713-4916",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Mark Towers",
+      "Ariel Kwiatkowski",
+      "John Balis",
+      "Gianluca De Cola",
+      "Tristan Deleu",
+      "Manuel Goulão",
+      "Kallinteris Andreas",
+      "Markus Krimmel",
+      "Arjun KG",
+      "Rodrigo Perez-Vicente",
+      "J Terry",
+      "A.F. Pierre"
+    ],
+    "institution_ids": [
+      "I135310074",
+      "I35440088"
+    ],
+    "country_codes": [
+      "US",
+      "PT",
+      "GR",
+      "DE",
+      "GB",
+      "CH"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4415312709",
+    "title": "GMT: General Motion Tracking for Humanoid Whole-Body Control",
+    "year": 2026,
+    "published_date": "2026-09-01",
+    "citations": 254,
+    "url": "https://doi.org/10.1109/iros61738.2026.11777026",
+    "doi": "10.1109/iros61738.2026.11777026",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Zixuan Chen",
+      "Mazeyu Ji",
+      "Xuxin Cheng",
+      "Xuanbin Peng",
+      "Xue Bin Peng",
+      "Xiaolong Wang"
+    ],
+    "institution_ids": [
+      "I36258959"
+    ],
+    "country_codes": [
+      "US",
+      "CA"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4312900898",
+    "title": "Adversarial Motion Priors Make Good Substitutes for Complex Reward Functions",
+    "year": 2022,
+    "published_date": "2022-10-23",
+    "citations": 251,
+    "url": "https://doi.org/10.1109/iros47612.2022.9981973",
+    "doi": "10.1109/iros47612.2022.9981973",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Alejandro Escontrela",
+      "Xue Bin Peng",
+      "Wenhao Yu",
+      "Tingnan Zhang",
+      "Atıl Işçen",
+      "Ken Y. Goldberg",
+      "Pieter Abbeel"
+    ],
+    "institution_ids": [
+      "I1291425158",
+      "I95457486"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W7140452175",
+    "title": "Humanoid Locomotion and Manipulation: Current Progress and Challenges in Control, Planning, and Learning",
+    "year": 2026,
+    "published_date": "2026-03-26",
+    "citations": 248,
+    "url": "https://doi.org/10.1109/tmech.2025.3579247",
+    "doi": "10.1109/tmech.2025.3579247",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Zhaoyuan Gu",
+      "Junheng Li",
+      "Wenlan Shen",
+      "Wenhao Yu",
+      "Zhaoming Xie",
+      "Stephen McCrory",
+      "Xianyi Cheng",
+      "Abdulaziz Shamsah",
+      "Robert J. Griffin",
+      "C. Karen Liu",
+      "Abderrahmane Kheddar",
+      "Xue Bin Peng"
+    ],
+    "institution_ids": [
+      "I130701444",
+      "I1174212",
+      "I62916508",
+      "I97018004",
+      "I86519309",
+      "I74973139",
+      "I204983213"
+    ],
+    "country_codes": [
+      "US",
+      "DE",
+      "KW",
+      "JP",
+      "CA",
+      "CN"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4407411662",
+    "title": "Embodied Intelligence: A Synergy of Morphology, Action, Perception and Learning",
+    "year": 2025,
+    "published_date": "2025-03-05",
+    "citations": 247,
+    "url": "https://doi.org/10.1145/3717059",
+    "doi": "10.1145/3717059",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Huaping Liu",
+      "Di Guo",
+      "Angelo Cangelosi"
+    ],
+    "institution_ids": [
+      "I99065089"
+    ],
+    "country_codes": [
+      "CN",
+      "GB"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4390938336",
+    "title": "DTC: Deep Tracking Control",
+    "year": 2024,
+    "published_date": "2024-01-17",
+    "citations": 239,
+    "url": "https://doi.org/10.1126/scirobotics.adh5401",
+    "doi": "10.1126/scirobotics.adh5401",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Fabian Jenelten",
+      "Junzhe He",
+      "Farbod Farshidian",
+      "Marco Hutter"
+    ],
+    "institution_ids": [
+      "I35440088"
+    ],
+    "country_codes": [
+      "CH"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4283787029",
+    "title": "Rapid Locomotion via Reinforcement Learning",
+    "year": 2022,
+    "published_date": "2022-06-27",
+    "citations": 239,
+    "url": "https://doi.org/10.15607/rss.2022.xviii.022",
+    "doi": "10.15607/rss.2022.xviii.022",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Gabriel B. Margolis",
+      "Ge Yang",
+      "Kartik Paigwar",
+      "Tao Chen",
+      "Pulkit Agrawal"
+    ],
+    "institution_ids": [
+      "I63966007"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4403364047",
+    "title": "Automated Creation of Digital Cousins for Robust Policy Learning",
+    "year": 2025,
+    "published_date": "2025-01-12",
+    "citations": 235,
+    "url": "https://doi.org/10.48550/arxiv.2410.07408",
+    "doi": "10.48550/arxiv.2410.07408",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Tianyuan Dai",
+      "Josiah Wong",
+      "Yunfan Jiang",
+      "Chen Wang",
+      "Cem Gökmen",
+      "Ruohan Zhang",
+      "Jiajun Wu",
+      "Li Fei-Fei"
+    ],
+    "institution_ids": [
+      "I97018004"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W3112664346",
+    "title": "RLOC: Terrain-Aware Legged Locomotion Using Reinforcement Learning and Optimal Control",
+    "year": 2022,
+    "published_date": "2022-05-20",
+    "citations": 221,
+    "url": "https://doi.org/10.1109/tro.2022.3172469",
+    "doi": "10.1109/tro.2022.3172469",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Siddhant Gangapurwala",
+      "Mathieu Geisert",
+      "Romeo Orsolino",
+      "Maurice F. Fallon",
+      "Ioannis Havoutis"
+    ],
+    "institution_ids": [
+      "I40120149"
+    ],
+    "country_codes": [
+      "GB"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4414079055",
+    "title": "Demonstrating MuJoCo Playground",
+    "year": 2025,
+    "published_date": "2025-06-21",
+    "citations": 204,
+    "url": "https://doi.org/10.15607/rss.2025.xxi.020",
+    "doi": "10.15607/rss.2025.xxi.020",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Kevin Zakka",
+      "Baruch Tabanpour",
+      "Qiayuan Liao",
+      "Mustafa Haiderbhai",
+      "Samuel Holt",
+      "Jing Yuan Luo",
+      "Arthur Allshire",
+      "Erik Frey",
+      "Koushil Sreenath",
+      "Lüder Alexander Kahrs",
+      "Carmelo Sferrazza",
+      "Yuval Tassa"
+    ],
+    "institution_ids": [
+      "I95457486",
+      "I4210090411",
+      "I185261750",
+      "I241749"
+    ],
+    "country_codes": [
+      "US",
+      "GB",
+      "CA"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4394673552",
+    "title": "Humanoid-Gym: Reinforcement Learning for Humanoid Robot with Zero-Shot Sim2Real Transfer",
+    "year": 2024,
+    "published_date": "2024-04-08",
+    "citations": 194,
+    "url": "https://doi.org/10.48550/arxiv.2404.05695",
+    "doi": "10.48550/arxiv.2404.05695",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Xinyang Gu",
+      "Yen‐Jen Wang",
+      "Jianyu Chen"
+    ],
+    "institution_ids": [
+      "I99065089",
+      "I4405259049"
+    ],
+    "country_codes": [
+      "CN"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W3164631379",
+    "title": "From motor control to team play in simulated humanoid football",
+    "year": 2022,
+    "published_date": "2022-08-31",
+    "citations": 191,
+    "url": "https://doi.org/10.1126/scirobotics.abo0235",
+    "doi": "10.1126/scirobotics.abo0235",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Siqi Liu",
+      "Guy Lever",
+      "Zhe Wang",
+      "Josh Merel",
+      "S. M. Ali Eslami",
+      "Daniel Hennes",
+      "Wojciech Marian Czarnecki",
+      "Yuval Tassa",
+      "Shayegan Omidshafiei",
+      "Abbas Abdolmaleki",
+      "Noah Y. Siegel",
+      "Leonard Hasenclever"
+    ],
+    "institution_ids": [
+      "I4210090411"
+    ],
+    "country_codes": [
+      "GB"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4210613326",
+    "title": "Motion Planning for Mobile Manipulators—A Systematic Review",
+    "year": 2022,
+    "published_date": "2022-01-27",
+    "citations": 191,
+    "url": "https://doi.org/10.3390/machines10020097",
+    "doi": "10.3390/machines10020097",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Thushara Sandakalum",
+      "Marcelo H. Ang"
+    ],
+    "institution_ids": [
+      "I165932596"
+    ],
+    "country_codes": [
+      "SG"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4399794508",
+    "title": "Humanoid Parkour Learning",
+    "year": 2025,
+    "published_date": "2025-01-12",
+    "citations": 190,
+    "url": "https://doi.org/10.48550/arxiv.2406.10759",
+    "doi": "10.48550/arxiv.2406.10759",
+    "arxiv_id": null,
+    "category": "bipedal_rl_locomotion",
+    "authors": [
+      "Ziwen Zhuang",
+      "Shenzhe Yao",
+      "Hang Zhao"
+    ],
+    "institution_ids": [
+      "I4405259049",
+      "I99065089"
+    ],
+    "country_codes": [
+      "CN"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4403770406",
+    "title": "YOLOv9: Learning What You Want to Learn Using Programmable Gradient Information",
+    "year": 2024,
+    "published_date": "2024-10-26",
+    "citations": 8124,
+    "url": "https://doi.org/10.1007/978-3-031-72751-1_1",
+    "doi": "10.1007/978-3-031-72751-1_1",
+    "arxiv_id": null,
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Chien-Yao Wang",
+      "I-Hau Yeh",
+      "Hong-Yuan Mark Liao"
+    ],
+    "institution_ids": [
+      "I118292597",
+      "I4210098366",
+      "I151221077"
+    ],
+    "country_codes": [
+      "TW"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4403853618",
+    "title": "Qwen2-VL: Enhancing Vision-Language Model's Perception of the World at Any Resolution",
+    "year": 2024,
+    "published_date": "2024-09-18",
+    "citations": 6885,
+    "url": "https://doi.org/10.48550/arxiv.2409.12191",
+    "doi": "10.48550/arxiv.2409.12191",
+    "arxiv_id": null,
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Peng Wang",
+      "Shuai Bai",
+      "Sinan Tan",
+      "Shijie Wang",
+      "Zhihao Fan",
+      "Jinze Bai",
+      "Keqin Chen",
+      "Xuejing Liu",
+      "Jialin Wang",
+      "Ge Wen-bin",
+      "Yang Fan",
+      "Kai Dang"
+    ],
+    "institution_ids": [
+      "I45928872"
+    ],
+    "country_codes": [
+      "CN"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4393065402",
+    "title": "A survey on large language model based autonomous agents",
+    "year": 2024,
+    "published_date": "2024-03-22",
+    "citations": 6671,
+    "url": "https://doi.org/10.1007/s11704-024-40231-1",
+    "doi": "10.1007/s11704-024-40231-1",
+    "arxiv_id": null,
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Lei Wang",
+      "Chen Ma",
+      "Xueyang Feng",
+      "Zeyu Zhang",
+      "Hao Yang",
+      "Jingsen Zhang",
+      "Zhiyuan Chen",
+      "Jiakai Tang",
+      "Xu Chen",
+      "Yankai Lin",
+      "Wayne Xin Zhao",
+      "Zhewei Wei"
+    ],
+    "institution_ids": [
+      "I78988378"
+    ],
+    "country_codes": [
+      "CN"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4392538976",
+    "title": "Scaling Rectified Flow Transformers for High-Resolution Image Synthesis",
+    "year": 2024,
+    "published_date": "2024-07-08",
+    "citations": 6605,
+    "url": "https://doi.org/10.48550/arxiv.2403.03206",
+    "doi": "10.48550/arxiv.2403.03206",
+    "arxiv_id": null,
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Esser, Patrick",
+      "Sumith Kulal",
+      "Andreas Blattmann",
+      "Rahim Entezari",
+      "Jonas Müller",
+      "Harry Saini",
+      "Yam Levi",
+      "Dominik Lorenz",
+      "Axel Sauer",
+      "Frederic Boesel",
+      "Dustin Podell",
+      "Tim Dockhorn"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4378505261",
+    "title": "Voyager: An Open-Ended Embodied Agent with Large Language Models",
+    "year": 2024,
+    "published_date": "2024-03-01",
+    "citations": 5175,
+    "url": "https://doi.org/10.48550/arxiv.2305.16291",
+    "doi": "10.48550/arxiv.2305.16291",
+    "arxiv_id": null,
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Guanzhi Wang",
+      "Yuqi Xie",
+      "Yunfan Jiang",
+      "Ajay Mandlekar",
+      "Chaowei Xiao",
+      "Yuke Zhu",
+      "Linxi Fan",
+      "Animashree Anandkumar"
+    ],
+    "institution_ids": [
+      "I122411786",
+      "I4210127875",
+      "I86519309",
+      "I97018004",
+      "I135310074"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4414079054",
+    "title": "π₀: A Vision-Language-Action Flow Model for General Robot Control",
+    "year": 2025,
+    "published_date": "2025-06-21",
+    "citations": 5034,
+    "url": "https://doi.org/10.15607/rss.2025.xxi.010",
+    "doi": "10.15607/rss.2025.xxi.010",
+    "arxiv_id": null,
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Kevin Black",
+      "Noah Brown",
+      "Danny Driess",
+      "Adnan Esmail",
+      "Michael Equi",
+      "Chelsea Finn",
+      "Niccolo Fusai",
+      "Lachy Groom",
+      "Karol Hausman",
+      "Brian Ichter",
+      "Szymon Jakubczak",
+      "Tim Jones"
+    ],
+    "institution_ids": [],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4385473486",
+    "title": "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",
+    "year": 2023,
+    "published_date": "2023-07-28",
+    "citations": 4808,
+    "url": "https://doi.org/10.48550/arxiv.2307.15818",
+    "doi": "10.48550/arxiv.2307.15818",
+    "arxiv_id": null,
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Anthony Brohan",
+      "Noah Brown",
+      "Justice Carbajal",
+      "Yevgen Chebotar",
+      "Chen, Xi",
+      "Krzysztof Choromański",
+      "Tianli Ding",
+      "Danny Driess",
+      "Avinava Dubey",
+      "Chelsea Finn",
+      "Pete Florence",
+      "Chuyuan Fu"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4323572061",
+    "title": "PaLM-E: An Embodied Multimodal Language Model",
+    "year": 2023,
+    "published_date": "2023-07-03",
+    "citations": 4748,
+    "url": "https://doi.org/10.48550/arxiv.2303.03378",
+    "doi": "10.48550/arxiv.2303.03378",
+    "arxiv_id": null,
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Danny Driess",
+      "Fei Xia",
+      "Mehdi S. M. Sajjadi",
+      "Corey Lynch",
+      "Aakanksha Chowdhery",
+      "Brian Ichter",
+      "Ayzaan Wahid",
+      "Jonathan Tompson",
+      "Quan Vuong",
+      "Tianhe Yu",
+      "Huang, Wenlong",
+      "Yevgen Chebotar"
+    ],
+    "institution_ids": [
+      "I1291425158"
+    ],
+    "country_codes": [
+      "US",
+      "DE"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4386076215",
+    "title": "InstructPix2Pix: Learning to Follow Image Editing Instructions",
+    "year": 2023,
+    "published_date": "2023-06-01",
+    "citations": 4500,
+    "url": "https://doi.org/10.1109/cvpr52729.2023.01764",
+    "doi": "10.1109/cvpr52729.2023.01764",
+    "arxiv_id": null,
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Tim Brooks",
+      "Aleksander Holynski",
+      "Alexei A. Efros"
+    ],
+    "institution_ids": [
+      "I95457486"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4385430679",
+    "title": "RT-1: Robotics Transformer for Real-World Control at Scale",
+    "year": 2023,
+    "published_date": "2023-07-10",
+    "citations": 4047,
+    "url": "https://doi.org/10.15607/rss.2023.xix.025",
+    "doi": "10.15607/rss.2023.xix.025",
+    "arxiv_id": null,
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Anthony Brohan",
+      "Noah Brown",
+      "Justice Carbajal",
+      "Yevgen Chebotar",
+      "Joseph Dabis",
+      "Chelsea Finn",
+      "Keerthana Gopalakrishnan",
+      "Karol Hausman",
+      "Alexander Herzog",
+      "Jasmine Hsu",
+      "Julian Ibarz",
+      "Brian Ichter"
+    ],
+    "institution_ids": [
+      "I1291425158"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4385430674",
+    "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
+    "year": 2023,
+    "published_date": "2023-07-10",
+    "citations": 3934,
+    "url": "https://doi.org/10.15607/rss.2023.xix.016",
+    "doi": "10.15607/rss.2023.xix.016",
+    "arxiv_id": null,
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Tony Z. Zhao",
+      "Vikas Kumar",
+      "Sergey Levine",
+      "Chelsea Finn"
+    ],
+    "institution_ids": [
+      "I97018004",
+      "I95457486"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4406800520",
+    "title": "The rise and potential of large language model based agents: a survey",
+    "year": 2025,
+    "published_date": "2025-01-17",
+    "citations": 3807,
+    "url": "https://doi.org/10.1007/s11432-024-4222-0",
+    "doi": "10.1007/s11432-024-4222-0",
+    "arxiv_id": null,
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Zhiheng Xi",
+      "Wen-Xiang Chen",
+      "Xin Hua Guo",
+      "Wei He",
+      "Yiwen Ding",
+      "Boyang Hong",
+      "Ming Zhang",
+      "Junzhe Wang",
+      "Senjie Jin",
+      "Enyu Zhou",
+      "Rui Zheng",
+      "Xiaoran Fan"
+    ],
+    "institution_ids": [
+      "I24943067"
+    ],
+    "country_codes": [
+      "CN"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4411403346",
+    "title": "A Comprehensive Overview of Large Language Models",
+    "year": 2025,
+    "published_date": "2025-08-18",
+    "citations": 3675,
+    "url": "https://doi.org/10.1145/3744746",
+    "doi": "10.1145/3744746",
+    "arxiv_id": null,
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Humza Naveed",
+      "Asad Ullah Khan",
+      "Shi Qiu",
+      "Muhammad Saqib",
+      "Saeed Anwar",
+      "Muhammad Usman",
+      "Naveed Akhtar",
+      "Nick M. Barnes",
+      "Ajmal Saeed Mian"
+    ],
+    "institution_ids": [
+      "I177725633"
+    ],
+    "country_codes": [
+      "AU",
+      "PK",
+      "HK",
+      "SA",
+      "CA"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W7133220882",
+    "title": "LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning",
+    "year": 2023,
+    "published_date": "2023-01-01",
+    "citations": 3329,
+    "url": "https://doi.org/10.52202/075280-1939",
+    "doi": "10.52202/075280-1939",
+    "arxiv_id": null,
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Bo Liu",
+      "Yifeng Zhu",
+      "Chongkai Gao",
+      "Yihao Feng",
+      "Qiang Liu",
+      "Yuke Zhu",
+      "Peter Stone"
+    ],
+    "institution_ids": [
+      "I86519309"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W7133220405",
+    "title": "CAMEL: Communicative Agents for \"Mind\" Exploration of Large Language Model Society",
+    "year": 2023,
+    "published_date": "2023-01-01",
+    "citations": 3275,
+    "url": "https://doi.org/10.52202/075280-2264",
+    "doi": "10.52202/075280-2264",
+    "arxiv_id": null,
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Guohao Li",
+      "Hasan Abed Al Kader Hammoud",
+      "Hani Itani",
+      "Dmitrii Khizbullin",
+      "Bernard Ghanem"
+    ],
+    "institution_ids": [
+      "I71920554"
+    ],
+    "country_codes": [
+      "SA"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4360884927",
+    "title": "Diffusion Models in Vision: A Survey",
+    "year": 2023,
+    "published_date": "2023-03-27",
+    "citations": 3233,
+    "url": "https://doi.org/10.1109/tpami.2023.3261988",
+    "doi": "10.1109/tpami.2023.3261988",
+    "arxiv_id": null,
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Florinel-Alin Croitoru",
+      "Vlad Hondru",
+      "Radu Tudor Ionescu",
+      "Mubarak Shah"
+    ],
+    "institution_ids": [
+      "I141595442",
+      "I106165777"
+    ],
+    "country_codes": [
+      "RO",
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4383097638",
+    "title": "Code as Policies: Language Model Programs for Embodied Control",
+    "year": 2023,
+    "published_date": "2023-05-29",
+    "citations": 3213,
+    "url": "https://doi.org/10.1109/icra48891.2023.10160591",
+    "doi": "10.1109/icra48891.2023.10160591",
+    "arxiv_id": null,
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Jacky Liang",
+      "Wenlong Huang",
+      "Fei Xia",
+      "Peng Xu",
+      "Karol Hausman",
+      "Brian Ichter",
+      "Pete Florence",
+      "Andy Zeng"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4385474529",
+    "title": "ToolLLM: Facilitating Large Language Models to Master 16000+ Real-world APIs",
+    "year": 2024,
+    "published_date": "2024-05-31",
+    "citations": 3176,
+    "url": "https://doi.org/10.48550/arxiv.2307.16789",
+    "doi": "10.48550/arxiv.2307.16789",
+    "arxiv_id": null,
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Qin, Yujia",
+      "Shihao Liang",
+      "Yining Ye",
+      "Kunlun Zhu",
+      "Lan Yan",
+      "Yaxi Lu",
+      "Yankai Lin",
+      "Xin Cong",
+      "Xiangru Tang",
+      "Bill Qian",
+      "Sihan Zhao",
+      "Hong, Lauren"
+    ],
+    "institution_ids": [
+      "I99065089",
+      "I78988378",
+      "I32971472"
+    ],
+    "country_codes": [
+      "CN",
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4402353985",
+    "title": "Octo: An Open-Source Generalist Robot Policy",
+    "year": 2024,
+    "published_date": "2024-07-15",
+    "citations": 3087,
+    "url": "https://doi.org/10.15607/rss.2024.xx.090",
+    "doi": "10.15607/rss.2024.xx.090",
+    "arxiv_id": null,
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Dibya Ghosh",
+      "Homer Walke",
+      "Karl Pertsch",
+      "Kevin Black",
+      "Oier Mees",
+      "Sudeep Dasari",
+      "Joey Hejna",
+      "Tobias Kreiman",
+      "Charles Xu",
+      "Jianlan Luo",
+      "You Liang Tan",
+      "Lawrence R. Chen"
+    ],
+    "institution_ids": [
+      "I95457486",
+      "I97018004",
+      "I74973139",
+      "I4210090411"
+    ],
+    "country_codes": [
+      "US",
+      "GB"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4392173735",
+    "title": "A Comprehensive Survey of Continual Learning: Theory, Method and Application",
+    "year": 2024,
+    "published_date": "2024-02-26",
+    "citations": 2836,
+    "url": "https://doi.org/10.1109/tpami.2024.3367329",
+    "doi": "10.1109/tpami.2024.3367329",
+    "arxiv_id": null,
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Liyuan Wang",
+      "Xingxing Zhang",
+      "Hang Su",
+      "Jun Zhu"
+    ],
+    "institution_ids": [
+      "I99065089"
+    ],
+    "country_codes": [
+      "CN"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W7120088840",
+    "title": "A survey on LLM-as-a-judge",
+    "year": 2026,
+    "published_date": "2026-01-10",
+    "citations": 2564,
+    "url": "https://doi.org/10.1016/j.xinn.2025.101253",
+    "doi": "10.1016/j.xinn.2025.101253",
+    "arxiv_id": null,
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Jiawei Gu",
+      "Xuhui Jiang",
+      "Zhichao Shi",
+      "Hexiang Tan",
+      "Xuehao Zhai",
+      "Chengjin Xu",
+      "Wei Li",
+      "Yinghan Shen",
+      "Shengjie Ma",
+      "H.-Y. Liu",
+      "Saizhuo Wang",
+      "Kun Zhang"
+    ],
+    "institution_ids": [
+      "I19820366",
+      "I4210090176",
+      "I47508984",
+      "I78988378",
+      "I200769079",
+      "I4405261251",
+      "I20231570"
+    ],
+    "country_codes": [
+      "CN",
+      "GB",
+      "HK"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4415797693",
+    "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+    "year": 2024,
+    "published_date": "2024-01-01",
+    "citations": 2479,
+    "url": "https://doi.org/10.52202/079017-1650",
+    "doi": "10.52202/079017-1650",
+    "arxiv_id": null,
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Tianbao Xie",
+      "Danyang Zhang",
+      "Jixuan Chen",
+      "Xiaochuan Li",
+      "Siheng Zhao",
+      "Ruisheng Cao",
+      "Toh Jing Hua",
+      "Zhoujun Cheng",
+      "Dongchan Shin",
+      "Fangyu Lei",
+      "Yitao Liu",
+      "Yiheng Xu"
+    ],
+    "institution_ids": [
+      "I889458895",
+      "I74973139"
+    ],
+    "country_codes": [
+      "HK",
+      "US",
+      "CA"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4385071300",
+    "title": "Generative AI and ChatGPT: Applications, challenges, and AI-human collaboration",
+    "year": 2023,
+    "published_date": "2023-07-03",
+    "citations": 2368,
+    "url": "https://doi.org/10.1080/15228053.2023.2233814",
+    "doi": "10.1080/15228053.2023.2233814",
+    "arxiv_id": null,
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Fiona Fui‐Hoon Nah",
+      "Ruilin Zheng",
+      "Jingyuan Cai",
+      "Keng Leng Siau",
+      "Langtao Chen"
+    ],
+    "institution_ids": [
+      "I168719708",
+      "I20382870"
+    ],
+    "country_codes": [
+      "HK",
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4403885061",
+    "title": "OpenHands: An Open Platform for AI Software Developers as Generalist Agents",
+    "year": 2025,
+    "published_date": "2025-05-01",
+    "citations": 2220,
+    "url": "https://doi.org/10.48550/arxiv.2407.16741",
+    "doi": "10.48550/arxiv.2407.16741",
+    "arxiv_id": null,
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Xingyao Wang",
+      "Boxuan Li",
+      "Yufan Song",
+      "Frank F. Xu",
+      "Xiangru Tang",
+      "Mingchen Zhuge",
+      "Jiayi Pan",
+      "Yueqi Song",
+      "Bowen Li",
+      "Jaskirat Singh",
+      "Tran, Hoang H.",
+      "Fuqiang Li"
+    ],
+    "institution_ids": [
+      "I157725225",
+      "I74973139",
+      "I32971472",
+      "I71920554",
+      "I95457486",
+      "I45928872"
+    ],
+    "country_codes": [
+      "US",
+      "SA",
+      "AU",
+      "VN",
+      "CN"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4285428875",
+    "title": "Inner Monologue: Embodied Reasoning through Planning with Language Models",
+    "year": 2023,
+    "published_date": "2023-03-06",
+    "citations": 2200,
+    "url": "https://doi.org/10.48550/arxiv.2207.05608",
+    "doi": "10.48550/arxiv.2207.05608",
+    "arxiv_id": null,
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Huang, Wenlong",
+      "Fei Xia",
+      "Ted G. Xiao",
+      "Harris Chan",
+      "Jacky Liang",
+      "Pete Florence",
+      "Andy Zeng",
+      "Jonathan Tompson",
+      "Igor Mordatch",
+      "Yevgen Chebotar",
+      "Pierre Sermanet",
+      "Noah Brown"
+    ],
+    "institution_ids": [
+      "I1291425158"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4360891289",
+    "title": "Capabilities of GPT-4 on Medical Challenge Problems",
+    "year": 2023,
+    "published_date": "2023-03-20",
+    "citations": 2193,
+    "url": "https://doi.org/10.48550/arxiv.2303.13375",
+    "doi": "10.48550/arxiv.2303.13375",
+    "arxiv_id": null,
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Harsha Nori",
+      "Nicholas C. King",
+      "Scott Mayer McKinney",
+      "Dean Carignan",
+      "Eric J. Horvitz"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4402354047",
+    "title": "DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset",
+    "year": 2024,
+    "published_date": "2024-07-15",
+    "citations": 1984,
+    "url": "https://doi.org/10.15607/rss.2024.xx.120",
+    "doi": "10.15607/rss.2024.xx.120",
+    "arxiv_id": null,
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Alexander Khazatsky",
+      "Karl Pertsch",
+      "Suraj Nair",
+      "Ashwin Balakrishna",
+      "Sudeep Dasari",
+      "Siddharth Karamcheti",
+      "Soroush Nasiriany",
+      "Mohan Kumar Srirama",
+      "Lawrence R. Chen",
+      "Kirsty Ellis",
+      "Peter David Fagan",
+      "Joey Hejna"
+    ],
+    "institution_ids": [
+      "I97018004",
+      "I95457486",
+      "I4391768151",
+      "I74973139",
+      "I86519309",
+      "I98677209",
+      "I201448701",
+      "I157485424",
+      "I36258959",
+      "I4210090411",
+      "I79576946",
+      "I78577930"
+    ],
+    "country_codes": [
+      "US",
+      "CA",
+      "GB",
+      "KR"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4402670146",
+    "title": "InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents",
+    "year": 2024,
+    "published_date": "2024-01-01",
+    "citations": 1921,
+    "url": "https://doi.org/10.18653/v1/2024.findings-acl.624",
+    "doi": "10.18653/v1/2024.findings-acl.624",
+    "arxiv_id": null,
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Qiusi Zhan",
+      "Zhixiang Liang",
+      "Zifan Ying",
+      "Daniel D. Kang"
+    ],
+    "institution_ids": [
+      "I157725225"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4387436590",
+    "title": "Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!",
+    "year": 2024,
+    "published_date": "2024-05-31",
+    "citations": 1920,
+    "url": "https://doi.org/10.48550/arxiv.2310.03693",
+    "doi": "10.48550/arxiv.2310.03693",
+    "arxiv_id": null,
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Xiangyu Qi",
+      "Yi Zeng",
+      "Tinghao Xie",
+      "Pin‐Yu Chen",
+      "Ruoxi Jia",
+      "Prateek Mittal",
+      "Peter Henderson"
+    ],
+    "institution_ids": [
+      "I97018004"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4383108457",
+    "title": "ProgPrompt: Generating Situated Robot Task Plans using Large Language Models",
+    "year": 2023,
+    "published_date": "2023-05-29",
+    "citations": 1788,
+    "url": "https://doi.org/10.1109/icra48891.2023.10161317",
+    "doi": "10.1109/icra48891.2023.10161317",
+    "arxiv_id": null,
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Ishika Singh",
+      "Valts Blukis",
+      "Arsalan Mousavian",
+      "Ankit Goyal",
+      "Danfei Xu",
+      "Jonathan Tremblay",
+      "Dieter Fox",
+      "Jesse Thomason",
+      "Animesh Garg"
+    ],
+    "institution_ids": [
+      "I1174212",
+      "I4210127875"
+    ],
+    "country_codes": [
+      "US"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4362663195",
+    "title": "Artificial intelligence, machine learning and deep learning in advanced robotics, a review",
+    "year": 2023,
+    "published_date": "2023-01-01",
+    "citations": 1784,
+    "url": "https://doi.org/10.1016/j.cogr.2023.04.001",
+    "doi": "10.1016/j.cogr.2023.04.001",
+    "arxiv_id": null,
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Mohsen Soori",
+      "Behrooz Arezoo",
+      "Roza Dastres"
+    ],
+    "institution_ids": [
+      "I4210165134",
+      "I158248296",
+      "I16197041"
+    ],
+    "country_codes": [
+      "CY",
+      "IR"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "openalex-W4392182423",
+    "title": "Genie: Generative Interactive Environments",
+    "year": 2024,
+    "published_date": "2024-07-08",
+    "citations": 1751,
+    "url": "https://doi.org/10.48550/arxiv.2402.15391",
+    "doi": "10.48550/arxiv.2402.15391",
+    "arxiv_id": null,
+    "category": "vla_embodied_ai",
+    "authors": [
+      "Jake Bruce",
+      "Michael Dennis",
+      "Edwards, Ashley",
+      "Jack Parker-Holder",
+      "Yuge Shi",
+      "Edward Hughes",
+      "Matthew Lai",
+      "Aditi Mavalankar",
+      "Richie Steigerwald",
+      "Chris Apps",
+      "Yusuf Aytar",
+      "Sarah Bechtle"
+    ],
+    "institution_ids": [
+      "I4210090411"
+    ],
+    "country_codes": [
+      "GB",
+      "CA"
+    ],
+    "source": "openalex"
+  },
+  {
+    "id": "arxiv-2612.46645v1",
+    "title": "OmniTree: Overcoming Cross-Motion Optimization Conflicts in Humanoid Motion Tracking via Conflict-Driven Expert Tree",
+    "year": 2026,
+    "published_date": "2026-12-29",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.46645v1",
+    "doi": null,
+    "arxiv_id": "2612.46645v1",
+    "category": "humanoid_arxiv_recent",
+    "authors": [
+      "Ziming Wang",
+      "Wei Sui",
+      "Chuanchen Luo",
+      "Yuxi Liu",
+      "Lijun Han",
+      "Shixiang Tang",
+      "Yonghao He",
+      "Muyi Sun",
+      "Siye Wang",
+      "Huiyuan Fu",
+      "Man Zhang",
+      "Junran Peng"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.46197v1",
+    "title": "Do Humanoid Motion Trackers Execute the Flights They Are Asked For? A Flight-Event Audit",
+    "year": 2026,
+    "published_date": "2026-12-29",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.46197v1",
+    "doi": null,
+    "arxiv_id": "2612.46197v1",
+    "category": "humanoid_arxiv_recent",
+    "authors": [
+      "Zihao Lian",
+      "Junjie Qiao",
+      "Chenxu Zhao",
+      "Xueguan Song",
+      "Ziyun Kan"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.45721v1",
+    "title": "Which Parts of a Dance Must Change? Event-Preserving Whole-Body Control for Humanoid Dancing",
+    "year": 2026,
+    "published_date": "2026-12-29",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.45721v1",
+    "doi": null,
+    "arxiv_id": "2612.45721v1",
+    "category": "humanoid_arxiv_recent",
+    "authors": [
+      "Zheng Pan",
+      "Peilin Li",
+      "Xinxiang Huang",
+      "Hao Sun",
+      "Yan Ma",
+      "Liang Yu",
+      "Liang He"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.45594v1",
+    "title": "EmoLo: Emotion-Inspired Expressive Locomotion via Single-Policy Reinforcement Learning on Low-Cost Bipedal Robots",
+    "year": 2026,
+    "published_date": "2026-12-28",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.45594v1",
+    "doi": "10.1109/RO-MAN72286.2026.11714983",
+    "arxiv_id": "2612.45594v1",
+    "category": "humanoid_arxiv_recent",
+    "authors": [
+      "Masato Kobayashi"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.45543v1",
+    "title": "FlashMimic: Fast and Precise General Humanoid Motion Tracking with Model-Free RL",
+    "year": 2026,
+    "published_date": "2026-12-28",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.45543v1",
+    "doi": null,
+    "arxiv_id": "2612.45543v1",
+    "category": "humanoid_arxiv_recent",
+    "authors": [
+      "Zhanxiang Cao",
+      "Simiao Wang",
+      "Mingrui Yu",
+      "Jiaxi Huang",
+      "Liangyu Qin",
+      "Xiaofan Li",
+      "Tianyue Zhan",
+      "Haoyang Li",
+      "Liyun Yan",
+      "Yang Zhang",
+      "Keqi Zhu",
+      "Yizhi Chen"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.45358v2",
+    "title": "MimicDuo: Co-Designed Differentiable Physics and Policy Learning for General Humanoid Motion Tracking in Minutes",
+    "year": 2026,
+    "published_date": "2026-12-28",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.45358v2",
+    "doi": null,
+    "arxiv_id": "2612.45358v2",
+    "category": "humanoid_arxiv_recent",
+    "authors": [
+      "Yufei Jia",
+      "Zhanxiang Cao",
+      "Simiao Wang",
+      "Zifan Wang",
+      "Meng Li",
+      "Heng Zhang",
+      "Hanqing Cui",
+      "Yue Gao",
+      "Mingrui Yu"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.45000v1",
+    "title": "Bilaterally Equivariant and Modular Architecture for Learning General-Terrain Humanoid Locomotion",
+    "year": 2026,
+    "published_date": "2026-12-28",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.45000v1",
+    "doi": null,
+    "arxiv_id": "2612.45000v1",
+    "category": "humanoid_arxiv_recent",
+    "authors": [
+      "Yoonyoung Cho",
+      "Dongjae Moon",
+      "Beomjoon Kim"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.44993v1",
+    "title": "PACT: Learning Perceptive Humanoid Traversal through Contact and Path Composition",
+    "year": 2026,
+    "published_date": "2026-12-28",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.44993v1",
+    "doi": null,
+    "arxiv_id": "2612.44993v1",
+    "category": "humanoid_arxiv_recent",
+    "authors": [
+      "Yoontae Cho",
+      "Junhyek Han",
+      "Beomjoon Kim"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.44790v1",
+    "title": "HERON-E0: Scaling Unified Skill Learning for Humanoid Loco-Manipulation",
+    "year": 2026,
+    "published_date": "2026-12-28",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.44790v1",
+    "doi": null,
+    "arxiv_id": "2612.44790v1",
+    "category": "humanoid_arxiv_recent",
+    "authors": [
+      "Puyue Wang",
+      "Zhiliang Zhu",
+      "Zijie Yang",
+      "Zihao Zhang",
+      "Yixuan Liu",
+      "Jiankun Yang",
+      "Yinhan Liu",
+      "Ruize Chen",
+      "Xiaobo Zhou",
+      "Yuxi Wu",
+      "Jiahui Yang",
+      "Ning Cheng"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.44446v1",
+    "title": "Learning Decision-Aware Forward Dynamics with Path-Conditioned Risk for Humanoid Navigation",
+    "year": 2026,
+    "published_date": "2026-12-28",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.44446v1",
+    "doi": null,
+    "arxiv_id": "2612.44446v1",
+    "category": "humanoid_arxiv_recent",
+    "authors": [
+      "Hanjun Kim",
+      "Dong-Guw Lee",
+      "Ayoung Kim"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.44425v1",
+    "title": "Hi-AM: Efficient World-Action Modeling for Humanoid Loco-Manipulation",
+    "year": 2026,
+    "published_date": "2026-12-28",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.44425v1",
+    "doi": null,
+    "arxiv_id": "2612.44425v1",
+    "category": "humanoid_arxiv_recent",
+    "authors": [
+      "Zhaowei Lu",
+      "Ziluo Ding",
+      "Xin Deng",
+      "Ming Yang",
+      "Weicong Liang",
+      "Siyu Chen",
+      "Fengchen Du",
+      "Jingming Wu",
+      "Hao Ji",
+      "Dongping Li",
+      "Yibo Peng",
+      "Rongkun Sun"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.44350v1",
+    "title": "XMan-VLA: Training and Execution Recipesfor Everyday Humanoid Manipulation",
+    "year": 2026,
+    "published_date": "2026-12-28",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.44350v1",
+    "doi": null,
+    "arxiv_id": "2612.44350v1",
+    "category": "humanoid_arxiv_recent",
+    "authors": [
+      "Guodong Zhang",
+      "Fangyu Sun",
+      "Ao Shen",
+      "Tengyu Hou",
+      "Zhongyuan Liu",
+      "Zhengyuan Xie",
+      "Yilong Chen",
+      "Haonan Li",
+      "Yeyan Zhang",
+      "Siyuan He",
+      "Shoujing Zhu",
+      "Zhihui Peng"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.44265v2",
+    "title": "Gamma-Zero ($γ_0$): A Coarse-to-Fine World-Action Model for Humanoid Loco-Manipulation",
+    "year": 2026,
+    "published_date": "2026-12-28",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.44265v2",
+    "doi": null,
+    "arxiv_id": "2612.44265v2",
+    "category": "humanoid_arxiv_recent",
+    "authors": [
+      "Jiakun Zheng",
+      "Zehao Yu",
+      "Feng Jian",
+      "Jiyuan Shi",
+      "Chenjia Bai",
+      "Xuelong Li"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.44148v1",
+    "title": "EgoTUI: Egocentric Tactile Universal Interface from Human to Humanoid",
+    "year": 2026,
+    "published_date": "2026-12-28",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.44148v1",
+    "doi": null,
+    "arxiv_id": "2612.44148v1",
+    "category": "humanoid_arxiv_recent",
+    "authors": [
+      "Junhang Wei",
+      "Wenjia Li",
+      "Chaofan Zhang",
+      "Ziming Dou",
+      "Wenkai Xie",
+      "Zhentao Fu",
+      "Xingyu Zhang",
+      "Shengxuan Fan",
+      "Ziyi Wang",
+      "Wenxuan Ma",
+      "Chao Xue",
+      "Xin Hu"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.44088v1",
+    "title": "BEHAVIOR Humanoid: A Large-scale Loco-manipulation Simulation Benchmark for Whole-body Intelligence",
+    "year": 2026,
+    "published_date": "2026-12-28",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.44088v1",
+    "doi": null,
+    "arxiv_id": "2612.44088v1",
+    "category": "humanoid_arxiv_recent",
+    "authors": [
+      "Pengyu Mo",
+      "Po-Yun Cheng",
+      "Chao-Chin Cheng",
+      "Yu-Wei Lin",
+      "Junying Wang",
+      "Evans Han",
+      "Peter Xu",
+      "Shaofeng Yin",
+      "Yue Wang",
+      "Ruohan Zhang",
+      "C. Karen Liu",
+      "Yanjie Ze"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.43538v1",
+    "title": "Sizing Humanoid Actuators from Constraint Activity in Torque-Conditioned Whole-Body Policies",
+    "year": 2026,
+    "published_date": "2026-12-27",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.43538v1",
+    "doi": null,
+    "arxiv_id": "2612.43538v1",
+    "category": "humanoid_arxiv_recent",
+    "authors": [
+      "Filippo Luca Ferretti",
+      "Fabio Bergonti",
+      "Melissa Taliani",
+      "Lorenzo Moretti",
+      "Davide Gorbani",
+      "Ines Sorrentino",
+      "Giulio Romualdi"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.43528v1",
+    "title": "The Same Action in Every Country: Measuring Cultural Etiquette in Language Model Planners for Humanoid Robots",
+    "year": 2026,
+    "published_date": "2026-12-27",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.43528v1",
+    "doi": null,
+    "arxiv_id": "2612.43528v1",
+    "category": "humanoid_arxiv_recent",
+    "authors": [
+      "Huichan Seo"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.43292v2",
+    "title": "TurnMimic: Preserving Hand Trajectories During Humanoid Turns",
+    "year": 2026,
+    "published_date": "2026-12-27",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.43292v2",
+    "doi": null,
+    "arxiv_id": "2612.43292v2",
+    "category": "humanoid_arxiv_recent",
+    "authors": [
+      "Mingyu Ma",
+      "Zejian Kang",
+      "Rui Qian",
+      "Boyang Shen",
+      "Xiantao Lin",
+      "Zekai Chen",
+      "Kai Zheng",
+      "Xiangru Huang"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.43096v1",
+    "title": "Giving LLM Agents a Body: Zero-Shot Whole-Body Operation of Humanoid Robots",
+    "year": 2026,
+    "published_date": "2026-12-27",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.43096v1",
+    "doi": null,
+    "arxiv_id": "2612.43096v1",
+    "category": "humanoid_arxiv_recent",
+    "authors": [
+      "Yan Gong",
+      "Zheng Chu",
+      "Hari Mohan Pandey",
+      "Jingrui Hou"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.42774v1",
+    "title": "POINSOT: A Five-Point View of Simulation-Only Training for Humanoid Loco-Manipulation",
+    "year": 2026,
+    "published_date": "2026-12-26",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.42774v1",
+    "doi": null,
+    "arxiv_id": "2612.42774v1",
+    "category": "humanoid_arxiv_recent",
+    "authors": [
+      "Hongming Chen",
+      "Yudong Fan",
+      "Qize Yu",
+      "Xinhang Liu",
+      "Hongxi Wang",
+      "Ziliang Li",
+      "Teli Ma",
+      "Jiangpeng Hu",
+      "Zewei Zhang",
+      "Peize Liu",
+      "Zhuoran Li",
+      "Zehui Zhao"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.42238v1",
+    "title": "AtomBFM: A Humanoid Behavior Foundation Model with Composable and Extensible Control Atoms",
+    "year": 2026,
+    "published_date": "2026-12-25",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.42238v1",
+    "doi": null,
+    "arxiv_id": "2612.42238v1",
+    "category": "humanoid_arxiv_recent",
+    "authors": [
+      "Chao Yang",
+      "Yiqing Sun",
+      "Hao Huang",
+      "Chong Yu",
+      "Zhengquan Mao",
+      "Boyang Xing",
+      "Tao Chen"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.41737v1",
+    "title": "WareVerse: From Seeing to Interacting via Digital Twin Refinement for Warehouse Humanoids",
+    "year": 2026,
+    "published_date": "2026-12-25",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.41737v1",
+    "doi": null,
+    "arxiv_id": "2612.41737v1",
+    "category": "humanoid_arxiv_recent",
+    "authors": [
+      "Lingjun Zhao",
+      "Yanwei Du",
+      "Andrew Li",
+      "Yanyu Zhang",
+      "Patricio Vela",
+      "James Hays",
+      "Lu Gan"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.41686v1",
+    "title": "Swinging Like Tarzan: Learning Coordinated Continuous Bar-Skipping Brachiation for Humanoids",
+    "year": 2026,
+    "published_date": "2026-12-25",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.41686v1",
+    "doi": null,
+    "arxiv_id": "2612.41686v1",
+    "category": "humanoid_arxiv_recent",
+    "authors": [
+      "Yuebo Tan",
+      "Chuang Cheng",
+      "Yanze Yuan",
+      "Mingjie Sun",
+      "Yunfeng Mao",
+      "Chenghao Shi",
+      "Zhiwen Zeng",
+      "Jianjun Ma",
+      "Huimin Lu"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.41247v1",
+    "title": "PPATO: Whole-Body Trajectory Optimization with a Tracking-Policy Prior for Humanoid-Object Interaction",
+    "year": 2026,
+    "published_date": "2026-12-24",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.41247v1",
+    "doi": null,
+    "arxiv_id": "2612.41247v1",
+    "category": "humanoid_arxiv_recent",
+    "authors": [
+      "Wenxuan Ma",
+      "Jens Beißwenger",
+      "Anna Manasyan",
+      "Georg Martius",
+      "Wieland Brendel"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.41243v1",
+    "title": "YanLing: Contact-Centric Humanoid Skill Learning from Language and Human Demonstrations",
+    "year": 2026,
+    "published_date": "2026-12-24",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.41243v1",
+    "doi": null,
+    "arxiv_id": "2612.41243v1",
+    "category": "humanoid_arxiv_recent",
+    "authors": [
+      "Minghua Liu",
+      "Bingqing Zhao",
+      "Han Yu",
+      "Yuchen Huang",
+      "Yifan Wang",
+      "LingTak Chung",
+      "Jintao Xu",
+      "Xinzhou Wang"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.41209v1",
+    "title": "AWKN-Mark: A Stage-Level Benchmark for Whole-Body Humanoid Loco-Manipulation with Real-to-Sim Validation",
+    "year": 2026,
+    "published_date": "2026-12-24",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.41209v1",
+    "doi": null,
+    "arxiv_id": "2612.41209v1",
+    "category": "humanoid_arxiv_recent",
+    "authors": [
+      "Haoyin Fan",
+      "Yifan Zhang",
+      "Xu Yang",
+      "Zilong Huang",
+      "Xianyu Shu",
+      "Longtao Zeng",
+      "Hao Chen",
+      "Mengjun Chao",
+      "Boren Jiang",
+      "Ke Tang",
+      "Yucheng Zhang",
+      "Shuiqi Cheng"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.40767v1",
+    "title": "Acceptance of Autonomous Mobile and Humanoid Service Robots in Application Contexts: The Role of Trust, Perceived Safety, and Intention to Use",
+    "year": 2026,
+    "published_date": "2026-12-24",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.40767v1",
+    "doi": null,
+    "arxiv_id": "2612.40767v1",
+    "category": "humanoid_arxiv_recent",
+    "authors": [
+      "Michael Danner",
+      "Jan Weber",
+      "Bakir Hadžić",
+      "Wenjing Cao",
+      "Matthias Rätsch"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.40758v2",
+    "title": "Hi-H2H: Human Motion Mid-Training for Data-Efficient Humanoid Learning",
+    "year": 2026,
+    "published_date": "2026-12-24",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.40758v2",
+    "doi": null,
+    "arxiv_id": "2612.40758v2",
+    "category": "humanoid_arxiv_recent",
+    "authors": [
+      "Ming Yang",
+      "Lulu Tang",
+      "Zhaowei Lu",
+      "Xin Deng",
+      "Hao Ji",
+      "Jingming Wu",
+      "Siyu Chen",
+      "Xinrun Xu",
+      "Yibo Peng",
+      "Ziluo Ding",
+      "Zhiyuan Xu",
+      "Jian Tang"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.40660v1",
+    "title": "SteerWBC: Precise and Steerable Whole-Body Control for Humanoids",
+    "year": 2026,
+    "published_date": "2026-12-24",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.40660v1",
+    "doi": null,
+    "arxiv_id": "2612.40660v1",
+    "category": "humanoid_arxiv_recent",
+    "authors": [
+      "Jingze Zhang",
+      "Ziyu Meng",
+      "Dianyi Yang",
+      "Min Yang",
+      "Haoyu Shao",
+      "Xianhao Wang",
+      "Zimeng Yuan",
+      "Song-Chun Zhu",
+      "Baoxiong Jia",
+      "Siyuan Huang"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.39819v1",
+    "title": "SSPARC: Stable Streaming Parallel Text-to-Motion Humanoid Robot Controller",
+    "year": 2026,
+    "published_date": "2026-12-23",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.39819v1",
+    "doi": null,
+    "arxiv_id": "2612.39819v1",
+    "category": "humanoid_arxiv_recent",
+    "authors": [
+      "Jinyi Sun",
+      "Zuxing Lu",
+      "Yangsong Zhang",
+      "Han Zhou",
+      "Kangjie Ye",
+      "Ivan Laptev",
+      "Xingxing Zuo"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.47051v1",
+    "title": "Unlocking reliable dexterous manipulation from real-world online learning through a soft hand",
+    "year": 2026,
+    "published_date": "2026-12-29",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.47051v1",
+    "doi": null,
+    "arxiv_id": "2612.47051v1",
+    "category": "wbc_vla_arxiv_recent",
+    "authors": [
+      "Longyan Wu",
+      "Jieji Ren",
+      "Jun Jiang",
+      "Chenghang Jiang",
+      "Xinyu Yang",
+      "Junxi Zhou",
+      "Ziye Wang",
+      "Bangjun Wang",
+      "Ran Huang",
+      "Ningbin Zhang",
+      "Zhenjie Yang",
+      "Hongyang Li"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.46896v1",
+    "title": "When and How to Apply Visual Instructions for Vision-Language-Action Models",
+    "year": 2026,
+    "published_date": "2026-12-29",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.46896v1",
+    "doi": null,
+    "arxiv_id": "2612.46896v1",
+    "category": "wbc_vla_arxiv_recent",
+    "authors": [
+      "Aleksander Wojsz",
+      "Franciszek Sobota",
+      "Marek Cygan",
+      "Markus Wulfmeier",
+      "Mateusz Wyszyński"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.46774v1",
+    "title": "Keep What You Know, Fix As You Go: Evolving Vision-Language-Action Models Beyond Demonstrations",
+    "year": 2026,
+    "published_date": "2026-12-29",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.46774v1",
+    "doi": null,
+    "arxiv_id": "2612.46774v1",
+    "category": "wbc_vla_arxiv_recent",
+    "authors": [
+      "Mingxi Jiang",
+      "Zikang Chen",
+      "Xinran Yu",
+      "Yasutaka Narazaki",
+      "Ziying Song"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.46521v1",
+    "title": "DuoFrame: Steering Vision-Language-Action Models Towards Robust Spatial Grounding",
+    "year": 2026,
+    "published_date": "2026-12-29",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.46521v1",
+    "doi": null,
+    "arxiv_id": "2612.46521v1",
+    "category": "wbc_vla_arxiv_recent",
+    "authors": [
+      "Yanyan Zhang",
+      "Xinpeng Li",
+      "Wang Yang",
+      "Chaoda Song",
+      "Shouren Wang",
+      "Mohsen Hariri",
+      "Debargha Ganguly",
+      "Kai Ye",
+      "Vipin Chaudhary",
+      "Yu Yin"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.46347v1",
+    "title": "Energy-based modelling of a coupled tendon-driven robot finger with locking friction: identification from built-in sensors and prediction of contact behaviour on the Shadow Dexterous Hand",
+    "year": 2026,
+    "published_date": "2026-12-29",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.46347v1",
+    "doi": null,
+    "arxiv_id": "2612.46347v1",
+    "category": "wbc_vla_arxiv_recent",
+    "authors": [
+      "Rajmeet Singh",
+      "Manveen Kaur",
+      "Shahpour Alirezaee"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.46069v1",
+    "title": "V2W: Vision-Guided Precision Dexterous Manipulation via Weight-Space Programming",
+    "year": 2026,
+    "published_date": "2026-12-29",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.46069v1",
+    "doi": null,
+    "arxiv_id": "2612.46069v1",
+    "category": "wbc_vla_arxiv_recent",
+    "authors": [
+      "Haochen Liu",
+      "Xing Liu",
+      "Yaowen Hu",
+      "Zhenyu Zou",
+      "Shichuang Wang",
+      "Cheng Cheng"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.46019v1",
+    "title": "Idle-Frame Removal Can Erase Gripper Events: A Data-Export Pitfall in Vision-Language-Action Fine-Tuning",
+    "year": 2026,
+    "published_date": "2026-12-29",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.46019v1",
+    "doi": null,
+    "arxiv_id": "2612.46019v1",
+    "category": "wbc_vla_arxiv_recent",
+    "authors": [
+      "Xinlei Li",
+      "Jing Du",
+      "Xian Li"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.45862v1",
+    "title": "Where and When to Steer: Training-Free Dual-Space Guidance for Vision-Language-Action Policies",
+    "year": 2026,
+    "published_date": "2026-12-29",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.45862v1",
+    "doi": null,
+    "arxiv_id": "2612.45862v1",
+    "category": "wbc_vla_arxiv_recent",
+    "authors": [
+      "Tong Wang",
+      "Qiang Wang",
+      "Fangyi Jiang",
+      "Donghai Shi"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.45830v1",
+    "title": "LongcheerVLA-1: Gaze-Regularized Cross-Tower Conditioning for Vision-Language-Action Pretraining",
+    "year": 2026,
+    "published_date": "2026-12-29",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.45830v1",
+    "doi": null,
+    "arxiv_id": "2612.45830v1",
+    "category": "wbc_vla_arxiv_recent",
+    "authors": [
+      "Guozhong Luo",
+      "Jun Zhang",
+      "Cheng Ge",
+      "Bing Shen",
+      "Lihui Cheng"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.45315v1",
+    "title": "Hybrid Reinforcement Learning and Planning for Whole-Body Contact-Rich Manipulation",
+    "year": 2026,
+    "published_date": "2026-12-28",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.45315v1",
+    "doi": null,
+    "arxiv_id": "2612.45315v1",
+    "category": "wbc_vla_arxiv_recent",
+    "authors": [
+      "Francesco Cufino",
+      "Marina Y. Aoyama",
+      "João Moura",
+      "Sethu Vijayakumar"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.44851v1",
+    "title": "MXI-Heft: Outcome-Driven Dexterous Control from Incomplete Intents",
+    "year": 2026,
+    "published_date": "2026-12-28",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.44851v1",
+    "doi": null,
+    "arxiv_id": "2612.44851v1",
+    "category": "wbc_vla_arxiv_recent",
+    "authors": [
+      "Yang Li",
+      "Wenyuan Sheng",
+      "Hao Zhou",
+      "Zhehan Li",
+      "Feng Yan",
+      "Lin Ma",
+      "Chao Yang"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.44403v1",
+    "title": "ACA: Adaptive Action Chunking for Efficient Vision-Language-Action Asynchronous Inference",
+    "year": 2026,
+    "published_date": "2026-12-28",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.44403v1",
+    "doi": null,
+    "arxiv_id": "2612.44403v1",
+    "category": "wbc_vla_arxiv_recent",
+    "authors": [
+      "Sifan Zhou",
+      "Ao Li",
+      "Hongbo Gao",
+      "Yicheng Tang",
+      "Yumeng Ji",
+      "Zefan Feng",
+      "Jianing Yang",
+      "Chenyang Ma",
+      "Hanbin Zhao",
+      "Zhi Tao",
+      "Fengyu Yang"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.44337v1",
+    "title": "DM1-Flash: Towards Dexterous Intelligence",
+    "year": 2026,
+    "published_date": "2026-12-28",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.44337v1",
+    "doi": null,
+    "arxiv_id": "2612.44337v1",
+    "category": "wbc_vla_arxiv_recent",
+    "authors": [
+      " Dexmal Team"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.44319v1",
+    "title": "Depth-Only Adaptation of a Pretrained Vision-Language-Action Model via Paired RGB-Depth Images",
+    "year": 2026,
+    "published_date": "2026-12-28",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.44319v1",
+    "doi": null,
+    "arxiv_id": "2612.44319v1",
+    "category": "wbc_vla_arxiv_recent",
+    "authors": [
+      "Yechan Seo",
+      "Jae Hun Hwang",
+      "Hong-In Won"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.44305v1",
+    "title": "Unifying Fingertip Motion and Joint Posture for Dexterous Hand Retargeting",
+    "year": 2026,
+    "published_date": "2026-12-28",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.44305v1",
+    "doi": null,
+    "arxiv_id": "2612.44305v1",
+    "category": "wbc_vla_arxiv_recent",
+    "authors": [
+      "Juhan Park",
+      "Yeoncheol Jang",
+      "joong Gil Kim",
+      "Hansol Park",
+      "Junha Cha",
+      "Kyungjae Lee",
+      "Yong-Jae Kim",
+      "Sungjoon Choi"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.44017v1",
+    "title": "Whole-Body Safety in Multiagent Manipulation via Reciprocal Barrier Allocation and Graph Neural Networks",
+    "year": 2026,
+    "published_date": "2026-12-27",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.44017v1",
+    "doi": null,
+    "arxiv_id": "2612.44017v1",
+    "category": "wbc_vla_arxiv_recent",
+    "authors": [
+      "Phuc Truong Hung Nguyen",
+      "Minh Duc Pham",
+      "Phuc Truong Loc Nguyen",
+      "Truong Thanh Hung Nguyen",
+      "Hoang-Loc Cao",
+      "Khang Vo Thanh Nguyen",
+      "Truong Thinh Nguyen",
+      "Long Tran-Thanh",
+      "Hung Cao"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.43260v1",
+    "title": "DexTacMimic: Toward Long-Horizon Dexterous Manipulation via Touch World Modeling",
+    "year": 2026,
+    "published_date": "2026-12-27",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.43260v1",
+    "doi": null,
+    "arxiv_id": "2612.43260v1",
+    "category": "wbc_vla_arxiv_recent",
+    "authors": [
+      "Yibiao Hu",
+      "Haoyu Zhao",
+      "Xudong Wang",
+      "Weiguang Zhao",
+      "Xun Xu",
+      "Ziyi Ye",
+      "Hong Han",
+      "Zuxuan Wu",
+      "Shuicheng Yan"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.42555v1",
+    "title": "LIBERO-Lens: Benchmarking Vision-Language-Action Models under Lens Contamination",
+    "year": 2026,
+    "published_date": "2026-12-26",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.42555v1",
+    "doi": null,
+    "arxiv_id": "2612.42555v1",
+    "category": "wbc_vla_arxiv_recent",
+    "authors": [
+      "Shangquan Sun",
+      "Ting Gong",
+      "Zhirui Liu",
+      "Jiangang Wang",
+      "Xinran Qin",
+      "Aiping Zhang",
+      "Wenqi Ren",
+      "Xiaochun Cao"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.42549v1",
+    "title": "Bringing $π_{0.5}$ to 60 Hz: Real-Time Inference for Dynamic Dexterous Manipulation",
+    "year": 2026,
+    "published_date": "2026-12-26",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.42549v1",
+    "doi": null,
+    "arxiv_id": "2612.42549v1",
+    "category": "wbc_vla_arxiv_recent",
+    "authors": [
+      "Zhenchen Dong",
+      "Qiuyou Lian",
+      "Zaiyang Liu",
+      "Yide Liu"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.42300v1",
+    "title": "DexHarness: Harness Learning for Dexterous Manipulation",
+    "year": 2026,
+    "published_date": "2026-12-25",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.42300v1",
+    "doi": null,
+    "arxiv_id": "2612.42300v1",
+    "category": "wbc_vla_arxiv_recent",
+    "authors": [
+      "Dongjae Jeon",
+      "Hyunseung Kim",
+      "Kangwook Lee"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  },
+  {
+    "id": "arxiv-2612.42222v1",
+    "title": "TrajScale-VLA: Trajectory Aligned Scale Autoregressive Action Generation for Vision-Language-Action Models",
+    "year": 2026,
+    "published_date": "2026-12-25",
+    "citations": null,
+    "url": "https://arxiv.org/abs/2612.42222v1",
+    "doi": null,
+    "arxiv_id": "2612.42222v1",
+    "category": "wbc_vla_arxiv_recent",
+    "authors": [
+      "Feihong Zhang",
+      "Yinuo Wang",
+      "Shiqi Liu",
+      "Zeyu He",
+      "Maanping Shao",
+      "Guojian Zhan",
+      "Zuxing Lu",
+      "Jiang Wu",
+      "Letian Tao",
+      "Tianyi Zhang",
+      "Tianze Zhu",
+      "Jingliang Duan"
+    ],
+    "institution_ids": [],
+    "country_codes": [],
+    "source": "arxiv"
+  }
+]
