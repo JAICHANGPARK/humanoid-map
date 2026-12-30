@@ -913,10 +913,14 @@ a.hairline-row:hover {
 
 .bar-row {
   display: grid;
-  grid-template-columns: minmax(140px, 210px) 1fr 84px;
+  grid-template-columns: minmax(110px, 190px) 1fr auto;
   align-items: center;
   gap: 12px;
   font-size: var(--text-sm);
+}
+
+.bar-row > .num {
+  white-space: nowrap;
 }
 
 .bar-track {
@@ -1567,4 +1571,318 @@ table.editorial-table tbody tr:hover td {
   flex-direction: column;
   gap: 1px;
   line-height: 1.25;
+}
+
+/* ===== Interactive SVG Charts Suite ===== */
+.chart-grid-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.chart-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px 20px;
+  min-width: 0;
+}
+
+.chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.chart-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.chart-legend-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chart-legend-btn.active {
+  background: var(--surface-subtle);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.chart-legend-btn.muted {
+  opacity: 0.48;
+}
+
+.chart-legend-btn:hover {
+  border-color: var(--accent);
+}
+
+.chart-legend-static {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-inline-end: 8px;
+}
+
+.chart-svg-wrap {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.chart-axis-text {
+  font-size: 11px;
+  fill: var(--text-muted);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-axis-title {
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--text-secondary);
+  font-family: var(--font-sans);
+}
+
+.chart-val-text {
+  font-size: 10.5px;
+  font-weight: 600;
+  fill: var(--text-secondary);
+  font-family: var(--font-sans);
+}
+
+.chart-tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 20;
+  min-width: 158px;
+  max-width: 240px;
+  padding: 9px 11px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+  font-size: 12px;
+  color: var(--text);
+}
+
+[data-theme='dark'] .chart-tooltip {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+}
+
+.chart-tooltip-title {
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+
+.chart-tooltip-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.chart-tooltip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-block: 1.5px;
+  color: var(--text-secondary);
+}
+
+.chart-tooltip-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chart-tooltip-total {
+  margin-top: 3px;
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+}
+
+.chart-tooltip-hint {
+  margin-top: 5px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+/* Donut */
+.donut-layout {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+
+.donut-svg-box {
+  width: 156px;
+  flex-shrink: 0;
+}
+
+.donut-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.donut-center-val {
+  font-size: 20px;
+  font-weight: 700;
+  fill: var(--text);
+  font-family: var(--font-sans);
+}
+
+.donut-center-lbl {
+  font-size: 10.5px;
+  fill: var(--text-muted);
+  font-family: var(--font-sans);
+}
+
+.donut-legend {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.donut-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5.5px 6px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-size: 12.5px;
+  text-align: start;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 130ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 130ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.donut-row:last-child {
+  border-bottom: none;
+}
+
+.donut-row:hover,
+.donut-row.active {
+  background: var(--surface-subtle);
+}
+
+.donut-row-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.donut-row-val {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.donut-row-pct {
+  min-width: 30px;
+  text-align: end;
+  color: var(--text-muted);
+}
+
+/* Radar */
+.radar-wrap {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px 8px;
+  background: var(--surface-subtle);
+}
+
+.radar-svg {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  display: block;
+  margin-inline: auto;
+}
+
+.radar-axis-label {
+  font-size: 10.5px;
+  font-weight: 500;
+  fill: var(--text-secondary);
+  font-family: var(--font-sans);
+}
+
+.radar-readout {
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.radar-readout strong {
+  color: var(--text);
+}
+
+@media (max-width: 960px) {
+  .chart-grid-two {
+    grid-template-columns: 1fr;
+  }
+  .donut-layout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .donut-svg-box {
+    margin-inline: auto;
+  }
 }

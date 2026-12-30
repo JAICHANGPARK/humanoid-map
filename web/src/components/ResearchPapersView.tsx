@@ -7,6 +7,7 @@ import type {
   TrendsDataset,
 } from '../types/data';
 import { downloadCsv, downloadJson } from '../utils/exportData';
+import { DonutChart, MultiLineAreaChart, StackedColumnChart } from './Charts';
 
 interface ResearchPapersViewProps {
   countries: CountryRecord[];
@@ -41,6 +42,8 @@ const METRIC_COLOR: Record<MetricField, string> = {
   vla_works_2020_2026: '#6D28D9',
 };
 
+const DONUT_PALETTE = ['#1D4ED8', '#0F766E', '#C2410C', '#6D28D9', '#B45309', '#BE123C', '#5C6778'];
+
 export function ResearchPapersView({
   countries,
   institutions,
@@ -62,23 +65,61 @@ export function ResearchPapersView({
   const [paperSort, setPaperSort] = useState<'citations' | 'newest'>('citations');
   const [paperQuery, setPaperQuery] = useState('');
   const [paperLimit, setPaperLimit] = useState(50);
+  const [donutMode, setDonutMode] = useState<'source' | 'category'>('source');
 
   const trendKey = METRIC_TO_TREND[metric];
   const barColor = METRIC_COLOR[metric];
 
-  const maxTrend = useMemo(
-    () => Math.max(1, ...trends.yearly.map((y) => y[trendKey] || 0)),
-    [trends.yearly, trendKey]
+  const multiSeries = useMemo(
+    () => [
+      { id: 'vla', label: 'VLA / AI', color: '#6D28D9', values: trends.yearly.map((y) => y.vla || 0) },
+      { id: 'manipulation', label: 'Manipulation', color: '#C2410C', values: trends.yearly.map((y) => y.manipulation || 0) },
+      { id: 'humanoid', label: 'Humanoid', color: '#1D4ED8', values: trends.yearly.map((y) => y.humanoid || 0) },
+      { id: 'locomotion', label: 'Locomotion', color: '#0F766E', values: trends.yearly.map((y) => y.locomotion || 0) },
+    ],
+    [trends.yearly]
   );
 
   const topCountries = useMemo(
     () =>
       [...countries]
         .sort((a, b) => (Number(b[metric] || 0) - Number(a[metric] || 0)))
-        .slice(0, 15),
+        .slice(0, 10),
     [countries, metric]
   );
-  const maxMetric = Math.max(1, Number(topCountries[0]?.[metric] || 1));
+
+  const paperDonutItems = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const p of papers) {
+      const k = donutMode === 'source' ? p.source : p.category;
+      counts.set(k, (counts.get(k) || 0) + 1);
+    }
+    const entries = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+    const top = entries.slice(0, 6);
+    const rest = entries.slice(6).reduce((s, [, v]) => s + v, 0);
+    const items = top.map(([k, v], i) => ({
+      id: k,
+      label:
+        k === 'curated_landmark'
+          ? 'Landmark'
+          : k === 'openalex'
+            ? 'OpenAlex'
+            : k === 'arxiv'
+              ? 'arXiv'
+              : k.replaceAll('_', ' '),
+      value: v,
+      color: DONUT_PALETTE[i % DONUT_PALETTE.length],
+    }));
+    if (rest > 0) {
+      items.push({
+        id: '__other__',
+        label: t('other_regions', 'Other'),
+        value: rest,
+        color: '#64748B',
+      });
+    }
+    return items;
+  }, [papers, donutMode, t]);
 
   const instCountries = useMemo(
     () => Array.from(new Set(institutions.map((i) => i.country_code))).sort(),
@@ -193,56 +234,98 @@ export function ResearchPapersView({
           . Always verify individual paper licenses at the linked publisher or arXiv page.
         </p>
 
-        {/* Yearly Publication Growth Chart (2010-2026) */}
-        <section style={{ marginBottom: 40 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12, marginBottom: 6 }}>
+        {/* Multi-track Publication Growth Chart (2010-2026) */}
+        <section className="chart-card" style={{ marginBottom: 24 }}>
+          <div className="chart-head">
             <h2 className="section-heading" style={{ margin: 0 }}>
-              {t('yearly_trends', 'Yearly publication trends (2010–2026)')}
+              {t('chart_multi_track', 'Publication trends by track (2010–2026)')}
             </h2>
             <span className="num" style={{ fontSize: 'var(--text-sm)', color: 'var(--text-muted)' }}>
-              {formatNumber(trends.totals[trendKey])} total indexed works
+              {formatNumber(trends.totals[trendKey])} indexed ({trendKey})
             </span>
           </div>
-          <div className="trend-chart" role="img" aria-label={t('yearly_trends', 'Yearly publication trends (2010–2026)')}>
-            {trends.yearly.map((pt) => {
-              const v = pt[trendKey] || 0;
-              const pct = Math.max(2, (v / maxTrend) * 100);
-              return (
-                <div key={pt.year} className="trend-col" title={`${pt.year}: ${formatNumber(v)}`}>
-                  <span className="trend-val num">
-                    {v >= 1000 ? `${(v / 1000).toFixed(1)}k` : formatNumber(v)}
-                  </span>
-                  <div className="trend-bar-wrap">
-                    <div className="trend-bar" style={{ height: `${pct}%`, background: barColor }} />
-                  </div>
-                  <span className="trend-year num">{String(pt.year).slice(2)}</span>
-                </div>
-              );
-            })}
-          </div>
+          <MultiLineAreaChart
+            labels={trends.yearly.map((y) => String(y.year))}
+            series={multiSeries}
+            height={250}
+            formatValue={(n) => formatNumber(n)}
+            ariaLabel={t('chart_multi_track', 'Publication trends by track (2010–2026)')}
+          />
         </section>
 
-        {/* Top 15 Countries */}
-        <section style={{ marginBottom: 40 }}>
-          <h2 className="section-heading">{t('top_countries_research', 'Leading countries by paper count')}</h2>
-          <div className="bar-list">
-            {topCountries.map((c) => {
-              const val = Number(c[metric] || 0);
-              const pct = (val / maxMetric) * 100;
-              return (
-                <div key={c.country_code} className="bar-row">
-                  <span>{countryName(c.country_code, c.name_en)}</span>
-                  <div className="bar-track">
-                    <div className="bar-fill" style={{ width: `${pct}%`, background: barColor }} />
-                  </div>
-                  <span className="num" style={{ textAlign: 'end' }}>
-                    {formatNumber(val)}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </section>
+        {/* Top Countries + Paper Breakdown */}
+        <div className="chart-grid-two" style={{ marginBottom: 32 }}>
+          <section className="chart-card">
+            <div className="chart-head">
+              <h2 className="section-heading" style={{ margin: 0 }}>
+                {t('top_countries_research', 'Leading countries by paper count')}
+              </h2>
+            </div>
+            <StackedColumnChart
+              categories={topCountries.map((c) => ({
+                id: c.country_code,
+                label: c.country_code,
+                sublabel: countryName(c.country_code, c.name_en),
+              }))}
+              series={[
+                {
+                  id: metric,
+                  label: trendKey.toUpperCase(),
+                  color: barColor,
+                  values: topCountries.map((c) => Number(c[metric] || 0)),
+                },
+              ]}
+              height={230}
+              formatValue={(n) => formatNumber(n)}
+              onBarClick={(cc) => {
+                setInstCountry((prev) => (prev === cc ? 'ALL' : cc));
+                setInstLimit(50);
+              }}
+              ariaLabel={t('top_countries_research', 'Leading countries by paper count')}
+            />
+          </section>
+
+          <section className="chart-card">
+            <div className="chart-head">
+              <h2 className="section-heading" style={{ margin: 0 }}>
+                {t('chart_paper_breakdown', 'Paper catalog breakdown')}
+              </h2>
+              <div className="segmented" role="group" aria-label="Breakdown mode">
+                <button
+                  type="button"
+                  className={`seg-btn ${donutMode === 'source' ? 'active' : ''}`}
+                  onClick={() => setDonutMode('source')}
+                >
+                  {t('by_source', 'Source')}
+                </button>
+                <button
+                  type="button"
+                  className={`seg-btn ${donutMode === 'category' ? 'active' : ''}`}
+                  onClick={() => setDonutMode('category')}
+                >
+                  {t('by_category', 'Category')}
+                </button>
+              </div>
+            </div>
+            <DonutChart
+              items={paperDonutItems}
+              centerValue={formatNumber(papers.length)}
+              centerLabel={t('papers', 'Papers')}
+              formatValue={(n) => formatNumber(n)}
+              activeId={donutMode === 'source' ? sourceFilter : catFilter}
+              onSelect={(id) => {
+                if (id === '__other__') return;
+                if (donutMode === 'source') {
+                  setSourceFilter((prev) => (prev === id ? 'ALL' : id));
+                } else {
+                  setCatFilter((prev) => (prev === id ? 'ALL' : id));
+                }
+                setPaperLimit(50);
+              }}
+              ariaLabel={t('chart_paper_breakdown', 'Paper catalog breakdown')}
+            />
+          </section>
+        </div>
 
         {/* Institutions Directory (500+) */}
         <section>

@@ -3,6 +3,9 @@ import { Download, ExternalLink, MapPin, Search } from 'lucide-react';
 import type { CountryRecord, InvestmentRecord, PolicyRecord } from '../types/data';
 import { downloadCsv } from '../utils/exportData';
 import { extractDomain, formatSourceLabel } from '../utils/urlMeta';
+import { DonutChart, ScatterPlotChart, StackedColumnChart } from './Charts';
+
+const POLICY_PALETTE = ['#4338CA', '#1D4ED8', '#0F766E', '#B45309', '#C2410C', '#BE123C', '#5C6778'];
 
 interface InvestmentsPoliciesViewProps {
   countries: CountryRecord[];
@@ -41,6 +44,60 @@ export function InvestmentsPoliciesView({
   );
 
   const maxFunding = Math.max(1, topFundedCountries[0]?.tracked_funding_usd_m || 1);
+
+  const annualCapital = useMemo(() => {
+    const byYear = new Map<string, { US: number; CN: number; KR: number; OTHER: number; deals: number }>();
+    for (const inv of investments) {
+      const yr = (inv.date || '').slice(0, 4);
+      if (!/^\d{4}$/.test(yr)) continue;
+      const amt = inv.amount_usd_m || 0;
+      const row = byYear.get(yr) || { US: 0, CN: 0, KR: 0, OTHER: 0, deals: 0 };
+      if (inv.country_code === 'US') row.US += amt;
+      else if (inv.country_code === 'CN') row.CN += amt;
+      else if (inv.country_code === 'KR') row.KR += amt;
+      else row.OTHER += amt;
+      row.deals += 1;
+      byYear.set(yr, row);
+    }
+    return [...byYear.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  }, [investments]);
+
+  const valuationPoints = useMemo(() => {
+    return investments
+      .filter((inv) => typeof inv.amount_usd_m === 'number' && typeof inv.valuation_usd_m === 'number' && inv.amount_usd_m > 0 && inv.valuation_usd_m > 0)
+      .map((inv) => {
+        const grp = inv.country_code === 'US' ? 'US' : inv.country_code === 'CN' ? 'CN' : 'OTHER';
+        const color = grp === 'US' ? '#1D4ED8' : grp === 'CN' ? '#BE123C' : '#0F766E';
+        return {
+          id: inv.id,
+          label: inv.entity,
+          sublabel: `${inv.round_type} · ${countryName(inv.country_code)} (${inv.date})`,
+          x: inv.amount_usd_m as number,
+          y: inv.valuation_usd_m as number,
+          color,
+          group: grp,
+          meta: inv.lead_investors.slice(0, 2).join(', '),
+        };
+      });
+  }, [investments, countryName]);
+
+  const policyDonutItems = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const p of policies) counts.set(p.policy_type, (counts.get(p.policy_type) || 0) + 1);
+    const entries = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+    const top = entries.slice(0, 6);
+    const rest = entries.slice(6).reduce((s, [, v]) => s + v, 0);
+    const items = top.map(([k, v], i) => ({
+      id: k,
+      label: k.replaceAll('_', ' '),
+      value: v,
+      color: POLICY_PALETTE[i % POLICY_PALETTE.length],
+    }));
+    if (rest > 0) {
+      items.push({ id: '__other__', label: t('other_regions', 'Other'), value: rest, color: '#64748B' });
+    }
+    return items;
+  }, [policies, t]);
 
   const invCountries = useMemo(
     () => Array.from(new Set(investments.map((i) => i.country_code))).sort(),
@@ -96,28 +153,104 @@ export function InvestmentsPoliciesView({
           </button>
         </div>
 
-        <section style={{ marginBottom: 40 }}>
-          <h2 className="section-heading">{t('capital_by_country', 'Tracked capital by country')}</h2>
-          <div className="bar-list">
-            {topFundedCountries.map((c) => (
-              <div key={c.country_code} className="bar-row">
-                <span>{countryName(c.country_code, c.name_en)}</span>
-                <div className="bar-track">
-                  <div
-                    className="bar-fill"
-                    style={{
-                      width: `${(c.tracked_funding_usd_m / maxFunding) * 100}%`,
-                      background: '#BE123C',
-                    }}
-                  />
+        {/* Capital Analytics: Annual Stacked + Deal vs Valuation Scatter */}
+        <div className="chart-grid-two" style={{ marginBottom: 24 }}>
+          <section className="chart-card">
+            <div className="chart-head">
+              <h2 className="section-heading" style={{ margin: 0 }}>
+                {t('chart_annual_capital', 'Annual tracked capital (2021–2026)')}
+              </h2>
+            </div>
+            <StackedColumnChart
+              categories={annualCapital.map(([yr, v]) => ({
+                id: yr,
+                label: yr,
+                sublabel: `${v.deals} deals`,
+              }))}
+              series={[
+                { id: 'US', label: countryName('US'), color: '#1D4ED8', values: annualCapital.map(([, v]) => Math.round(v.US)) },
+                { id: 'CN', label: countryName('CN'), color: '#BE123C', values: annualCapital.map(([, v]) => Math.round(v.CN)) },
+                { id: 'KR', label: countryName('KR'), color: '#0F766E', values: annualCapital.map(([, v]) => Math.round(v.KR)) },
+                { id: 'OTHER', label: t('other_regions', 'Other'), color: '#64748B', values: annualCapital.map(([, v]) => Math.round(v.OTHER)) },
+              ]}
+              formatValue={(n) => formatUSD(n)}
+              formatAxis={(n) => (n >= 1000 ? `$${(n / 1000).toFixed(0)}B` : `$${Math.round(n)}M`)}
+              height={240}
+              ariaLabel={t('chart_annual_capital', 'Annual tracked capital (2021–2026)')}
+            />
+          </section>
+
+          <section className="chart-card">
+            <div className="chart-head">
+              <h2 className="section-heading" style={{ margin: 0 }}>
+                {t('chart_valuation_scatter', 'Deal size vs valuation ($M)')}
+              </h2>
+            </div>
+            <ScatterPlotChart
+              points={valuationPoints}
+              xLabel={t('deal_amount', 'Deal size ($M)')}
+              yLabel={`${t('valuation', 'Valuation')} ($M)`}
+              formatX={(n) => (n >= 1000 ? `$${(n / 1000).toFixed(n % 1000 === 0 ? 0 : 1)}B` : `$${Math.round(n)}M`)}
+              formatY={(n) => (n >= 1000 ? `$${(n / 1000).toFixed(n % 1000 === 0 ? 0 : 1)}B` : `$${Math.round(n)}M`)}
+              legend={[
+                { id: 'US', label: countryName('US'), color: '#1D4ED8' },
+                { id: 'CN', label: countryName('CN'), color: '#BE123C' },
+                { id: 'OTHER', label: t('other_regions', 'Other'), color: '#0F766E' },
+              ]}
+              height={240}
+              ariaLabel={t('chart_valuation_scatter', 'Deal size vs valuation ($M)')}
+            />
+          </section>
+        </div>
+
+        <div className="chart-grid-two" style={{ marginBottom: 32 }}>
+          <section className="chart-card">
+            <div className="chart-head">
+              <h2 className="section-heading" style={{ margin: 0 }}>
+                {t('capital_by_country', 'Tracked capital by country')}
+              </h2>
+            </div>
+            <div className="bar-list">
+              {topFundedCountries.slice(0, 10).map((c) => (
+                <div key={c.country_code} className="bar-row">
+                  <span>{countryName(c.country_code, c.name_en)}</span>
+                  <div className="bar-track">
+                    <div
+                      className="bar-fill"
+                      style={{
+                        width: `${(c.tracked_funding_usd_m / maxFunding) * 100}%`,
+                        background: '#BE123C',
+                      }}
+                    />
+                  </div>
+                  <span className="num" style={{ textAlign: 'end' }}>
+                    {formatUSD(c.tracked_funding_usd_m)}
+                  </span>
                 </div>
-                <span className="num" style={{ textAlign: 'end' }}>
-                  {formatUSD(c.tracked_funding_usd_m)}
-                </span>
-              </div>
-            ))}
-          </div>
-        </section>
+              ))}
+            </div>
+          </section>
+
+          <section className="chart-card">
+            <div className="chart-head">
+              <h2 className="section-heading" style={{ margin: 0 }}>
+                {t('chart_policies_by_type', 'Policies and standards by type')}
+              </h2>
+            </div>
+            <DonutChart
+              items={policyDonutItems}
+              centerValue={String(policies.length)}
+              centerLabel={t('layer_policies', 'Policies')}
+              activeId={polType}
+              onSelect={(id) => {
+                if (id === '__other__') return;
+                setPolType((prev) => (prev === id ? 'ALL' : id));
+                setPolLimit(40);
+              }}
+              ariaLabel={t('chart_policies_by_type', 'Policies and standards by type')}
+            />
+          </section>
+        </div>
 
         <section>
           <div className="filter-bar" style={{ justifyContent: 'space-between' }}>

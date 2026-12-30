@@ -4,6 +4,7 @@ import type { RobotRecord, SupplyChainRecord } from '../types/data';
 import { downloadCsv } from '../utils/exportData';
 import { extractDomain } from '../utils/urlMeta';
 import { RobotVisual } from './RobotVisual';
+import { DonutChart, ScatterPlotChart, StackedColumnChart } from './Charts';
 
 interface RobotsMarketViewProps {
   robots: RobotRecord[];
@@ -17,18 +18,27 @@ interface RobotsMarketViewProps {
 }
 
 const FORECASTS = [
-  { label: 'TrendForce (2025 to 2026)', value: '$1B', note: '50k to 90k early shipments', pct: 8, color: '#1D4ED8' },
-  { label: 'Goldman Sachs base (2035)', value: '$38B', note: '1.4M annual units', pct: 28, color: '#0F766E' },
-  { label: 'Goldman Sachs optimistic (2035)', value: '$205B', note: 'Broader industrial and care adoption', pct: 62, color: '#C2410C' },
-  { label: 'Morgan Stanley (2050)', value: '$5T', note: 'About 1B active units globally', pct: 100, color: '#BE123C' },
+  { id: '2025-26', label: '2025–26', fullLabel: 'TrendForce (2025–2026)', value: 1, display: '$1B', note: '50k to 90k early shipments', visual: 18, color: '#1D4ED8' },
+  { id: '2035-base', label: '2035 Base', fullLabel: 'Goldman Sachs base (2035)', value: 38, display: '$38B', note: '1.4M annual units', visual: 48, color: '#0F766E' },
+  { id: '2035-bull', label: '2035 Bull', fullLabel: 'Goldman Sachs optimistic (2035)', value: 205, display: '$205B', note: 'Broader industrial and care adoption', visual: 72, color: '#C2410C' },
+  { id: '2050', label: '2050', fullLabel: 'Morgan Stanley (2050)', value: 5000, display: '$5T', note: 'About 1B active units globally', visual: 100, color: '#BE123C' },
 ];
 
 const BOM_BREAKDOWN = [
-  { label: 'Actuators and screws', pct: 55, color: '#1D4ED8' },
-  { label: 'Dexterous hands and tactile', pct: 18, color: '#0F766E' },
-  { label: 'Compute, sensors, battery', pct: 17, color: '#C2410C' },
-  { label: 'Structure and assembly', pct: 10, color: '#5C6778' },
+  { id: 'actuators', label: 'Actuators & screws', value: 55, color: '#1D4ED8' },
+  { id: 'hands', label: 'Hands & tactile', value: 18, color: '#0F766E' },
+  { id: 'compute', label: 'Compute, sensors, battery', value: 17, color: '#C2410C' },
+  { id: 'structure', label: 'Structure & assembly', value: 10, color: '#5C6778' },
 ];
+
+const STAGE_COLOR: Record<string, string> = {
+  commercial: '#0F766E',
+  pilot: '#B45309',
+  rd: '#1D4ED8',
+  historical: '#5C6778',
+};
+
+const DONUT_PALETTE = ['#1D4ED8', '#0F766E', '#C2410C', '#6D28D9', '#B45309', '#BE123C', '#0284C7', '#5C6778'];
 
 function stageDotColor(stage: string): string {
   if (stage === 'commercial') return '#0F766E';
@@ -58,6 +68,62 @@ export function RobotsMarketView({
   const [scCategory, setScCategory] = useState('ALL');
   const [scCountry, setScCountry] = useState('ALL');
   const [scLimit, setScLimit] = useState(40);
+
+  const [scatterMode, setScatterMode] = useState<'dof_payload' | 'height_weight'>('dof_payload');
+  const [distMode, setDistMode] = useState<'stage' | 'form' | 'supply'>('stage');
+
+  const scatterPoints = useMemo(() => {
+    return robots
+      .filter((r) =>
+        scatterMode === 'dof_payload'
+          ? typeof r.dof === 'number' && typeof r.payload_kg === 'number' && r.dof > 0 && r.payload_kg >= 0
+          : typeof r.height_cm === 'number' && typeof r.weight_kg === 'number' && r.height_cm > 0 && r.weight_kg > 0
+      )
+      .map((r) => ({
+        id: r.id,
+        label: r.name,
+        sublabel: `${r.company} · ${countryName(r.country_code)}`,
+        x: scatterMode === 'dof_payload' ? (r.dof as number) : (r.height_cm as number),
+        y: scatterMode === 'dof_payload' ? (r.payload_kg as number) : (r.weight_kg as number),
+        color: STAGE_COLOR[r.commercialization_stage] || '#5C6778',
+        group: r.commercialization_stage,
+        meta: r.estimated_price_usd ? `${t('price', 'Price')}: ${r.estimated_price_usd}` : stageLabel(r.commercialization_stage),
+      }));
+  }, [robots, scatterMode, countryName, stageLabel, t]);
+
+  const distributionDonut = useMemo(() => {
+    const counts = new Map<string, number>();
+    if (distMode === 'stage') {
+      for (const r of robots) counts.set(r.commercialization_stage, (counts.get(r.commercialization_stage) || 0) + 1);
+      return [...counts.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .map(([k, v]) => ({ id: k, label: stageLabel(k), value: v, color: STAGE_COLOR[k] || '#5C6778' }));
+    }
+    if (distMode === 'form') {
+      for (const r of robots) counts.set(r.form_factor, (counts.get(r.form_factor) || 0) + 1);
+      return [...counts.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .map(([k, v], i) => ({ id: k, label: formFactorLabel(k), value: v, color: DONUT_PALETTE[i % DONUT_PALETTE.length] }));
+    }
+    for (const s of supplyChain) counts.set(s.category, (counts.get(s.category) || 0) + 1);
+    return [...counts.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .map(([k, v], i) => ({ id: k, label: k.replaceAll('_', ' '), value: v, color: DONUT_PALETTE[i % DONUT_PALETTE.length] }));
+  }, [robots, supplyChain, distMode, stageLabel, formFactorLabel]);
+
+  const topRobotCountries = useMemo(() => {
+    const map = new Map<string, { commercial: number; pilot: number; rd: number; historical: number; total: number }>();
+    for (const r of robots) {
+      const entry = map.get(r.country_code) || { commercial: 0, pilot: 0, rd: 0, historical: 0, total: 0 };
+      if (r.commercialization_stage === 'commercial') entry.commercial += 1;
+      else if (r.commercialization_stage === 'pilot') entry.pilot += 1;
+      else if (r.commercialization_stage === 'historical') entry.historical += 1;
+      else entry.rd += 1;
+      entry.total += 1;
+      map.set(r.country_code, entry);
+    }
+    return [...map.entries()].sort((a, b) => b[1].total - a[1].total).slice(0, 10);
+  }, [robots]);
 
   const robotCountries = useMemo(
     () => Array.from(new Set(robots.map((r) => r.country_code))).sort(),
@@ -135,48 +201,180 @@ export function RobotsMarketView({
           </button>
         </div>
 
-        <div className="split-two">
-          <div>
-            <h2 className="section-heading">{t('market_forecasts', 'Market forecasts')}</h2>
-            <div className="bar-list">
-              {FORECASTS.map((f) => (
-                <div key={f.label}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--text-sm)', marginBottom: 4 }}>
-                    <span>{f.label}</span>
-                    <strong className="num">{f.value}</strong>
-                  </div>
-                  <div className="bar-track">
-                    <div className="bar-fill" style={{ width: `${f.pct}%`, background: f.color }} />
-                  </div>
-                  <div style={{ fontSize: 'var(--text-sm)', color: 'var(--text-muted)', marginTop: 2 }}>
-                    {f.note}
-                  </div>
-                </div>
-              ))}
+        <div className="chart-grid-two" style={{ marginBottom: 24 }}>
+          <section className="chart-card">
+            <div className="chart-head">
+              <h2 className="section-heading" style={{ margin: 0 }}>
+                {t('market_forecasts', 'Market forecasts')}
+              </h2>
+              <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>log scale</span>
             </div>
-          </div>
+            <StackedColumnChart
+              categories={FORECASTS.map((f) => ({ id: f.id, label: f.label, sublabel: f.note }))}
+              series={[
+                {
+                  id: 'forecast',
+                  label: 'TAM ($B)',
+                  color: '#1D4ED8',
+                  values: FORECASTS.map((f) => f.value),
+                },
+              ]}
+              displayTotalsOverride={FORECASTS.map((f) => f.visual)}
+              formatValue={(n) => (n >= 1000 ? `$${(n / 1000).toFixed(1)}T` : `$${n}B`)}
+              formatTotalLabel={(_, i) => FORECASTS[i].display}
+              height={216}
+              ariaLabel={t('market_forecasts', 'Market forecasts')}
+            />
+          </section>
 
-          <div>
-            <h2 className="section-heading">{t('bom_breakdown', 'Component cost share')}</h2>
-            <div className="bar-list">
-              {BOM_BREAKDOWN.map((b) => (
-                <div key={b.label} className="bar-row" style={{ gridTemplateColumns: 'minmax(160px, 210px) 1fr 48px' }}>
-                  <span>{b.label}</span>
-                  <div className="bar-track">
-                    <div className="bar-fill" style={{ width: `${b.pct}%`, background: b.color }} />
-                  </div>
-                  <span className="num" style={{ textAlign: 'end', color: 'var(--text-secondary)' }}>
-                    {b.pct}%
-                  </span>
-                </div>
-              ))}
+          <section className="chart-card">
+            <div className="chart-head">
+              <h2 className="section-heading" style={{ margin: 0 }}>
+                {t('bom_breakdown', 'Component cost share')}
+              </h2>
             </div>
-            <p className="sheet-prose" style={{ marginTop: 18 }}>
+            <DonutChart
+              items={BOM_BREAKDOWN}
+              centerValue="55%"
+              centerLabel="Actuators"
+              formatValue={(n) => `${n}%`}
+              ariaLabel={t('bom_breakdown', 'Component cost share')}
+            />
+            <p className="sheet-prose" style={{ marginTop: 12, fontSize: 'var(--text-sm)' }}>
               Research prototypes historically cost $150,000 to $250,000. Recent production targets fall into
               $5,000 to $30,000 as QDD actuators, hollow-cup motors, and planetary roller screws scale.
             </p>
-          </div>
+          </section>
         </div>
+
+        {/* Interactive Hardware Specs Scatter + Stage/Form/Supply Donut */}
+        <div className="chart-grid-two" style={{ marginBottom: 24 }}>
+          <section className="chart-card">
+            <div className="chart-head">
+              <h2 className="section-heading" style={{ margin: 0 }}>
+                {t('chart_hardware_specs', 'Robot hardware specs')}
+              </h2>
+              <div className="segmented" role="group" aria-label="Scatter axes">
+                <button
+                  type="button"
+                  className={`seg-btn ${scatterMode === 'dof_payload' ? 'active' : ''}`}
+                  onClick={() => setScatterMode('dof_payload')}
+                >
+                  DOF / Payload
+                </button>
+                <button
+                  type="button"
+                  className={`seg-btn ${scatterMode === 'height_weight' ? 'active' : ''}`}
+                  onClick={() => setScatterMode('height_weight')}
+                >
+                  H / Weight
+                </button>
+              </div>
+            </div>
+            <ScatterPlotChart
+              points={scatterPoints}
+              xLabel={scatterMode === 'dof_payload' ? t('dof', 'DOF') : `${t('height', 'Height')} (cm)`}
+              yLabel={scatterMode === 'dof_payload' ? `${t('payload', 'Payload')} (kg)` : `${t('weight', 'Weight')} (kg)`}
+              formatX={(n) => `${Math.round(n)}`}
+              formatY={(n) => `${Math.round(n)}`}
+              legend={[
+                { id: 'commercial', label: stageLabel('commercial'), color: STAGE_COLOR.commercial },
+                { id: 'pilot', label: stageLabel('pilot'), color: STAGE_COLOR.pilot },
+                { id: 'rd', label: stageLabel('rd'), color: STAGE_COLOR.rd },
+                { id: 'historical', label: stageLabel('historical'), color: STAGE_COLOR.historical },
+              ]}
+              height={252}
+              clickHint={t('click_dot_to_locate', 'Click point to locate on map')}
+              onPointClick={(id) => {
+                const found = robots.find((r) => r.id === id);
+                if (found) onLocate(found);
+              }}
+              ariaLabel={t('chart_hardware_specs', 'Robot hardware specs')}
+            />
+          </section>
+
+          <section className="chart-card">
+            <div className="chart-head">
+              <h2 className="section-heading" style={{ margin: 0 }}>
+                {distMode === 'supply'
+                  ? t('by_supply_chain', 'Supply chain')
+                  : distMode === 'form'
+                    ? t('by_form_factor', 'Form factor')
+                    : t('by_stage', 'Stage')}
+              </h2>
+              <div className="segmented" role="group" aria-label="Distribution mode">
+                <button
+                  type="button"
+                  className={`seg-btn ${distMode === 'stage' ? 'active' : ''}`}
+                  onClick={() => setDistMode('stage')}
+                >
+                  {t('by_stage', 'Stage')}
+                </button>
+                <button
+                  type="button"
+                  className={`seg-btn ${distMode === 'form' ? 'active' : ''}`}
+                  onClick={() => setDistMode('form')}
+                >
+                  {t('by_form_factor', 'Form factor')}
+                </button>
+                <button
+                  type="button"
+                  className={`seg-btn ${distMode === 'supply' ? 'active' : ''}`}
+                  onClick={() => setDistMode('supply')}
+                >
+                  {t('by_supply_chain', 'Supply chain')}
+                </button>
+              </div>
+            </div>
+            <DonutChart
+              items={distributionDonut}
+              centerValue={String(distMode === 'supply' ? supplyChain.length : robots.length)}
+              centerLabel={distMode === 'supply' ? 'Suppliers' : t('layer_robots', 'Robots')}
+              activeId={distMode === 'stage' ? stage : distMode === 'form' ? formFactor : scCategory}
+              onSelect={(id) => {
+                if (distMode === 'stage') {
+                  setStage((prev) => (prev === id ? 'ALL' : id));
+                  setRobotLimit(50);
+                } else if (distMode === 'form') {
+                  setFormFactor((prev) => (prev === id ? 'ALL' : id));
+                  setRobotLimit(50);
+                } else {
+                  setScCategory((prev) => (prev === id ? 'ALL' : id));
+                  setScLimit(40);
+                }
+              }}
+              ariaLabel="Robot and supply chain distribution"
+            />
+          </section>
+        </div>
+
+        {/* Top 10 Countries by Robot Platforms (Stacked by Stage) */}
+        <section className="chart-card" style={{ marginBottom: 28 }}>
+          <div className="chart-head">
+            <h2 className="section-heading" style={{ margin: 0 }}>
+              {t('chart_robots_by_country', 'Top countries by robot platforms')}
+            </h2>
+          </div>
+          <StackedColumnChart
+            categories={topRobotCountries.map(([cc]) => ({
+              id: cc,
+              label: cc,
+              sublabel: countryName(cc),
+            }))}
+            series={[
+              { id: 'commercial', label: stageLabel('commercial'), color: STAGE_COLOR.commercial, values: topRobotCountries.map(([, v]) => v.commercial) },
+              { id: 'pilot', label: stageLabel('pilot'), color: STAGE_COLOR.pilot, values: topRobotCountries.map(([, v]) => v.pilot) },
+              { id: 'rd', label: stageLabel('rd'), color: STAGE_COLOR.rd, values: topRobotCountries.map(([, v]) => v.rd) },
+              { id: 'historical', label: stageLabel('historical'), color: STAGE_COLOR.historical, values: topRobotCountries.map(([, v]) => v.historical) },
+            ]}
+            height={216}
+            onBarClick={(cc) => {
+              setCountryFilter((prev) => (prev === cc ? 'ALL' : cc));
+              setRobotLimit(50);
+            }}
+            ariaLabel={t('chart_robots_by_country', 'Top countries by robot platforms')}
+          />
+        </section>
 
         <div className="filter-bar">
           <div className="search-wrap" style={{ minWidth: 240, flex: '1 1 240px', maxWidth: 340 }}>

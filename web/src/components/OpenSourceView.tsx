@@ -2,6 +2,16 @@ import { useMemo, useState } from 'react';
 import { Download, ExternalLink, MapPin, Search, Star } from 'lucide-react';
 import type { OpenSourceRecord } from '../types/data';
 import { downloadCsv } from '../utils/exportData';
+import { DonutChart, StackedColumnChart } from './Charts';
+
+const OSS_CAT_COLOR: Record<string, string> = {
+  simulation_rl: '#1D4ED8',
+  vla_models: '#6D28D9',
+  wbc_control: '#0F766E',
+  teleoperation: '#C2410C',
+  open_hardware: '#B45309',
+  datasets: '#BE123C',
+};
 
 interface OpenSourceViewProps {
   repos: OpenSourceRecord[];
@@ -26,11 +36,40 @@ export function OpenSourceView({ repos, onLocate, countryName, t }: OpenSourceVi
   const [sortBy, setSortBy] = useState<'stars' | 'updated' | 'name'>('stars');
   const [query, setQuery] = useState('');
   const [limit, setLimit] = useState(48);
+  const [catMetric, setCatMetric] = useState<'repos' | 'stars'>('repos');
 
   const countries = useMemo(
     () => Array.from(new Set(repos.map((r) => r.country_code))).sort(),
     [repos]
   );
+
+  const categoryDonut = useMemo(() => {
+    const totals = new Map<string, number>();
+    for (const r of repos) {
+      totals.set(r.category, (totals.get(r.category) || 0) + (catMetric === 'stars' ? (r.stars || 0) : 1));
+    }
+    return CATEGORIES.filter((c) => c.id !== 'ALL')
+      .map((c) => ({
+        id: c.id,
+        label: c.label,
+        value: totals.get(c.id) || 0,
+        color: OSS_CAT_COLOR[c.id] || '#64748B',
+      }))
+      .sort((a, b) => b.value - a.value);
+  }, [repos, catMetric]);
+
+  const totalMetricVal = useMemo(
+    () => categoryDonut.reduce((s, x) => s + x.value, 0),
+    [categoryDonut]
+  );
+
+  const topOssCountries = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const r of repos) {
+      counts.set(r.country_code, (counts.get(r.country_code) || 0) + 1);
+    }
+    return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
+  }, [repos]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -76,6 +115,77 @@ export function OpenSourceView({ repos, onLocate, countryName, t }: OpenSourceVi
               </button>
             ))}
           </div>
+        </div>
+
+        <div className="chart-grid-two" style={{ marginBottom: 24 }}>
+          <section className="chart-card">
+            <div className="chart-head">
+              <h2 className="section-heading" style={{ margin: 0 }}>
+                {t('chart_oss_by_category', 'Open source by category')}
+              </h2>
+              <div className="segmented" role="group" aria-label="Metric">
+                <button
+                  type="button"
+                  className={`seg-btn ${catMetric === 'repos' ? 'active' : ''}`}
+                  onClick={() => setCatMetric('repos')}
+                >
+                  {t('repositories', 'Repositories')}
+                </button>
+                <button
+                  type="button"
+                  className={`seg-btn ${catMetric === 'stars' ? 'active' : ''}`}
+                  onClick={() => setCatMetric('stars')}
+                >
+                  {t('stars', 'Stars')}
+                </button>
+              </div>
+            </div>
+            <DonutChart
+              items={categoryDonut}
+              centerValue={
+                catMetric === 'stars'
+                  ? `${Math.round(totalMetricVal / 1000)}k`
+                  : String(totalMetricVal)
+              }
+              centerLabel={catMetric === 'stars' ? t('stars', 'Stars') : t('repositories', 'Repositories')}
+              formatValue={(n) => (catMetric === 'stars' ? n.toLocaleString() : String(n))}
+              activeId={cat}
+              onSelect={(id) => {
+                setCat((prev) => (prev === id ? 'ALL' : id));
+                setLimit(48);
+              }}
+              ariaLabel={t('chart_oss_by_category', 'Open source by category')}
+            />
+          </section>
+
+          <section className="chart-card">
+            <div className="chart-head">
+              <h2 className="section-heading" style={{ margin: 0 }}>
+                {t('chart_oss_by_country', 'Top countries by repositories')}
+              </h2>
+            </div>
+            <StackedColumnChart
+              categories={topOssCountries.map(([cc]) => ({
+                id: cc,
+                label: cc,
+                sublabel: countryName(cc),
+              }))}
+              series={[
+                {
+                  id: 'repos',
+                  label: t('repositories', 'Repositories'),
+                  color: '#B45309',
+                  values: topOssCountries.map(([, n]) => n),
+                },
+              ]}
+              height={216}
+              onBarClick={(cc) => {
+                setCountryFilter((prev) => (prev === cc ? 'ALL' : cc));
+                setLimit(48);
+              }}
+              ariaLabel={t('chart_oss_by_country', 'Top countries by repositories')}
+            />
+          </section>
         </div>
 
         <div className="filter-bar" style={{ justifyContent: 'space-between' }}>

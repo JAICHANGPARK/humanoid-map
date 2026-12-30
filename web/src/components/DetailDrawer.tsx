@@ -3,6 +3,7 @@ import type { HumanoidDatasetBundle, SelectedEntity } from '../types/data';
 import type { CityHubRecord } from '../utils/atlasMetrics';
 import { extractDomain, formatSourceLabel } from '../utils/urlMeta';
 import { RobotVisual } from './RobotVisual';
+import { RadarProfileChart } from './Charts';
 
 interface DetailDrawerProps {
   selected: SelectedEntity | null;
@@ -205,6 +206,41 @@ export function DetailDrawer({
     const pols = data.policies.filter((p) => p.country_code === c.country_code);
     const localized = countryName(c.country_code, c.name_en);
 
+    const logNorm = (val: number, maxVal: number) =>
+      maxVal > 0 && val > 0 ? Math.round((Math.log10(1 + val) / Math.log10(1 + maxVal)) * 100) : 0;
+    const maxPapers = Math.max(1, ...data.countries.map((x) => x.humanoid_works_2020_2026 || 0));
+    const maxRobots = Math.max(1, ...data.countries.map((x) => x.tracked_robots_count || 0));
+    const maxSupply = Math.max(1, ...data.countries.map((x) => x.tracked_supply_chain_count || 0));
+    const maxOss = Math.max(1, ...data.countries.map((x) => x.tracked_opensource_count || 0));
+    const maxFund = Math.max(1, ...data.countries.map((x) => x.tracked_funding_usd_m || 0));
+    const radarAxes = [
+      {
+        label: t('papers', 'Papers'),
+        value: logNorm(c.humanoid_works_2020_2026, maxPapers),
+        rawLabel: formatNumber(c.humanoid_works_2020_2026),
+      },
+      {
+        label: t('layer_robots', 'Robots'),
+        value: logNorm(c.tracked_robots_count, maxRobots),
+        rawLabel: formatNumber(c.tracked_robots_count),
+      },
+      {
+        label: t('by_supply_chain', 'Supply'),
+        value: logNorm(c.tracked_supply_chain_count || suppliers.length, maxSupply),
+        rawLabel: formatNumber(suppliers.length),
+      },
+      {
+        label: t('layer_opensource', 'OSS'),
+        value: logNorm(c.tracked_opensource_count, maxOss),
+        rawLabel: formatNumber(c.tracked_opensource_count),
+      },
+      {
+        label: t('tracked_funding', 'Funding'),
+        value: logNorm(c.tracked_funding_usd_m, maxFund),
+        rawLabel: c.tracked_funding_usd_m > 0 ? formatUSD(c.tracked_funding_usd_m) : t('undisclosed', 'Undisclosed'),
+      },
+    ];
+
     return (
       <aside className="detail-sheet" aria-label={localized}>
         <div className="sheet-header">
@@ -259,6 +295,14 @@ export function DetailDrawer({
               </button>
             </div>
           )}
+
+          <section>
+            <h3 className="sheet-section-title">{t('chart_country_profile', 'Ecosystem balance (0–100 log)')}</h3>
+            <RadarProfileChart
+              axes={radarAxes}
+              ariaLabel={`${localized} ${t('chart_country_profile', 'Ecosystem balance (0–100 log)')}`}
+            />
+          </section>
 
           {robots.length > 0 && (
             <section>
