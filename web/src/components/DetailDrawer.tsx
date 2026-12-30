@@ -1,6 +1,8 @@
 import { ExternalLink, X } from 'lucide-react';
 import type { HumanoidDatasetBundle, SelectedEntity } from '../types/data';
 import type { CityHubRecord } from '../utils/atlasMetrics';
+import { extractDomain, formatSourceLabel } from '../utils/urlMeta';
+import { RobotVisual } from './RobotVisual';
 
 interface DetailDrawerProps {
   selected: SelectedEntity | null;
@@ -8,6 +10,7 @@ interface DetailDrawerProps {
   cityHubs: CityHubRecord[];
   onClose: () => void;
   onSelect: (entity: SelectedEntity) => void;
+  onOpenDoc?: (filename: string) => void;
   t: (key: string, fallback?: string) => string;
   countryName: (cc: string, fallbackEn?: string) => string;
   formFactorLabel: (ff: string) => string;
@@ -22,6 +25,7 @@ export function DetailDrawer({
   cityHubs,
   onClose,
   onSelect,
+  onOpenDoc,
   t,
   countryName,
   formFactorLabel,
@@ -244,6 +248,18 @@ export function DetailDrawer({
             </p>
           )}
 
+          {c.country_code === 'CN' && onOpenDoc && (
+            <div className="inline-links">
+              <button
+                type="button"
+                className="primary-btn"
+                onClick={() => onOpenDoc('09-china-humanoid-deep-dive.md')}
+              >
+                {t('china_deep_dive', 'China deep-dive report')}
+              </button>
+            </div>
+          )}
+
           {robots.length > 0 && (
             <section>
               <h3 className="sheet-section-title">
@@ -383,7 +399,7 @@ export function DetailDrawer({
                   <a key={p.id} className="hairline-row" href={p.source_url} target="_blank" rel="noreferrer">
                     <strong>{p.title}</strong>
                     <span className="hairline-row-meta num">
-                      {p.year} · {p.status}
+                      {p.year} · {p.status} · {formatSourceLabel(p.source_url, p.source_name)}
                     </span>
                   </a>
                 ))}
@@ -459,7 +475,7 @@ export function DetailDrawer({
             )}
             {inst.homepage_url && (
               <a href={inst.homepage_url} target="_blank" rel="noreferrer">
-                {t('official_site', 'Official site')} <ExternalLink size={12} style={{ verticalAlign: 'middle' }} />
+                {extractDomain(inst.homepage_url)} <ExternalLink size={12} style={{ verticalAlign: 'middle' }} />
               </a>
             )}
           </div>
@@ -500,6 +516,10 @@ export function DetailDrawer({
           <button type="button" className="icon-btn" onClick={onClose} aria-label={t('close', 'Close')}>
             <X size={16} />
           </button>
+        </div>
+
+        <div className="sheet-visual-wrap">
+          <RobotVisual robot={r} variant="hero" formFactorLabel={formFactorLabel} t={t} />
         </div>
 
         <div className="summary-grid" style={{ borderInlineStart: 'none' }}>
@@ -543,7 +563,7 @@ export function DetailDrawer({
 
           <div className="inline-links">
             <a className="primary-btn" href={r.official_url} target="_blank" rel="noreferrer">
-              {t('official_site', 'Official site')} <ExternalLink size={13} />
+              {extractDomain(r.official_url)} <ExternalLink size={13} />
             </a>
             <button type="button" className="text-action" onClick={() => focusCountry(r.country_code)}>
               {t('country_dossier', 'Country profile')}
@@ -632,7 +652,7 @@ export function DetailDrawer({
           </section>
           <div className="inline-links">
             <a className="primary-btn" href={inv.source_url} target="_blank" rel="noreferrer">
-              {t('source', 'Source')} <ExternalLink size={13} />
+              {formatSourceLabel(inv.source_url, inv.source_name)} <ExternalLink size={13} />
             </a>
             <button type="button" className="text-action" onClick={() => focusCountry(inv.country_code)}>
               {t('country_dossier', 'Country profile')}
@@ -677,7 +697,7 @@ export function DetailDrawer({
           {s.notes && <p className="sheet-prose">{s.notes}</p>}
           <div className="inline-links">
             <a className="primary-btn" href={s.official_url} target="_blank" rel="noreferrer">
-              {t('official_site', 'Official site')} <ExternalLink size={13} />
+              {extractDomain(s.official_url)} <ExternalLink size={13} />
             </a>
             <button type="button" className="text-action" onClick={() => focusCountry(s.country_code)}>
               {t('country_dossier', 'Country profile')}
@@ -707,7 +727,7 @@ export function DetailDrawer({
         <p className="sheet-prose">{pol.summary}</p>
         <div className="inline-links">
           <a className="primary-btn" href={pol.source_url} target="_blank" rel="noreferrer">
-            {t('source', 'Source')} <ExternalLink size={13} />
+            {formatSourceLabel(pol.source_url, pol.source_name)} <ExternalLink size={13} />
           </a>
           <button type="button" className="text-action" onClick={() => focusCountry(pol.country_code)}>
             {t('country_dossier', 'Country profile')}

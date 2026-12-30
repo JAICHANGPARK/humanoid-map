@@ -1401,6 +1401,125 @@ table.editorial-table tbody tr:hover td {
   font-weight: 600;
 }
 
+/* ===== Robot Visuals (Verified Photo & Architectural Spec Blueprint) ===== */
+.sheet-visual-wrap {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.robot-visual-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.robot-visual-frame {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.robot-visual-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.robot-visual-blueprint {
+  color: var(--text);
+}
+
+.robot-blueprint-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.robot-visual-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.robot-visual-caption span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.robot-cell-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.robot-thumb-btn {
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  border-radius: 4px;
+  transition: opacity 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.robot-thumb-btn:hover {
+  opacity: 0.85;
+}
+
+.robot-thumb-frame {
+  width: 56px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--surface-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.robot-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.robot-thumb-blueprint {
+  color: var(--text-secondary);
+}
+
+.robot-blueprint-thumb-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hover-card-media {
+  width: 100%;
+  height: 112px;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+
 @media (max-width: 820px) {
   .trend-val {
     display: none;
@@ -1408,4 +1527,44 @@ table.editorial-table tbody tr:hover td {
   .trend-chart {
     gap: 3px;
   }
+}
+
+/* ===== Source Attribution & News Meta ===== */
+.news-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.source-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.source-chip.direct {
+  border-color: var(--accent);
+}
+
+.source-domain {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.source-link {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.25;
 }

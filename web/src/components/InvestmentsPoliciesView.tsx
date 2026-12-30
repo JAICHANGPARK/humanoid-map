@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Download, ExternalLink, MapPin, Search } from 'lucide-react';
 import type { CountryRecord, InvestmentRecord, PolicyRecord } from '../types/data';
 import { downloadCsv } from '../utils/exportData';
+import { extractDomain, formatSourceLabel } from '../utils/urlMeta';
 
 interface InvestmentsPoliciesViewProps {
   countries: CountryRecord[];
@@ -159,22 +160,28 @@ export function InvestmentsPoliciesView({
                   <th>{t('valuation', 'Valuation')}</th>
                   <th>{t('date', 'Date')}</th>
                   <th>{t('lead_investors', 'Investors')}</th>
+                  <th>{t('publisher', 'Publisher')}</th>
                 </tr>
               </thead>
               <tbody>
                 {sortedInvestments.slice(0, invLimit).map((inv) => (
                   <tr key={inv.id}>
                     <td>
-                      <a href={inv.source_url} target="_blank" rel="noreferrer">
-                        <strong>{inv.entity}</strong>
-                      </a>
+                      <strong>{inv.entity}</strong>
                     </td>
                     <td>{countryName(inv.country_code)}</td>
                     <td>{inv.round_type}</td>
                     <td className="num">{formatUSD(inv.amount_usd_m)}</td>
                     <td className="num">{formatUSD(inv.valuation_usd_m)}</td>
                     <td className="num">{inv.date}</td>
-                    <td style={{ maxWidth: 260 }}>{inv.lead_investors.join(', ')}</td>
+                    <td style={{ maxWidth: 230 }}>{inv.lead_investors.join(', ')}</td>
+                    <td style={{ whiteSpace: 'nowrap' }}>
+                      <a href={inv.source_url} target="_blank" rel="noreferrer" className="source-link">
+                        <span>{inv.source_name || extractDomain(inv.source_url)}</span>
+                        <ExternalLink size={11} />
+                        <span className="source-domain">{extractDomain(inv.source_url)}</span>
+                      </a>
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -239,7 +246,7 @@ export function InvestmentsPoliciesView({
                 <p className="dir-item-body">{p.summary}</p>
                 <div className="inline-links" style={{ marginTop: 4 }}>
                   <a href={p.source_url} target="_blank" rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                    {t('source', 'Source')} <ExternalLink size={12} />
+                    {formatSourceLabel(p.source_url, p.source_name)} <ExternalLink size={12} />
                   </a>
                   <button
                     type="button"

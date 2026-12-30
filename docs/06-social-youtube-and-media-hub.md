@@ -17,23 +17,23 @@
 | NEURA Robotics | DE | https://www.youtube.com/@NEURARobotics | 4NE-1 인지형 휴머노이드 |
 | Engineered Arts | GB | https://www.youtube.com/@EngineeredArtsLtd | Ameca 표정·대화형 안드로이드 |
 | UBTECH Robotics | CN | https://www.youtube.com/@UBTECHRobotics | Walker S1/S2 EV 공장 투입 |
-| AgiBot | CN | https://www.youtube.com/@AgiBot_Official | A2/G1, GO-1 |
+| AgiBot | CN | https://www.agibot.com/ | A2/G1, GO-1 |
 | Rainbow Robotics | KR | https://www.youtube.com/@rainbowrobotics | HUBO, RB-Y1, RBQ |
 | ROBOTIS | KR | https://www.youtube.com/@ROBOTIS | AI Worker, DYNAMIXEL |
-| NVIDIA Robotics | US | https://www.youtube.com/@NVIDIARobotics | Isaac Lab, GR00T, Cosmos, GTC |
+| NVIDIA Robotics | US | https://www.youtube.com/@NVIDIAOmniverse | Isaac Lab, GR00T, Cosmos, GTC |
 
 ## 2. 대학·연구소 공식 채널
 
 - **Google DeepMind** (`GB`): https://www.youtube.com/@googledeepmind — Gemini Robotics, MuJoCo, RT-X
-- **MIT Biomimetic Robotics Lab** (`US`): https://www.youtube.com/@MITBiomimeticRoboticsLab — MIT Cheetah, QDD
-- **ETH Robotic Systems Lab** (`CH`): https://www.youtube.com/@ETHRoboticSystemsLab — ANYmal, RL 보행
-- **CMU Robotics Institute** (`US`): https://www.youtube.com/@CMURoboticsInstitute — 세미나, LeCAR Lab
+- **MIT Biomimetic Robotics Lab** (`US`): https://biomimetics.mit.edu/ — MIT Cheetah, QDD
+- **ETH Robotic Systems Lab** (`CH`): https://www.youtube.com/@leggedrobotics — ANYmal, RL 보행
+- **CMU Robotics Institute** (`US`): https://www.ri.cmu.edu/ — 세미나, LeCAR Lab
 - **IIT (Istituto Italiano di Tecnologia)** (`IT`): https://www.youtube.com/@IITalk — iCub, ergoCub, Centauro
 - **Hugging Face** (`FR`): https://www.youtube.com/@HuggingFace — LeRobot 튜토리얼, 해커톤
 
 ## 3. 전문 미디어, 팟캐스트, 뉴스레터, 커뮤니티
 
-- **미디어/크리에이터**: [IEEE Spectrum Robotics](https://www.youtube.com/@IEEESpectrum) (`Video Friday`), [Two Minute Papers](https://www.youtube.com/@TwoMinutePapers), [Humanoids Daily](https://www.humanoidsdaily.com/), [The Robot Report](https://www.therobotreport.com/), [Robohub](https://robohub.org/)
+- **미디어/크리에이터**: [IEEE Spectrum Robotics](https://www.youtube.com/@IEEESpectrum) (`Video Friday`), [Two Minute Papers](https://www.youtube.com/@TwoMinutePapers), [Humanoids Daily](https://www.therobotreport.com/), [The Robot Report](https://www.therobotreport.com/), [Robohub](https://robohub.org/)
 - **팟캐스트**: [Sense Think Act Podcast](https://www.sensethinkact.com/) (Open Robotics 후원, 심층 엔지니어 인터뷰)
 - **개발자 커뮤니티**: [r/robotics](https://www.reddit.com/r/robotics/), [Hugging Face LeRobot Discord](https://huggingface.co/lerobot), [Bilibili Robotics Ecosystem](https://www.bilibili.com/) (중국어권 핵심 데모·분해 영상 허브)
 

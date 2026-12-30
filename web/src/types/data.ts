@@ -16,6 +16,7 @@ export type ViewTab =
   | 'research'
   | 'opensource'
   | 'capital'
+  | 'news'
   | 'media'
   | 'docs';
 
@@ -61,6 +62,9 @@ export interface RobotRecord {
   estimated_price_usd: string | null;
   commercialization_stage: string;
   official_url: string;
+  image_url?: string;
+  image_source?: string;
+  image_credit?: string;
   video_url?: string;
   notes?: string;
   release_year?: number;
@@ -173,6 +177,7 @@ export interface InvestmentRecord {
   date: string;
   lead_investors: string[];
   source_url: string;
+  source_name?: string;
 }
 
 export interface PolicyRecord {
@@ -186,6 +191,21 @@ export interface PolicyRecord {
   status: string;
   summary: string;
   source_url: string;
+  source_name?: string;
+}
+
+export interface NewsRecord {
+  id: string;
+  title: string;
+  url: string;
+  source_name: string;
+  source_domain: string;
+  published_at: string;
+  language: string;
+  category: string;
+  country_code: string;
+  summary: string;
+  feed_type: 'direct_rss' | 'news_aggregator' | string;
 }
 
 export interface MediaChannelRecord {
@@ -286,6 +306,7 @@ export interface HumanoidDatasetBundle {
   investments: InvestmentRecord[];
   policies: PolicyRecord[];
   media: MediaChannelRecord[];
+  news: NewsRecord[];
   glossary: GlossaryRecord[];
   allLayersGeo: GeoJsonFC;
   localesFile: LocalesFile;

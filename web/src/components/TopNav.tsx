@@ -30,6 +30,7 @@ export function TopNav({
     { id: 'research', label: t('nav_research', 'Research') },
     { id: 'opensource', label: t('nav_opensource', 'Open source') },
     { id: 'capital', label: t('nav_capital', 'Capital') },
+    { id: 'news', label: t('nav_news', 'News') },
     { id: 'media', label: t('nav_glossary', 'Glossary') },
     { id: 'docs', label: t('nav_docs', 'Docs') },
   ];

@@ -7,6 +7,7 @@ import type {
   MediaChannelRecord,
 } from '../types/data';
 import { downloadCsv } from '../utils/exportData';
+import { extractDomain } from '../utils/urlMeta';
 
 interface MediaGlossaryViewProps {
   media: MediaChannelRecord[];
@@ -245,7 +246,7 @@ export function MediaGlossaryView({
                   <ExternalLink size={14} color="var(--text-muted)" />
                 </h3>
                 <div className="dir-item-meta">
-                  {m.platform}, {countryName(m.country_code)}, {m.language}
+                  {m.platform}, {countryName(m.country_code)}, {m.language} · <span className="source-domain">{extractDomain(m.url)}</span>
                 </div>
                 <p className="dir-item-body">{m.notes}</p>
               </a>

@@ -5,15 +5,22 @@ import type { DocManifestEntry } from '../types/data';
 
 interface ResearchDocsViewProps {
   manifest: DocManifestEntry[];
+  initialDoc?: string | null;
   t: (key: string, fallback?: string) => string;
 }
 
 const BASE = import.meta.env.BASE_URL;
 
-export function ResearchDocsView({ manifest, t }: ResearchDocsViewProps) {
-  const [selectedDoc, setSelectedDoc] = useState<string>(manifest[0]?.filename || 'README.md');
+export function ResearchDocsView({ manifest, initialDoc, t }: ResearchDocsViewProps) {
+  const [selectedDoc, setSelectedDoc] = useState<string>(initialDoc || manifest[0]?.filename || 'README.md');
   const [markdown, setMarkdown] = useState<string>('');
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (initialDoc) {
+      setSelectedDoc(initialDoc);
+    }
+  }, [initialDoc]);
 
   useEffect(() => {
     let active = true;

@@ -24,6 +24,7 @@ interface WorldMapViewProps {
   locale: string;
   selected: SelectedEntity | null;
   onSelect: (entity: SelectedEntity | null) => void;
+  onOpenDoc?: (filename: string) => void;
   t: (key: string, fallback?: string) => string;
   countryName: (cc: string, fallbackEn?: string) => string;
   formFactorLabel: (ff: string) => string;
@@ -76,6 +77,7 @@ type HoverState =
       sub: string;
       detail: string;
       color: string;
+      imageUrl?: string;
     };
 
 function featureId(props: Record<string, any>): string {
@@ -150,6 +152,7 @@ export function WorldMapView({
   locale,
   selected,
   onSelect,
+  onOpenDoc,
   t,
   countryName,
   formFactorLabel,
@@ -666,9 +669,12 @@ export function WorldMapView({
         const p = (pinHits[0].properties || {}) as Record<string, any>;
         const layer = (p.layer as LayerKey) || 'robot_oem';
         let detail = '';
+        let imageUrl: string | undefined;
         if (layer === 'robot_oem') {
           const parts = [p.company, p.dof ? `${p.dof} ${t('dof', 'DOF')}` : '', p.estimated_price_usd || ''].filter(Boolean);
           detail = parts.join(' · ');
+          const matchedRobot = data.robots.find((r) => r.id === featureId(p));
+          imageUrl = p.image_url || matchedRobot?.image_url || undefined;
         } else if (layer === 'supply_chain') {
           detail = `${p.tier || ''} · ${String(p.category || '').replaceAll('_', ' ')}`;
         } else if (layer === 'institution') {
@@ -688,6 +694,7 @@ export function WorldMapView({
           sub: `${p.localized_layer || layer}${p.city ? ` · ${p.city}` : ''}`,
           detail,
           color: LAYER_META[layer]?.color || '#1D4ED8',
+          imageUrl,
         });
         return;
       }
@@ -867,11 +874,11 @@ export function WorldMapView({
   };
 
   // Clamp hover card position cleanly inside map stage
-  const getHoverStyle = (x: number, y: number): React.CSSProperties => {
+  const getHoverStyle = (x: number, y: number, hasMedia = false): React.CSSProperties => {
     const w = stageRef.current?.clientWidth || 1000;
     const h = stageRef.current?.clientHeight || 600;
     const cardW = 268;
-    const cardH = 190;
+    const cardH = hasMedia ? 260 : 190;
     const left = x + 16 + cardW > w ? Math.max(12, x - cardW - 14) : x + 16;
     const top = y + 16 + cardH > h ? Math.max(12, y - cardH - 12) : Math.max(12, y - 24);
     return { left, top };
@@ -1245,7 +1252,18 @@ export function WorldMapView({
         )}
 
         {hover && hover.kind === 'pin' && (
-          <div className="hover-card" style={getHoverStyle(hover.x, hover.y)}>
+          <div className="hover-card" style={getHoverStyle(hover.x, hover.y, Boolean(hover.imageUrl))}>
+            {hover.imageUrl && (
+              <img
+                src={hover.imageUrl}
+                alt={hover.title}
+                className="hover-card-media"
+                referrerPolicy="no-referrer"
+                onError={(e) => {
+                  (e.currentTarget as HTMLImageElement).style.display = 'none';
+                }}
+              />
+            )}
             <div className="hover-card-head" style={{ borderBottom: hover.detail ? undefined : 'none' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
                 <span className="series-dot" style={{ background: hover.color }} />
@@ -1269,6 +1287,7 @@ export function WorldMapView({
         cityHubs={cityHubs}
         onClose={() => onSelect(null)}
         onSelect={onSelect}
+        onOpenDoc={onOpenDoc}
         t={t}
         countryName={countryName}
         formFactorLabel={formFactorLabel}

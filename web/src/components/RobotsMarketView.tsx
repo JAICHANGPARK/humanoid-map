@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react';
 import { Download, ExternalLink, MapPin, Search } from 'lucide-react';
 import type { RobotRecord, SupplyChainRecord } from '../types/data';
 import { downloadCsv } from '../utils/exportData';
+import { extractDomain } from '../utils/urlMeta';
+import { RobotVisual } from './RobotVisual';
 
 interface RobotsMarketViewProps {
   robots: RobotRecord[];
@@ -266,13 +268,30 @@ export function RobotsMarketView({
               {filtered.slice(0, robotLimit).map((r) => (
                 <tr key={r.id}>
                   <td>
-                    <strong>{r.name}</strong>
-                    {r.release_year ? <span className="num" style={{ color: 'var(--text-muted)', marginInlineStart: 6 }}>{r.release_year}</span> : null}
-                    {r.notes && (
-                      <div style={{ color: 'var(--text-muted)', maxWidth: 280, marginTop: 2 }}>
-                        {r.notes}
+                    <div className="robot-cell-row">
+                      <button
+                        type="button"
+                        className="robot-thumb-btn"
+                        onClick={() => onLocate(r)}
+                        aria-label={`${r.name} ${t('locate', 'Locate')}`}
+                      >
+                        <RobotVisual
+                          robot={r}
+                          variant="thumb"
+                          formFactorLabel={formFactorLabel}
+                          t={t}
+                        />
+                      </button>
+                      <div>
+                        <strong>{r.name}</strong>
+                        {r.release_year ? <span className="num" style={{ color: 'var(--text-muted)', marginInlineStart: 6 }}>{r.release_year}</span> : null}
+                        {r.notes && (
+                          <div style={{ color: 'var(--text-muted)', maxWidth: 260, marginTop: 2 }}>
+                            {r.notes}
+                          </div>
+                        )}
                       </div>
-                    )}
+                    </div>
                   </td>
                   <td>
                     <div>{r.company}</div>
@@ -296,8 +315,9 @@ export function RobotsMarketView({
                       <button type="button" className="text-action" onClick={() => onLocate(r)} style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>
                         <MapPin size={13} /> {t('locate', 'Locate')}
                       </button>
-                      <a href={r.official_url} target="_blank" rel="noreferrer" aria-label={t('official_site', 'Official site')}>
-                        <ExternalLink size={13} />
+                      <a href={r.official_url} target="_blank" rel="noreferrer" aria-label={t('official_site', 'Official site')} title={r.official_url} style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>
+                        <span className="source-domain">{extractDomain(r.official_url)}</span>
+                        <ExternalLink size={12} />
                       </a>
                     </div>
                   </td>
@@ -379,7 +399,7 @@ export function RobotsMarketView({
                 </div>
                 <div className="inline-links" style={{ marginTop: 4 }}>
                   <a href={s.official_url} target="_blank" rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                    {t('official_site', 'Official site')} <ExternalLink size={12} />
+                    {extractDomain(s.official_url)} <ExternalLink size={12} />
                   </a>
                   <button
                     type="button"

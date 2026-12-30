@@ -8,6 +8,7 @@ import { RobotsMarketView } from './components/RobotsMarketView';
 import { ResearchPapersView } from './components/ResearchPapersView';
 import { OpenSourceView } from './components/OpenSourceView';
 import { InvestmentsPoliciesView } from './components/InvestmentsPoliciesView';
+import { NewsView } from './components/NewsView';
 import { MediaGlossaryView } from './components/MediaGlossaryView';
 import { ResearchDocsView } from './components/ResearchDocsView';
 
@@ -26,6 +27,7 @@ export function App() {
   } = useI18n(data?.localesFile, data?.glossary30, data?.uiMessages30);
 
   const [activeTab, setActiveTab] = useState<ViewTab>('map');
+  const [activeDoc, setActiveDoc] = useState<string | null>(null);
   const [selectedEntity, setSelectedEntity] = useState<SelectedEntity | null>(null);
   const [theme, setTheme] = useState<'dark' | 'light'>('light');
 
@@ -56,6 +58,11 @@ export function App() {
     setActiveTab('map');
   };
 
+  const openDoc = (filename: string) => {
+    setActiveDoc(filename);
+    setActiveTab('docs');
+  };
+
   return (
     <div className="app-shell">
       <TopNav
@@ -78,6 +85,7 @@ export function App() {
             locale={locale}
             selected={selectedEntity}
             onSelect={setSelectedEntity}
+            onOpenDoc={openDoc}
             t={t}
             countryName={countryName}
             formFactorLabel={formFactorLabel}
@@ -174,6 +182,15 @@ export function App() {
           />
         )}
 
+        {activeTab === 'news' && (
+          <NewsView
+            news={data.news}
+            countryName={countryName}
+            formatNumber={formatNumber}
+            t={t}
+          />
+        )}
+
         {activeTab === 'media' && (
           <MediaGlossaryView
             media={data.media}
@@ -187,7 +204,7 @@ export function App() {
         )}
 
         {activeTab === 'docs' && (
-          <ResearchDocsView manifest={data.docsManifest} t={t} />
+          <ResearchDocsView manifest={data.docsManifest} initialDoc={activeDoc} t={t} />
         )}
       </main>
     </div>

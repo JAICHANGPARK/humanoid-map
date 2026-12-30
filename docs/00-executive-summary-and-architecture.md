@@ -28,13 +28,14 @@ flowchart LR
   GEO --> WEB
 ```
 
-### 핵심 데이터셋 요약 (`scripts/validate_data.py` 검증 완료 — 총 4,442건)
+### 핵심 데이터셋 요약 (`scripts/validate_data.py` 검증 완료 — 총 5,006건)
 
 | 파일 | 레코드 수 | 설명 |
 | :--- | ---: | :--- |
 | `data/countries.json` | 92 | 전 세계 92개국 매크로 지표 (OpenAlex 4트랙 논문 수, 공급망·투자·로봇·기관 자동 집계) |
 | `data/institutions.json` | 500 | OpenAlex 검증 ROR ID 및 WGS84 좌표 포함 글로벌 대학·연구소 |
 | `data/papers.json` | 2,959 | 큐레이션 랜드마크 31편 + OpenAlex 고인용 982편 + arXiv 최신 프리프린트 1,946편 |
+| `data/news.json` | 564 | 195개 언론사 · 한/영/일/독 RSS 기반 글로벌 휴머노이드 뉴스 (`source_name`/`source_domain` 명시) |
 | `data/trends.json` | 17년 | 2010–2026 연도별 OpenAlex 출판 추이 (휴머노이드 111k, 보행 68k, 조작 129k, VLA 213k) |
 | `data/robots.json` | 145 | 현역 상용·파일럿·R&D 및 역사적 랜드마크(ASIMO, 유압 Atlas 등) 글로벌 로봇 카탈로그 |
 | `data/supply_chain.json` | 91 | 감속기·롤러스크루·모터·로봇 손·촉각/힘토크 센서·AI 반도체·라이다·배터리 Tier-1/2 공급망 |
