@@ -1,12 +1,12 @@
 {
-  "last_refresh_utc": "2026-12-30T23:33:28Z",
+  "last_refresh_utc": "2026-12-31T06:07:39Z",
   "mode": "news",
-  "duration_sec": 32.92,
+  "duration_sec": 32.35,
   "sources": {
     "news": {
       "status": "ok",
-      "before": 940,
-      "after": 1026,
+      "before": 1026,
+      "after": 1114,
       "images_ok": true
     }
   },
@@ -21,7 +21,7 @@
     "investments": 104,
     "policies": 72,
     "deployments": 22,
-    "news": 1026,
+    "news": 1114,
     "stocks": 85,
     "media_channels": 107,
     "glossary": 96
