@@ -1,13 +1,28 @@
 {
-  "last_refresh_utc": "2026-12-31T06:07:39Z",
-  "mode": "news",
-  "duration_sec": 32.35,
+  "last_refresh_utc": "2026-12-31T08:20:19Z",
+  "mode": "daily",
+  "duration_sec": 55.91,
   "sources": {
     "news": {
       "status": "ok",
-      "before": 1026,
-      "after": 1114,
+      "before": 1114,
+      "after": 1151,
       "images_ok": true
+    },
+    "stocks": {
+      "status": "ok",
+      "before": 85,
+      "after": 85
+    },
+    "github": {
+      "status": "ok",
+      "updated": 313,
+      "errors": 0
+    },
+    "arxiv": {
+      "status": "ok",
+      "fetched": 128,
+      "errors": 0
     }
   },
   "dataset_counts": {
@@ -16,12 +31,12 @@
     "robots": 153,
     "supply_chain": 94,
     "institutions": 600,
-    "papers": 3946,
+    "papers": 3955,
     "opensource": 315,
     "investments": 104,
     "policies": 72,
     "deployments": 22,
-    "news": 1114,
+    "news": 1151,
     "stocks": 85,
     "media_channels": 107,
     "glossary": 96

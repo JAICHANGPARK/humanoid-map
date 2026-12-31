@@ -11,8 +11,8 @@
     "currency": "CAD",
     "sector": "industrial_robotics",
     "humanoid_role": "Custom robotic automation lines and manufacturing integration",
-    "price": 26.78,
-    "return_1y_pct": -30.8,
+    "price": 25.96,
+    "return_1y_pct": -32.92,
     "high_52w": 49.48,
     "low_52w": 23.58,
     "sparkline_1y": [
@@ -27,10 +27,10 @@
       25.72,
       25.63,
       25.82,
-      26.78,
-      26.78
+      25.96,
+      25.96
     ],
-    "price_as_of": "2026-12-29",
+    "price_as_of": "2026-12-30",
     "yahoo_url": "https://finance.yahoo.com/quote/ATS.TO/",
     "source_name": "Yahoo Finance"
   },
@@ -46,8 +46,8 @@
     "currency": "USD",
     "sector": "ai_compute",
     "humanoid_role": "IMUs, MEMS sensors, motor-driver ICs, and STM32 MCUs",
-    "price": 44.78,
-    "return_1y_pct": 60.56,
+    "price": 44.28,
+    "return_1y_pct": 58.77,
     "high_52w": 81.42,
     "low_52w": 25.9,
     "sparkline_1y": [
@@ -62,10 +62,10 @@
       53.36,
       46.74,
       41.67,
-      44.78,
-      44.78
+      44.28,
+      44.28
     ],
-    "price_as_of": "2026-12-29",
+    "price_as_of": "2026-12-30",
     "yahoo_url": "https://finance.yahoo.com/quote/STM/",
     "source_name": "Yahoo Finance"
   },
@@ -81,8 +81,8 @@
     "currency": "CHF",
     "sector": "industrial_robotics",
     "humanoid_role": "Global industrial robotics, cobots, and motion-control drives",
-    "price": 70.42,
-    "return_1y_pct": 5.64,
+    "price": 70.52,
+    "return_1y_pct": 5.79,
     "high_52w": 89.14,
     "low_52w": 58.76,
     "sparkline_1y": [
@@ -97,8 +97,8 @@
       79.42,
       70.68,
       67.6,
-      70.76,
-      70.42
+      70.52,
+      70.52
     ],
     "price_as_of": "2026-12-30",
     "yahoo_url": "https://finance.yahoo.com/quote/ABBN.SW/",
@@ -116,8 +116,8 @@
     "currency": "CNY",
     "sector": "actuators_bom",
     "humanoid_role": "Mechatronic linear and rotary actuator assemblies for humanoids",
-    "price": 33.15,
-    "return_1y_pct": -34.92,
+    "price": 34.95,
+    "return_1y_pct": -31.39,
     "high_52w": 60.77,
     "low_52w": 30.12,
     "sparkline_1y": [
@@ -132,10 +132,10 @@
       35.71,
       33.24,
       36.28,
-      34.29,
-      33.15
+      33.15,
+      34.95
     ],
-    "price_as_of": "2026-12-30",
+    "price_as_of": "2026-12-31",
     "yahoo_url": "https://finance.yahoo.com/quote/002050.SZ/",
     "source_name": "Yahoo Finance"
   },
@@ -151,8 +151,8 @@
     "currency": "CNY",
     "sector": "actuators_bom",
     "humanoid_role": "High-precision RV reducers and EV gears",
-    "price": 55.06,
-    "return_1y_pct": 32.58,
+    "price": 58.89,
+    "return_1y_pct": 41.8,
     "high_52w": 59.66,
     "low_52w": 32.31,
     "sparkline_1y": [
@@ -167,10 +167,10 @@
       38.09,
       41.21,
       42.14,
-      56.28,
-      55.06
+      55.06,
+      58.89
     ],
-    "price_as_of": "2026-12-30",
+    "price_as_of": "2026-12-31",
     "yahoo_url": "https://finance.yahoo.com/quote/002472.SZ/",
     "source_name": "Yahoo Finance"
   },
@@ -186,8 +186,8 @@
     "currency": "CNY",
     "sector": "actuators_bom",
     "humanoid_role": "Micro gearbox modules and multi-finger dexterous hand drives",
-    "price": 95.89,
-    "return_1y_pct": -18.08,
+    "price": 100.01,
+    "return_1y_pct": -14.57,
     "high_52w": 137.2,
     "low_52w": 59.52,
     "sparkline_1y": [
@@ -202,10 +202,10 @@
       70.25,
       90.4,
       91.62,
-      102.86,
-      95.89
+      95.89,
+      100.01
     ],
-    "price_as_of": "2026-12-30",
+    "price_as_of": "2026-12-31",
     "yahoo_url": "https://finance.yahoo.com/quote/003021.SZ/",
     "source_name": "Yahoo Finance"
   },
@@ -221,8 +221,8 @@
     "currency": "CNY",
     "sector": "actuators_bom",
     "humanoid_role": "Servo drives, frameless torque motors, and industrial controllers",
-    "price": 57.6,
-    "return_1y_pct": -22.82,
+    "price": 58.5,
+    "return_1y_pct": -21.61,
     "high_52w": 84.05,
     "low_52w": 48.5,
     "sparkline_1y": [
@@ -237,10 +237,10 @@
       51.9,
       55.39,
       56.4,
-      58.85,
-      57.6
+      57.6,
+      58.5
     ],
-    "price_as_of": "2026-12-30",
+    "price_as_of": "2026-12-31",
     "yahoo_url": "https://finance.yahoo.com/quote/300124.SZ/",
     "source_name": "Yahoo Finance"
   },
@@ -256,8 +256,8 @@
     "currency": "CNY",
     "sector": "actuators_bom",
     "humanoid_role": "Precision ball screws and planetary roller-screw components",
-    "price": 18.01,
-    "return_1y_pct": -26.07,
+    "price": 18.72,
+    "return_1y_pct": -23.15,
     "high_52w": 31.44,
     "low_52w": 13.75,
     "sparkline_1y": [
@@ -272,10 +272,10 @@
       18.06,
       17.11,
       17.24,
-      18.88,
-      18.01
+      18.01,
+      18.72
     ],
-    "price_as_of": "2026-12-30",
+    "price_as_of": "2026-12-31",
     "yahoo_url": "https://finance.yahoo.com/quote/300580.SZ/",
     "source_name": "Yahoo Finance"
   },
@@ -291,8 +291,8 @@
     "currency": "CNY",
     "sector": "actuators_bom",
     "humanoid_role": "Planetary roller screws and precision linear drive components",
-    "price": 112.88,
-    "return_1y_pct": 4.13,
+    "price": 116.92,
+    "return_1y_pct": 7.86,
     "high_52w": 125.98,
     "low_52w": 76.28,
     "sparkline_1y": [
@@ -307,10 +307,10 @@
       90.31,
       82.99,
       98.55,
-      114.7,
-      112.88
+      112.88,
+      116.92
     ],
-    "price_as_of": "2026-12-30",
+    "price_as_of": "2026-12-31",
     "yahoo_url": "https://finance.yahoo.com/quote/601100.SS/",
     "source_name": "Yahoo Finance"
   },
@@ -326,8 +326,8 @@
     "currency": "CNY",
     "sector": "actuators_bom",
     "humanoid_role": "Linear actuators, rotary joints, and dexterous hand subsystems",
-    "price": 48.1,
-    "return_1y_pct": -33.36,
+    "price": 51.23,
+    "return_1y_pct": -29.02,
     "high_52w": 85.5,
     "low_52w": 37.76,
     "sparkline_1y": [
@@ -342,10 +342,10 @@
       46.52,
       43.08,
       54.98,
-      49.78,
-      48.1
+      48.1,
+      51.23
     ],
-    "price_as_of": "2026-12-30",
+    "price_as_of": "2026-12-31",
     "yahoo_url": "https://finance.yahoo.com/quote/601689.SS/",
     "source_name": "Yahoo Finance"
   },
@@ -361,8 +361,8 @@
     "currency": "CNY",
     "sector": "actuators_bom",
     "humanoid_role": "Bearings and planetary roller-screw forging components",
-    "price": 56.04,
-    "return_1y_pct": -26.11,
+    "price": 60.77,
+    "return_1y_pct": -19.87,
     "high_52w": 96.69,
     "low_52w": 39.8,
     "sparkline_1y": [
@@ -377,10 +377,10 @@
       49.43,
       49.32,
       53.7,
-      59.38,
-      56.04
+      56.04,
+      60.77
     ],
-    "price_as_of": "2026-12-30",
+    "price_as_of": "2026-12-31",
     "yahoo_url": "https://finance.yahoo.com/quote/603667.SS/",
     "source_name": "Yahoo Finance"
   },
@@ -396,8 +396,8 @@
     "currency": "CNY",
     "sector": "actuators_bom",
     "humanoid_role": "Coreless/hollow-cup motors for dexterous humanoid hands",
-    "price": 61.1,
-    "return_1y_pct": -12.36,
+    "price": 62.09,
+    "return_1y_pct": -10.94,
     "high_52w": 77.9,
     "low_52w": 43.43,
     "sparkline_1y": [
@@ -412,10 +412,10 @@
       51.5,
       57.85,
       56.23,
-      63.77,
-      61.1
+      61.1,
+      62.09
     ],
-    "price_as_of": "2026-12-30",
+    "price_as_of": "2026-12-31",
     "yahoo_url": "https://finance.yahoo.com/quote/603728.SS/",
     "source_name": "Yahoo Finance"
   },
@@ -431,8 +431,8 @@
     "currency": "CNY",
     "sector": "actuators_bom",
     "humanoid_role": "Harmonic reducers and integrated rotary joint modules",
-    "price": 305.5,
-    "return_1y_pct": 33.41,
+    "price": 324.81,
+    "return_1y_pct": 41.84,
     "high_52w": 495.66,
     "low_52w": 176.1,
     "sparkline_1y": [
@@ -447,10 +447,10 @@
       273.75,
       254.0,
       310.0,
-      326.83,
-      305.5
+      305.5,
+      324.81
     ],
-    "price_as_of": "2026-12-30",
+    "price_as_of": "2026-12-31",
     "yahoo_url": "https://finance.yahoo.com/quote/688017.SS/",
     "source_name": "Yahoo Finance"
   },
@@ -466,8 +466,8 @@
     "currency": "CNY",
     "sector": "actuators_bom",
     "humanoid_role": "Frameless torque motors and mobile/humanoid servo drives",
-    "price": 103.85,
-    "return_1y_pct": -20.39,
+    "price": 108.68,
+    "return_1y_pct": -16.69,
     "high_52w": 172.0,
     "low_52w": 73.59,
     "sparkline_1y": [
@@ -482,10 +482,10 @@
       94.7,
       107.69,
       106.36,
-      113.75,
-      103.85
+      103.85,
+      108.68
     ],
-    "price_as_of": "2026-12-30",
+    "price_as_of": "2026-12-31",
     "yahoo_url": "https://finance.yahoo.com/quote/688160.SS/",
     "source_name": "Yahoo Finance"
   },
@@ -501,10 +501,10 @@
     "currency": "HKD",
     "sector": "ai_compute",
     "humanoid_role": "Automotive and embodied-AI edge compute SoCs",
-    "price": 4.28,
-    "return_1y_pct": -78.37,
+    "price": 4.46,
+    "return_1y_pct": -77.46,
     "high_52w": 23.36,
-    "low_52w": 4.25,
+    "low_52w": 4.21,
     "sparkline_1y": [
       19.79,
       19.0,
@@ -517,10 +517,10 @@
       9.82,
       6.84,
       5.72,
-      4.55,
-      4.28
+      4.28,
+      4.47
     ],
-    "price_as_of": "2026-12-30",
+    "price_as_of": "2026-12-31",
     "yahoo_url": "https://finance.yahoo.com/quote/2533.HK/",
     "source_name": "Yahoo Finance"
   },
@@ -536,8 +536,8 @@
     "currency": "HKD",
     "sector": "ai_compute",
     "humanoid_role": "Parent of D-Robotics embodied-AI compute platform (RDK)",
-    "price": 3.5,
-    "return_1y_pct": -57.47,
+    "price": 3.64,
+    "return_1y_pct": -55.77,
     "high_52w": 9.8,
     "low_52w": 2.83,
     "sparkline_1y": [
@@ -552,10 +552,10 @@
       4.18,
       3.41,
       3.3,
-      3.48,
-      3.49
+      3.49,
+      3.64
     ],
-    "price_as_of": "2026-12-30",
+    "price_as_of": "2026-12-31",
     "yahoo_url": "https://finance.yahoo.com/quote/9660.HK/",
     "source_name": "Yahoo Finance"
   },
@@ -571,8 +571,8 @@
     "currency": "CNY",
     "sector": "battery_power",
     "humanoid_role": "High-discharge-rate lithium battery cells for mobile robots",
-    "price": 41.02,
-    "return_1y_pct": -35.7,
+    "price": 41.44,
+    "return_1y_pct": -35.04,
     "high_52w": 76.18,
     "low_52w": 38.9,
     "sparkline_1y": [
@@ -587,10 +587,10 @@
       49.81,
       46.8,
       45.43,
-      39.65,
-      41.02
+      41.02,
+      41.44
     ],
-    "price_as_of": "2026-12-30",
+    "price_as_of": "2026-12-31",
     "yahoo_url": "https://finance.yahoo.com/quote/300014.SZ/",
     "source_name": "Yahoo Finance"
   },
@@ -606,8 +606,8 @@
     "currency": "CNY",
     "sector": "battery_power",
     "humanoid_role": "High-energy-density cylindrical and pouch cells for robotics",
-    "price": 215.85,
-    "return_1y_pct": -38.33,
+    "price": 214.77,
+    "return_1y_pct": -38.64,
     "high_52w": 468.75,
     "low_52w": 197.66,
     "sparkline_1y": [
@@ -622,10 +622,10 @@
       291.11,
       232.92,
       218.8,
-      206.71,
-      215.85
+      215.85,
+      214.77
     ],
-    "price_as_of": "2026-12-30",
+    "price_as_of": "2026-12-31",
     "yahoo_url": "https://finance.yahoo.com/quote/300750.SZ/",
     "source_name": "Yahoo Finance"
   },
@@ -641,8 +641,8 @@
     "currency": "HKD",
     "sector": "humanoid_oem",
     "humanoid_role": "EV giant investing in humanoid pilots and factory automation",
-    "price": 59.25,
-    "return_1y_pct": -39.39,
+    "price": 59.9,
+    "return_1y_pct": -38.72,
     "high_52w": 113.4,
     "low_52w": 52.45,
     "sparkline_1y": [
@@ -657,10 +657,10 @@
       75.6,
       68.25,
       59.6,
-      55.7,
-      59.25
+      59.25,
+      59.9
     ],
-    "price_as_of": "2026-12-30",
+    "price_as_of": "2026-12-31",
     "yahoo_url": "https://finance.yahoo.com/quote/1211.HK/",
     "source_name": "Yahoo Finance"
   },
@@ -676,8 +676,8 @@
     "currency": "HKD",
     "sector": "humanoid_oem",
     "humanoid_role": "CyberOne humanoid, CyberDog quadruped, and smart-factory robotics",
-    "price": 24.12,
-    "return_1y_pct": -32.06,
+    "price": 24.52,
+    "return_1y_pct": -30.93,
     "high_52w": 40.6,
     "low_52w": 21.3,
     "sparkline_1y": [
@@ -692,10 +692,10 @@
       25.24,
       26.48,
       26.72,
-      23.98,
-      24.12
+      24.12,
+      24.52
     ],
-    "price_as_of": "2026-12-30",
+    "price_as_of": "2026-12-31",
     "yahoo_url": "https://finance.yahoo.com/quote/1810.HK/",
     "source_name": "Yahoo Finance"
   },
@@ -711,8 +711,8 @@
     "currency": "HKD",
     "sector": "humanoid_oem",
     "humanoid_role": "GoMate wheeled-bipedal industrial humanoid developer",
-    "price": 1.75,
-    "return_1y_pct": -52.32,
+    "price": 1.81,
+    "return_1y_pct": -50.68,
     "high_52w": 4.21,
     "low_52w": 1.74,
     "sparkline_1y": [
@@ -728,9 +728,9 @@
       1.93,
       1.84,
       1.75,
-      1.75
+      1.81
     ],
-    "price_as_of": "2026-12-30",
+    "price_as_of": "2026-12-31",
     "yahoo_url": "https://finance.yahoo.com/quote/2238.HK/",
     "source_name": "Yahoo Finance"
   },
@@ -746,8 +746,8 @@
     "currency": "HKD",
     "sector": "humanoid_oem",
     "humanoid_role": "Collaborative robots and Atom full-size embodied humanoid",
-    "price": 16.11,
-    "return_1y_pct": -55.74,
+    "price": 16.53,
+    "return_1y_pct": -54.59,
     "high_52w": 50.0,
     "low_52w": 13.15,
     "sparkline_1y": [
@@ -762,10 +762,10 @@
       21.46,
       16.99,
       17.66,
-      17.29,
-      16.11
+      16.11,
+      16.53
     ],
-    "price_as_of": "2026-12-30",
+    "price_as_of": "2026-12-31",
     "yahoo_url": "https://finance.yahoo.com/quote/2432.HK/",
     "source_name": "Yahoo Finance"
   },
@@ -781,8 +781,8 @@
     "currency": "HKD",
     "sector": "humanoid_oem",
     "humanoid_role": "Walker S1 / S2 industrial humanoids deployed across EV assembly lines",
-    "price": 68.55,
-    "return_1y_pct": -51.0,
+    "price": 68.35,
+    "return_1y_pct": -51.14,
     "high_52w": 156.4,
     "low_52w": 53.2,
     "sparkline_1y": [
@@ -797,10 +797,10 @@
       74.35,
       63.45,
       66.35,
-      71.55,
-      68.55
+      68.55,
+      68.35
     ],
-    "price_as_of": "2026-12-30",
+    "price_as_of": "2026-12-31",
     "yahoo_url": "https://finance.yahoo.com/quote/9880.HK/",
     "source_name": "Yahoo Finance"
   },
@@ -816,8 +816,8 @@
     "currency": "USD",
     "sector": "humanoid_oem",
     "humanoid_role": "XPeng IRON 76-DOF humanoid program and autonomous EV silicon",
-    "price": 9.31,
-    "return_1y_pct": -48.22,
+    "price": 9.15,
+    "return_1y_pct": -49.11,
     "high_52w": 21.98,
     "low_52w": 7.85,
     "sparkline_1y": [
@@ -832,10 +832,10 @@
       9.56,
       9.04,
       8.89,
-      9.31,
-      9.31
+      9.15,
+      9.15
     ],
-    "price_as_of": "2026-12-29",
+    "price_as_of": "2026-12-30",
     "yahoo_url": "https://finance.yahoo.com/quote/XPEV/",
     "source_name": "Yahoo Finance"
   },
@@ -851,8 +851,8 @@
     "currency": "HKD",
     "sector": "sensors_lidar",
     "humanoid_role": "Solid-state 3D LiDAR and robotic perception modules",
-    "price": 13.07,
-    "return_1y_pct": -61.67,
+    "price": 13.95,
+    "return_1y_pct": -59.09,
     "high_52w": 41.46,
     "low_52w": 12.17,
     "sparkline_1y": [
@@ -867,10 +867,10 @@
       16.68,
       13.13,
       14.1,
-      13.5,
-      13.07
+      13.07,
+      13.95
     ],
-    "price_as_of": "2026-12-30",
+    "price_as_of": "2026-12-31",
     "yahoo_url": "https://finance.yahoo.com/quote/2498.HK/",
     "source_name": "Yahoo Finance"
   },
@@ -886,8 +886,8 @@
     "currency": "CNY",
     "sector": "sensors_lidar",
     "humanoid_role": "Six-axis force/torque sensors for wrists, ankles, and joints",
-    "price": 58.92,
-    "return_1y_pct": -11.73,
+    "price": 60.64,
+    "return_1y_pct": -9.15,
     "high_52w": 81.2,
     "low_52w": 40.19,
     "sparkline_1y": [
@@ -902,10 +902,10 @@
       47.89,
       49.43,
       59.14,
-      62.11,
-      58.92
+      58.92,
+      60.64
     ],
-    "price_as_of": "2026-12-30",
+    "price_as_of": "2026-12-31",
     "yahoo_url": "https://finance.yahoo.com/quote/603662.SS/",
     "source_name": "Yahoo Finance"
   },
@@ -921,8 +921,8 @@
     "currency": "CNY",
     "sector": "sensors_lidar",
     "humanoid_role": "3D depth cameras and stereo vision sensors for embodied AI",
-    "price": 97.7,
-    "return_1y_pct": 2.09,
+    "price": 100.22,
+    "return_1y_pct": 4.72,
     "high_52w": 153.3,
     "low_52w": 69.02,
     "sparkline_1y": [
@@ -937,10 +937,10 @@
       84.4,
       99.28,
       113.1,
-      102.2,
-      97.7
+      97.7,
+      100.22
     ],
-    "price_as_of": "2026-12-30",
+    "price_as_of": "2026-12-31",
     "yahoo_url": "https://finance.yahoo.com/quote/688322.SS/",
     "source_name": "Yahoo Finance"
   },
@@ -956,8 +956,8 @@
     "currency": "USD",
     "sector": "sensors_lidar",
     "humanoid_role": "Compact 3D LiDAR sensors for navigation and humanoids",
-    "price": 16.71,
-    "return_1y_pct": -30.0,
+    "price": 16.68,
+    "return_1y_pct": -30.12,
     "high_52w": 29.35,
     "low_52w": 11.72,
     "sparkline_1y": [
@@ -972,10 +972,10 @@
       15.95,
       12.18,
       13.64,
-      16.71,
-      16.71
+      16.68,
+      16.68
     ],
-    "price_as_of": "2026-12-29",
+    "price_as_of": "2026-12-30",
     "yahoo_url": "https://finance.yahoo.com/quote/HSAI/",
     "source_name": "Yahoo Finance"
   },
@@ -991,8 +991,8 @@
     "currency": "EUR",
     "sector": "actuators_bom",
     "humanoid_role": "Precision bearings, planetary roller screws, and actuators",
-    "price": 5.72,
-    "return_1y_pct": -42.69,
+    "price": 5.74,
+    "return_1y_pct": -42.48,
     "high_52w": 11.98,
     "low_52w": 4.8,
     "sparkline_1y": [
@@ -1008,7 +1008,7 @@
       5.81,
       5.2,
       5.62,
-      5.72
+      5.74
     ],
     "price_as_of": "2026-12-30",
     "yahoo_url": "https://finance.yahoo.com/quote/SHA0.DE/",
@@ -1026,8 +1026,8 @@
     "currency": "EUR",
     "sector": "ai_compute",
     "humanoid_role": "Power semiconductors, MCUs, and motor-control chips",
-    "price": 49.22,
-    "return_1y_pct": 18.29,
+    "price": 49.44,
+    "return_1y_pct": 18.82,
     "high_52w": 88.83,
     "low_52w": 35.78,
     "sparkline_1y": [
@@ -1043,7 +1043,7 @@
       50.56,
       44.42,
       49.17,
-      49.22
+      49.44
     ],
     "price_as_of": "2026-12-30",
     "yahoo_url": "https://finance.yahoo.com/quote/IFX.DE/",
@@ -1061,8 +1061,8 @@
     "currency": "EUR",
     "sector": "industrial_robotics",
     "humanoid_role": "Industrial digital twins, PLCs, and factory automation",
-    "price": 265.0,
-    "return_1y_pct": 3.39,
+    "price": 266.65,
+    "return_1y_pct": 4.04,
     "high_52w": 291.7,
     "low_52w": 198.0,
     "sparkline_1y": [
@@ -1078,7 +1078,7 @@
       265.65,
       252.9,
       264.55,
-      265.0
+      266.65
     ],
     "price_as_of": "2026-12-30",
     "yahoo_url": "https://finance.yahoo.com/quote/SIE.DE/",
@@ -1096,8 +1096,8 @@
     "currency": "EUR",
     "sector": "industrial_robotics",
     "humanoid_role": "Industrial automation, drives, and smart-factory control",
-    "price": 237.1,
-    "return_1y_pct": -2.15,
+    "price": 236.7,
+    "return_1y_pct": -2.31,
     "high_52w": 312.3,
     "low_52w": 215.5,
     "sparkline_1y": [
@@ -1113,9 +1113,9 @@
       237.5,
       225.35,
       238.5,
-      237.1
+      236.7
     ],
-    "price_as_of": "2026-12-30",
+    "price_as_of": "2026-12-31",
     "yahoo_url": "https://finance.yahoo.com/quote/SU.PA/",
     "source_name": "Yahoo Finance"
   },
@@ -1131,8 +1131,8 @@
     "currency": "USD",
     "sector": "ai_compute",
     "humanoid_role": "CPU architectures powering embedded robotics and edge AI",
-    "price": 179.79,
-    "return_1y_pct": 70.64,
+    "price": 175.4,
+    "return_1y_pct": 66.48,
     "high_52w": 452.7,
     "low_52w": 100.02,
     "sparkline_1y": [
@@ -1147,10 +1147,10 @@
       289.66,
       205.97,
       171.32,
-      179.79,
-      179.79
+      175.4,
+      175.4
     ],
-    "price_as_of": "2026-12-29",
+    "price_as_of": "2026-12-30",
     "yahoo_url": "https://finance.yahoo.com/quote/ARM/",
     "source_name": "Yahoo Finance"
   },
@@ -1166,8 +1166,8 @@
     "currency": "GBp",
     "sector": "sensors_lidar",
     "humanoid_role": "High-precision optical/magnetic position encoders for robot joints",
-    "price": 5595.0,
-    "return_1y_pct": 47.24,
+    "price": 5630.0,
+    "return_1y_pct": 48.16,
     "high_52w": 6030.0,
     "low_52w": 3465.0,
     "sparkline_1y": [
@@ -1183,9 +1183,9 @@
       5330.0,
       4630.0,
       5585.0,
-      5595.0
+      5630.0
     ],
-    "price_as_of": "2026-12-30",
+    "price_as_of": "2026-12-31",
     "yahoo_url": "https://finance.yahoo.com/quote/RSW.L/",
     "source_name": "Yahoo Finance"
   },
@@ -1217,7 +1217,7 @@
       4919.0,
       4311.0,
       3540.0,
-      4487.0,
+      4425.0,
       4425.0
     ],
     "price_as_of": "2026-12-30",
@@ -1252,7 +1252,7 @@
       5996.0,
       5276.0,
       4974.0,
-      5730.0,
+      5711.0,
       5711.0
     ],
     "price_as_of": "2026-12-30",
@@ -1287,7 +1287,7 @@
       6420.0,
       5163.0,
       4295.0,
-      7100.0,
+      6911.0,
       6911.0
     ],
     "price_as_of": "2026-12-30",
@@ -1322,7 +1322,7 @@
       1098.5,
       1002.5,
       929.3,
-      1115.0,
+      1113.5,
       1113.5
     ],
     "price_as_of": "2026-12-30",
@@ -1357,7 +1357,7 @@
       6634.0,
       5727.0,
       4637.0,
-      5522.0,
+      5457.0,
       5457.0
     ],
     "price_as_of": "2026-12-30",
@@ -1392,7 +1392,7 @@
       2355.0,
       1801.0,
       1636.0,
-      2180.0,
+      2179.0,
       2179.0
     ],
     "price_as_of": "2026-12-30",
@@ -1427,7 +1427,7 @@
       4490.0,
       3548.0,
       3005.0,
-      3000.0,
+      3023.0,
       3023.0
     ],
     "price_as_of": "2026-12-30",
@@ -1462,7 +1462,7 @@
       2364.5,
       2114.5,
       1645.0,
-      2050.0,
+      2047.0,
       2047.0
     ],
     "price_as_of": "2026-12-30",
@@ -1497,7 +1497,7 @@
       2920.0,
       3070.0,
       3409.0,
-      3554.0,
+      3627.0,
       3627.0
     ],
     "price_as_of": "2026-12-30",
@@ -1532,7 +1532,7 @@
       1682.0,
       1786.5,
       1817.0,
-      1891.5,
+      1928.0,
       1928.0
     ],
     "price_as_of": "2026-12-30",
@@ -1567,7 +1567,7 @@
       4633.0,
       3992.0,
       3564.0,
-      4536.0,
+      4483.0,
       4483.0
     ],
     "price_as_of": "2026-12-30",
@@ -1602,7 +1602,7 @@
       5943.0,
       5704.0,
       5481.0,
-      6330.0,
+      6275.0,
       6275.0
     ],
     "price_as_of": "2026-12-30",
@@ -1637,7 +1637,7 @@
       3759.0,
       3958.0,
       4462.0,
-      4261.0,
+      4284.0,
       4284.0
     ],
     "price_as_of": "2026-12-30",
@@ -1672,7 +1672,7 @@
       16096.0,
       15600.0,
       15130.0,
-      15615.0,
+      15575.0,
       15575.0
     ],
     "price_as_of": "2026-12-30",
@@ -1742,7 +1742,7 @@
       286000.0,
       256000.0,
       304500.0,
-      288000.0,
+      288500.0,
       288500.0
     ],
     "price_as_of": "2026-12-30",
@@ -1777,7 +1777,7 @@
       41200.0,
       31500.0,
       43000.0,
-      50500.0,
+      52000.0,
       52000.0
     ],
     "price_as_of": "2026-12-30",
@@ -1812,7 +1812,7 @@
       515000.0,
       543000.0,
       470500.0,
-      470500.0,
+      473500.0,
       473500.0
     ],
     "price_as_of": "2026-12-30",
@@ -1847,7 +1847,7 @@
       357000.0,
       359500.0,
       321000.0,
-      354500.0,
+      367000.0,
       367000.0
     ],
     "price_as_of": "2026-12-30",
@@ -1882,7 +1882,7 @@
       345000.0,
       282000.0,
       282000.0,
-      318000.0,
+      317500.0,
       317500.0
     ],
     "price_as_of": "2026-12-30",
@@ -1917,7 +1917,7 @@
       268500.0,
       225000.0,
       191700.0,
-      181100.0,
+      176100.0,
       176100.0
     ],
     "price_as_of": "2026-12-30",
@@ -1952,7 +1952,7 @@
       212500.0,
       150700.0,
       154500.0,
-      170200.0,
+      168200.0,
       168200.0
     ],
     "price_as_of": "2026-12-30",
@@ -1987,7 +1987,7 @@
       418000.0,
       363000.0,
       573000.0,
-      539000.0,
+      555000.0,
       555000.0
     ],
     "price_as_of": "2026-12-30",
@@ -2022,7 +2022,7 @@
       11550.0,
       9550.0,
       10170.0,
-      8190.0,
+      8350.0,
       8350.0
     ],
     "price_as_of": "2026-12-30",
@@ -2057,7 +2057,7 @@
       68600.0,
       54400.0,
       56300.0,
-      59600.0,
+      60400.0,
       60400.0
     ],
     "price_as_of": "2026-12-30",
@@ -2092,7 +2092,7 @@
       10120.0,
       8190.0,
       8550.0,
-      11080.0,
+      11090.0,
       11090.0
     ],
     "price_as_of": "2026-12-30",
@@ -2111,8 +2111,8 @@
     "currency": "SEK",
     "sector": "actuators_bom",
     "humanoid_role": "Precision bearings and roller-screw manufacturing heritage",
-    "price": 276.4,
-    "return_1y_pct": 18.83,
+    "price": 276.3,
+    "return_1y_pct": 18.79,
     "high_52w": 284.9,
     "low_52w": 204.8,
     "sparkline_1y": [
@@ -2128,7 +2128,7 @@
       275.2,
       265.1,
       276.2,
-      276.4
+      276.3
     ],
     "price_as_of": "2026-12-30",
     "yahoo_url": "https://finance.yahoo.com/quote/SKF-B.ST/",
@@ -2146,8 +2146,8 @@
     "currency": "SEK",
     "sector": "sensors_lidar",
     "humanoid_role": "3D metrology, reality capture, and AEON humanoid program",
-    "price": 109.05,
-    "return_1y_pct": 8.4,
+    "price": 109.2,
+    "return_1y_pct": 8.55,
     "high_52w": 111.95,
     "low_52w": 71.57,
     "sparkline_1y": [
@@ -2163,7 +2163,7 @@
       109.7,
       108.55,
       108.4,
-      109.05
+      109.2
     ],
     "price_as_of": "2026-12-30",
     "yahoo_url": "https://finance.yahoo.com/quote/HEXA-B.ST/",
@@ -2181,8 +2181,8 @@
     "currency": "TWD",
     "sector": "actuators_bom",
     "humanoid_role": "Ball screws, linear guideways, and harmonic reducers",
-    "price": 386.0,
-    "return_1y_pct": 54.4,
+    "price": 396.5,
+    "return_1y_pct": 58.6,
     "high_52w": 426.0,
     "low_52w": 192.5,
     "sparkline_1y": [
@@ -2197,10 +2197,10 @@
       335.0,
       326.5,
       301.0,
-      398.0,
-      386.0
+      386.0,
+      396.5
     ],
-    "price_as_of": "2026-12-30",
+    "price_as_of": "2026-12-31",
     "yahoo_url": "https://finance.yahoo.com/quote/2049.TW/",
     "source_name": "Yahoo Finance"
   },
@@ -2216,8 +2216,8 @@
     "currency": "TWD",
     "sector": "actuators_bom",
     "humanoid_role": "Servo motors, power electronics, and robot joint modules",
-    "price": 1090.0,
-    "return_1y_pct": -10.66,
+    "price": 1115.0,
+    "return_1y_pct": -8.61,
     "high_52w": 2585.0,
     "low_52w": 864.0,
     "sparkline_1y": [
@@ -2232,10 +2232,10 @@
       1890.0,
       1335.0,
       1165.0,
-      1100.0,
-      1090.0
+      1090.0,
+      1115.0
     ],
-    "price_as_of": "2026-12-30",
+    "price_as_of": "2026-12-31",
     "yahoo_url": "https://finance.yahoo.com/quote/2308.TW/",
     "source_name": "Yahoo Finance"
   },
@@ -2251,8 +2251,8 @@
     "currency": "TWD",
     "sector": "ai_compute",
     "humanoid_role": "Leading-edge foundry fabricating AI robotics accelerators",
-    "price": 2175.0,
-    "return_1y_pct": 22.54,
+    "price": 2150.0,
+    "return_1y_pct": 21.13,
     "high_52w": 2590.0,
     "low_52w": 1515.0,
     "sparkline_1y": [
@@ -2267,10 +2267,10 @@
       2480.0,
       2370.0,
       2280.0,
-      2140.0,
-      2175.0
+      2175.0,
+      2150.0
     ],
-    "price_as_of": "2026-12-30",
+    "price_as_of": "2026-12-31",
     "yahoo_url": "https://finance.yahoo.com/quote/2330.TW/",
     "source_name": "Yahoo Finance"
   },
@@ -2286,8 +2286,8 @@
     "currency": "TWD",
     "sector": "industrial_robotics",
     "humanoid_role": "AI server/robotics contract manufacturing and smart-factory pilots",
-    "price": 225.5,
-    "return_1y_pct": 2.27,
+    "price": 224.5,
+    "return_1y_pct": 1.81,
     "high_52w": 314.0,
     "low_52w": 187.5,
     "sparkline_1y": [
@@ -2302,10 +2302,10 @@
       251.5,
       245.5,
       227.5,
-      229.0,
-      225.5
+      225.5,
+      224.5
     ],
-    "price_as_of": "2026-12-30",
+    "price_as_of": "2026-12-31",
     "yahoo_url": "https://finance.yahoo.com/quote/2317.TW/",
     "source_name": "Yahoo Finance"
   },
@@ -2321,8 +2321,8 @@
     "currency": "USD",
     "sector": "actuators_bom",
     "humanoid_role": "High-reliability interconnects, harnesses, and sensor assemblies",
-    "price": 78.38,
-    "return_1y_pct": 8.8,
+    "price": 77.75,
+    "return_1y_pct": 7.93,
     "high_52w": 89.93,
     "low_52w": 59.01,
     "sparkline_1y": [
@@ -2337,10 +2337,10 @@
       84.3,
       79.3,
       79.28,
-      78.38,
-      78.38
+      77.75,
+      77.75
     ],
-    "price_as_of": "2026-12-29",
+    "price_as_of": "2026-12-30",
     "yahoo_url": "https://finance.yahoo.com/quote/APH/",
     "source_name": "Yahoo Finance"
   },
@@ -2356,8 +2356,8 @@
     "currency": "USD",
     "sector": "actuators_bom",
     "humanoid_role": "Parent of Celera Motion frameless motors and ATI F/T sensors",
-    "price": 143.92,
-    "return_1y_pct": 6.97,
+    "price": 140.98,
+    "return_1y_pct": 4.79,
     "high_52w": 176.38,
     "low_52w": 98.21,
     "sparkline_1y": [
@@ -2372,10 +2372,10 @@
       142.19,
       145.76,
       117.46,
-      143.92,
-      143.92
+      140.98,
+      140.98
     ],
-    "price_as_of": "2026-12-29",
+    "price_as_of": "2026-12-30",
     "yahoo_url": "https://finance.yahoo.com/quote/NOVT/",
     "source_name": "Yahoo Finance"
   },
@@ -2391,8 +2391,8 @@
     "currency": "USD",
     "sector": "actuators_bom",
     "humanoid_role": "Parent of Kollmorgen frameless servo motors and precision motion drives",
-    "price": 170.37,
-    "return_1y_pct": 5.49,
+    "price": 168.4,
+    "return_1y_pct": 4.27,
     "high_52w": 247.8,
     "low_52w": 139.56,
     "sparkline_1y": [
@@ -2407,10 +2407,10 @@
       155.11,
       157.24,
       166.16,
-      170.37,
-      170.37
+      168.4,
+      168.4
     ],
-    "price_as_of": "2026-12-29",
+    "price_as_of": "2026-12-30",
     "yahoo_url": "https://finance.yahoo.com/quote/RRX/",
     "source_name": "Yahoo Finance"
   },
@@ -2426,8 +2426,8 @@
     "currency": "USD",
     "sector": "actuators_bom",
     "humanoid_role": "High-flex robotic cabling, encoders, and industrial connectors",
-    "price": 219.37,
-    "return_1y_pct": -1.53,
+    "price": 216.72,
+    "return_1y_pct": -2.72,
     "high_52w": 252.56,
     "low_52w": 190.27,
     "sparkline_1y": [
@@ -2442,10 +2442,10 @@
       211.08,
       213.03,
       214.74,
-      219.37,
-      219.37
+      216.72,
+      216.72
     ],
-    "price_as_of": "2026-12-29",
+    "price_as_of": "2026-12-30",
     "yahoo_url": "https://finance.yahoo.com/quote/TEL/",
     "source_name": "Yahoo Finance"
   },
@@ -2461,8 +2461,8 @@
     "currency": "USD",
     "sector": "ai_compute",
     "humanoid_role": "Kria/Versal adaptive SoCs and embedded inference silicon for robot control",
-    "price": 476.95,
-    "return_1y_pct": 101.47,
+    "price": 473.05,
+    "return_1y_pct": 99.83,
     "high_52w": 658.52,
     "low_52w": 188.22,
     "sparkline_1y": [
@@ -2477,10 +2477,10 @@
       611.76,
       504.8,
       427.78,
-      476.95,
-      476.95
+      473.05,
+      473.05
     ],
-    "price_as_of": "2026-12-29",
+    "price_as_of": "2026-12-30",
     "yahoo_url": "https://finance.yahoo.com/quote/AMD/",
     "source_name": "Yahoo Finance"
   },
@@ -2496,8 +2496,8 @@
     "currency": "USD",
     "sector": "ai_compute",
     "humanoid_role": "Isaac Lab, GR00T foundation models, Cosmos world models, and Jetson Thor compute",
-    "price": 140.11,
-    "return_1y_pct": -26.69,
+    "price": 136.67,
+    "return_1y_pct": -28.49,
     "high_52w": 243.37,
     "low_52w": 118.25,
     "sparkline_1y": [
@@ -2512,10 +2512,10 @@
       228.38,
       204.64,
       152.55,
-      140.11,
-      140.11
+      136.67,
+      136.67
     ],
-    "price_as_of": "2026-12-29",
+    "price_as_of": "2026-12-30",
     "yahoo_url": "https://finance.yahoo.com/quote/NVDA/",
     "source_name": "Yahoo Finance"
   },
@@ -2531,8 +2531,8 @@
     "currency": "USD",
     "sector": "ai_compute",
     "humanoid_role": "Dragonwing / Robotics RB3 edge AI and wireless modules",
-    "price": 163.08,
-    "return_1y_pct": 7.58,
+    "price": 160.38,
+    "return_1y_pct": 5.8,
     "high_52w": 259.92,
     "low_52w": 121.99,
     "sparkline_1y": [
@@ -2547,10 +2547,10 @@
       184.04,
       164.79,
       170.73,
-      163.08,
-      163.08
+      160.38,
+      160.38
     ],
-    "price_as_of": "2026-12-29",
+    "price_as_of": "2026-12-30",
     "yahoo_url": "https://finance.yahoo.com/quote/QCOM/",
     "source_name": "Yahoo Finance"
   },
@@ -2566,8 +2566,8 @@
     "currency": "USD",
     "sector": "ai_compute",
     "humanoid_role": "Real-time motor-drive MCUs, gate drivers, and power-management ICs",
-    "price": 292.01,
-    "return_1y_pct": 35.47,
+    "price": 287.08,
+    "return_1y_pct": 33.18,
     "high_52w": 334.03,
     "low_52w": 173.44,
     "sparkline_1y": [
@@ -2582,10 +2582,10 @@
       280.09,
       300.84,
       284.44,
-      292.01,
-      292.01
+      287.08,
+      287.08
     ],
-    "price_as_of": "2026-12-29",
+    "price_as_of": "2026-12-30",
     "yahoo_url": "https://finance.yahoo.com/quote/TXN/",
     "source_name": "Yahoo Finance"
   },
@@ -2601,8 +2601,8 @@
     "currency": "USD",
     "sector": "humanoid_oem",
     "humanoid_role": "Optimus Gen 2 / Gen 3 bipedal humanoid and EV actuator vertical integration",
-    "price": 384.24,
-    "return_1y_pct": -10.73,
+    "price": 387.54,
+    "return_1y_pct": -9.96,
     "high_52w": 458.34,
     "low_52w": 297.38,
     "sparkline_1y": [
@@ -2617,10 +2617,10 @@
       354.81,
       399.81,
       413.73,
-      384.24,
-      384.24
+      387.54,
+      387.54
     ],
-    "price_as_of": "2026-12-29",
+    "price_as_of": "2026-12-30",
     "yahoo_url": "https://finance.yahoo.com/quote/TSLA/",
     "source_name": "Yahoo Finance"
   },
@@ -2636,8 +2636,8 @@
     "currency": "USD",
     "sector": "industrial_robotics",
     "humanoid_role": "Surgical teleoperation robotics leader (da Vinci ecosystem)",
-    "price": 432.49,
-    "return_1y_pct": -14.23,
+    "price": 429.76,
+    "return_1y_pct": -14.77,
     "high_52w": 603.88,
     "low_52w": 328.57,
     "sparkline_1y": [
@@ -2652,10 +2652,10 @@
       406.63,
       432.01,
       428.83,
-      432.49,
-      432.49
+      429.76,
+      429.76
     ],
-    "price_as_of": "2026-12-29",
+    "price_as_of": "2026-12-30",
     "yahoo_url": "https://finance.yahoo.com/quote/ISRG/",
     "source_name": "Yahoo Finance"
   },
@@ -2671,8 +2671,8 @@
     "currency": "USD",
     "sector": "industrial_robotics",
     "humanoid_role": "Industrial automation, PLC safety, and factory cell orchestration",
-    "price": 404.16,
-    "return_1y_pct": -4.15,
+    "price": 398.02,
+    "return_1y_pct": -5.6,
     "high_52w": 497.36,
     "low_52w": 347.53,
     "sparkline_1y": [
@@ -2687,10 +2687,10 @@
       435.33,
       436.2,
       395.68,
-      404.16,
-      404.16
+      398.02,
+      398.02
     ],
-    "price_as_of": "2026-12-29",
+    "price_as_of": "2026-12-30",
     "yahoo_url": "https://finance.yahoo.com/quote/ROK/",
     "source_name": "Yahoo Finance"
   },
@@ -2706,8 +2706,8 @@
     "currency": "USD",
     "sector": "industrial_robotics",
     "humanoid_role": "AI-powered autonomous warehouse mobile robotics systems",
-    "price": 32.71,
-    "return_1y_pct": -39.84,
+    "price": 32.13,
+    "return_1y_pct": -40.9,
     "high_52w": 73.97,
     "low_52w": 30.32,
     "sparkline_1y": [
@@ -2722,10 +2722,10 @@
       42.07,
       37.93,
       39.99,
-      32.71,
-      32.71
+      32.13,
+      32.13
     ],
-    "price_as_of": "2026-12-29",
+    "price_as_of": "2026-12-30",
     "yahoo_url": "https://finance.yahoo.com/quote/SYM/",
     "source_name": "Yahoo Finance"
   },
@@ -2741,8 +2741,8 @@
     "currency": "USD",
     "sector": "industrial_robotics",
     "humanoid_role": "Owner of Universal Robots (cobots) and MiR (AMRs)",
-    "price": 220.31,
-    "return_1y_pct": -8.6,
+    "price": 217.18,
+    "return_1y_pct": -9.9,
     "high_52w": 487.91,
     "low_52w": 190.91,
     "sparkline_1y": [
@@ -2757,10 +2757,10 @@
       400.91,
       274.37,
       236.6,
-      220.31,
-      220.31
+      217.18,
+      217.18
     ],
-    "price_as_of": "2026-12-29",
+    "price_as_of": "2026-12-30",
     "yahoo_url": "https://finance.yahoo.com/quote/TER/",
     "source_name": "Yahoo Finance"
   },
@@ -2776,8 +2776,8 @@
     "currency": "USD",
     "sector": "robotics_etf",
     "humanoid_role": "Global robotics, industrial automation, and embodied AI equity ETF",
-    "price": 31.36,
-    "return_1y_pct": -15.97,
+    "price": 30.89,
+    "return_1y_pct": -17.23,
     "high_52w": 41.71,
     "low_52w": 27.2,
     "sparkline_1y": [
@@ -2792,10 +2792,10 @@
       35.23,
       32.22,
       31.2,
-      31.36,
-      31.36
+      30.89,
+      30.89
     ],
-    "price_as_of": "2026-12-29",
+    "price_as_of": "2026-12-30",
     "yahoo_url": "https://finance.yahoo.com/quote/BOTZ/",
     "source_name": "Yahoo Finance"
   },
@@ -2811,8 +2811,8 @@
     "currency": "USD",
     "sector": "robotics_etf",
     "humanoid_role": "Pure-play global humanoid robotics and embodied intelligence ETF",
-    "price": 34.12,
-    "return_1y_pct": 1.25,
+    "price": 33.52,
+    "return_1y_pct": -0.53,
     "high_52w": 43.32,
     "low_52w": 28.56,
     "sparkline_1y": [
@@ -2827,10 +2827,10 @@
       35.73,
       33.38,
       33.33,
-      34.12,
-      34.12
+      33.52,
+      33.52
     ],
-    "price_as_of": "2026-12-29",
+    "price_as_of": "2026-12-30",
     "yahoo_url": "https://finance.yahoo.com/quote/KOID/",
     "source_name": "Yahoo Finance"
   },
@@ -2846,8 +2846,8 @@
     "currency": "USD",
     "sector": "robotics_etf",
     "humanoid_role": "Equal-weighted global robotics and automation index ETF",
-    "price": 71.44,
-    "return_1y_pct": -1.3,
+    "price": 70.68,
+    "return_1y_pct": -2.35,
     "high_52w": 90.51,
     "low_52w": 62.12,
     "sparkline_1y": [
@@ -2862,10 +2862,10 @@
       80.46,
       74.62,
       68.85,
-      71.44,
-      71.44
+      70.68,
+      70.68
     ],
-    "price_as_of": "2026-12-29",
+    "price_as_of": "2026-12-30",
     "yahoo_url": "https://finance.yahoo.com/quote/ROBO/",
     "source_name": "Yahoo Finance"
   },
@@ -2881,8 +2881,8 @@
     "currency": "USD",
     "sector": "robotics_etf",
     "humanoid_role": "Nasdaq CTA Artificial Intelligence and Robotics Index ETF",
-    "price": 53.62,
-    "return_1y_pct": 3.31,
+    "price": 53.0,
+    "return_1y_pct": 2.12,
     "high_52w": 61.72,
     "low_52w": 44.01,
     "sparkline_1y": [
@@ -2897,10 +2897,10 @@
       59.23,
       55.82,
       51.99,
-      53.62,
-      53.62
+      53.0,
+      53.0
     ],
-    "price_as_of": "2026-12-29",
+    "price_as_of": "2026-12-30",
     "yahoo_url": "https://finance.yahoo.com/quote/ROBT/",
     "source_name": "Yahoo Finance"
   },
@@ -2916,8 +2916,8 @@
     "currency": "USD",
     "sector": "sensors_lidar",
     "humanoid_role": "IMUs, precision motor-control ICs, and industrial Ethernet connectivity",
-    "price": 358.64,
-    "return_1y_pct": 15.36,
+    "price": 354.56,
+    "return_1y_pct": 14.05,
     "high_52w": 445.91,
     "low_52w": 270.46,
     "sparkline_1y": [
@@ -2932,10 +2932,10 @@
       396.71,
       417.11,
       350.87,
-      358.64,
-      358.64
+      354.56,
+      354.56
     ],
-    "price_as_of": "2026-12-29",
+    "price_as_of": "2026-12-30",
     "yahoo_url": "https://finance.yahoo.com/quote/ADI/",
     "source_name": "Yahoo Finance"
   },
@@ -2951,8 +2951,8 @@
     "currency": "USD",
     "sector": "sensors_lidar",
     "humanoid_role": "Digital 3D LiDAR sensors for mobile and legged robot perception",
-    "price": 28.15,
-    "return_1y_pct": 35.14,
+    "price": 27.56,
+    "return_1y_pct": 32.31,
     "high_52w": 63.79,
     "low_52w": 16.4,
     "sparkline_1y": [
@@ -2967,10 +2967,10 @@
       40.34,
       29.74,
       29.54,
-      28.15,
-      28.15
+      27.56,
+      27.56
     ],
-    "price_as_of": "2026-12-29",
+    "price_as_of": "2026-12-30",
     "yahoo_url": "https://finance.yahoo.com/quote/OUST/",
     "source_name": "Yahoo Finance"
   }
