@@ -1,11 +1,11 @@
 {
-  "last_refresh_utc": "2026-12-31T14:23:24Z",
+  "last_refresh_utc": "2026-12-31T23:30:01Z",
   "mode": "news",
-  "duration_sec": 29.04,
+  "duration_sec": 28.37,
   "sources": {
     "news": {
       "status": "ok",
-      "before": 1151,
+      "before": 1200,
       "after": 1200,
       "images_ok": true
     }
