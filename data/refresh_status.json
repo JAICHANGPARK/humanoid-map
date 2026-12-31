@@ -1,28 +1,13 @@
 {
-  "last_refresh_utc": "2026-12-31T08:20:19Z",
-  "mode": "daily",
-  "duration_sec": 55.91,
+  "last_refresh_utc": "2026-12-31T14:23:24Z",
+  "mode": "news",
+  "duration_sec": 29.04,
   "sources": {
     "news": {
       "status": "ok",
-      "before": 1114,
-      "after": 1151,
+      "before": 1151,
+      "after": 1200,
       "images_ok": true
-    },
-    "stocks": {
-      "status": "ok",
-      "before": 85,
-      "after": 85
-    },
-    "github": {
-      "status": "ok",
-      "updated": 313,
-      "errors": 0
-    },
-    "arxiv": {
-      "status": "ok",
-      "fetched": 128,
-      "errors": 0
     }
   },
   "dataset_counts": {
@@ -36,7 +21,7 @@
     "investments": 104,
     "policies": 72,
     "deployments": 22,
-    "news": 1151,
+    "news": 1200,
     "stocks": 85,
     "media_channels": 107,
     "glossary": 96
