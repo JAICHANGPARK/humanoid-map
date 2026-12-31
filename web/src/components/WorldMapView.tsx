@@ -166,6 +166,16 @@ function firstSymbolLayerId(map: maplibregl.Map): string | undefined {
   return undefined;
 }
 
+function choroplethBeforeLayerId(map: maplibregl.Map): string | undefined {
+  const layers = map.getStyle()?.layers || [];
+  for (const l of layers) {
+    if (l.id === 'water' || (l.type === 'fill' && (l as any)['source-layer'] === 'water')) {
+      return l.id;
+    }
+  }
+  return firstSymbolLayerId(map);
+}
+
 function interpolateGreatCircle(
   a: [number, number],
   b: [number, number],
@@ -526,7 +536,7 @@ export function WorldMapView({
     currentTheme: 'dark' | 'light',
     currentMetric: ChoroplethMetric
   ) => {
-    const beforeId = firstSymbolLayerId(map);
+    const beforeId = choroplethBeforeLayerId(map);
     const ramp = getRampPalette(currentMetric, currentTheme);
 
     const cRobot = currentTheme === 'dark' ? '#FB923C' : '#C2410C';
@@ -555,12 +565,27 @@ export function WorldMapView({
           paint: {
             'fill-color': buildFillExpression(currentMetric, currentTheme) as any,
             'fill-opacity': [
-              'case',
-              ['boolean', ['feature-state', 'hover'], false],
-              0.92,
-              ['get', 'has_data'],
-              0.78,
-              0.42,
+              'interpolate',
+              ['linear'],
+              ['zoom'],
+              4.5,
+              [
+                'case',
+                ['boolean', ['feature-state', 'hover'], false],
+                0.92,
+                ['get', 'has_data'],
+                0.78,
+                0.42,
+              ],
+              8.5,
+              [
+                'case',
+                ['boolean', ['feature-state', 'hover'], false],
+                0.62,
+                ['get', 'has_data'],
+                0.48,
+                0.22,
+              ],
             ],
           },
         },
@@ -584,6 +609,15 @@ export function WorldMapView({
               ['boolean', ['feature-state', 'hover'], false],
               2,
               0.6,
+            ],
+            'line-opacity': [
+              'interpolate',
+              ['linear'],
+              ['zoom'],
+              4,
+              ['case', ['boolean', ['feature-state', 'hover'], false], 1, 0.85],
+              7.5,
+              ['case', ['boolean', ['feature-state', 'hover'], false], 0.9, 0.2],
             ],
           },
         },
