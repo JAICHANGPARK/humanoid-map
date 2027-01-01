@@ -60,6 +60,34 @@ const ALL_LAYERS: LayerKey[] = [
 const LIGHT_STYLE = 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json';
 const DARK_STYLE = 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json';
 
+type PinGroupMode = 'none' | 'cluster' | 'country';
+const PIN_GROUP_STORAGE_KEY = 'humanoid-map-pin-group';
+const EMPTY_FC: GeoJsonFC = { type: 'FeatureCollection', features: [] };
+
+const GROUP_BREAKDOWN_META: { prop: string; layer: LayerKey }[] = [
+  { prop: 'robot_count', layer: 'robot_oem' },
+  { prop: 'stock_count', layer: 'stock' },
+  { prop: 'inst_count', layer: 'institution' },
+  { prop: 'supply_count', layer: 'supply_chain' },
+  { prop: 'oss_count', layer: 'opensource' },
+  { prop: 'deploy_count', layer: 'deployment' },
+  { prop: 'inv_count', layer: 'investment' },
+  { prop: 'pol_count', layer: 'policy' },
+  { prop: 'company_count', layer: 'company' },
+];
+
+const LAYER_TO_COUNT_PROP: Partial<Record<LayerKey, string>> = {
+  robot_oem: 'robot_count',
+  stock: 'stock_count',
+  institution: 'inst_count',
+  supply_chain: 'supply_count',
+  opensource: 'oss_count',
+  deployment: 'deploy_count',
+  investment: 'inv_count',
+  policy: 'pol_count',
+  company: 'company_count',
+};
+
 type HoverState =
   | {
       kind: 'country';
@@ -85,6 +113,22 @@ type HoverState =
       x: number;
       y: number;
       hub: CityHubRecord;
+    }
+  | {
+      kind: 'cluster';
+      x: number;
+      y: number;
+      count: number;
+      breakdown: { label: string; count: number; color: string }[];
+    }
+  | {
+      kind: 'country_group';
+      x: number;
+      y: number;
+      cc: string;
+      name: string;
+      count: number;
+      breakdown: { label: string; count: number; color: string }[];
     }
   | {
       kind: 'pin';
@@ -254,11 +298,31 @@ export function WorldMapView({
   const [stockSectorFilter, setStockSectorFilter] = useState('ALL');
   const [instTypeFilter, setInstTypeFilter] = useState<'ALL' | 'education' | 'company' | 'facility' | 'other'>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
+  const [pinGroupMode, setPinGroupMode] = useState<PinGroupMode>(() => {
+    try {
+      const saved = window.localStorage.getItem(PIN_GROUP_STORAGE_KEY);
+      if (saved === 'none' || saved === 'cluster' || saved === 'country') return saved;
+    } catch {
+      // ignore
+    }
+    return 'none';
+  });
+  const pinGroupModeRef = useRef<PinGroupMode>(pinGroupMode);
+  const isKo = locale.startsWith('ko');
   const [isGlobe, setIsGlobe] = useState(true);
   const [isSpinning, setIsSpinning] = useState<boolean>(true);
   const [mobileRailOpen, setMobileRailOpen] = useState(false);
   const [hover, setHover] = useState<HoverState | null>(null);
   const hoverRef = useRef<HoverState | null>(hover);
+
+  useEffect(() => {
+    pinGroupModeRef.current = pinGroupMode;
+    try {
+      window.localStorage.setItem(PIN_GROUP_STORAGE_KEY, pinGroupMode);
+    } catch {
+      // ignore
+    }
+  }, [pinGroupMode]);
 
   useEffect(() => {
     selectedRef.current = selected;
@@ -400,6 +464,72 @@ export function WorldMapView({
     return { type: 'FeatureCollection', features };
   }, [data.allLayersGeo, enabledLayers, regionFilter, formFactorFilter, stockSectorFilter, instTypeFilter, countryRegionMap, countryName, locale, t]);
 
+  const countryGroupGeo = useMemo<GeoJsonFC>(() => {
+    const countryByCode = new Map(data.countries.map((c) => [c.country_code, c]));
+    const buckets = new Map<
+      string,
+      {
+        sumLng: number;
+        sumLat: number;
+        count: number;
+        counts: Record<string, number>;
+      }
+    >();
+    for (const f of filteredGeo.features) {
+      const p = f.properties || {};
+      const layer = p.layer as LayerKey;
+      if (layer === 'country') continue;
+      const cc = String(p.country_code || '');
+      if (!cc) continue;
+      const [lng, lat] = f.geometry.coordinates;
+      let b = buckets.get(cc);
+      if (!b) {
+        b = {
+          sumLng: 0,
+          sumLat: 0,
+          count: 0,
+          counts: {
+            robot_count: 0,
+            stock_count: 0,
+            inst_count: 0,
+            supply_count: 0,
+            oss_count: 0,
+            deploy_count: 0,
+            inv_count: 0,
+            pol_count: 0,
+            company_count: 0,
+          },
+        };
+        buckets.set(cc, b);
+      }
+      b.sumLng += lng;
+      b.sumLat += lat;
+      b.count += 1;
+      const countProp = LAYER_TO_COUNT_PROP[layer];
+      if (countProp) b.counts[countProp] += 1;
+    }
+    const features = [...buckets.entries()]
+      .filter(([, b]) => b.count > 0)
+      .map(([cc, b]) => {
+        const rec = countryByCode.get(cc);
+        const lng = rec && Number.isFinite(rec.lng) ? rec.lng : b.sumLng / b.count;
+        const lat = rec && Number.isFinite(rec.lat) ? rec.lat : b.sumLat / b.count;
+        return {
+          type: 'Feature' as const,
+          geometry: { type: 'Point' as const, coordinates: [lng, lat] as [number, number] },
+          properties: {
+            country_code: cc,
+            localized_name: countryName(cc, rec?.name_en || cc),
+            total_count: b.count,
+            lat,
+            lng,
+            ...b.counts,
+          },
+        };
+      });
+    return { type: 'FeatureCollection', features };
+  }, [filteredGeo, data.countries, countryName]);
+
   const focusedInsts = useMemo<InstitutionRecord[]>(() => {
     if (!focusedPaper) return [];
     const byId = new Map(data.institutions.map((i) => [i.openalex_id, i]));
@@ -533,8 +663,10 @@ export function WorldMapView({
     polyGeo: any,
     hubGeo: GeoJsonFC,
     pinGeo: GeoJsonFC,
+    countryGrpGeo: GeoJsonFC,
     currentTheme: 'dark' | 'light',
-    currentMetric: ChoroplethMetric
+    currentMetric: ChoroplethMetric,
+    currentGroupMode: PinGroupMode
   ) => {
     const beforeId = choroplethBeforeLayerId(map);
     const ramp = getRampPalette(currentMetric, currentTheme);
@@ -627,7 +759,10 @@ export function WorldMapView({
 
     // 2. Active City Hubs (concentric subtle pulse rings)
     if (!map.getSource('city-hubs')) {
-      map.addSource('city-hubs', { type: 'geojson', data: hubGeo as any });
+      map.addSource('city-hubs', {
+        type: 'geojson',
+        data: (currentGroupMode === 'none' ? hubGeo : EMPTY_FC) as any,
+      });
 
       map.addLayer({
         id: 'city-hub-ring',
@@ -679,7 +814,10 @@ export function WorldMapView({
 
     // 3. Individual Entity Pins
     if (!map.getSource('humanoid-data')) {
-      map.addSource('humanoid-data', { type: 'geojson', data: pinGeo as any });
+      map.addSource('humanoid-data', {
+        type: 'geojson',
+        data: (currentGroupMode === 'none' ? pinGeo : EMPTY_FC) as any,
+      });
 
       map.addLayer({
         id: 'stock-halo',
@@ -834,6 +972,314 @@ export function WorldMapView({
       });
     }
 
+    // 3b. Native Clustered Pins Source & Layers
+    if (!map.getSource('humanoid-clustered')) {
+      map.addSource('humanoid-clustered', {
+        type: 'geojson',
+        data: (currentGroupMode === 'cluster' ? pinGeo : EMPTY_FC) as any,
+        cluster: true,
+        clusterMaxZoom: 9,
+        clusterRadius: 46,
+        clusterProperties: {
+          robot_count: ['+', ['case', ['==', ['get', 'layer'], 'robot_oem'], 1, 0]],
+          stock_count: ['+', ['case', ['==', ['get', 'layer'], 'stock'], 1, 0]],
+          inst_count: ['+', ['case', ['==', ['get', 'layer'], 'institution'], 1, 0]],
+          supply_count: ['+', ['case', ['==', ['get', 'layer'], 'supply_chain'], 1, 0]],
+          oss_count: ['+', ['case', ['==', ['get', 'layer'], 'opensource'], 1, 0]],
+          deploy_count: ['+', ['case', ['==', ['get', 'layer'], 'deployment'], 1, 0]],
+          inv_count: ['+', ['case', ['==', ['get', 'layer'], 'investment'], 1, 0]],
+          pol_count: ['+', ['case', ['==', ['get', 'layer'], 'policy'], 1, 0]],
+          company_count: ['+', ['case', ['==', ['get', 'layer'], 'company'], 1, 0]],
+        },
+      });
+
+      map.addLayer({
+        id: 'cluster-halo',
+        type: 'circle',
+        source: 'humanoid-clustered',
+        filter: ['has', 'point_count'],
+        paint: {
+          'circle-color': [
+            'step',
+            ['get', 'point_count'],
+            '#2563EB',
+            10, '#0F766E',
+            30, '#C2410C',
+            80, '#BE123C',
+          ],
+          'circle-opacity': currentTheme === 'dark' ? 0.24 : 0.16,
+          'circle-radius': [
+            'step',
+            ['get', 'point_count'],
+            20,
+            10, 25,
+            30, 30,
+            80, 35,
+          ],
+        },
+      });
+
+      map.addLayer({
+        id: 'cluster-circles',
+        type: 'circle',
+        source: 'humanoid-clustered',
+        filter: ['has', 'point_count'],
+        paint: {
+          'circle-color': [
+            'step',
+            ['get', 'point_count'],
+            '#2563EB',
+            10, '#0F766E',
+            30, '#C2410C',
+            80, '#BE123C',
+          ],
+          'circle-radius': [
+            'step',
+            ['get', 'point_count'],
+            14,
+            10, 18,
+            30, 22,
+            80, 26,
+          ],
+          'circle-stroke-width': 1.8,
+          'circle-stroke-color': stroke,
+        },
+      });
+
+      map.addLayer({
+        id: 'cluster-count',
+        type: 'symbol',
+        source: 'humanoid-clustered',
+        filter: ['has', 'point_count'],
+        layout: {
+          'text-field': ['get', 'point_count_abbreviated'],
+          'text-font': ['Open Sans Regular', 'Arial Unicode MS Regular'],
+          'text-size': 12,
+          'text-allow-overlap': true,
+        },
+        paint: {
+          'text-color': '#FFFFFF',
+        },
+      });
+
+      map.addLayer({
+        id: 'clustered-stock-halo',
+        type: 'circle',
+        source: 'humanoid-clustered',
+        filter: ['all', ['!', ['has', 'point_count']], ['==', ['get', 'layer'], 'stock']],
+        paint: {
+          'circle-color': [
+            'case',
+            ['<', ['to-number', ['coalesce', ['get', 'return_1y_pct'], 0]], 0],
+            cStockNeg,
+            cStockPos,
+          ],
+          'circle-opacity': 0.24,
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, 7, 5, 11, 9, 14],
+        },
+      });
+
+      map.addLayer({
+        id: 'clustered-unclustered-points',
+        type: 'circle',
+        source: 'humanoid-clustered',
+        filter: ['!', ['has', 'point_count']],
+        paint: {
+          'circle-color': [
+            'match',
+            ['get', 'layer'],
+            'country', cHub,
+            'robot_oem', cRobot,
+            'deployment', cDeploy,
+            'stock', [
+              'case',
+              ['<', ['to-number', ['coalesce', ['get', 'return_1y_pct'], 0]], 0],
+              cStockNeg,
+              cStockPos,
+            ],
+            'supply_chain', cSupply,
+            'institution', cInst,
+            'opensource', cOs,
+            'investment', cInv,
+            'policy', cPol,
+            'company', cCompany,
+            '#64748b',
+          ],
+          'circle-radius': [
+            'interpolate',
+            ['linear'],
+            ['zoom'],
+            1,
+            [
+              'match',
+              ['get', 'layer'],
+              'country', 4.5,
+              'deployment', 4.2,
+              'stock', 3.8,
+              'investment', 3.4,
+              'robot_oem', 3.4,
+              'company', 3.2,
+              'supply_chain', 2.8,
+              'institution', 2.4,
+              'opensource', 2.2,
+              'policy', 2.8,
+              2.5,
+            ],
+            5,
+            [
+              'match',
+              ['get', 'layer'],
+              'country', 6.5,
+              'deployment', 7,
+              'stock', 6.8,
+              'investment', 6.2,
+              'robot_oem', 6,
+              'company', 5.8,
+              'supply_chain', 5.4,
+              'institution', 4.8,
+              'opensource', 4.4,
+              'policy', 5,
+              4.8,
+            ],
+            9,
+            [
+              'match',
+              ['get', 'layer'],
+              'country', 8,
+              'deployment', 8.5,
+              'stock', 8.2,
+              'investment', 8,
+              'robot_oem', 7.5,
+              'company', 7.2,
+              'supply_chain', 7,
+              'institution', 6.4,
+              'opensource', 6,
+              'policy', 6.5,
+              6,
+            ],
+          ],
+          'circle-opacity': 0.92,
+          'circle-stroke-width': 1.2,
+          'circle-stroke-color': stroke,
+        },
+      });
+
+      map.addLayer({
+        id: 'clustered-stock-labels',
+        type: 'symbol',
+        source: 'humanoid-clustered',
+        minzoom: 3.6,
+        filter: ['all', ['!', ['has', 'point_count']], ['==', ['get', 'layer'], 'stock']],
+        layout: {
+          'text-field': ['get', 'ticker'],
+          'text-size': 10,
+          'text-offset': [0, 1.25],
+          'text-anchor': 'top',
+          'text-font': ['Open Sans Regular', 'Arial Unicode MS Regular'],
+          'text-allow-overlap': false,
+        },
+        paint: {
+          'text-color': textInk,
+          'text-halo-color': stroke,
+          'text-halo-width': 1.4,
+        },
+      });
+    }
+
+    // 3c. Country-Level Rollup Bubbles Source & Layers
+    if (!map.getSource('humanoid-country-groups')) {
+      map.addSource('humanoid-country-groups', {
+        type: 'geojson',
+        data: (currentGroupMode === 'country' ? countryGrpGeo : EMPTY_FC) as any,
+      });
+
+      map.addLayer({
+        id: 'country-group-halo',
+        type: 'circle',
+        source: 'humanoid-country-groups',
+        paint: {
+          'circle-color': [
+            'step',
+            ['get', 'total_count'],
+            '#1D4ED8',
+            10, '#0F766E',
+            30, '#C2410C',
+            80, '#BE123C',
+          ],
+          'circle-opacity': currentTheme === 'dark' ? 0.24 : 0.16,
+          'circle-radius': [
+            'step',
+            ['get', 'total_count'],
+            20,
+            10, 25,
+            30, 30,
+            80, 35,
+          ],
+        },
+      });
+
+      map.addLayer({
+        id: 'country-group-bubbles',
+        type: 'circle',
+        source: 'humanoid-country-groups',
+        paint: {
+          'circle-color': [
+            'step',
+            ['get', 'total_count'],
+            '#1D4ED8',
+            10, '#0F766E',
+            30, '#C2410C',
+            80, '#BE123C',
+          ],
+          'circle-radius': [
+            'step',
+            ['get', 'total_count'],
+            14,
+            10, 18,
+            30, 22,
+            80, 26,
+          ],
+          'circle-stroke-width': 1.8,
+          'circle-stroke-color': stroke,
+        },
+      });
+
+      map.addLayer({
+        id: 'country-group-count',
+        type: 'symbol',
+        source: 'humanoid-country-groups',
+        layout: {
+          'text-field': ['to-string', ['get', 'total_count']],
+          'text-font': ['Open Sans Regular', 'Arial Unicode MS Regular'],
+          'text-size': 12,
+          'text-allow-overlap': true,
+        },
+        paint: {
+          'text-color': '#FFFFFF',
+        },
+      });
+
+      map.addLayer({
+        id: 'country-group-label',
+        type: 'symbol',
+        source: 'humanoid-country-groups',
+        minzoom: 2.3,
+        layout: {
+          'text-field': ['get', 'localized_name'],
+          'text-font': ['Open Sans Regular', 'Arial Unicode MS Regular'],
+          'text-size': 11,
+          'text-offset': [0, 2.05],
+          'text-anchor': 'top',
+          'text-allow-overlap': false,
+        },
+        paint: {
+          'text-color': textInk,
+          'text-halo-color': stroke,
+          'text-halo-width': 1.6,
+        },
+      });
+    }
+
     // 4. Focused Paper Co-Author Collaboration Arcs & Highlighted Nodes
     if (!map.getSource('paper-collab')) {
       map.addSource('paper-collab', { type: 'geojson', data: collabGeo as any });
@@ -951,7 +1397,16 @@ export function WorldMapView({
 
     map.on('load', () => {
       applyProjectionAndSky(map, true, theme);
-      attachLayers(map, choroplethGeo, cityHubGeo, filteredGeo, theme, choroplethMetric);
+      attachLayers(
+        map,
+        choroplethGeo,
+        cityHubGeo,
+        filteredGeo,
+        countryGroupGeo,
+        theme,
+        choroplethMetric,
+        pinGroupModeRef.current
+      );
       lastUserActivityRef.current = 0;
       setMapReady(true);
     });
@@ -1001,7 +1456,16 @@ export function WorldMapView({
     map.setStyle(theme === 'dark' ? DARK_STYLE : LIGHT_STYLE);
     map.once('style.load', () => {
       applyProjectionAndSky(map, isGlobe, theme);
-      attachLayers(map, choroplethGeo, cityHubGeo, filteredGeo, theme, choroplethMetric);
+      attachLayers(
+        map,
+        choroplethGeo,
+        cityHubGeo,
+        filteredGeo,
+        countryGroupGeo,
+        theme,
+        choroplethMetric,
+        pinGroupModeRef.current
+      );
       setMapReady(true);
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1024,12 +1488,20 @@ export function WorldMapView({
       ] as any);
     }
     const hubSrc = map.getSource('city-hubs') as maplibregl.GeoJSONSource | undefined;
-    if (hubSrc) hubSrc.setData(cityHubGeo as any);
+    if (hubSrc) hubSrc.setData((pinGroupMode === 'none' ? cityHubGeo : EMPTY_FC) as any);
     const pinSrc = map.getSource('humanoid-data') as maplibregl.GeoJSONSource | undefined;
-    if (pinSrc) pinSrc.setData(filteredGeo as any);
+    if (pinSrc) pinSrc.setData((pinGroupMode === 'none' ? filteredGeo : EMPTY_FC) as any);
+    const clusterSrc = map.getSource('humanoid-clustered') as maplibregl.GeoJSONSource | undefined;
+    if (clusterSrc) clusterSrc.setData((pinGroupMode === 'cluster' ? filteredGeo : EMPTY_FC) as any);
+    const countryGrpSrc = map.getSource('humanoid-country-groups') as maplibregl.GeoJSONSource | undefined;
+    if (countryGrpSrc) countryGrpSrc.setData((pinGroupMode === 'country' ? countryGroupGeo : EMPTY_FC) as any);
     const collabSrc = map.getSource('paper-collab') as maplibregl.GeoJSONSource | undefined;
     if (collabSrc) collabSrc.setData(collabGeo as any);
-  }, [choroplethGeo, cityHubGeo, filteredGeo, collabGeo, choroplethMetric, theme, mapReady, locale]);
+  }, [choroplethGeo, cityHubGeo, filteredGeo, countryGroupGeo, collabGeo, choroplethMetric, pinGroupMode, theme, mapReady, locale]);
+
+  useEffect(() => {
+    setHover(null);
+  }, [pinGroupMode]);
 
   // Fit globe camera to focused paper's co-author institutions
   useEffect(() => {
@@ -1080,9 +1552,52 @@ export function WorldMapView({
       return existing.length > 0 ? map.queryRenderedFeatures(pt, { layers: existing }) : [];
     };
 
+    const extractBreakdown = (props: Record<string, any>) =>
+      GROUP_BREAKDOWN_META.map(({ prop, layer }) => ({
+        label: t(LAYER_META[layer]?.labelKey || layer, LAYER_META[layer]?.fallbackLabel || layer),
+        count: Number(props[prop] || 0),
+        color: LAYER_META[layer]?.color || '#64748B',
+      }))
+        .filter((item) => item.count > 0)
+        .sort((a, b) => b.count - a.count);
+
     const handleMove = (e: maplibregl.MapMouseEvent) => {
+      // Priority 0a: Country-level rollup bubbles
+      const countryGrpHits = querySafe(e.point, ['country-group-bubbles']);
+      if (countryGrpHits.length > 0) {
+        clearCountryHover();
+        map.getCanvas().style.cursor = 'pointer';
+        const p = (countryGrpHits[0].properties || {}) as Record<string, any>;
+        setHover({
+          kind: 'country_group',
+          x: e.point.x,
+          y: e.point.y,
+          cc: String(p.country_code || ''),
+          name: String(p.localized_name || p.country_code || ''),
+          count: Number(p.total_count || 0),
+          breakdown: extractBreakdown(p),
+        });
+        return;
+      }
+
+      // Priority 0b: Cluster bubbles
+      const clusterHits = querySafe(e.point, ['cluster-circles']);
+      if (clusterHits.length > 0) {
+        clearCountryHover();
+        map.getCanvas().style.cursor = 'pointer';
+        const p = (clusterHits[0].properties || {}) as Record<string, any>;
+        setHover({
+          kind: 'cluster',
+          x: e.point.x,
+          y: e.point.y,
+          count: Number(p.point_count || 0),
+          breakdown: extractBreakdown(p),
+        });
+        return;
+      }
+
       // Priority 1: Individual entity pins
-      const pinHits = querySafe(e.point, ['layer-points']);
+      const pinHits = querySafe(e.point, ['layer-points', 'clustered-unclustered-points']);
       if (pinHits.length > 0) {
         clearCountryHover();
         map.getCanvas().style.cursor = 'pointer';
@@ -1206,7 +1721,47 @@ export function WorldMapView({
     };
 
     const handleClick = (e: maplibregl.MapMouseEvent) => {
-      const pinHits = querySafe(e.point, ['layer-points']);
+      const countryGrpHits = querySafe(e.point, ['country-group-bubbles']);
+      if (countryGrpHits.length > 0) {
+        const p = (countryGrpHits[0].properties || {}) as Record<string, any>;
+        const cc = String(p.country_code || '');
+        if (cc) {
+          clearCountryHover();
+          setHover(null);
+          onSelect({
+            layer: 'country',
+            id: cc,
+            lat: Number(p.lat || 0),
+            lng: Number(p.lng || 0),
+            country_code: cc,
+          });
+        }
+        return;
+      }
+
+      const clusterHits = querySafe(e.point, ['cluster-circles']);
+      if (clusterHits.length > 0 && clusterHits[0].geometry.type === 'Point') {
+        const clusterId = Number(clusterHits[0].properties?.cluster_id);
+        const coords = clusterHits[0].geometry.coordinates as [number, number];
+        const src = map.getSource('humanoid-clustered') as maplibregl.GeoJSONSource | undefined;
+        if (src && Number.isFinite(clusterId)) {
+          src
+            .getClusterExpansionZoom(clusterId)
+            .then((zoom) => {
+              map.easeTo({
+                center: coords,
+                zoom: Math.min(11, zoom + 0.6),
+                duration: 480,
+              });
+            })
+            .catch(() => {
+              map.easeTo({ center: coords, zoom: Math.min(11, map.getZoom() + 1.8), duration: 420 });
+            });
+        }
+        return;
+      }
+
+      const pinHits = querySafe(e.point, ['layer-points', 'clustered-unclustered-points']);
       if (pinHits.length > 0 && pinHits[0].geometry.type === 'Point') {
         const p = (pinHits[0].properties || {}) as Record<string, any>;
         const [lng, lat] = pinHits[0].geometry.coordinates;
@@ -1386,6 +1941,7 @@ export function WorldMapView({
     setFormFactorFilter('ALL');
     setStockSectorFilter('ALL');
     setInstTypeFilter('ALL');
+    setPinGroupMode('none');
     setSearchQuery('');
     onClearFocusedPaper?.();
     setChoroplethMetric('activity');
@@ -1559,6 +2115,41 @@ export function WorldMapView({
           <div className="summary-cell">
             <span className="summary-num num">{formatNumber(data.supplyChain.length)}</span>
             <span className="summary-caption">{t('layer_supply_chain', 'Supply chain')}</span>
+          </div>
+        </div>
+
+        <div className="rail-section">
+          <span className="rail-label" style={{ display: 'block', marginBottom: 6 }}>
+            {isKo ? '핀 그룹핑' : 'Pin grouping'}
+          </span>
+          <div className="segmented" role="group" aria-label={isKo ? '핀 그룹핑' : 'Pin grouping'} style={{ width: '100%' }}>
+            <button
+              type="button"
+              className={`seg-btn ${pinGroupMode === 'none' ? 'active' : ''}`}
+              aria-pressed={pinGroupMode === 'none'}
+              style={{ flex: 1 }}
+              onClick={() => setPinGroupMode('none')}
+            >
+              {isKo ? '개별' : 'Pins'}
+            </button>
+            <button
+              type="button"
+              className={`seg-btn ${pinGroupMode === 'cluster' ? 'active' : ''}`}
+              aria-pressed={pinGroupMode === 'cluster'}
+              style={{ flex: 1 }}
+              onClick={() => setPinGroupMode('cluster')}
+            >
+              {isKo ? '클러스터' : 'Cluster'}
+            </button>
+            <button
+              type="button"
+              className={`seg-btn ${pinGroupMode === 'country' ? 'active' : ''}`}
+              aria-pressed={pinGroupMode === 'country'}
+              style={{ flex: 1 }}
+              onClick={() => setPinGroupMode('country')}
+            >
+              {isKo ? '국가별' : 'By country'}
+            </button>
           </div>
         </div>
 
@@ -1860,6 +2451,34 @@ export function WorldMapView({
           </div>
         </div>
 
+        {/* Floating Quick Pin Grouping Switch */}
+        <div className="map-group-switch" role="group" aria-label={isKo ? '핀 그룹핑' : 'Pin grouping'}>
+          <button
+            type="button"
+            className={`map-mode-btn ${pinGroupMode === 'none' ? 'active' : ''}`}
+            aria-pressed={pinGroupMode === 'none'}
+            onClick={() => setPinGroupMode('none')}
+          >
+            {isKo ? '개별' : 'Pins'}
+          </button>
+          <button
+            type="button"
+            className={`map-mode-btn ${pinGroupMode === 'cluster' ? 'active' : ''}`}
+            aria-pressed={pinGroupMode === 'cluster'}
+            onClick={() => setPinGroupMode('cluster')}
+          >
+            {isKo ? '클러스터' : 'Cluster'}
+          </button>
+          <button
+            type="button"
+            className={`map-mode-btn ${pinGroupMode === 'country' ? 'active' : ''}`}
+            aria-pressed={pinGroupMode === 'country'}
+            onClick={() => setPinGroupMode('country')}
+          >
+            {isKo ? '국가별' : 'By country'}
+          </button>
+        </div>
+
         {/* Rich Hover Card */}
         {hover && hover.kind === 'country' && (
           <div className="hover-card" style={getHoverStyle(hover.x, hover.y)}>
@@ -1944,6 +2563,71 @@ export function WorldMapView({
                 </div>
               </>
             )}
+          </div>
+        )}
+
+        {hover && hover.kind === 'cluster' && (
+          <div className="hover-card" style={getHoverStyle(hover.x, hover.y)}>
+            <div className="hover-card-head">
+              <div className="hover-card-title-row">
+                <h3 className="hover-card-title">{isKo ? '그룹 클러스터' : 'Cluster group'}</h3>
+                <span className="hover-card-score num">{formatNumber(hover.count)}</span>
+              </div>
+              <div className="hover-card-sub">
+                {isKo ? `총 ${formatNumber(hover.count)}개 항목 포함` : `${formatNumber(hover.count)} mapped items`}
+              </div>
+            </div>
+            {hover.breakdown.length > 0 && (
+              <div className="hover-grid">
+                {hover.breakdown.slice(0, 6).map((b) => (
+                  <div key={b.label} className="hover-stat">
+                    <strong className="num" style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                      <span className="series-dot" style={{ background: b.color }} />
+                      {formatNumber(b.count)}
+                    </strong>
+                    <span>{b.label}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+            <div className="hover-card-foot">
+              <div className="hover-card-hint">
+                {isKo ? '클릭하여 확대 및 펼치기' : 'Click to zoom and expand'}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {hover && hover.kind === 'country_group' && (
+          <div className="hover-card" style={getHoverStyle(hover.x, hover.y)}>
+            <div className="hover-card-head">
+              <div className="hover-card-title-row">
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, minWidth: 0 }}>
+                  <CountryFlag code={hover.cc} size="md" label={hover.name} />
+                  <h3 className="hover-card-title">{hover.name}</h3>
+                </span>
+                <span className="hover-card-score num">{formatNumber(hover.count)}</span>
+              </div>
+              <div className="hover-card-sub">
+                {isKo ? `총 ${formatNumber(hover.count)}개 핀 묶음` : `${formatNumber(hover.count)} grouped items`}
+              </div>
+            </div>
+            {hover.breakdown.length > 0 && (
+              <div className="hover-grid">
+                {hover.breakdown.slice(0, 6).map((b) => (
+                  <div key={b.label} className="hover-stat">
+                    <strong className="num" style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                      <span className="series-dot" style={{ background: b.color }} />
+                      {formatNumber(b.count)}
+                    </strong>
+                    <span>{b.label}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+            <div className="hover-card-foot">
+              <div className="hover-card-hint">{t('click_for_details', 'Click for full profile')}</div>
+            </div>
           </div>
         )}
 
