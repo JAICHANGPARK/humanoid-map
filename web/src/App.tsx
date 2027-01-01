@@ -16,6 +16,7 @@ import { HistoryTimelineView } from './components/HistoryTimelineView';
 import { MediaGlossaryView } from './components/MediaGlossaryView';
 import { ResearchDocsView } from './components/ResearchDocsView';
 import { RoadmapView } from './components/RoadmapView';
+import { OntologyView } from './components/OntologyView';
 
 export function App() {
   useViewportPosture();
@@ -44,6 +45,7 @@ export function App() {
         tab === 'news' ||
         tab === 'history' ||
         tab === 'roadmap' ||
+        tab === 'ontology' ||
         tab === 'media' ||
         tab === 'docs'
       ) {
@@ -146,6 +148,7 @@ export function App() {
     news: t('nav_news', 'News'),
     history: t('nav_history', 'History'),
     roadmap: t('nav_roadmap', 'Roadmap'),
+    ontology: t('nav_ontology', 'Ontology'),
     media: t('nav_glossary', 'Glossary'),
     docs: t('nav_docs', 'Docs'),
   };
@@ -436,6 +439,33 @@ export function App() {
             }
             formatNumber={formatNumber}
             t={t}
+          />
+        )}
+
+        {activeTab === 'ontology' && (
+          <OntologyView
+            ontology={data.ontology}
+            locale={locale}
+            countryName={countryName}
+            formatNumber={formatNumber}
+            t={t}
+            onOpenDoc={openDoc}
+            onLocateNode={(node) => {
+              if (
+                node.map_layer &&
+                node.raw_id &&
+                typeof node.lat === 'number' &&
+                typeof node.lng === 'number'
+              ) {
+                jumpToMap({
+                  layer: node.map_layer,
+                  id: node.raw_id,
+                  lat: node.lat,
+                  lng: node.lng,
+                  country_code: node.country_code || '',
+                });
+              }
+            }}
           />
         )}
 

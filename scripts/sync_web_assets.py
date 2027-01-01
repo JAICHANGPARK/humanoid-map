@@ -106,12 +106,29 @@ def main() -> None:
             shutil.copy2(src, dst)
             okf_count += 1
 
+    # 6. Formal Ontology standard exports (.ttl, .jsonld)
+    ont_out = OUT / "ontology"
+    ont_count = 0
+    schema_ttl = ROOT / "ontology" / "schema.ttl"
+    if schema_ttl.exists():
+        ont_out.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(schema_ttl, ont_out / "schema.ttl")
+        ont_count += 1
+    ont_data_dir = ROOT / "data" / "ontology"
+    if ont_data_dir.exists():
+        ont_out.mkdir(parents=True, exist_ok=True)
+        for src in sorted(ont_data_dir.iterdir()):
+            if src.is_file() and src.suffix in (".ttl", ".jsonld"):
+                shutil.copy2(src, ont_out / src.name)
+                ont_count += 1
+
     print(f"Synced web assets to {OUT}: "
           f"{len(list(data_out.glob('*.json')))} data, "
           f"{len(list(geo_out.glob('*.geojson')))} geo, "
           f"{len(list(i18n_out.glob('*.json')))} i18n, "
           f"{len(manifest)} docs, "
-          f"{okf_count} okf.")
+          f"{okf_count} okf, "
+          f"{ont_count} ontology.")
 
 
 if __name__ == "__main__":

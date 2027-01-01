@@ -2,7 +2,7 @@
   "version": "2.0.0",
   "as_of_date": "2026-12-30",
   "locale_count": 30,
-  "key_count": 391,
+  "key_count": 392,
   "locales": [
     "en",
     "ko",
@@ -12547,6 +12547,38 @@
       "id": "Pasar",
       "ms": "Pasaran",
       "fil": "Merkado"
+    },
+    "nav_ontology": {
+      "en": "Ontology",
+      "ko": "온톨로지",
+      "zh-Hans": "本体图谱",
+      "zh-Hant": "本體圖譜",
+      "ja": "オントロジー",
+      "de": "Ontologie",
+      "fr": "Ontologie",
+      "es": "Ontología",
+      "pt": "Ontologia",
+      "it": "Ontologia",
+      "nl": "Ontologie",
+      "sv": "Ontologi",
+      "no": "Ontologi",
+      "da": "Ontologi",
+      "fi": "Ontologia",
+      "pl": "Ontologia",
+      "cs": "Ontologie",
+      "ru": "Онтология",
+      "uk": "Онтологія",
+      "tr": "Ontoloji",
+      "ar": "الأنطولوجيا",
+      "he": "אונטולוגיה",
+      "fa": "هستی‌شناسی",
+      "hi": "ऑन्टोलॉजी",
+      "bn": "অনটোলজি",
+      "vi": "Bản thể học",
+      "th": "ออนโทโลยี",
+      "id": "Ontologi",
+      "ms": "Ontologi",
+      "fil": "Ontolohiya"
     }
   }
 }

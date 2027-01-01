@@ -368,6 +368,63 @@ def main() -> None:
             if missing:
                 errors.append(f"i18n:ui-messages.{key} missing locales: {missing}")
 
+    # 5b. Ontology & Knowledge Graph integrity
+    ont_json_path = DATA_DIR / "ontology.json"
+    ont_nodes_cnt = 0
+    ont_edges_cnt = 0
+    ont_classes_cnt = 0
+    ont_preds_cnt = 0
+    ont_ttl_triples = 0
+    if not ont_json_path.exists():
+        errors.append("Missing data/ontology.json (run scripts/build_ontology.py)")
+    else:
+        ont = load_json(ont_json_path)
+        schema = ont.get("schema") or {}
+        classes = schema.get("classes") or []
+        preds = schema.get("predicates") or []
+        nodes = ont.get("nodes") or []
+        edges = ont.get("edges") or []
+        presets = ont.get("presets") or []
+        ont_classes_cnt = len(classes)
+        ont_preds_cnt = len(preds)
+        ont_nodes_cnt = len(nodes)
+        ont_edges_cnt = len(edges)
+        ont_ttl_triples = int((ont.get("stats") or {}).get("full_ttl_triples") or 0)
+
+        if not classes or not preds or not nodes or not edges or not presets:
+            errors.append("data/ontology.json: classes, predicates, nodes, edges, and presets must be non-empty")
+        valid_cls = {c["id"] for c in classes}
+        valid_preds = {p["id"] for p in preds}
+        valid_nids = {n["id"] for n in nodes}
+        for n in nodes:
+            if n.get("cls") not in valid_cls:
+                errors.append(f"ontology node {n.get('id')}: unknown class '{n.get('cls')}'")
+        dangling = 0
+        for e in edges:
+            if e.get("p") not in valid_preds:
+                errors.append(f"ontology edge: unknown predicate '{e.get('p')}'")
+            if e.get("s") not in valid_nids or e.get("t") not in valid_nids:
+                dangling += 1
+        if dangling:
+            errors.append(f"data/ontology.json: {dangling} dangling edges")
+        for pr in presets:
+            if pr.get("focus_id") not in valid_nids:
+                errors.append(f"ontology preset '{pr.get('id')}': missing focus_id '{pr.get('focus_id')}'")
+
+    schema_ttl_path = ROOT / "ontology" / "schema.ttl"
+    full_ttl_path = DATA_DIR / "ontology" / "humanoid-kg.ttl"
+    jsonld_path = DATA_DIR / "ontology" / "humanoid-kg.jsonld"
+    for fp in (schema_ttl_path, full_ttl_path, jsonld_path):
+        if not fp.exists() or fp.stat().st_size == 0:
+            errors.append(f"Missing or empty ontology export: {fp.relative_to(ROOT)}")
+    if jsonld_path.exists() and jsonld_path.stat().st_size > 0:
+        try:
+            ld = load_json(jsonld_path)
+            if "@context" not in ld or "@graph" not in ld:
+                errors.append("data/ontology/humanoid-kg.jsonld: missing @context or @graph")
+        except json.JSONDecodeError as e:
+            errors.append(f"data/ontology/humanoid-kg.jsonld: invalid JSON ({e})")
+
     # 6. Summary report
     total_records = sum(len(loaded.get(fn, [])) for fn in core_files) + trends_years
     print("=== HUMANOID-MAP DATA VALIDATION SUMMARY ===")
@@ -377,6 +434,7 @@ def main() -> None:
     print(f"  data/timeline.json            : {timeline_events:>5} events ({timeline_snaps} years)")
     print(f"  data/oss_graph.json           : {oss_graph_nodes:>5} nodes, {oss_graph_edges} edges")
     print(f"  data/software_stack.json      : {sw_layers_count:>5} layers, {sw_tags_count} tech tags")
+    print(f"  data/ontology.json            : {ont_nodes_cnt:>5} nodes, {ont_edges_cnt} edges ({ont_classes_cnt} classes, {ont_preds_cnt} preds, {ont_ttl_triples} TTL triples)")
     print(f"  TOTAL STRUCTURED RECORDS      : {total_records:>5}")
     print(f"  papers by source              : {dict(paper_sources)}")
     print(f"  papers linked to mapped insts : {linked_papers}")

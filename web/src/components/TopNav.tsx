@@ -35,6 +35,7 @@ export function TopNav({
     { id: 'news', label: t('nav_news', 'News') },
     { id: 'history', label: t('nav_history', 'History') },
     { id: 'roadmap', label: t('nav_roadmap', 'Roadmap') },
+    { id: 'ontology', label: t('nav_ontology', 'Ontology') },
     { id: 'media', label: t('nav_glossary', 'Glossary') },
     { id: 'docs', label: t('nav_docs', 'Docs') },
   ];

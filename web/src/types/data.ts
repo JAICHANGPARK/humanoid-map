@@ -22,6 +22,7 @@ export type ViewTab =
   | 'news'
   | 'history'
   | 'roadmap'
+  | 'ontology'
   | 'media'
   | 'docs';
 
@@ -545,6 +546,101 @@ export interface DeploymentRecord {
   source_name: string;
 }
 
+export interface OntologyAbstractClass {
+  id: string;
+  parent: string;
+  label_en: string;
+  label_ko: string;
+}
+
+export interface OntologyClassDef {
+  id: string;
+  parent: string;
+  label_en: string;
+  label_ko: string;
+  description_en: string;
+  description_ko: string;
+  color: string;
+  uri: string;
+  schema_mapping: string;
+  count: number;
+  sample_ids: string[];
+}
+
+export interface OntologyPredicateDef {
+  id: string;
+  domain: string[];
+  range: string[];
+  label_en: string;
+  label_ko: string;
+  inverse_en: string;
+  inverse_ko: string;
+  description_en: string;
+  description_ko: string;
+  color: string;
+  geo: boolean;
+  count: number;
+}
+
+export interface OntologyNode {
+  id: string;
+  cls: string;
+  label: string;
+  label_ko?: string;
+  subtitle?: string;
+  country_code?: string;
+  lat?: number;
+  lng?: number;
+  url?: string;
+  uri: string;
+  degree: number;
+  metrics?: Record<string, string | number>;
+  map_layer?: LayerKey;
+  raw_id?: string;
+  external_id?: string;
+}
+
+export interface OntologyEdge {
+  s: string;
+  p: string;
+  t: string;
+  note?: string;
+}
+
+export interface OntologyPreset {
+  id: string;
+  focus_id: string;
+  label_en: string;
+  label_ko: string;
+  description_en: string;
+  description_ko: string;
+}
+
+export interface OntologyDataset {
+  as_of_date: string;
+  version: string;
+  namespaces: Record<string, string>;
+  schema: {
+    abstract_classes: OntologyAbstractClass[];
+    classes: OntologyClassDef[];
+    predicates: OntologyPredicateDef[];
+  };
+  stats: {
+    total_classes: number;
+    total_predicates: number;
+    total_nodes: number;
+    total_edges: number;
+    cross_dataset_edges: number;
+    full_ttl_nodes: number;
+    full_ttl_edges: number;
+    full_ttl_triples: number;
+    resolution_metrics: Record<string, string | number>;
+  };
+  presets: OntologyPreset[];
+  nodes: OntologyNode[];
+  edges: OntologyEdge[];
+}
+
 export interface HumanoidDatasetBundle {
   countries: CountryRecord[];
   companies: CompanyRecord[];
@@ -564,6 +660,7 @@ export interface HumanoidDatasetBundle {
   media: MediaChannelRecord[];
   news: NewsRecord[];
   glossary: GlossaryRecord[];
+  ontology: OntologyDataset;
   allLayersGeo: GeoJsonFC;
   localesFile: LocalesFile;
   glossary30: Glossary30LangFile;
