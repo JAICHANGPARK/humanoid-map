@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ReactNode, TouchEvent } from 'react';
-import { ExternalLink, X } from 'lucide-react';
+import { ChevronDown, ChevronUp, ExternalLink, X } from 'lucide-react';
 import type { HumanoidDatasetBundle, SelectedEntity } from '../types/data';
 import type { CityHubRecord } from '../utils/atlasMetrics';
 import { extractDomain, formatSourceLabel } from '../utils/urlMeta';
@@ -25,14 +25,23 @@ interface DetailDrawerProps {
   formatUSD: (m: number | null) => string;
 }
 
+type CountrySubTab = 'overview' | 'industry' | 'capital' | 'research' | 'media';
+type CitySubTab = 'all' | 'industry' | 'research' | 'capital';
+
 function DetailSheetShell({
   ariaLabel,
   selectedKey,
+  scrollResetKey,
+  expanded,
+  onSetExpanded,
   onClose,
   children,
 }: {
   ariaLabel: string;
   selectedKey: string;
+  scrollResetKey?: string;
+  expanded: boolean;
+  onSetExpanded: (next: boolean) => void;
   onClose: () => void;
   children: ReactNode;
 }) {
@@ -53,6 +62,11 @@ function DetailSheetShell({
   }, [selectedKey]);
 
   useEffect(() => {
+    const body = sheetRef.current?.querySelector('.sheet-body');
+    if (body) body.scrollTop = 0;
+  }, [selectedKey, scrollResetKey]);
+
+  useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
@@ -65,7 +79,7 @@ function DetailSheetShell({
 
   const handleTouchStart = (e: TouchEvent<HTMLElement>) => {
     const target = e.target as HTMLElement | null;
-    if (target?.closest('.sheet-grab-handle, .sheet-header')) {
+    if (target?.closest('.sheet-grab-bar, .sheet-header')) {
       touchStartYRef.current = e.touches[0]?.clientY ?? null;
     } else {
       touchStartYRef.current = null;
@@ -77,7 +91,12 @@ function DetailSheetShell({
     const endY = e.changedTouches[0]?.clientY ?? touchStartYRef.current;
     const dy = endY - touchStartYRef.current;
     touchStartYRef.current = null;
-    if (dy > 72) onClose();
+    if (dy < -44) {
+      onSetExpanded(true);
+    } else if (dy > 64) {
+      if (expanded) onSetExpanded(false);
+      else onClose();
+    }
   };
 
   return (
@@ -86,12 +105,21 @@ function DetailSheetShell({
       <aside
         ref={sheetRef}
         className="detail-sheet"
+        data-expanded={expanded ? 'true' : 'false'}
         tabIndex={-1}
         aria-label={ariaLabel}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
-        <div className="sheet-grab-handle" aria-hidden="true" />
+        <button
+          type="button"
+          className="sheet-grab-bar"
+          onClick={() => onSetExpanded(!expanded)}
+          aria-label={expanded ? 'Collapse panel' : 'Expand panel'}
+          aria-expanded={expanded}
+        >
+          <span className="sheet-grab-handle" aria-hidden="true" />
+        </button>
         {children}
       </aside>
     </>
@@ -113,8 +141,36 @@ export function DetailDrawer({
   formatNumber,
   formatUSD,
 }: DetailDrawerProps) {
+  const [expanded, setExpanded] = useState(false);
+  const [countryTab, setCountryTab] = useState<CountrySubTab>('overview');
+  const [cityTab, setCityTab] = useState<CitySubTab>('all');
+  const selectedKey = selected ? `${selected.layer}:${selected.id}` : '';
+  const isKo = locale.startsWith('ko');
+
+  useEffect(() => {
+    setExpanded(false);
+    setCountryTab('overview');
+    setCityTab('all');
+  }, [selectedKey]);
+
   if (!selected) return null;
-  const selectedKey = `${selected.layer}:${selected.id}`;
+
+  const headerActions = (
+    <div className="sheet-header-actions">
+      <button
+        type="button"
+        className="icon-btn sheet-expand-btn"
+        onClick={() => setExpanded((prev) => !prev)}
+        aria-label={expanded ? (isKo ? '패널 축소' : 'Collapse panel') : (isKo ? '패널 확대' : 'Expand panel')}
+        aria-expanded={expanded}
+      >
+        {expanded ? <ChevronDown size={16} /> : <ChevronUp size={16} />}
+      </button>
+      <button type="button" className="icon-btn" onClick={onClose} aria-label={t('close', 'Close')}>
+        <X size={16} />
+      </button>
+    </div>
+  );
 
   const focusCountry = (cc: string) => {
     const c = data.countries.find((x) => x.country_code === cc);
@@ -139,8 +195,29 @@ export function DetailDrawer({
     const cityStocks = (data.stocks || []).filter((s) => hub.stock_ids.includes(s.id));
     const cityDeployments = (data.deployments || []).filter((d) => hub.deployment_ids.includes(d.id));
 
+    const cityIndustryCount = robots.length + cityDeployments.length;
+    const cityResearchCount = insts.length + repos.length;
+    const cityCapitalCount = cityStocks.length + invs.length;
+    const cityNonEmptyGroups = [cityIndustryCount, cityResearchCount, cityCapitalCount].filter((n) => n > 0).length;
+    const showCityTabs = cityNonEmptyGroups >= 2;
+    const cityTabs: { id: CitySubTab; label: string; count?: number }[] = [
+      { id: 'all', label: isKo ? '전체' : 'All' },
+      ...(cityIndustryCount > 0 ? [{ id: 'industry' as const, label: isKo ? '로봇·배치' : 'Robots', count: cityIndustryCount }] : []),
+      ...(cityResearchCount > 0 ? [{ id: 'research' as const, label: isKo ? '연구·OSS' : 'Research', count: cityResearchCount }] : []),
+      ...(cityCapitalCount > 0 ? [{ id: 'capital' as const, label: isKo ? '주식·투자' : 'Capital', count: cityCapitalCount }] : []),
+    ];
+    const activeCityTab: CitySubTab =
+      showCityTabs && cityTabs.some((tb) => tb.id === cityTab) ? cityTab : 'all';
+
     return (
-      <DetailSheetShell ariaLabel={hub.city} selectedKey={selectedKey} onClose={onClose}>
+      <DetailSheetShell
+        ariaLabel={hub.city}
+        selectedKey={selectedKey}
+        scrollResetKey={`${selectedKey}:${activeCityTab}`}
+        expanded={expanded}
+        onSetExpanded={setExpanded}
+        onClose={onClose}
+      >
         <div className="sheet-header">
           <div>
             <h2 className="sheet-title">{hub.city}</h2>
@@ -149,40 +226,60 @@ export function DetailDrawer({
               <span>{t('city_hub', 'City hub')} · {countryName(hub.country_code)}</span>
             </p>
           </div>
-          <button type="button" className="icon-btn" onClick={onClose} aria-label={t('close', 'Close')}>
-            <X size={16} />
-          </button>
+          {headerActions}
         </div>
 
-        <div className="summary-grid" style={{ borderInlineStart: 'none' }}>
-          <div className="summary-cell">
-            <span className="summary-num num">{hub.score} / 100</span>
-            <span className="summary-caption">{t('activity_index', 'Activity index')}</span>
-          </div>
-          <div className="summary-cell">
-            <span className="summary-num num">{formatNumber(hub.humanoid_papers)}</span>
-            <span className="summary-caption">{t('humanoid_papers', 'Humanoid papers')}</span>
-          </div>
-          <div className="summary-cell">
-            <span className="summary-num num">{formatNumber(hub.robots_count)}</span>
-            <span className="summary-caption">{t('layer_robots', 'Robots')}</span>
-          </div>
-          <div className="summary-cell">
-            <span className="summary-num num">
-              {hub.funding_usd_m > 0 ? formatUSD(hub.funding_usd_m) : t('undisclosed', 'Undisclosed')}
-            </span>
-            <span className="summary-caption">{t('tracked_funding', 'Tracked funding')}</span>
-          </div>
-        </div>
+        {showCityTabs && (
+          <nav className="sheet-tabs" role="tablist" aria-label={hub.city}>
+            {cityTabs.map((tb) => (
+              <button
+                key={tb.id}
+                type="button"
+                role="tab"
+                aria-selected={activeCityTab === tb.id}
+                className={`sheet-tab ${activeCityTab === tb.id ? 'active' : ''}`}
+                onClick={() => setCityTab(tb.id)}
+              >
+                <span>{tb.label}</span>
+                {typeof tb.count === 'number' && <span className="sheet-tab-count num">{tb.count}</span>}
+              </button>
+            ))}
+          </nav>
+        )}
 
         <div className="sheet-body">
-          <div className="inline-links">
-            <button type="button" className="primary-btn" onClick={() => focusCountry(hub.country_code)}>
-              {t('country_dossier', 'Country profile')}
-            </button>
-          </div>
+          {activeCityTab === 'all' && (
+            <>
+              <div className="summary-grid sheet-summary-grid">
+                <div className="summary-cell">
+                  <span className="summary-num num">{hub.score} / 100</span>
+                  <span className="summary-caption">{t('activity_index', 'Activity index')}</span>
+                </div>
+                <div className="summary-cell">
+                  <span className="summary-num num">{formatNumber(hub.humanoid_papers)}</span>
+                  <span className="summary-caption">{t('humanoid_papers', 'Humanoid papers')}</span>
+                </div>
+                <div className="summary-cell">
+                  <span className="summary-num num">{formatNumber(hub.robots_count)}</span>
+                  <span className="summary-caption">{t('layer_robots', 'Robots')}</span>
+                </div>
+                <div className="summary-cell">
+                  <span className="summary-num num">
+                    {hub.funding_usd_m > 0 ? formatUSD(hub.funding_usd_m) : t('undisclosed', 'Undisclosed')}
+                  </span>
+                  <span className="summary-caption">{t('tracked_funding', 'Tracked funding')}</span>
+                </div>
+              </div>
 
-          {robots.length > 0 && (
+              <div className="inline-links">
+                <button type="button" className="primary-btn" onClick={() => focusCountry(hub.country_code)}>
+                  {t('country_dossier', 'Country profile')}
+                </button>
+              </div>
+            </>
+          )}
+
+          {(activeCityTab === 'all' || activeCityTab === 'industry') && robots.length > 0 && (
             <section>
               <h3 className="sheet-section-title">
                 {t('layer_robots', 'Robots')} ({robots.length})
@@ -207,7 +304,7 @@ export function DetailDrawer({
             </section>
           )}
 
-          {insts.length > 0 && (
+          {(activeCityTab === 'all' || activeCityTab === 'research') && insts.length > 0 && (
             <section>
               <h3 className="sheet-section-title">
                 {t('layer_institutions', 'Universities')} ({insts.length})
@@ -238,7 +335,7 @@ export function DetailDrawer({
             </section>
           )}
 
-          {repos.length > 0 && (
+          {(activeCityTab === 'all' || activeCityTab === 'research') && repos.length > 0 && (
             <section>
               <h3 className="sheet-section-title">
                 {t('layer_opensource', 'Open source')} ({repos.length})
@@ -256,7 +353,7 @@ export function DetailDrawer({
             </section>
           )}
 
-          {cityStocks.length > 0 && (
+          {(activeCityTab === 'all' || activeCityTab === 'capital') && cityStocks.length > 0 && (
             <section>
               <h3 className="sheet-section-title">
                 {t('layer_stocks', 'Public stocks')} ({cityStocks.length})
@@ -294,7 +391,7 @@ export function DetailDrawer({
             </section>
           )}
 
-          {cityDeployments.length > 0 && (
+          {(activeCityTab === 'all' || activeCityTab === 'industry') && cityDeployments.length > 0 && (
             <section>
               <h3 className="sheet-section-title">
                 {t('layer_deployments', 'Factory deployments')} ({cityDeployments.length})
@@ -319,7 +416,7 @@ export function DetailDrawer({
             </section>
           )}
 
-          {invs.length > 0 && (
+          {(activeCityTab === 'all' || activeCityTab === 'capital') && invs.length > 0 && (
             <section>
               <h3 className="sheet-section-title">
                 {t('layer_investments', 'Investments')} ({invs.length})
@@ -397,8 +494,31 @@ export function DetailDrawer({
       },
     ];
 
+    const industryCount = companies.length + countryDeployments.length + robots.length + suppliers.length;
+    const capitalCount = countryStocks.length + invs.length + pols.length;
+    const researchCount = insts.length + repos.length;
+    const mediaCount = countryNews.length + countryMilestones.length + countryMedia.length;
+
+    const countryTabs: { id: CountrySubTab; label: string; count?: number }[] = [
+      { id: 'overview', label: isKo ? '개요' : 'Overview' },
+      ...(industryCount > 0 ? [{ id: 'industry' as const, label: isKo ? '산업·로봇' : 'Industry', count: industryCount }] : []),
+      ...(capitalCount > 0 ? [{ id: 'capital' as const, label: isKo ? '주식·투자' : 'Capital', count: capitalCount }] : []),
+      ...(researchCount > 0 ? [{ id: 'research' as const, label: isKo ? '연구·OSS' : 'Research', count: researchCount }] : []),
+      ...(mediaCount > 0 ? [{ id: 'media' as const, label: isKo ? '뉴스·연혁' : 'News', count: mediaCount }] : []),
+    ];
+    const activeCountryTab: CountrySubTab = countryTabs.some((tb) => tb.id === countryTab)
+      ? countryTab
+      : 'overview';
+
     return (
-      <DetailSheetShell ariaLabel={localized} selectedKey={selectedKey} onClose={onClose}>
+      <DetailSheetShell
+        ariaLabel={localized}
+        selectedKey={selectedKey}
+        scrollResetKey={`${selectedKey}:${activeCountryTab}`}
+        expanded={expanded}
+        onSetExpanded={setExpanded}
+        onClose={onClose}
+      >
         <div className="sheet-header">
           <div>
             <div className="sheet-title-row">
@@ -410,128 +530,176 @@ export function DetailDrawer({
               {c.native_name && c.native_name !== localized ? `, ${c.native_name}` : ''}
             </p>
           </div>
-          <button type="button" className="icon-btn" onClick={onClose} aria-label={t('close', 'Close')}>
-            <X size={16} />
-          </button>
+          {headerActions}
         </div>
 
-        <div className="summary-grid" style={{ borderInlineStart: 'none' }}>
-          <div className="summary-cell" title='OpenAlex 2020–2026 · title_and_abstract.search:"humanoid robot"'>
-            <span className="summary-num num">{formatNumber(c.humanoid_works_2020_2026)}</span>
-            <span className="summary-caption">{t('humanoid_papers', 'Humanoid papers')}</span>
-          </div>
-          <div className="summary-cell">
-            <span className="summary-num num">
-              {c.tracked_funding_usd_m > 0 ? formatUSD(c.tracked_funding_usd_m) : t('undisclosed', 'Undisclosed')}
-            </span>
-            <span className="summary-caption">{t('tracked_funding', 'Tracked funding')}</span>
-          </div>
-          <div className="summary-cell" title="OpenAlex 2020–2026 · topics.id:T10879">
-            <span className="summary-num num">{formatNumber(c.locomotion_works_2020_2026)}</span>
-            <span className="summary-caption">{t('locomotion_papers', 'Locomotion papers')}</span>
-          </div>
-          <div className="summary-cell" title="OpenAlex 2020–2026 · topics.id:T10653">
-            <span className="summary-num num">{formatNumber(c.manipulation_works_2020_2026)}</span>
-            <span className="summary-caption">{t('manipulation_papers', 'Manipulation papers')}</span>
-          </div>
-        </div>
+        <nav className="sheet-tabs" role="tablist" aria-label={localized}>
+          {countryTabs.map((tb) => (
+            <button
+              key={tb.id}
+              type="button"
+              role="tab"
+              aria-selected={activeCountryTab === tb.id}
+              className={`sheet-tab ${activeCountryTab === tb.id ? 'active' : ''}`}
+              onClick={() => setCountryTab(tb.id)}
+            >
+              <span>{tb.label}</span>
+              {typeof tb.count === 'number' && <span className="sheet-tab-count num">{tb.count}</span>}
+            </button>
+          ))}
+        </nav>
 
         <div className="sheet-body">
-          <div className="country-pill-strip">
-            <span className="country-mini-pill num">
-              {t('layer_companies', 'Companies')} <strong>{formatNumber(companies.length)}</strong>
-            </span>
-            <span className="country-mini-pill num">
-              {t('layer_stocks', 'Public stocks')} <strong>{formatNumber(countryStocks.length)}</strong>
-            </span>
-            <span className="country-mini-pill num">
-              {t('layer_deployments', 'Factory deployments')} <strong>{formatNumber(countryDeployments.length)}</strong>
-            </span>
-            <span className="country-mini-pill num">
-              {t('layer_supply_chain', 'Supply chain')} <strong>{formatNumber(suppliers.length)}</strong>
-            </span>
-            <span className="country-mini-pill num">
-              {t('nav_news', 'News')} <strong>{formatNumber(countryNews.length)}</strong>
-            </span>
-            <span className="country-mini-pill num">
-              {t('historical_milestones', 'Historical milestones')} <strong>{formatNumber(countryMilestones.length)}</strong>
-            </span>
-          </div>
+          {activeCountryTab === 'overview' && (
+            <>
+              <div className="summary-grid sheet-summary-grid">
+                <div className="summary-cell" title='OpenAlex 2020–2026 · title_and_abstract.search:"humanoid robot"'>
+                  <span className="summary-num num">{formatNumber(c.humanoid_works_2020_2026)}</span>
+                  <span className="summary-caption">{t('humanoid_papers', 'Humanoid papers')}</span>
+                </div>
+                <div className="summary-cell">
+                  <span className="summary-num num">
+                    {c.tracked_funding_usd_m > 0 ? formatUSD(c.tracked_funding_usd_m) : t('undisclosed', 'Undisclosed')}
+                  </span>
+                  <span className="summary-caption">{t('tracked_funding', 'Tracked funding')}</span>
+                </div>
+                <div className="summary-cell" title="OpenAlex 2020–2026 · topics.id:T10879">
+                  <span className="summary-num num">{formatNumber(c.locomotion_works_2020_2026)}</span>
+                  <span className="summary-caption">{t('locomotion_papers', 'Locomotion papers')}</span>
+                </div>
+                <div className="summary-cell" title="OpenAlex 2020–2026 · topics.id:T10653">
+                  <span className="summary-num num">{formatNumber(c.manipulation_works_2020_2026)}</span>
+                  <span className="summary-caption">{t('manipulation_papers', 'Manipulation papers')}</span>
+                </div>
+              </div>
 
-          <section>
-            <h3 className="sheet-section-title">{t('research_tracks', 'Research tracks (2020–2026)')}</h3>
-            <div className="track-breakdown-grid">
-              <div className="track-row">
-                <div>
-                  <span className="track-name">{t('humanoid_papers', 'Humanoid papers')}</span>
-                  <span className="track-scope">{t('track_scope_humanoid', '"humanoid robot" · Title/Abs')}</span>
-                </div>
-                <strong className="num">{formatNumber(c.humanoid_works_2020_2026)}</strong>
+              <div className="country-pill-strip">
+                <button
+                  type="button"
+                  className="country-mini-pill num"
+                  disabled={industryCount === 0}
+                  onClick={() => industryCount > 0 && setCountryTab('industry')}
+                >
+                  {t('layer_companies', 'Companies')} <strong>{formatNumber(companies.length)}</strong>
+                </button>
+                <button
+                  type="button"
+                  className="country-mini-pill num"
+                  disabled={capitalCount === 0}
+                  onClick={() => capitalCount > 0 && setCountryTab('capital')}
+                >
+                  {t('layer_stocks', 'Public stocks')} <strong>{formatNumber(countryStocks.length)}</strong>
+                </button>
+                <button
+                  type="button"
+                  className="country-mini-pill num"
+                  disabled={industryCount === 0}
+                  onClick={() => industryCount > 0 && setCountryTab('industry')}
+                >
+                  {t('layer_deployments', 'Factory deployments')} <strong>{formatNumber(countryDeployments.length)}</strong>
+                </button>
+                <button
+                  type="button"
+                  className="country-mini-pill num"
+                  disabled={industryCount === 0}
+                  onClick={() => industryCount > 0 && setCountryTab('industry')}
+                >
+                  {t('layer_supply_chain', 'Supply chain')} <strong>{formatNumber(suppliers.length)}</strong>
+                </button>
+                <button
+                  type="button"
+                  className="country-mini-pill num"
+                  disabled={mediaCount === 0}
+                  onClick={() => mediaCount > 0 && setCountryTab('media')}
+                >
+                  {t('nav_news', 'News')} <strong>{formatNumber(countryNews.length)}</strong>
+                </button>
+                <button
+                  type="button"
+                  className="country-mini-pill num"
+                  disabled={mediaCount === 0}
+                  onClick={() => mediaCount > 0 && setCountryTab('media')}
+                >
+                  {t('historical_milestones', 'Historical milestones')} <strong>{formatNumber(countryMilestones.length)}</strong>
+                </button>
               </div>
-              <div className="track-row">
-                <div>
-                  <span className="track-name">{t('vla_papers', 'VLA papers')}</span>
-                  <span className="track-scope">{t('track_scope_vla', '"vision-language-action" · Title/Abs')}</span>
-                </div>
-                <strong className="num">{formatNumber(c.vla_works_2020_2026 || 0)}</strong>
-              </div>
-              <div className="track-row">
-                <div>
-                  <span className="track-name">{t('locomotion_papers', 'Locomotion papers')}</span>
-                  <span className="track-scope">{t('track_scope_locomotion', 'Bipedal & legged control · T10879')}</span>
-                </div>
-                <strong className="num">{formatNumber(c.locomotion_works_2020_2026)}</strong>
-              </div>
-              <div className="track-row">
-                <div>
-                  <span className="track-name">{t('manipulation_papers', 'Manipulation papers')}</span>
-                  <span className="track-scope">{t('track_scope_manipulation', 'Grasping, hands & manipulation · T10653')}</span>
-                </div>
-                <strong className="num">{formatNumber(c.manipulation_works_2020_2026)}</strong>
-              </div>
-              <div className="track-row">
-                <div>
-                  <span className="track-name">{t('robotics_papers', 'Robotics (general)')}</span>
-                  <span className="track-scope">{t('track_scope_robotics', 'Broad robotics benchmark · Title/Abs')}</span>
-                </div>
-                <strong className="num">{formatNumber(c.robotics_works_2020_2026 || 0)}</strong>
-              </div>
-            </div>
-            <p className="track-footnote">
-              {t(
-                'research_methodology_note',
-                'Strict Title/Abstract and curated Topic queries exclude passing full-text mentions. Co-authored papers are full-counted per country.'
+
+              <section>
+                <h3 className="sheet-section-title">{t('chart_country_profile', 'Ecosystem balance (0–100 log)')}</h3>
+                <RadarProfileChart
+                  axes={radarAxes}
+                  ariaLabel={`${localized} ${t('chart_country_profile', 'Ecosystem balance (0–100 log)')}`}
+                />
+              </section>
+
+              {c.flagship_initiatives.length > 0 && (
+                <p className="sheet-prose" style={{ fontSize: 'var(--text-sm)' }}>
+                  {c.flagship_initiatives.join(' · ')}
+                </p>
               )}
-            </p>
-          </section>
 
-          {c.flagship_initiatives.length > 0 && (
-            <p className="sheet-prose" style={{ fontSize: 'var(--text-sm)' }}>
-              {c.flagship_initiatives.join(' · ')}
-            </p>
+              {c.country_code === 'CN' && onOpenDoc && (
+                <div className="inline-links">
+                  <button
+                    type="button"
+                    className="primary-btn"
+                    onClick={() => onOpenDoc('09-china-humanoid-deep-dive.md')}
+                  >
+                    {t('china_deep_dive', 'China deep-dive report')}
+                  </button>
+                </div>
+              )}
+
+              <section>
+                <h3 className="sheet-section-title">{t('research_tracks', 'Research tracks (2020–2026)')}</h3>
+                <div className="track-breakdown-grid">
+                  <div className="track-row">
+                    <div>
+                      <span className="track-name">{t('humanoid_papers', 'Humanoid papers')}</span>
+                      <span className="track-scope">{t('track_scope_humanoid', '"humanoid robot" · Title/Abs')}</span>
+                    </div>
+                    <strong className="num">{formatNumber(c.humanoid_works_2020_2026)}</strong>
+                  </div>
+                  <div className="track-row">
+                    <div>
+                      <span className="track-name">{t('vla_papers', 'VLA papers')}</span>
+                      <span className="track-scope">{t('track_scope_vla', '"vision-language-action" · Title/Abs')}</span>
+                    </div>
+                    <strong className="num">{formatNumber(c.vla_works_2020_2026 || 0)}</strong>
+                  </div>
+                  <div className="track-row">
+                    <div>
+                      <span className="track-name">{t('locomotion_papers', 'Locomotion papers')}</span>
+                      <span className="track-scope">{t('track_scope_locomotion', 'Bipedal & legged control · T10879')}</span>
+                    </div>
+                    <strong className="num">{formatNumber(c.locomotion_works_2020_2026)}</strong>
+                  </div>
+                  <div className="track-row">
+                    <div>
+                      <span className="track-name">{t('manipulation_papers', 'Manipulation papers')}</span>
+                      <span className="track-scope">{t('track_scope_manipulation', 'Grasping, hands & manipulation · T10653')}</span>
+                    </div>
+                    <strong className="num">{formatNumber(c.manipulation_works_2020_2026)}</strong>
+                  </div>
+                  <div className="track-row">
+                    <div>
+                      <span className="track-name">{t('robotics_papers', 'Robotics (general)')}</span>
+                      <span className="track-scope">{t('track_scope_robotics', 'Broad robotics benchmark · Title/Abs')}</span>
+                    </div>
+                    <strong className="num">{formatNumber(c.robotics_works_2020_2026 || 0)}</strong>
+                  </div>
+                </div>
+                <p className="track-footnote">
+                  {t(
+                    'research_methodology_note',
+                    'Strict Title/Abstract and curated Topic queries exclude passing full-text mentions. Co-authored papers are full-counted per country.'
+                  )}
+                </p>
+              </section>
+            </>
           )}
 
-          {c.country_code === 'CN' && onOpenDoc && (
-            <div className="inline-links">
-              <button
-                type="button"
-                className="primary-btn"
-                onClick={() => onOpenDoc('09-china-humanoid-deep-dive.md')}
-              >
-                {t('china_deep_dive', 'China deep-dive report')}
-              </button>
-            </div>
-          )}
-
-          <section>
-            <h3 className="sheet-section-title">{t('chart_country_profile', 'Ecosystem balance (0–100 log)')}</h3>
-            <RadarProfileChart
-              axes={radarAxes}
-              ariaLabel={`${localized} ${t('chart_country_profile', 'Ecosystem balance (0–100 log)')}`}
-            />
-          </section>
-
-          {companies.length > 0 && (
+          {activeCountryTab === 'industry' && companies.length > 0 && (
             <section>
               <h3 className="sheet-section-title">
                 {t('companies_directory', 'Humanoid companies')} ({formatNumber(companies.length)})
@@ -566,7 +734,7 @@ export function DetailDrawer({
             </section>
           )}
 
-          {countryDeployments.length > 0 && (
+          {activeCountryTab === 'industry' && countryDeployments.length > 0 && (
             <section>
               <h3 className="sheet-section-title">
                 {t('layer_deployments', 'Factory deployments')} ({formatNumber(countryDeployments.length)})
@@ -597,7 +765,7 @@ export function DetailDrawer({
             </section>
           )}
 
-          {robots.length > 0 && (
+          {activeCountryTab === 'industry' && robots.length > 0 && (
             <section>
               <h3 className="sheet-section-title">
                 {t('layer_robots', 'Robots')} ({formatNumber(robots.length)})
@@ -628,7 +796,7 @@ export function DetailDrawer({
             </section>
           )}
 
-          {suppliers.length > 0 && (
+          {activeCountryTab === 'industry' && suppliers.length > 0 && (
             <section>
               <h3 className="sheet-section-title">
                 {t('layer_supply_chain', 'Supply chain')} ({formatNumber(suppliers.length)})
@@ -659,7 +827,7 @@ export function DetailDrawer({
             </section>
           )}
 
-          {insts.length > 0 && (
+          {activeCountryTab === 'research' && insts.length > 0 && (
             <section>
               <h3 className="sheet-section-title">
                 {t('layer_institutions', 'Universities')} ({formatNumber(insts.length)})
@@ -690,7 +858,7 @@ export function DetailDrawer({
             </section>
           )}
 
-          {countryStocks.length > 0 && (
+          {activeCountryTab === 'capital' && countryStocks.length > 0 && (
             <section>
               <h3 className="sheet-section-title">
                 {t('public_stocks_label', 'Public robotics stocks')} ({formatNumber(countryStocks.length)})
@@ -737,7 +905,7 @@ export function DetailDrawer({
             </section>
           )}
 
-          {repos.length > 0 && (
+          {activeCountryTab === 'research' && repos.length > 0 && (
             <section>
               <h3 className="sheet-section-title">
                 {t('layer_opensource', 'Open source')} ({formatNumber(repos.length)})
@@ -755,7 +923,7 @@ export function DetailDrawer({
             </section>
           )}
 
-          {invs.length > 0 && (
+          {activeCountryTab === 'capital' && invs.length > 0 && (
             <section>
               <h3 className="sheet-section-title">
                 {t('layer_investments', 'Investments')} ({formatNumber(invs.length)})
@@ -773,7 +941,7 @@ export function DetailDrawer({
             </section>
           )}
 
-          {pols.length > 0 && (
+          {activeCountryTab === 'capital' && pols.length > 0 && (
             <section>
               <h3 className="sheet-section-title">
                 {t('layer_policies', 'Policies')} ({formatNumber(pols.length)})
@@ -791,7 +959,7 @@ export function DetailDrawer({
             </section>
           )}
 
-          {countryNews.length > 0 && (
+          {activeCountryTab === 'media' && countryNews.length > 0 && (
             <section>
               <h3 className="sheet-section-title">
                 {t('recent_news', 'Recent news')} ({formatNumber(countryNews.length)})
@@ -809,7 +977,7 @@ export function DetailDrawer({
             </section>
           )}
 
-          {countryMilestones.length > 0 && (
+          {activeCountryTab === 'media' && countryMilestones.length > 0 && (
             <section>
               <h3 className="sheet-section-title">
                 {t('historical_milestones', 'Historical milestones')} ({formatNumber(countryMilestones.length)})
@@ -830,7 +998,7 @@ export function DetailDrawer({
             </section>
           )}
 
-          {countryMedia.length > 0 && (
+          {activeCountryTab === 'media' && countryMedia.length > 0 && (
             <section>
               <h3 className="sheet-section-title">
                 {t('media_channels_label', 'Media & communities')} ({formatNumber(countryMedia.length)})
@@ -858,7 +1026,7 @@ export function DetailDrawer({
     const linkedPapers = data.papers.filter((p) => p.institution_ids.includes(inst.openalex_id));
 
     return (
-      <DetailSheetShell ariaLabel={inst.name} selectedKey={selectedKey} onClose={onClose}>
+      <DetailSheetShell ariaLabel={inst.name} selectedKey={selectedKey} expanded={expanded} onSetExpanded={setExpanded} onClose={onClose}>
         <div className="sheet-header">
           <div>
             <h2 className="sheet-title">{inst.name}</h2>
@@ -876,39 +1044,36 @@ export function DetailDrawer({
               </span>
             </p>
           </div>
-          <button type="button" className="icon-btn" onClick={onClose} aria-label={t('close', 'Close')}>
-            <X size={16} />
-          </button>
-        </div>
-
-        <div className="summary-grid" style={{ borderInlineStart: 'none' }}>
-          <div className="summary-cell" title='OpenAlex 2020–2026 · title_and_abstract.search:"humanoid robot"'>
-            <span className="summary-num num">{formatNumber(inst.humanoid_works_2020_2026)}</span>
-            <span className="summary-caption">{t('humanoid_papers', 'Humanoid papers')}</span>
-          </div>
-          <div className="summary-cell" title='OpenAlex 2020–2026 · title_and_abstract.search:"vision-language-action"'>
-            <span className="summary-num num">{formatNumber(inst.vla_works_2020_2026 || 0)}</span>
-            <span className="summary-caption">{t('vla_papers', 'VLA papers')}</span>
-          </div>
-          <div className="summary-cell" title="OpenAlex 2020–2026 · topics.id:T10879">
-            <span className="summary-num num">{formatNumber(inst.locomotion_works_2020_2026)}</span>
-            <span className="summary-caption">{t('locomotion_papers', 'Locomotion papers')}</span>
-          </div>
-          <div className="summary-cell" title="OpenAlex 2020–2026 · topics.id:T10653">
-            <span className="summary-num num">{formatNumber(inst.manipulation_works_2020_2026 || 0)}</span>
-            <span className="summary-caption">{t('manipulation_papers', 'Manipulation papers')}</span>
-          </div>
-          <div className="summary-cell" title="OpenAlex 2020–2026 · title_and_abstract.search:robotics">
-            <span className="summary-num num">{formatNumber(inst.robotics_works_2020_2026 || 0)}</span>
-            <span className="summary-caption">{t('robotics_papers', 'Robotics (general)')}</span>
-          </div>
-          <div className="summary-cell">
-            <span className="summary-num num">{formatNumber(inst.total_cited_by_count)}</span>
-            <span className="summary-caption">{t('total_citations', 'Total citations')}</span>
-          </div>
+          {headerActions}
         </div>
 
         <div className="sheet-body">
+          <div className="summary-grid sheet-summary-grid">
+            <div className="summary-cell" title='OpenAlex 2020–2026 · title_and_abstract.search:"humanoid robot"'>
+              <span className="summary-num num">{formatNumber(inst.humanoid_works_2020_2026)}</span>
+              <span className="summary-caption">{t('humanoid_papers', 'Humanoid papers')}</span>
+            </div>
+            <div className="summary-cell" title='OpenAlex 2020–2026 · title_and_abstract.search:"vision-language-action"'>
+              <span className="summary-num num">{formatNumber(inst.vla_works_2020_2026 || 0)}</span>
+              <span className="summary-caption">{t('vla_papers', 'VLA papers')}</span>
+            </div>
+            <div className="summary-cell" title="OpenAlex 2020–2026 · topics.id:T10879">
+              <span className="summary-num num">{formatNumber(inst.locomotion_works_2020_2026)}</span>
+              <span className="summary-caption">{t('locomotion_papers', 'Locomotion papers')}</span>
+            </div>
+            <div className="summary-cell" title="OpenAlex 2020–2026 · topics.id:T10653">
+              <span className="summary-num num">{formatNumber(inst.manipulation_works_2020_2026 || 0)}</span>
+              <span className="summary-caption">{t('manipulation_papers', 'Manipulation papers')}</span>
+            </div>
+            <div className="summary-cell" title="OpenAlex 2020–2026 · title_and_abstract.search:robotics">
+              <span className="summary-num num">{formatNumber(inst.robotics_works_2020_2026 || 0)}</span>
+              <span className="summary-caption">{t('robotics_papers', 'Robotics (general)')}</span>
+            </div>
+            <div className="summary-cell">
+              <span className="summary-num num">{formatNumber(inst.total_cited_by_count)}</span>
+              <span className="summary-caption">{t('total_citations', 'Total citations')}</span>
+            </div>
+          </div>
           {inst.notable_labs.length > 0 && (
             <section>
               <h3 className="sheet-section-title">{t('notable_labs', 'Notable labs')}</h3>
@@ -968,7 +1133,7 @@ export function DetailDrawer({
     const r = data.robots.find((x) => x.id === selected.id);
     if (!r) return null;
     return (
-      <DetailSheetShell ariaLabel={r.name} selectedKey={selectedKey} onClose={onClose}>
+      <DetailSheetShell ariaLabel={r.name} selectedKey={selectedKey} expanded={expanded} onSetExpanded={setExpanded} onClose={onClose}>
         <div className="sheet-header">
           <div>
             <h2 className="sheet-title">{r.name}</h2>
@@ -977,35 +1142,32 @@ export function DetailDrawer({
               <span>{r.company}, {r.city}, {countryName(r.country_code)}</span>
             </p>
           </div>
-          <button type="button" className="icon-btn" onClick={onClose} aria-label={t('close', 'Close')}>
-            <X size={16} />
-          </button>
-        </div>
-
-        <div className="sheet-visual-wrap">
-          <RobotVisual robot={r} variant="hero" formFactorLabel={formFactorLabel} t={t} />
-        </div>
-
-        <div className="summary-grid" style={{ borderInlineStart: 'none' }}>
-          <div className="summary-cell">
-            <span className="summary-num num">{r.dof ?? 'n/a'}</span>
-            <span className="summary-caption">{t('dof', 'DOF')}</span>
-          </div>
-          <div className="summary-cell">
-            <span className="summary-num num">{r.height_cm ? `${r.height_cm} cm` : 'n/a'}</span>
-            <span className="summary-caption">{t('height', 'Height')}</span>
-          </div>
-          <div className="summary-cell">
-            <span className="summary-num num">{r.weight_kg ? `${r.weight_kg} kg` : 'n/a'}</span>
-            <span className="summary-caption">{t('weight', 'Weight')}</span>
-          </div>
-          <div className="summary-cell">
-            <span className="summary-num num">{r.payload_kg ? `${r.payload_kg} kg` : 'n/a'}</span>
-            <span className="summary-caption">{t('payload', 'Payload')}</span>
-          </div>
+          {headerActions}
         </div>
 
         <div className="sheet-body">
+          <div className="sheet-visual-wrap sheet-visual-inline">
+            <RobotVisual robot={r} variant="hero" formFactorLabel={formFactorLabel} t={t} />
+          </div>
+
+          <div className="summary-grid sheet-summary-grid">
+            <div className="summary-cell">
+              <span className="summary-num num">{r.dof ?? 'n/a'}</span>
+              <span className="summary-caption">{t('dof', 'DOF')}</span>
+            </div>
+            <div className="summary-cell">
+              <span className="summary-num num">{r.height_cm ? `${r.height_cm} cm` : 'n/a'}</span>
+              <span className="summary-caption">{t('height', 'Height')}</span>
+            </div>
+            <div className="summary-cell">
+              <span className="summary-num num">{r.weight_kg ? `${r.weight_kg} kg` : 'n/a'}</span>
+              <span className="summary-caption">{t('weight', 'Weight')}</span>
+            </div>
+            <div className="summary-cell">
+              <span className="summary-num num">{r.payload_kg ? `${r.payload_kg} kg` : 'n/a'}</span>
+              <span className="summary-caption">{t('payload', 'Payload')}</span>
+            </div>
+          </div>
           <div className="hairline-list">
             <div className="hairline-row">
               <span className="hairline-row-meta">{t('form_factor', 'Form factor')}</span>
@@ -1126,7 +1288,7 @@ export function DetailDrawer({
     const o = data.opensource.find((x) => x.id === selected.id);
     if (!o) return null;
     return (
-      <DetailSheetShell ariaLabel={o.name} selectedKey={selectedKey} onClose={onClose}>
+      <DetailSheetShell ariaLabel={o.name} selectedKey={selectedKey} expanded={expanded} onSetExpanded={setExpanded} onClose={onClose}>
         <div className="sheet-header">
           <div>
             <h2 className="sheet-title">{o.name}</h2>
@@ -1135,9 +1297,7 @@ export function DetailDrawer({
               <span>{o.org}, {o.city}, {countryName(o.country_code)}</span>
             </p>
           </div>
-          <button type="button" className="icon-btn" onClick={onClose} aria-label={t('close', 'Close')}>
-            <X size={16} />
-          </button>
+          {headerActions}
         </div>
         <div className="sheet-body">
           <div className="hairline-list">
@@ -1172,7 +1332,7 @@ export function DetailDrawer({
     const inv = data.investments.find((x) => x.id === selected.id);
     if (!inv) return null;
     return (
-      <DetailSheetShell ariaLabel={inv.entity} selectedKey={selectedKey} onClose={onClose}>
+      <DetailSheetShell ariaLabel={inv.entity} selectedKey={selectedKey} expanded={expanded} onSetExpanded={setExpanded} onClose={onClose}>
         <div className="sheet-header">
           <div>
             <h2 className="sheet-title">{inv.entity}</h2>
@@ -1181,21 +1341,19 @@ export function DetailDrawer({
               <span>{inv.round_type}, {inv.city}, {countryName(inv.country_code)} ({inv.date})</span>
             </p>
           </div>
-          <button type="button" className="icon-btn" onClick={onClose} aria-label={t('close', 'Close')}>
-            <X size={16} />
-          </button>
-        </div>
-        <div className="summary-grid" style={{ borderInlineStart: 'none' }}>
-          <div className="summary-cell">
-            <span className="summary-num num">{formatUSD(inv.amount_usd_m)}</span>
-            <span className="summary-caption">{t('amount', 'Amount')}</span>
-          </div>
-          <div className="summary-cell">
-            <span className="summary-num num">{formatUSD(inv.valuation_usd_m)}</span>
-            <span className="summary-caption">{t('valuation', 'Valuation')}</span>
-          </div>
+          {headerActions}
         </div>
         <div className="sheet-body">
+          <div className="summary-grid sheet-summary-grid">
+            <div className="summary-cell">
+              <span className="summary-num num">{formatUSD(inv.amount_usd_m)}</span>
+              <span className="summary-caption">{t('amount', 'Amount')}</span>
+            </div>
+            <div className="summary-cell">
+              <span className="summary-num num">{formatUSD(inv.valuation_usd_m)}</span>
+              <span className="summary-caption">{t('valuation', 'Valuation')}</span>
+            </div>
+          </div>
           <section>
             <h3 className="sheet-section-title">{t('lead_investors', 'Investors')}</h3>
             <p className="sheet-prose">{inv.lead_investors.join(', ')}</p>
@@ -1217,7 +1375,7 @@ export function DetailDrawer({
     const s = data.supplyChain.find((x) => x.id === selected.id);
     if (!s) return null;
     return (
-      <DetailSheetShell ariaLabel={s.company} selectedKey={selectedKey} onClose={onClose}>
+      <DetailSheetShell ariaLabel={s.company} selectedKey={selectedKey} expanded={expanded} onSetExpanded={setExpanded} onClose={onClose}>
         <div className="sheet-header">
           <div>
             <h2 className="sheet-title">{s.company}</h2>
@@ -1226,9 +1384,7 @@ export function DetailDrawer({
               <span>{s.tier} · {s.city}, {countryName(s.country_code)}</span>
             </p>
           </div>
-          <button type="button" className="icon-btn" onClick={onClose} aria-label={t('close', 'Close')}>
-            <X size={16} />
-          </button>
+          {headerActions}
         </div>
         <div className="sheet-body">
           <div className="hairline-list">
@@ -1275,7 +1431,7 @@ export function DetailDrawer({
       : [];
 
     return (
-      <DetailSheetShell ariaLabel={`${s.company} (${s.ticker})`} selectedKey={selectedKey} onClose={onClose}>
+      <DetailSheetShell ariaLabel={`${s.company} (${s.ticker})`} selectedKey={selectedKey} expanded={expanded} onSetExpanded={setExpanded} onClose={onClose}>
         <div className="sheet-header">
           <div>
             <div className="sheet-title-row">
@@ -1286,37 +1442,34 @@ export function DetailDrawer({
               {s.ticker} · {s.exchange} · {s.city}, {countryName(s.country_code)}
             </p>
           </div>
-          <button type="button" className="icon-btn" onClick={onClose} aria-label={t('close', 'Close')}>
-            <X size={16} />
-          </button>
-        </div>
-
-        <div className="summary-grid" style={{ borderInlineStart: 'none' }}>
-          <div className="summary-cell">
-            <span className="summary-num num">{formatPrice(s.price, s.currency)}</span>
-            <span className="summary-caption">{t('stocks_col_price', 'Price')}</span>
-          </div>
-          <div className="summary-cell">
-            <span className={`summary-num num ${ret === null ? '' : ret >= 0 ? 'stock-ret-pos' : 'stock-ret-neg'}`}>
-              {ret === null ? 'n/a' : `${ret >= 0 ? '+' : ''}${ret.toFixed(1)}%`}
-            </span>
-            <span className="summary-caption">{t('stocks_col_1y', '1Y return')}</span>
-          </div>
-          <div className="summary-cell">
-            <span className="summary-num num">
-              {s.high_52w !== null ? formatPrice(s.high_52w, s.currency) : 'n/a'}
-            </span>
-            <span className="summary-caption">{t('stocks_high_52w', '52W High')}</span>
-          </div>
-          <div className="summary-cell">
-            <span className="summary-num num">
-              {s.low_52w !== null ? formatPrice(s.low_52w, s.currency) : 'n/a'}
-            </span>
-            <span className="summary-caption">{t('stocks_low_52w', '52W Low')}</span>
-          </div>
+          {headerActions}
         </div>
 
         <div className="sheet-body">
+          <div className="summary-grid sheet-summary-grid">
+            <div className="summary-cell">
+              <span className="summary-num num">{formatPrice(s.price, s.currency)}</span>
+              <span className="summary-caption">{t('stocks_col_price', 'Price')}</span>
+            </div>
+            <div className="summary-cell">
+              <span className={`summary-num num ${ret === null ? '' : ret >= 0 ? 'stock-ret-pos' : 'stock-ret-neg'}`}>
+                {ret === null ? 'n/a' : `${ret >= 0 ? '+' : ''}${ret.toFixed(1)}%`}
+              </span>
+              <span className="summary-caption">{t('stocks_col_1y', '1Y return')}</span>
+            </div>
+            <div className="summary-cell">
+              <span className="summary-num num">
+                {s.high_52w !== null ? formatPrice(s.high_52w, s.currency) : 'n/a'}
+              </span>
+              <span className="summary-caption">{t('stocks_high_52w', '52W High')}</span>
+            </div>
+            <div className="summary-cell">
+              <span className="summary-num num">
+                {s.low_52w !== null ? formatPrice(s.low_52w, s.currency) : 'n/a'}
+              </span>
+              <span className="summary-caption">{t('stocks_low_52w', '52W Low')}</span>
+            </div>
+          </div>
           <div className="sheet-stock-hero">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
               <span className="stock-sector-tag" style={{ marginTop: 0 }}>
@@ -1418,7 +1571,7 @@ export function DetailDrawer({
           : t('deployment_status_pilot', 'Active pilot');
 
     return (
-      <DetailSheetShell ariaLabel={`${d.customer} ${d.site_name}`} selectedKey={selectedKey} onClose={onClose}>
+      <DetailSheetShell ariaLabel={`${d.customer} ${d.site_name}`} selectedKey={selectedKey} expanded={expanded} onSetExpanded={setExpanded} onClose={onClose}>
         <div className="sheet-header">
           <div>
             <div className="sheet-title-row">
@@ -1429,9 +1582,7 @@ export function DetailDrawer({
               {d.site_name} · {d.city}, {countryName(d.country_code)}
             </p>
           </div>
-          <button type="button" className="icon-btn" onClick={onClose} aria-label={t('close', 'Close')}>
-            <X size={16} />
-          </button>
+          {headerActions}
         </div>
 
         <div className="sheet-body">
@@ -1507,7 +1658,7 @@ export function DetailDrawer({
     const compRobots = data.robots.filter((r) => comp.robot_ids.includes(r.id));
 
     return (
-      <DetailSheetShell ariaLabel={comp.name} selectedKey={selectedKey} onClose={onClose}>
+      <DetailSheetShell ariaLabel={comp.name} selectedKey={selectedKey} expanded={expanded} onSetExpanded={setExpanded} onClose={onClose}>
         <div className="sheet-header">
           <div>
             <div className="sheet-title-row">
@@ -1519,35 +1670,32 @@ export function DetailDrawer({
               {comp.founded_year ? ` · ${t('founded_year', 'Founded')} ${comp.founded_year}` : ''}
             </p>
           </div>
-          <button type="button" className="icon-btn" onClick={onClose} aria-label={t('close', 'Close')}>
-            <X size={16} />
-          </button>
-        </div>
-
-        <div className="summary-grid" style={{ borderInlineStart: 'none' }}>
-          <div className="summary-cell">
-            <span className="summary-num num">{comp.ticker || comp.listing_status}</span>
-            <span className="summary-caption">{t('listing_status', 'Listing')}</span>
-          </div>
-          <div className="summary-cell">
-            <span className="summary-num num">
-              {comp.tracked_funding_usd_m !== null ? formatUSD(comp.tracked_funding_usd_m) : '-'}
-            </span>
-            <span className="summary-caption">{t('tracked_funding', 'Tracked funding')}</span>
-          </div>
-          <div className="summary-cell">
-            <span className="summary-num num">
-              {comp.latest_valuation_usd_m !== null ? formatUSD(comp.latest_valuation_usd_m) : '-'}
-            </span>
-            <span className="summary-caption">{t('valuation', 'Valuation')}</span>
-          </div>
-          <div className="summary-cell">
-            <span className="summary-num num">{formatNumber(comp.opensource_repos_count)}</span>
-            <span className="summary-caption">{t('layer_opensource', 'Open source')}</span>
-          </div>
+          {headerActions}
         </div>
 
         <div className="sheet-body">
+          <div className="summary-grid sheet-summary-grid">
+            <div className="summary-cell">
+              <span className="summary-num num">{comp.ticker || comp.listing_status}</span>
+              <span className="summary-caption">{t('listing_status', 'Listing')}</span>
+            </div>
+            <div className="summary-cell">
+              <span className="summary-num num">
+                {comp.tracked_funding_usd_m !== null ? formatUSD(comp.tracked_funding_usd_m) : '-'}
+              </span>
+              <span className="summary-caption">{t('tracked_funding', 'Tracked funding')}</span>
+            </div>
+            <div className="summary-cell">
+              <span className="summary-num num">
+                {comp.latest_valuation_usd_m !== null ? formatUSD(comp.latest_valuation_usd_m) : '-'}
+              </span>
+              <span className="summary-caption">{t('valuation', 'Valuation')}</span>
+            </div>
+            <div className="summary-cell">
+              <span className="summary-num num">{formatNumber(comp.opensource_repos_count)}</span>
+              <span className="summary-caption">{t('layer_opensource', 'Open source')}</span>
+            </div>
+          </div>
           {matchedStock && (
             <button
               type="button"
@@ -1623,7 +1771,7 @@ export function DetailDrawer({
   const pol = data.policies.find((x) => x.id === selected.id);
   if (!pol) return null;
   return (
-    <DetailSheetShell ariaLabel={pol.title} selectedKey={selectedKey} onClose={onClose}>
+    <DetailSheetShell ariaLabel={pol.title} selectedKey={selectedKey} expanded={expanded} onSetExpanded={setExpanded} onClose={onClose}>
       <div className="sheet-header">
         <div>
           <h2 className="sheet-title">{pol.title}</h2>
@@ -1632,9 +1780,7 @@ export function DetailDrawer({
             <span>{countryName(pol.country_code)}, {pol.year}, {pol.status}</span>
           </p>
         </div>
-        <button type="button" className="icon-btn" onClick={onClose} aria-label={t('close', 'Close')}>
-          <X size={16} />
-        </button>
+        {headerActions}
       </div>
       <div className="sheet-body">
         <p className="sheet-prose">{pol.summary}</p>
