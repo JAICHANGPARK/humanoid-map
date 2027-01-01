@@ -6431,10 +6431,10 @@ textarea:focus-visible,
 .ont-page {
   max-width: 1420px;
   margin: 0 auto;
-  padding: 20px 24px 48px;
+  padding: 14px 20px 56px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 }
 
 .ont-header {
@@ -6598,7 +6598,7 @@ textarea:focus-visible,
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 9px;
-  padding: 12px 14px;
+  padding: 8px 12px;
   display: flex;
   flex-direction: column;
   gap: 2px;

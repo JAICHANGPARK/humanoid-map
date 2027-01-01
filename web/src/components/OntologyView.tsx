@@ -192,7 +192,7 @@ export function OntologyView({
 }: OntologyViewProps) {
   const isKo = locale.startsWith('ko');
   const [mode, setMode] = useState<OntologyMode>('explorer');
-  const [showGuide, setShowGuide] = useState(true);
+  const [showGuide, setShowGuide] = useState(false);
   const [selectedId, setSelectedId] = useState<string>(
     ontology.presets[0]?.focus_id || ontology.nodes[0]?.id || 'robot:tesla-optimus'
   );
@@ -500,7 +500,8 @@ export function OntologyView({
   const activePreset = ontology.presets.find((p) => p.id === activePresetId);
 
   return (
-    <div className="ont-page">
+    <div className="page-scroll">
+      <div className="ont-page">
       {/* Header */}
       <header className="ont-header">
         <div>
@@ -1337,6 +1338,7 @@ export function OntologyView({
           </div>
         </section>
       )}
+      </div>
     </div>
   );
 }
