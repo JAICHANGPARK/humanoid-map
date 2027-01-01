@@ -5,87 +5,87 @@
     {
       "tag": "Python",
       "count": 223,
-      "total_stars": 379958
+      "total_stars": 380225
     },
     {
       "tag": "RL / Sim2Real",
       "count": 129,
-      "total_stars": 278511
+      "total_stars": 278664
     },
     {
       "tag": "C++",
       "count": 62,
-      "total_stars": 167810
+      "total_stars": 167887
     },
     {
       "tag": "VLA",
       "count": 58,
-      "total_stars": 143243
+      "total_stars": 143308
     },
     {
       "tag": "Isaac Sim / Lab",
       "count": 45,
-      "total_stars": 46263
+      "total_stars": 46303
     },
     {
       "tag": "MuJoCo",
       "count": 42,
-      "total_stars": 95837
+      "total_stars": 95927
     },
     {
       "tag": "ROS 2",
       "count": 34,
-      "total_stars": 34729
+      "total_stars": 34732
     },
     {
       "tag": "MPC / WBC",
       "count": 23,
-      "total_stars": 31039
+      "total_stars": 31048
     },
     {
       "tag": "PyTorch",
       "count": 17,
-      "total_stars": 81794
+      "total_stars": 81831
     },
     {
       "tag": "Isaac Gym",
       "count": 14,
-      "total_stars": 15327
+      "total_stars": 15329
     },
     {
       "tag": "Hugging Face",
       "count": 11,
-      "total_stars": 32698
+      "total_stars": 32714
     },
     {
       "tag": "Diffusion / Flow",
       "count": 10,
-      "total_stars": 55028
+      "total_stars": 55041
     },
     {
       "tag": "MJX / Warp",
       "count": 10,
-      "total_stars": 45168
+      "total_stars": 45215
     },
     {
       "tag": "JAX",
       "count": 10,
-      "total_stars": 26249
+      "total_stars": 26254
     },
     {
       "tag": "Gazebo",
       "count": 10,
-      "total_stars": 4929
+      "total_stars": 4931
     },
     {
       "tag": "LeRobot",
       "count": 9,
-      "total_stars": 32453
+      "total_stars": 32469
     },
     {
       "tag": "C",
       "count": 8,
-      "total_stars": 24236
+      "total_stars": 24255
     },
     {
       "tag": "DDS",
@@ -95,27 +95,27 @@
     {
       "tag": "Rust",
       "count": 4,
-      "total_stars": 17141
+      "total_stars": 17148
     },
     {
       "tag": "RLDS",
       "count": 4,
-      "total_stars": 11979
+      "total_stars": 12043
     },
     {
       "tag": "URDF",
       "count": 4,
-      "total_stars": 7411
+      "total_stars": 7419
     },
     {
       "tag": "Genesis / Taichi",
       "count": 3,
-      "total_stars": 62932
+      "total_stars": 62944
     },
     {
       "tag": "EtherCAT",
       "count": 3,
-      "total_stars": 2567
+      "total_stars": 2568
     },
     {
       "tag": "OCS2",
@@ -125,27 +125,27 @@
     {
       "tag": "MJCF",
       "count": 2,
-      "total_stars": 23440
+      "total_stars": 23459
     },
     {
       "tag": "PyBullet",
       "count": 2,
-      "total_stars": 15921
+      "total_stars": 15927
     },
     {
       "tag": "OpenUSD",
       "count": 2,
-      "total_stars": 16862
+      "total_stars": 16874
     },
     {
       "tag": "Pinocchio",
       "count": 2,
-      "total_stars": 4856
+      "total_stars": 4857
     },
     {
       "tag": "ONNX",
       "count": 2,
-      "total_stars": 2222
+      "total_stars": 2235
     },
     {
       "tag": "AimRT",
@@ -155,17 +155,17 @@
     {
       "tag": "Zenoh",
       "count": 2,
-      "total_stars": 3977
+      "total_stars": 3976
     },
     {
       "tag": "Rerun",
       "count": 1,
-      "total_stars": 12069
+      "total_stars": 12077
     },
     {
       "tag": "CasADi",
       "count": 1,
-      "total_stars": 2359
+      "total_stars": 2358
     },
     {
       "tag": "Crocoddyl",
@@ -185,7 +185,7 @@
     {
       "tag": "TensorRT",
       "count": 1,
-      "total_stars": 13563
+      "total_stars": 13565
     }
   ],
   "layers": [
@@ -217,7 +217,7 @@
         "gh-tonyzhaozh-act"
       ],
       "repo_count": 31,
-      "total_stars": 34417
+      "total_stars": 34434
     },
     {
       "id": "L1_rtos_fieldbus",
@@ -278,7 +278,7 @@
         "gh-eclipse-cyclonedds-cyclonedds"
       ],
       "repo_count": 6,
-      "total_stars": 10256
+      "total_stars": 10255
     },
     {
       "id": "L3_kinematics_wbc",
@@ -309,7 +309,7 @@
         "gh-robotlocomotion-drake"
       ],
       "repo_count": 39,
-      "total_stars": 47806
+      "total_stars": 47812
     },
     {
       "id": "L4_physics_sim",
@@ -341,7 +341,7 @@
         "gh-taichi-dev-taichi"
       ],
       "repo_count": 114,
-      "total_stars": 244820
+      "total_stars": 244938
     },
     {
       "id": "L5_dl_vla",
@@ -371,7 +371,7 @@
         "gh-rlinf-rlinf"
       ],
       "repo_count": 48,
-      "total_stars": 119984
+      "total_stars": 120033
     },
     {
       "id": "L6_edge_inference",
@@ -398,7 +398,7 @@
         "gh-agibottech-agibot-x1-infer"
       ],
       "repo_count": 3,
-      "total_stars": 15785
+      "total_stars": 15800
     },
     {
       "id": "L7_data_viz_assets",
@@ -429,7 +429,7 @@
         "gh-rerun-io-rerun"
       ],
       "repo_count": 67,
-      "total_stars": 87296
+      "total_stars": 87410
     }
   ]
 }
