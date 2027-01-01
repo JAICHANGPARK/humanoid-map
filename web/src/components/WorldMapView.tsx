@@ -33,6 +33,7 @@ import {
   buildWorldChoroplethGeoJSON,
   computeCountryActivityScores,
   getRampPalette,
+  loadHighResWorldAtlas,
   type CityHubRecord,
 } from '../utils/atlasMetrics';
 import { DetailDrawer } from './DetailDrawer';
@@ -355,10 +356,21 @@ export function WorldMapView({
   const [timelineSpeed, setTimelineSpeed] = useState<0.5 | 1 | 2>(1);
   const [timelineFollow, setTimelineFollow] = useState(false);
   const [timelineYearIdx, setTimelineYearIdx] = useState(0);
+  const [highResReady, setHighResReady] = useState(false);
   const timelineOpenRef = useRef(timelineOpen);
   useEffect(() => {
     timelineOpenRef.current = timelineOpen;
   }, [timelineOpen]);
+
+  useEffect(() => {
+    let active = true;
+    loadHighResWorldAtlas().then((ok) => {
+      if (active && ok) setHighResReady(true);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
   const [isGlobe, setIsGlobe] = useState(true);
   const [isSpinning, setIsSpinning] = useState<boolean>(true);
   const [mobileRailOpen, setMobileRailOpen] = useState(false);
@@ -414,7 +426,7 @@ export function WorldMapView({
 
   const choroplethGeo = useMemo(
     () => buildWorldChoroplethGeoJSON(data, choroplethMetric, countryName),
-    [data, choroplethMetric, countryName]
+    [data, choroplethMetric, countryName, highResReady]
   );
 
   const timelineSnapshots = data.timeline?.yearly_snapshots || [];
@@ -437,7 +449,7 @@ export function WorldMapView({
       timelineOpen && activeSnap
         ? buildTimelineChoroplethGeoJSON(data, activeSnap, countryName)
         : choroplethGeo,
-    [timelineOpen, activeSnap, data, countryName, choroplethGeo]
+    [timelineOpen, activeSnap, data, countryName, choroplethGeo, highResReady]
   );
 
   const timelineEventsGeo = useMemo<GeoJsonFC>(() => {
@@ -838,24 +850,26 @@ export function WorldMapView({
               'interpolate',
               ['linear'],
               ['zoom'],
-              4.5,
+              5.5,
               [
                 'case',
                 ['boolean', ['feature-state', 'hover'], false],
-                0.92,
+                0.9,
                 ['get', 'has_data'],
-                0.78,
-                0.42,
+                0.76,
+                0.4,
               ],
-              8.5,
+              7.2,
               [
                 'case',
                 ['boolean', ['feature-state', 'hover'], false],
-                0.62,
+                0.38,
                 ['get', 'has_data'],
-                0.48,
-                0.22,
+                0.28,
+                0.12,
               ],
+              8.3,
+              0,
             ],
           },
         },
@@ -877,17 +891,19 @@ export function WorldMapView({
             'line-width': [
               'case',
               ['boolean', ['feature-state', 'hover'], false],
-              2,
+              1.6,
               0.6,
             ],
             'line-opacity': [
               'interpolate',
               ['linear'],
               ['zoom'],
-              4,
-              ['case', ['boolean', ['feature-state', 'hover'], false], 1, 0.85],
-              7.5,
-              ['case', ['boolean', ['feature-state', 'hover'], false], 0.9, 0.2],
+              4.5,
+              ['case', ['boolean', ['feature-state', 'hover'], false], 0.95, 0.8],
+              6.4,
+              ['case', ['boolean', ['feature-state', 'hover'], false], 0.45, 0.25],
+              7.2,
+              0,
             ],
           },
         },
@@ -1894,8 +1910,8 @@ export function WorldMapView({
         }
       }
 
-      // Priority 3: Country Choropleth Polygon
-      const polyHits = querySafe(e.point, ['choropleth-fill']);
+      // Priority 3: Country Choropleth Polygon (dissolved at metro zoom >= 8)
+      const polyHits = map.getZoom() < 8 ? querySafe(e.point, ['choropleth-fill']) : [];
       if (polyHits.length > 0) {
         const hit = polyHits[0];
         const p = (hit.properties || {}) as Record<string, any>;
@@ -2036,7 +2052,7 @@ export function WorldMapView({
         }
       }
 
-      const polyHits = querySafe(e.point, ['choropleth-fill']);
+      const polyHits = map.getZoom() < 8 ? querySafe(e.point, ['choropleth-fill']) : [];
       if (polyHits.length > 0) {
         const p = (polyHits[0].properties || {}) as Record<string, any>;
         if (p.has_data && p.country_code) {

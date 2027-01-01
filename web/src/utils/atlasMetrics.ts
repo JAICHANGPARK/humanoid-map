@@ -385,12 +385,13 @@ interface CachedWorldFeature {
 }
 
 let cachedWorldFeatures: CachedWorldFeature[] | null = null;
+let highResLoaded = false;
+let highResPromise: Promise<boolean> | null = null;
 
-function getParsedWorldFeatures(): CachedWorldFeature[] {
-  if (cachedWorldFeatures) return cachedWorldFeatures;
-  const topology = worldAtlasRaw as unknown as Topology<{ countries: GeometryCollection }>;
+function parseTopologyFeatures(rawTopo: any): CachedWorldFeature[] {
+  const topology = rawTopo as Topology<{ countries: GeometryCollection }>;
   const fc = feature(topology, topology.objects.countries) as any;
-  cachedWorldFeatures = fc.features
+  return fc.features
     .filter((f: any) => String(f.id ?? '').padStart(3, '0') !== '010') // drop Antarctica
     .map((f: any, idx: number) => {
       const rawId = String(f.id ?? '').padStart(3, '0');
@@ -403,7 +404,33 @@ function getParsedWorldFeatures(): CachedWorldFeature[] {
         geometry: splitAntimeridianGeometry(f.geometry),
       };
     });
+}
+
+function getParsedWorldFeatures(): CachedWorldFeature[] {
+  if (cachedWorldFeatures) return cachedWorldFeatures;
+  cachedWorldFeatures = parseTopologyFeatures(worldAtlasRaw);
   return cachedWorldFeatures!;
+}
+
+/**
+ * Progressively upgrades the world choropleth geometry from 1:50m to 1:10m
+ * (world-atlas/countries-10m.json, split into a lazy chunk by Vite).
+ */
+export function loadHighResWorldAtlas(): Promise<boolean> {
+  if (highResLoaded) return Promise.resolve(true);
+  if (highResPromise) return highResPromise;
+  highResPromise = import('world-atlas/countries-10m.json')
+    .then((mod) => {
+      const topo = (mod as any).default ?? mod;
+      cachedWorldFeatures = parseTopologyFeatures(topo);
+      highResLoaded = true;
+      return true;
+    })
+    .catch(() => {
+      highResPromise = null;
+      return false;
+    });
+  return highResPromise;
 }
 
 export function buildWorldChoroplethGeoJSON(
