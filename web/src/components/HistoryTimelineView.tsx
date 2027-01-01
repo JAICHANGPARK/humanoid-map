@@ -6,6 +6,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
+  Globe2,
   MapPin,
   Pause,
   Play,
@@ -18,6 +19,7 @@ import { MultiLineAreaChart } from './Charts';
 interface HistoryTimelineViewProps {
   timeline: TimelineDataset;
   locale: string;
+  onPlayOnMap?: (year: number) => void;
   onLocateEvent: (ev: TimelineEvent) => void;
   countryName: (cc: string, fallbackEn?: string) => string;
   formatNumber: (n: number) => string;
@@ -90,6 +92,7 @@ function regionOfEvent(ev: TimelineEvent): 'global' | 'na' | 'cn' | 'krjp' | 'eu
 export function HistoryTimelineView({
   timeline,
   locale,
+  onPlayOnMap,
   onLocateEvent,
   countryName,
   formatNumber,
@@ -256,26 +259,42 @@ export function HistoryTimelineView({
               <span className="num">{timeline.events.length}</span> {t('milestones_in_year', 'Milestones')}
             </p>
           </div>
-          <div className="segmented" role="group" aria-label="History view mode">
-            <button
-              type="button"
-              className={`seg-btn ${viewMode === 'playback' ? 'active' : ''}`}
-              onClick={() => setViewMode('playback')}
-            >
-              <Play size={13} style={{ marginInlineEnd: 4 }} />
-              {t('playback_mode', 'Interactive playback')}
-            </button>
-            <button
-              type="button"
-              className={`seg-btn ${viewMode === 'table' ? 'active' : ''}`}
-              onClick={() => {
-                setPlaying(false);
-                setViewMode('table');
-              }}
-            >
-              <Table2 size={13} style={{ marginInlineEnd: 4 }} />
-              {t('world_history_table', 'World history table')}
-            </button>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+            {onPlayOnMap && (
+              <button
+                type="button"
+                className="primary-btn"
+                onClick={() => {
+                  setPlaying(false);
+                  onPlayOnMap(activeYear);
+                }}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
+              >
+                <Globe2 size={14} />
+                <span>{isKo ? '지도에서 재생' : 'Play on live map'}</span>
+              </button>
+            )}
+            <div className="segmented" role="group" aria-label="History view mode">
+              <button
+                type="button"
+                className={`seg-btn ${viewMode === 'playback' ? 'active' : ''}`}
+                onClick={() => setViewMode('playback')}
+              >
+                <Play size={13} style={{ marginInlineEnd: 4 }} />
+                {t('playback_mode', 'Interactive playback')}
+              </button>
+              <button
+                type="button"
+                className={`seg-btn ${viewMode === 'table' ? 'active' : ''}`}
+                onClick={() => {
+                  setPlaying(false);
+                  setViewMode('table');
+                }}
+              >
+                <Table2 size={13} style={{ marginInlineEnd: 4 }} />
+                {t('world_history_table', 'World history table')}
+              </button>
+            </div>
           </div>
         </div>
 

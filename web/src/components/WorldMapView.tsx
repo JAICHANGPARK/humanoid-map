@@ -1,6 +1,19 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import maplibregl from 'maplibre-gl';
-import { ExternalLink, MapPin, Search, SlidersHorizontal, X } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  ExternalLink,
+  MapPin,
+  Navigation,
+  Pause,
+  Play,
+  RotateCcw,
+  Search,
+  SlidersHorizontal,
+  X,
+} from 'lucide-react';
 import {
   LAYER_META,
   type ChoroplethMetric,
@@ -12,9 +25,11 @@ import {
   type PaperRecord,
   type SelectedEntity,
   type StockRecord,
+  type TimelineEvent,
 } from '../types/data';
 import {
   buildCityHubs,
+  buildTimelineChoroplethGeoJSON,
   buildWorldChoroplethGeoJSON,
   computeCountryActivityScores,
   getRampPalette,
@@ -32,6 +47,8 @@ interface WorldMapViewProps {
   onSelect: (entity: SelectedEntity | null) => void;
   focusedPaper?: PaperRecord | null;
   onClearFocusedPaper?: () => void;
+  timelineLaunch?: { year: number; autoPlay: boolean; nonce: number } | null;
+  onClearTimelineLaunch?: () => void;
   onOpenDoc?: (filename: string) => void;
   mapMode?: 'globe' | 'atlas' | 'civ';
   onMapModeChange?: (mode: 'globe' | 'atlas' | 'civ') => void;
@@ -88,6 +105,22 @@ const LAYER_TO_COUNT_PROP: Partial<Record<LayerKey, string>> = {
   company: 'company_count',
 };
 
+const TL_CAT_COLOR: Record<string, string> = {
+  robot: '#C2410C',
+  research: '#1D4ED8',
+  company: '#0F766E',
+  policy: '#6D28D9',
+  capital: '#B45309',
+};
+
+const TL_CAT_LABEL: Record<string, { en: string; ko: string }> = {
+  robot: { en: 'Robot', ko: '로봇' },
+  research: { en: 'Research', ko: '연구' },
+  company: { en: 'Company', ko: '기업' },
+  policy: { en: 'Policy / ISO', ko: '정책·표준' },
+  capital: { en: 'Capital', ko: '투자' },
+};
+
 type HoverState =
   | {
       kind: 'country';
@@ -107,6 +140,12 @@ type HoverState =
       sampleTickers: string;
       deploymentsCount: number;
       sampleRobots: string;
+    }
+  | {
+      kind: 'timeline_event';
+      x: number;
+      y: number;
+      ev: TimelineEvent;
     }
   | {
       kind: 'city';
@@ -258,6 +297,8 @@ export function WorldMapView({
   onSelect,
   focusedPaper = null,
   onClearFocusedPaper,
+  timelineLaunch = null,
+  onClearTimelineLaunch,
   onOpenDoc,
   mapMode = 'atlas',
   onMapModeChange,
@@ -309,6 +350,15 @@ export function WorldMapView({
   });
   const pinGroupModeRef = useRef<PinGroupMode>(pinGroupMode);
   const isKo = locale.startsWith('ko');
+  const [timelineOpen, setTimelineOpen] = useState(false);
+  const [timelinePlaying, setTimelinePlaying] = useState(false);
+  const [timelineSpeed, setTimelineSpeed] = useState<0.5 | 1 | 2>(1);
+  const [timelineFollow, setTimelineFollow] = useState(false);
+  const [timelineYearIdx, setTimelineYearIdx] = useState(0);
+  const timelineOpenRef = useRef(timelineOpen);
+  useEffect(() => {
+    timelineOpenRef.current = timelineOpen;
+  }, [timelineOpen]);
   const [isGlobe, setIsGlobe] = useState(true);
   const [isSpinning, setIsSpinning] = useState<boolean>(true);
   const [mobileRailOpen, setMobileRailOpen] = useState(false);
@@ -366,6 +416,93 @@ export function WorldMapView({
     () => buildWorldChoroplethGeoJSON(data, choroplethMetric, countryName),
     [data, choroplethMetric, countryName]
   );
+
+  const timelineSnapshots = data.timeline?.yearly_snapshots || [];
+  const maxTimelineIdx = Math.max(0, timelineSnapshots.length - 1);
+  const activeSnap = timelineSnapshots[Math.min(timelineYearIdx, maxTimelineIdx)];
+  const activeTimelineYear = activeSnap?.year ?? 2026;
+  const activeTimelineEra = useMemo(
+    () =>
+      data.timeline?.eras?.find((e) => e.id === activeSnap?.era_id) ??
+      data.timeline?.eras?.[data.timeline.eras.length - 1],
+    [data.timeline?.eras, activeSnap?.era_id]
+  );
+  const activeYearEvents = useMemo(
+    () => (data.timeline?.events || []).filter((ev) => ev.year === activeTimelineYear),
+    [data.timeline?.events, activeTimelineYear]
+  );
+
+  const activeChoroplethGeo = useMemo(
+    () =>
+      timelineOpen && activeSnap
+        ? buildTimelineChoroplethGeoJSON(data, activeSnap, countryName)
+        : choroplethGeo,
+    [timelineOpen, activeSnap, data, countryName, choroplethGeo]
+  );
+
+  const timelineEventsGeo = useMemo<GeoJsonFC>(() => {
+    if (!timelineOpen) return EMPTY_FC;
+    const features = (data.timeline?.events || [])
+      .filter((ev) => ev.year <= activeTimelineYear && Number.isFinite(ev.lat) && Number.isFinite(ev.lng))
+      .map((ev) => ({
+        type: 'Feature' as const,
+        geometry: { type: 'Point' as const, coordinates: [ev.lng, ev.lat] as [number, number] },
+        properties: {
+          event_id: ev.id,
+          year: ev.year,
+          country_code: ev.country_code,
+          entity_name: ev.entity_name,
+          title: isKo ? ev.title_ko : ev.title_en,
+          category: ev.category,
+          cat_color: TL_CAT_COLOR[ev.category] || '#1D4ED8',
+          is_active: ev.year === activeTimelineYear,
+          is_landmark: ev.impact === 'landmark',
+        },
+      }));
+    return { type: 'FeatureCollection', features };
+  }, [timelineOpen, data.timeline?.events, activeTimelineYear, isKo]);
+
+  // Handle cross-tab launch from HistoryTimelineView
+  useEffect(() => {
+    if (!timelineLaunch || timelineSnapshots.length === 0) return;
+    setTimelineOpen(true);
+    const idx = timelineSnapshots.findIndex((s) => s.year >= timelineLaunch.year);
+    const targetIdx = idx >= 0 ? idx : maxTimelineIdx;
+    setTimelineYearIdx(timelineLaunch.autoPlay && targetIdx >= maxTimelineIdx ? 0 : targetIdx);
+    setTimelinePlaying(timelineLaunch.autoPlay);
+    setIsSpinning(false);
+    setHover(null);
+    onClearTimelineLaunch?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [timelineLaunch?.nonce]);
+
+  // Playback interval timer
+  useEffect(() => {
+    if (!timelineOpen || !timelinePlaying) return;
+    const ms = timelineSpeed === 2 ? 520 : timelineSpeed === 0.5 ? 1650 : 980;
+    const timer = window.setInterval(() => {
+      setTimelineYearIdx((prev) => {
+        if (prev >= maxTimelineIdx) {
+          setTimelinePlaying(false);
+          return maxTimelineIdx;
+        }
+        return prev + 1;
+      });
+    }, ms);
+    return () => window.clearInterval(timer);
+  }, [timelineOpen, timelinePlaying, timelineSpeed, maxTimelineIdx]);
+
+  // Optional camera follow during timeline playback
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady || !timelineOpen || !timelineFollow || activeYearEvents.length === 0) return;
+    const target = activeYearEvents.find((e) => e.impact === 'landmark') || activeYearEvents[0];
+    map.easeTo({
+      center: [target.lng, target.lat],
+      zoom: Math.max(map.getZoom(), 3.2),
+      duration: 750,
+    });
+  }, [timelineOpen, timelineFollow, activeTimelineYear, activeYearEvents, mapReady]);
 
   const cityHubGeo = useMemo<GeoJsonFC>(() => {
     const features = cityHubs
@@ -666,7 +803,8 @@ export function WorldMapView({
     countryGrpGeo: GeoJsonFC,
     currentTheme: 'dark' | 'light',
     currentMetric: ChoroplethMetric,
-    currentGroupMode: PinGroupMode
+    currentGroupMode: PinGroupMode,
+    currentTimelineOpen: boolean
   ) => {
     const beforeId = choroplethBeforeLayerId(map);
     const ramp = getRampPalette(currentMetric, currentTheme);
@@ -761,7 +899,7 @@ export function WorldMapView({
     if (!map.getSource('city-hubs')) {
       map.addSource('city-hubs', {
         type: 'geojson',
-        data: (currentGroupMode === 'none' ? hubGeo : EMPTY_FC) as any,
+        data: (!currentTimelineOpen && currentGroupMode === 'none' ? hubGeo : EMPTY_FC) as any,
       });
 
       map.addLayer({
@@ -816,7 +954,7 @@ export function WorldMapView({
     if (!map.getSource('humanoid-data')) {
       map.addSource('humanoid-data', {
         type: 'geojson',
-        data: (currentGroupMode === 'none' ? pinGeo : EMPTY_FC) as any,
+        data: (!currentTimelineOpen && currentGroupMode === 'none' ? pinGeo : EMPTY_FC) as any,
       });
 
       map.addLayer({
@@ -976,7 +1114,7 @@ export function WorldMapView({
     if (!map.getSource('humanoid-clustered')) {
       map.addSource('humanoid-clustered', {
         type: 'geojson',
-        data: (currentGroupMode === 'cluster' ? pinGeo : EMPTY_FC) as any,
+        data: (!currentTimelineOpen && currentGroupMode === 'cluster' ? pinGeo : EMPTY_FC) as any,
         cluster: true,
         clusterMaxZoom: 9,
         clusterRadius: 46,
@@ -1190,7 +1328,7 @@ export function WorldMapView({
     if (!map.getSource('humanoid-country-groups')) {
       map.addSource('humanoid-country-groups', {
         type: 'geojson',
-        data: (currentGroupMode === 'country' ? countryGrpGeo : EMPTY_FC) as any,
+        data: (!currentTimelineOpen && currentGroupMode === 'country' ? countryGrpGeo : EMPTY_FC) as any,
       });
 
       map.addLayer({
@@ -1276,6 +1414,74 @@ export function WorldMapView({
           'text-color': textInk,
           'text-halo-color': stroke,
           'text-halo-width': 1.6,
+        },
+      });
+    }
+
+    // 3d. Historical Timeline Playback Source & Layers
+    if (!map.getSource('timeline-events')) {
+      map.addSource('timeline-events', {
+        type: 'geojson',
+        data: (currentTimelineOpen ? timelineEventsGeo : EMPTY_FC) as any,
+      });
+
+      map.addLayer({
+        id: 'timeline-past-dots',
+        type: 'circle',
+        source: 'timeline-events',
+        filter: ['!', ['get', 'is_active']],
+        paint: {
+          'circle-color': ['get', 'cat_color'],
+          'circle-opacity': 0.55,
+          'circle-radius': ['case', ['get', 'is_landmark'], 5.2, 3.8],
+          'circle-stroke-width': 1,
+          'circle-stroke-color': stroke,
+        },
+      });
+
+      map.addLayer({
+        id: 'timeline-active-halo',
+        type: 'circle',
+        source: 'timeline-events',
+        filter: ['==', ['get', 'is_active'], true],
+        paint: {
+          'circle-color': ['get', 'cat_color'],
+          'circle-opacity': 0.28,
+          'circle-radius': ['case', ['get', 'is_landmark'], 18, 14],
+        },
+      });
+
+      map.addLayer({
+        id: 'timeline-active-pins',
+        type: 'circle',
+        source: 'timeline-events',
+        filter: ['==', ['get', 'is_active'], true],
+        paint: {
+          'circle-color': ['get', 'cat_color'],
+          'circle-opacity': 0.96,
+          'circle-radius': ['case', ['get', 'is_landmark'], 9, 7],
+          'circle-stroke-width': 2,
+          'circle-stroke-color': stroke,
+        },
+      });
+
+      map.addLayer({
+        id: 'timeline-active-labels',
+        type: 'symbol',
+        source: 'timeline-events',
+        filter: ['all', ['==', ['get', 'is_active'], true], ['==', ['get', 'is_landmark'], true]],
+        layout: {
+          'text-field': ['get', 'entity_name'],
+          'text-font': ['Open Sans Regular', 'Arial Unicode MS Regular'],
+          'text-size': 11,
+          'text-offset': [0, 1.35],
+          'text-anchor': 'top',
+          'text-allow-overlap': false,
+        },
+        paint: {
+          'text-color': textInk,
+          'text-halo-color': stroke,
+          'text-halo-width': 1.5,
         },
       });
     }
@@ -1399,13 +1605,14 @@ export function WorldMapView({
       applyProjectionAndSky(map, true, theme);
       attachLayers(
         map,
-        choroplethGeo,
+        activeChoroplethGeo,
         cityHubGeo,
         filteredGeo,
         countryGroupGeo,
         theme,
         choroplethMetric,
-        pinGroupModeRef.current
+        pinGroupModeRef.current,
+        timelineOpenRef.current
       );
       lastUserActivityRef.current = 0;
       setMapReady(true);
@@ -1458,13 +1665,14 @@ export function WorldMapView({
       applyProjectionAndSky(map, isGlobe, theme);
       attachLayers(
         map,
-        choroplethGeo,
+        activeChoroplethGeo,
         cityHubGeo,
         filteredGeo,
         countryGroupGeo,
         theme,
         choroplethMetric,
-        pinGroupModeRef.current
+        pinGroupModeRef.current,
+        timelineOpenRef.current
       );
       setMapReady(true);
     });
@@ -1477,9 +1685,9 @@ export function WorldMapView({
     if (!map || !mapReady) return;
     const polySrc = map.getSource('world-choropleth') as maplibregl.GeoJSONSource | undefined;
     if (polySrc) {
-      polySrc.setData(choroplethGeo as any);
-      const ramp = getRampPalette(choroplethMetric, theme);
-      map.setPaintProperty('choropleth-fill', 'fill-color', buildFillExpression(choroplethMetric, theme) as any);
+      polySrc.setData(activeChoroplethGeo as any);
+      const ramp = getRampPalette(timelineOpen ? 'activity' : choroplethMetric, theme);
+      map.setPaintProperty('choropleth-fill', 'fill-color', buildFillExpression(timelineOpen ? 'activity' : choroplethMetric, theme) as any);
       map.setPaintProperty('choropleth-outline', 'line-color', [
         'case',
         ['boolean', ['feature-state', 'hover'], false],
@@ -1488,16 +1696,18 @@ export function WorldMapView({
       ] as any);
     }
     const hubSrc = map.getSource('city-hubs') as maplibregl.GeoJSONSource | undefined;
-    if (hubSrc) hubSrc.setData((pinGroupMode === 'none' ? cityHubGeo : EMPTY_FC) as any);
+    if (hubSrc) hubSrc.setData((!timelineOpen && pinGroupMode === 'none' ? cityHubGeo : EMPTY_FC) as any);
     const pinSrc = map.getSource('humanoid-data') as maplibregl.GeoJSONSource | undefined;
-    if (pinSrc) pinSrc.setData((pinGroupMode === 'none' ? filteredGeo : EMPTY_FC) as any);
+    if (pinSrc) pinSrc.setData((!timelineOpen && pinGroupMode === 'none' ? filteredGeo : EMPTY_FC) as any);
     const clusterSrc = map.getSource('humanoid-clustered') as maplibregl.GeoJSONSource | undefined;
-    if (clusterSrc) clusterSrc.setData((pinGroupMode === 'cluster' ? filteredGeo : EMPTY_FC) as any);
+    if (clusterSrc) clusterSrc.setData((!timelineOpen && pinGroupMode === 'cluster' ? filteredGeo : EMPTY_FC) as any);
     const countryGrpSrc = map.getSource('humanoid-country-groups') as maplibregl.GeoJSONSource | undefined;
-    if (countryGrpSrc) countryGrpSrc.setData((pinGroupMode === 'country' ? countryGroupGeo : EMPTY_FC) as any);
+    if (countryGrpSrc) countryGrpSrc.setData((!timelineOpen && pinGroupMode === 'country' ? countryGroupGeo : EMPTY_FC) as any);
+    const timelineSrc = map.getSource('timeline-events') as maplibregl.GeoJSONSource | undefined;
+    if (timelineSrc) timelineSrc.setData((timelineOpen ? timelineEventsGeo : EMPTY_FC) as any);
     const collabSrc = map.getSource('paper-collab') as maplibregl.GeoJSONSource | undefined;
     if (collabSrc) collabSrc.setData(collabGeo as any);
-  }, [choroplethGeo, cityHubGeo, filteredGeo, countryGroupGeo, collabGeo, choroplethMetric, pinGroupMode, theme, mapReady, locale]);
+  }, [activeChoroplethGeo, cityHubGeo, filteredGeo, countryGroupGeo, timelineEventsGeo, collabGeo, choroplethMetric, pinGroupMode, timelineOpen, theme, mapReady, locale]);
 
   useEffect(() => {
     setHover(null);
@@ -1562,6 +1772,19 @@ export function WorldMapView({
         .sort((a, b) => b.count - a.count);
 
     const handleMove = (e: maplibregl.MapMouseEvent) => {
+      // Priority 00: Historical Timeline event pins
+      const tlHits = querySafe(e.point, ['timeline-active-pins', 'timeline-past-dots']);
+      if (tlHits.length > 0) {
+        const eid = String(tlHits[0].properties?.event_id || '');
+        const ev = (data.timeline?.events || []).find((x) => x.id === eid);
+        if (ev) {
+          clearCountryHover();
+          map.getCanvas().style.cursor = 'pointer';
+          setHover({ kind: 'timeline_event', x: e.point.x, y: e.point.y, ev });
+          return;
+        }
+      }
+
       // Priority 0a: Country-level rollup bubbles
       const countryGrpHits = querySafe(e.point, ['country-group-bubbles']);
       if (countryGrpHits.length > 0) {
@@ -1721,6 +1944,24 @@ export function WorldMapView({
     };
 
     const handleClick = (e: maplibregl.MapMouseEvent) => {
+      const tlHits = querySafe(e.point, ['timeline-active-pins', 'timeline-past-dots']);
+      if (tlHits.length > 0) {
+        const eid = String(tlHits[0].properties?.event_id || '');
+        const ev = (data.timeline?.events || []).find((x) => x.id === eid);
+        if (ev) {
+          clearCountryHover();
+          setHover(null);
+          onSelect({
+            layer: 'country',
+            id: ev.country_code,
+            lat: ev.lat,
+            lng: ev.lng,
+            country_code: ev.country_code,
+          });
+          return;
+        }
+      }
+
       const countryGrpHits = querySafe(e.point, ['country-group-bubbles']);
       if (countryGrpHits.length > 0) {
         const p = (countryGrpHits[0].properties || {}) as Record<string, any>;
@@ -1942,6 +2183,8 @@ export function WorldMapView({
     setStockSectorFilter('ALL');
     setInstTypeFilter('ALL');
     setPinGroupMode('none');
+    setTimelineOpen(false);
+    setTimelinePlaying(false);
     setSearchQuery('');
     onClearFocusedPaper?.();
     setChoroplethMetric('activity');
@@ -2331,7 +2574,7 @@ export function WorldMapView({
         </div>
       </aside>
 
-      <div className="map-stage" ref={stageRef} onMouseLeave={() => setHover(null)}>
+      <div className="map-stage" ref={stageRef} data-timeline={timelineOpen ? 'true' : 'false'} onMouseLeave={() => setHover(null)}>
         <button
           type="button"
           className="mobile-rail-trigger"
@@ -2420,6 +2663,29 @@ export function WorldMapView({
             >
               ★ {t('mode_civ', 'Civ Map')}
             </button>
+            <button
+              type="button"
+              className={`map-mode-btn ${timelineOpen ? 'active' : ''}`}
+              aria-pressed={timelineOpen}
+              onClick={() => {
+                if (timelineOpen) {
+                  setTimelineOpen(false);
+                  setTimelinePlaying(false);
+                } else {
+                  setTimelineOpen(true);
+                  setIsSpinning(false);
+                  if (timelineYearIdx >= maxTimelineIdx || timelineYearIdx === 0) {
+                    setTimelineYearIdx(0);
+                    setTimelinePlaying(true);
+                  }
+                  setHover(null);
+                }
+              }}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
+            >
+              <Clock size={12} />
+              <span>{isKo ? '연혁' : 'History'}</span>
+            </button>
             {isGlobe && (
               <button
                 type="button"
@@ -2452,32 +2718,182 @@ export function WorldMapView({
         </div>
 
         {/* Floating Quick Pin Grouping Switch */}
-        <div className="map-group-switch" role="group" aria-label={isKo ? '핀 그룹핑' : 'Pin grouping'}>
-          <button
-            type="button"
-            className={`map-mode-btn ${pinGroupMode === 'none' ? 'active' : ''}`}
-            aria-pressed={pinGroupMode === 'none'}
-            onClick={() => setPinGroupMode('none')}
-          >
-            {isKo ? '개별' : 'Pins'}
-          </button>
-          <button
-            type="button"
-            className={`map-mode-btn ${pinGroupMode === 'cluster' ? 'active' : ''}`}
-            aria-pressed={pinGroupMode === 'cluster'}
-            onClick={() => setPinGroupMode('cluster')}
-          >
-            {isKo ? '클러스터' : 'Cluster'}
-          </button>
-          <button
-            type="button"
-            className={`map-mode-btn ${pinGroupMode === 'country' ? 'active' : ''}`}
-            aria-pressed={pinGroupMode === 'country'}
-            onClick={() => setPinGroupMode('country')}
-          >
-            {isKo ? '국가별' : 'By country'}
-          </button>
-        </div>
+        {!timelineOpen && (
+          <div className="map-group-switch" role="group" aria-label={isKo ? '핀 그룹핑' : 'Pin grouping'}>
+            <button
+              type="button"
+              className={`map-mode-btn ${pinGroupMode === 'none' ? 'active' : ''}`}
+              aria-pressed={pinGroupMode === 'none'}
+              onClick={() => setPinGroupMode('none')}
+            >
+              {isKo ? '개별' : 'Pins'}
+            </button>
+            <button
+              type="button"
+              className={`map-mode-btn ${pinGroupMode === 'cluster' ? 'active' : ''}`}
+              aria-pressed={pinGroupMode === 'cluster'}
+              onClick={() => setPinGroupMode('cluster')}
+            >
+              {isKo ? '클러스터' : 'Cluster'}
+            </button>
+            <button
+              type="button"
+              className={`map-mode-btn ${pinGroupMode === 'country' ? 'active' : ''}`}
+              aria-pressed={pinGroupMode === 'country'}
+              onClick={() => setPinGroupMode('country')}
+            >
+              {isKo ? '국가별' : 'By country'}
+            </button>
+          </div>
+        )}
+
+        {/* Live Map History Timeline Playback Dock */}
+        {timelineOpen && activeSnap && (
+          <div className="map-timeline-dock" role="region" aria-label={isKo ? '연혁 지도 재생' : 'Map history playback'}>
+            <div className="map-tl-top">
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0, flexWrap: 'wrap' }}>
+                <span className="map-tl-year num">{activeTimelineYear}</span>
+                {activeTimelineEra && (
+                  <span className="map-tl-era">
+                    {isKo ? activeTimelineEra.title_ko : activeTimelineEra.title_en}
+                  </span>
+                )}
+              </div>
+              <div className="map-tl-stats num">
+                <span>{t('layer_robots', 'Robots')} <strong>{formatNumber(activeSnap.cumulative_robots)}</strong></span>
+                <span>{isKo ? '기업' : 'Co.'} <strong>{formatNumber(activeSnap.cumulative_companies)}</strong></span>
+                <span>{isKo ? '투자' : 'Fund'} <strong>{activeSnap.cumulative_funding_usd_m > 0 ? formatUSD(activeSnap.cumulative_funding_usd_m) : '-'}</strong></span>
+                <span>{isKo ? '사건' : 'Ev.'} <strong>{formatNumber(activeSnap.cumulative_events)}</strong></span>
+              </div>
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={() => {
+                  setTimelineOpen(false);
+                  setTimelinePlaying(false);
+                }}
+                aria-label={t('close', 'Close')}
+                style={{ width: 26, height: 26 }}
+              >
+                <X size={14} />
+              </button>
+            </div>
+
+            <div className="map-tl-controls">
+              <button
+                type="button"
+                className="primary-btn map-tl-play-btn"
+                onClick={() => {
+                  if (!timelinePlaying && timelineYearIdx >= maxTimelineIdx) {
+                    setTimelineYearIdx(0);
+                  }
+                  setTimelinePlaying((p) => !p);
+                }}
+              >
+                {timelinePlaying ? <Pause size={13} /> : <Play size={13} />}
+                <span>{timelinePlaying ? (isKo ? '정지' : 'Pause') : (isKo ? '재생' : 'Play')}</span>
+              </button>
+              <button
+                type="button"
+                className="icon-btn"
+                style={{ width: 28, height: 28 }}
+                disabled={timelineYearIdx <= 0}
+                onClick={() => {
+                  setTimelinePlaying(false);
+                  setTimelineYearIdx((i) => Math.max(0, i - 1));
+                }}
+                aria-label="Previous year"
+              >
+                <ChevronLeft size={14} />
+              </button>
+              <button
+                type="button"
+                className="icon-btn"
+                style={{ width: 28, height: 28 }}
+                disabled={timelineYearIdx >= maxTimelineIdx}
+                onClick={() => {
+                  setTimelinePlaying(false);
+                  setTimelineYearIdx((i) => Math.min(maxTimelineIdx, i + 1));
+                }}
+                aria-label="Next year"
+              >
+                <ChevronRight size={14} />
+              </button>
+              <button
+                type="button"
+                className="icon-btn"
+                style={{ width: 28, height: 28 }}
+                onClick={() => {
+                  setTimelinePlaying(false);
+                  setTimelineYearIdx(0);
+                }}
+                aria-label="Reset timeline"
+              >
+                <RotateCcw size={13} />
+              </button>
+
+              <input
+                type="range"
+                className="map-tl-slider"
+                min={0}
+                max={maxTimelineIdx}
+                value={Math.min(timelineYearIdx, maxTimelineIdx)}
+                onChange={(e) => {
+                  setTimelinePlaying(false);
+                  setTimelineYearIdx(Number(e.target.value));
+                }}
+                aria-label={isKo ? '연도 선택' : 'Select year'}
+              />
+
+              <button
+                type="button"
+                className={`map-tl-toggle ${timelineSpeed === 2 ? 'active' : ''}`}
+                onClick={() => setTimelineSpeed((s) => (s === 0.5 ? 1 : s === 1 ? 2 : 0.5))}
+                title={isKo ? '재생 속도' : 'Playback speed'}
+              >
+                {timelineSpeed}x
+              </button>
+              <button
+                type="button"
+                className={`map-tl-toggle ${timelineFollow ? 'active' : ''}`}
+                onClick={() => setTimelineFollow((f) => !f)}
+                title={isKo ? '사건 위치 자동 추적' : 'Follow events'}
+                aria-pressed={timelineFollow}
+              >
+                <Navigation size={11} />
+                <span>{isKo ? '추적' : 'Follow'}</span>
+              </button>
+            </div>
+
+            {activeYearEvents.length > 0 ? (
+              <div className="map-tl-events">
+                {activeYearEvents.slice(0, 8).map((ev) => (
+                  <button
+                    key={ev.id}
+                    type="button"
+                    className="map-tl-chip"
+                    onClick={() => {
+                      mapRef.current?.flyTo({
+                        center: [ev.lng, ev.lat],
+                        zoom: Math.max(mapRef.current.getZoom(), 4.2),
+                        speed: 1.2,
+                      });
+                    }}
+                    title={isKo ? ev.summary_ko : ev.summary_en}
+                  >
+                    <span className="series-dot" style={{ background: TL_CAT_COLOR[ev.category] || '#1D4ED8' }} />
+                    <CountryFlag code={ev.country_code} size="sm" label={countryName(ev.country_code)} />
+                    <span>{isKo ? ev.title_ko : ev.title_en}</span>
+                  </button>
+                ))}
+              </div>
+            ) : activeTimelineEra ? (
+              <div className="map-tl-empty">
+                {isKo ? activeTimelineEra.summary_ko : activeTimelineEra.summary_en}
+              </div>
+            ) : null}
+          </div>
+        )}
 
         {/* Rich Hover Card */}
         {hover && hover.kind === 'country' && (
@@ -2563,6 +2979,36 @@ export function WorldMapView({
                 </div>
               </>
             )}
+          </div>
+        )}
+
+        {hover && hover.kind === 'timeline_event' && (
+          <div className="hover-card" style={getHoverStyle(hover.x, hover.y)}>
+            <div className="hover-card-head">
+              <div className="hover-card-title-row">
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
+                  <span
+                    className="series-dot"
+                    style={{ background: TL_CAT_COLOR[hover.ev.category] || '#1D4ED8' }}
+                  />
+                  <span style={{ fontSize: 11.5, fontWeight: 700, color: TL_CAT_COLOR[hover.ev.category] || '#1D4ED8' }}>
+                    {isKo ? TL_CAT_LABEL[hover.ev.category]?.ko : TL_CAT_LABEL[hover.ev.category]?.en}
+                  </span>
+                </span>
+                <span className="hover-card-score num">{hover.ev.year}</span>
+              </div>
+              <h3 className="hover-card-title" style={{ marginTop: 4 }}>
+                {isKo ? hover.ev.title_ko : hover.ev.title_en}
+              </h3>
+              <div className="hover-card-sub" style={{ display: 'inline-flex', alignItems: 'center', gap: 5, marginTop: 2 }}>
+                <CountryFlag code={hover.ev.country_code} size="sm" label={countryName(hover.ev.country_code)} />
+                <span>{countryName(hover.ev.country_code)}{hover.ev.city ? ` · ${hover.ev.city}` : ''}</span>
+              </div>
+            </div>
+            <div className="hover-card-foot">
+              <div style={{ lineHeight: 1.45 }}>{isKo ? hover.ev.summary_ko : hover.ev.summary_en}</div>
+              <div className="hover-card-hint">{t('click_for_details', 'Click for full profile')}</div>
+            </div>
           </div>
         )}
 

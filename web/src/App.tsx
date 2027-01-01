@@ -78,6 +78,11 @@ export function App() {
   const [selectedEntity, setSelectedEntity] = useState<SelectedEntity | null>(null);
   const [focusedPaper, setFocusedPaper] = useState<PaperRecord | null>(null);
   const [focusedRepoId, setFocusedRepoId] = useState<string | null>(null);
+  const [timelineLaunch, setTimelineLaunch] = useState<{
+    year: number;
+    autoPlay: boolean;
+    nonce: number;
+  } | null>(null);
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     try {
       const saved = window.localStorage.getItem('humanoid-map-theme');
@@ -200,6 +205,8 @@ export function App() {
             onSelect={setSelectedEntity}
             focusedPaper={focusedPaper}
             onClearFocusedPaper={() => setFocusedPaper(null)}
+            timelineLaunch={timelineLaunch}
+            onClearTimelineLaunch={() => setTimelineLaunch(null)}
             onOpenDoc={openDoc}
             mapMode={mapMode}
             onMapModeChange={setMapMode}
@@ -384,6 +391,13 @@ export function App() {
           <HistoryTimelineView
             timeline={data.timeline}
             locale={locale}
+            onPlayOnMap={(year) => {
+              setSelectedEntity(null);
+              setFocusedPaper(null);
+              setMapMode('atlas');
+              setTimelineLaunch({ year, autoPlay: true, nonce: Date.now() });
+              setActiveTab('map');
+            }}
             onLocateEvent={(ev) => {
               const country = data.countries.find((x) => x.country_code === ev.country_code);
               jumpToMap({

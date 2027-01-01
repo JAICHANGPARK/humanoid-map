@@ -5,6 +5,7 @@ import type {
   ChoroplethMetric,
   CountryRecord,
   HumanoidDatasetBundle,
+  TimelineYearSnapshot,
 } from '../types/data';
 
 // Complete ISO 3166-1 numeric -> alpha-2 map for world-atlas countries-50m.json
@@ -375,14 +376,43 @@ function splitAntimeridianGeometry(geom: any): any {
   return geom;
 }
 
+interface CachedWorldFeature {
+  id: number;
+  rawId: string;
+  cc: string;
+  fallbackName: string;
+  geometry: any;
+}
+
+let cachedWorldFeatures: CachedWorldFeature[] | null = null;
+
+function getParsedWorldFeatures(): CachedWorldFeature[] {
+  if (cachedWorldFeatures) return cachedWorldFeatures;
+  const topology = worldAtlasRaw as unknown as Topology<{ countries: GeometryCollection }>;
+  const fc = feature(topology, topology.objects.countries) as any;
+  cachedWorldFeatures = fc.features
+    .filter((f: any) => String(f.id ?? '').padStart(3, '0') !== '010') // drop Antarctica
+    .map((f: any, idx: number) => {
+      const rawId = String(f.id ?? '').padStart(3, '0');
+      const cc = NUMERIC_TO_ISO2[rawId] || '';
+      return {
+        id: idx + 1,
+        rawId,
+        cc,
+        fallbackName: f.properties?.name || '',
+        geometry: splitAntimeridianGeometry(f.geometry),
+      };
+    });
+  return cachedWorldFeatures!;
+}
+
 export function buildWorldChoroplethGeoJSON(
   data: HumanoidDatasetBundle,
   metric: ChoroplethMetric,
   countryName: (cc: string, fallbackEn?: string) => string,
   _unwrapForMercator = true
 ) {
-  const topology = worldAtlasRaw as unknown as Topology<{ countries: GeometryCollection }>;
-  const fc = feature(topology, topology.objects.countries) as any;
+  const worldFeatures = getParsedWorldFeatures();
 
   const byCode = new Map<string, CountryRecord>();
   for (const c of data.countries) byCode.set(c.country_code, c);
@@ -427,70 +457,132 @@ export function buildWorldChoroplethGeoJSON(
   const maxStocksLog = Math.max(1, ...Array.from(stocksByCode.values()).map((b) => Math.log1p(b.count)));
   const maxDeploymentsLog = Math.max(1, ...Array.from(deploymentsByCode.values()).map((v) => Math.log1p(v)));
 
-  const features = fc.features
-    .filter((f: any) => String(f.id ?? '').padStart(3, '0') !== '010') // drop Antarctica
-    .map((f: any, idx: number) => {
-      const rawId = String(f.id ?? '').padStart(3, '0');
-      const cc = NUMERIC_TO_ISO2[rawId] || '';
-      const record = cc ? byCode.get(cc) : undefined;
-      const localized = cc ? countryName(cc, f.properties?.name) : f.properties?.name || '';
-      const papers = record ? safeNum(record.humanoid_works_2020_2026) : 0;
-      const funding = record ? safeNum(record.tracked_funding_usd_m) : 0;
-      const robots = record ? safeNum(record.tracked_robots_count) : 0;
-      const insts = record ? safeNum(record.mapped_institutions_count) : 0;
-      const opensource = record ? safeNum(record.tracked_opensource_count) : 0;
-      const stockBucket = cc ? stocksByCode.get(cc) : undefined;
-      const stocksCount = stockBucket?.count || 0;
-      const stocksAvg1y =
-        stockBucket && stockBucket.returns.length > 0
-          ? Number((stockBucket.returns.reduce((a, b) => a + b, 0) / stockBucket.returns.length).toFixed(1))
-          : null;
-      const deploymentsCount = cc ? deploymentsByCode.get(cc) || 0 : 0;
-      const newsCount = cc ? newsByCode.get(cc) || 0 : 0;
-      const hasData = Boolean(
-        record && papers + funding + robots + insts + opensource + stocksCount + deploymentsCount > 0
-      );
-      const val = hasData && record
-        ? metricValueForCountry(
-            record,
-            metric,
-            activityMap,
-            maxPapersLog,
-            maxFundingLog,
-            maxRobotsLog,
-            stocksCount,
-            maxStocksLog,
-            deploymentsCount,
-            maxDeploymentsLog
-          )
-        : 0;
+  const features = worldFeatures.map((wf) => {
+    const cc = wf.cc;
+    const record = cc ? byCode.get(cc) : undefined;
+    const localized = cc ? countryName(cc, wf.fallbackName) : wf.fallbackName;
+    const papers = record ? safeNum(record.humanoid_works_2020_2026) : 0;
+    const funding = record ? safeNum(record.tracked_funding_usd_m) : 0;
+    const robots = record ? safeNum(record.tracked_robots_count) : 0;
+    const insts = record ? safeNum(record.mapped_institutions_count) : 0;
+    const opensource = record ? safeNum(record.tracked_opensource_count) : 0;
+    const stockBucket = cc ? stocksByCode.get(cc) : undefined;
+    const stocksCount = stockBucket?.count || 0;
+    const stocksAvg1y =
+      stockBucket && stockBucket.returns.length > 0
+        ? Number((stockBucket.returns.reduce((a, b) => a + b, 0) / stockBucket.returns.length).toFixed(1))
+        : null;
+    const deploymentsCount = cc ? deploymentsByCode.get(cc) || 0 : 0;
+    const newsCount = cc ? newsByCode.get(cc) || 0 : 0;
+    const hasData = Boolean(
+      record && papers + funding + robots + insts + opensource + stocksCount + deploymentsCount > 0
+    );
+    const val = hasData && record
+      ? metricValueForCountry(
+          record,
+          metric,
+          activityMap,
+          maxPapersLog,
+          maxFundingLog,
+          maxRobotsLog,
+          stocksCount,
+          maxStocksLog,
+          deploymentsCount,
+          maxDeploymentsLog
+        )
+      : 0;
 
-      return {
-        type: 'Feature',
-        id: idx + 1,
-        geometry: splitAntimeridianGeometry(f.geometry),
-        properties: {
-          country_code: cc,
-          localized_name: localized,
-          has_data: hasData,
-          metric_value: val,
-          activity_index: hasData && record ? activityMap.get(cc) ?? 0 : 0,
-          humanoid_papers: papers,
-          tracked_funding_usd_m: funding,
-          tracked_robots_count: robots,
-          mapped_institutions_count: insts,
-          tracked_opensource_count: opensource,
-          stocks_count: stocksCount,
-          stocks_avg_1y_pct: stocksAvg1y,
-          sample_tickers: stockBucket?.tickers.join(', ') || '',
-          deployments_count: deploymentsCount,
-          news_count: newsCount,
-          sample_robots: (cc ? robotsByCode.get(cc) : [])?.join(', ') || '',
-          lat: record?.lat ?? 0,
-          lng: record?.lng ?? 0,
-        },
-      };
-    });
+    return {
+      type: 'Feature',
+      id: wf.id,
+      geometry: wf.geometry,
+      properties: {
+        country_code: cc,
+        localized_name: localized,
+        has_data: hasData,
+        metric_value: val,
+        activity_index: hasData && record ? activityMap.get(cc) ?? 0 : 0,
+        humanoid_papers: papers,
+        tracked_funding_usd_m: funding,
+        tracked_robots_count: robots,
+        mapped_institutions_count: insts,
+        tracked_opensource_count: opensource,
+        stocks_count: stocksCount,
+        stocks_avg_1y_pct: stocksAvg1y,
+        sample_tickers: stockBucket?.tickers.join(', ') || '',
+        deployments_count: deploymentsCount,
+        news_count: newsCount,
+        sample_robots: (cc ? robotsByCode.get(cc) : [])?.join(', ') || '',
+        lat: record?.lat ?? 0,
+        lng: record?.lng ?? 0,
+      },
+    };
+  });
+
+  return { type: 'FeatureCollection' as const, features };
+}
+
+export function buildTimelineChoroplethGeoJSON(
+  data: HumanoidDatasetBundle,
+  snapshot: TimelineYearSnapshot,
+  countryName: (cc: string, fallbackEn?: string) => string
+) {
+  const worldFeatures = getParsedWorldFeatures();
+  const byCode = new Map<string, CountryRecord>();
+  for (const c of data.countries) byCode.set(c.country_code, c);
+
+  const snaps = data.timeline?.yearly_snapshots || [];
+  const finalSnap = snaps[snaps.length - 1] || snapshot;
+  const finalStats = Object.values(finalSnap?.by_country || {});
+  const maxRobotsLog = Math.max(1, ...finalStats.map((s) => Math.log1p(safeNum(s.cumulative_robots))));
+  const maxCompaniesLog = Math.max(1, ...finalStats.map((s) => Math.log1p(safeNum(s.cumulative_companies))));
+  const maxEventsLog = Math.max(1, ...finalStats.map((s) => Math.log1p(safeNum(s.cumulative_events))));
+  const maxFundingLog = Math.max(1, ...finalStats.map((s) => Math.log1p(safeNum(s.cumulative_funding_usd_m))));
+
+  const features = worldFeatures.map((wf) => {
+    const cc = wf.cc;
+    const record = cc ? byCode.get(cc) : undefined;
+    const st = cc ? snapshot.by_country?.[cc] : undefined;
+    const localized = cc ? countryName(cc, wf.fallbackName) : wf.fallbackName;
+    const robots = st ? safeNum(st.cumulative_robots) : 0;
+    const companies = st ? safeNum(st.cumulative_companies) : 0;
+    const events = st ? safeNum(st.cumulative_events) : 0;
+    const funding = st ? safeNum(st.cumulative_funding_usd_m) : 0;
+    const rawScore = st
+      ? 0.35 * (Math.log1p(robots) / maxRobotsLog) +
+        0.25 * (Math.log1p(companies) / maxCompaniesLog) +
+        0.2 * (Math.log1p(events) / maxEventsLog) +
+        0.2 * (Math.log1p(funding) / maxFundingLog)
+      : 0;
+    const score = rawScore > 0 ? Math.min(100, Math.max(12, Math.round(rawScore * 100))) : 0;
+    const hasData = score > 0;
+
+    return {
+      type: 'Feature',
+      id: wf.id,
+      geometry: wf.geometry,
+      properties: {
+        country_code: cc,
+        localized_name: localized,
+        has_data: hasData,
+        metric_value: score,
+        activity_index: score,
+        humanoid_papers: snapshot.humanoid_papers || 0,
+        tracked_funding_usd_m: funding,
+        tracked_robots_count: robots,
+        mapped_institutions_count: companies,
+        tracked_opensource_count: 0,
+        stocks_count: 0,
+        stocks_avg_1y_pct: null,
+        sample_tickers: '',
+        deployments_count: events,
+        news_count: 0,
+        sample_robots: '',
+        lat: record?.lat ?? 0,
+        lng: record?.lng ?? 0,
+      },
+    };
+  });
 
   return { type: 'FeatureCollection' as const, features };
 }
