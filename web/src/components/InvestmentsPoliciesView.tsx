@@ -3,10 +3,22 @@ import { Download, ExternalLink, MapPin, Search } from 'lucide-react';
 import type { CountryRecord, InvestmentRecord, PolicyRecord, StockRecord } from '../types/data';
 import { downloadCsv } from '../utils/exportData';
 import { extractDomain, formatSourceLabel } from '../utils/urlMeta';
-import { DonutChart, ScatterPlotChart, StackedColumnChart } from './Charts';
+import { DonutChart, HorizontalBarChart, MultiLineAreaChart, ScatterPlotChart, StackedColumnChart } from './Charts';
 import { StocksSection } from './StocksSection';
 
 const POLICY_PALETTE = ['#4338CA', '#1D4ED8', '#0F766E', '#B45309', '#C2410C', '#BE123C', '#5C6778'];
+const ROUND_PALETTE = ['#1D4ED8', '#0F766E', '#6D28D9', '#C2410C', '#B45309', '#BE123C', '#64748B'];
+
+function normalizeRoundStage(raw: string): string {
+  const s = (raw || '').toLowerCase();
+  if (s.includes('seed') || s.includes('angel')) return 'Seed';
+  if (s.includes('series a')) return 'Series A';
+  if (s.includes('series b')) return 'Series B / B+';
+  if (s.includes('series c') || s.includes('series d') || s.includes('growth') || s.includes('late')) return 'Series C+ / Growth';
+  if (s.includes('m&a') || s.includes('acqui') || s.includes('corporate') || s.includes('strategic') || s.includes('ipo')) return 'Corporate / M&A';
+  if (s.includes('gov') || s.includes('public') || s.includes('grant') || s.includes('national')) return 'Gov / Public R&D';
+  return 'Other';
+}
 
 type CapitalView = 'all' | 'stocks' | 'vc' | 'policies';
 
@@ -15,6 +27,7 @@ interface InvestmentsPoliciesViewProps {
   investments: InvestmentRecord[];
   policies: PolicyRecord[];
   stocks: StockRecord[];
+  locale?: string;
   onLocatePolicy: (p: PolicyRecord) => void;
   onLocateStock: (s: StockRecord) => void;
   countryName: (cc: string, fallbackEn?: string) => string;
@@ -28,6 +41,7 @@ export function InvestmentsPoliciesView({
   investments,
   policies,
   stocks,
+  locale = 'en',
   onLocatePolicy,
   onLocateStock,
   countryName,
@@ -35,7 +49,9 @@ export function InvestmentsPoliciesView({
   formatUSD,
   t,
 }: InvestmentsPoliciesViewProps) {
+  const isKo = locale.startsWith('ko');
   const [view, setView] = useState<CapitalView>('all');
+  const [roundMetric, setRoundMetric] = useState<'deals' | 'amount'>('amount');
   const [invQuery, setInvQuery] = useState('');
   const [invCountry, setInvCountry] = useState('ALL');
   const [invLimit, setInvLimit] = useState(50);
@@ -49,11 +65,9 @@ export function InvestmentsPoliciesView({
       [...countries]
         .filter((c) => c.tracked_funding_usd_m > 0)
         .sort((a, b) => b.tracked_funding_usd_m - a.tracked_funding_usd_m)
-        .slice(0, 15),
+        .slice(0, 12),
     [countries]
   );
-
-  const maxFunding = Math.max(1, topFundedCountries[0]?.tracked_funding_usd_m || 1);
 
   const annualCapital = useMemo(() => {
     const byYear = new Map<string, { US: number; CN: number; KR: number; OTHER: number; deals: number }>();
@@ -71,6 +85,70 @@ export function InvestmentsPoliciesView({
     }
     return [...byYear.entries()].sort((a, b) => a[0].localeCompare(b[0]));
   }, [investments]);
+
+  const cumulativeCapitalSeries = useMemo(() => {
+    let us = 0;
+    let cn = 0;
+    let kr = 0;
+    let other = 0;
+    const usArr: number[] = [];
+    const cnArr: number[] = [];
+    const krArr: number[] = [];
+    const otherArr: number[] = [];
+    for (const [, v] of annualCapital) {
+      us += Math.round(v.US);
+      cn += Math.round(v.CN);
+      kr += Math.round(v.KR);
+      other += Math.round(v.OTHER);
+      usArr.push(us);
+      cnArr.push(cn);
+      krArr.push(kr);
+      otherArr.push(other);
+    }
+    return [
+      { id: 'US', label: countryName('US'), color: '#1D4ED8', values: usArr },
+      { id: 'CN', label: countryName('CN'), color: '#BE123C', values: cnArr },
+      { id: 'KR', label: countryName('KR'), color: '#0F766E', values: krArr },
+      { id: 'OTHER', label: t('other_regions', 'Other'), color: '#64748B', values: otherArr },
+    ];
+  }, [annualCapital, countryName, t]);
+
+  const roundStageDonut = useMemo(() => {
+    const totals = new Map<string, number>();
+    for (const inv of investments) {
+      const st = normalizeRoundStage(inv.round_type);
+      const val = roundMetric === 'amount' ? (inv.amount_usd_m || 0) : 1;
+      totals.set(st, (totals.get(st) || 0) + val);
+    }
+    const items = [...totals.entries()]
+      .filter(([, v]) => v > 0)
+      .sort((a, b) => b[1] - a[1])
+      .map(([k, v], i) => ({
+        id: k,
+        label: k,
+        value: Math.round(v),
+        color: ROUND_PALETTE[i % ROUND_PALETTE.length],
+      }));
+    const total = items.reduce((acc, x) => acc + x.value, 0);
+    return { items, total };
+  }, [investments, roundMetric]);
+
+  const policiesByYear = useMemo(() => {
+    const map = new Map<string, { US: number; CN: number; EU: number; KRJP: number; OTHER: number }>();
+    const euSet = new Set(['EU', 'GB', 'DE', 'FR', 'IT', 'ES', 'NL', 'SE', 'FI', 'DK', 'PL', 'BE', 'AT', 'CH']);
+    for (const p of policies) {
+      if (!p.year || p.year < 2020 || p.year > 2026) continue;
+      const yr = String(p.year);
+      const row = map.get(yr) || { US: 0, CN: 0, EU: 0, KRJP: 0, OTHER: 0 };
+      if (p.country_code === 'US') row.US += 1;
+      else if (p.country_code === 'CN') row.CN += 1;
+      else if (euSet.has(p.country_code)) row.EU += 1;
+      else if (p.country_code === 'KR' || p.country_code === 'JP') row.KRJP += 1;
+      else row.OTHER += 1;
+      map.set(yr, row);
+    }
+    return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  }, [policies]);
 
   const valuationPoints = useMemo(() => {
     return investments
@@ -201,6 +279,7 @@ export function InvestmentsPoliciesView({
         {(view === 'all' || view === 'stocks') && (
           <StocksSection
             stocks={stocks}
+            locale={locale}
             countryName={countryName}
             formatNumber={formatNumber}
             onLocateStock={onLocateStock}
@@ -210,7 +289,7 @@ export function InvestmentsPoliciesView({
 
         {(view === 'all' || view === 'vc') && (
         <>
-        {/* Capital Analytics: Annual Stacked + Deal vs Valuation Scatter */}
+        {/* Row 1: Annual Capital Stacked + Cumulative Capital Line */}
         <div className="chart-grid-two" style={{ marginBottom: 24 }}>
           <section className="chart-card">
             <div className="chart-head">
@@ -241,6 +320,25 @@ export function InvestmentsPoliciesView({
           <section className="chart-card">
             <div className="chart-head">
               <h2 className="section-heading" style={{ margin: 0 }}>
+                {isKo ? '누적 투자금 추이 (2021–2026)' : 'Cumulative tracked capital (2021–2026)'}
+              </h2>
+            </div>
+            <MultiLineAreaChart
+              labels={annualCapital.map(([yr]) => yr)}
+              series={cumulativeCapitalSeries}
+              formatValue={(n) => formatUSD(n)}
+              formatAxis={(n) => (n >= 1000 ? `$${(n / 1000).toFixed(0)}B` : `$${Math.round(n)}M`)}
+              height={240}
+              ariaLabel={isKo ? '누적 투자금 추이' : 'Cumulative tracked capital'}
+            />
+          </section>
+        </div>
+
+        {/* Row 2: Deal vs Valuation Scatter + Round Stage Donut */}
+        <div className="chart-grid-two" style={{ marginBottom: 24 }}>
+          <section className="chart-card">
+            <div className="chart-head">
+              <h2 className="section-heading" style={{ margin: 0 }}>
                 {t('chart_valuation_scatter', 'Deal size vs valuation ($M)')}
               </h2>
             </div>
@@ -259,56 +357,67 @@ export function InvestmentsPoliciesView({
               ariaLabel={t('chart_valuation_scatter', 'Deal size vs valuation ($M)')}
             />
           </section>
-        </div>
-
-        <div className="chart-grid-two" style={{ marginBottom: 32 }}>
-          <section className="chart-card">
-            <div className="chart-head">
-              <h2 className="section-heading" style={{ margin: 0 }}>
-                {t('capital_by_country', 'Tracked capital by country')}
-              </h2>
-            </div>
-            <div className="bar-list">
-              {topFundedCountries.slice(0, 10).map((c) => (
-                <div key={c.country_code} className="bar-row">
-                  <span>{countryName(c.country_code, c.name_en)}</span>
-                  <div className="bar-track">
-                    <div
-                      className="bar-fill"
-                      style={{
-                        width: `${(c.tracked_funding_usd_m / maxFunding) * 100}%`,
-                        background: '#BE123C',
-                      }}
-                    />
-                  </div>
-                  <span className="num" style={{ textAlign: 'end' }}>
-                    {formatUSD(c.tracked_funding_usd_m)}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </section>
 
           <section className="chart-card">
             <div className="chart-head">
               <h2 className="section-heading" style={{ margin: 0 }}>
-                {t('chart_policies_by_type', 'Policies and standards by type')}
+                {isKo ? '라운드 단계별 투자 비중' : 'Capital by round stage'}
               </h2>
+              <div className="segmented" role="group" aria-label="Round metric">
+                <button
+                  type="button"
+                  className={`seg-btn ${roundMetric === 'amount' ? 'active' : ''}`}
+                  onClick={() => setRoundMetric('amount')}
+                >
+                  {isKo ? '금액' : 'Amount'}
+                </button>
+                <button
+                  type="button"
+                  className={`seg-btn ${roundMetric === 'deals' ? 'active' : ''}`}
+                  onClick={() => setRoundMetric('deals')}
+                >
+                  {isKo ? '건수' : 'Deals'}
+                </button>
+              </div>
             </div>
             <DonutChart
-              items={policyDonutItems}
-              centerValue={String(policies.length)}
-              centerLabel={t('layer_policies', 'Policies')}
-              activeId={polType}
-              onSelect={(id) => {
-                if (id === '__other__') return;
-                setPolType((prev) => (prev === id ? 'ALL' : id));
-                setPolLimit(40);
-              }}
-              ariaLabel={t('chart_policies_by_type', 'Policies and standards by type')}
+              items={roundStageDonut.items}
+              centerValue={roundMetric === 'amount' ? formatUSD(roundStageDonut.total) : String(roundStageDonut.total)}
+              centerLabel={roundMetric === 'amount' ? (isKo ? '누적액' : 'Total') : (isKo ? '라운드' : 'Deals')}
+              formatValue={(n) => (roundMetric === 'amount' ? formatUSD(n) : String(n))}
+              ariaLabel={isKo ? '라운드 단계별 투자 비중' : 'Capital by round stage'}
             />
           </section>
         </div>
+
+        {/* Row 3: Tracked Capital by Country */}
+        <section className="chart-card" style={{ marginBottom: 32 }}>
+          <div className="chart-head">
+            <h2 className="section-heading" style={{ margin: 0 }}>
+              {t('capital_by_country', 'Tracked capital by country')}
+            </h2>
+            <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
+              {isKo ? '클릭하여 아래 표 필터링' : 'Click to filter table'}
+            </span>
+          </div>
+          <HorizontalBarChart
+            items={topFundedCountries.map((c, idx) => ({
+              id: c.country_code,
+              badge: String(idx + 1),
+              label: countryName(c.country_code, c.name_en),
+              value: c.tracked_funding_usd_m,
+              color: '#BE123C',
+            }))}
+            formatValue={(n) => formatUSD(n)}
+            defaultColor="#BE123C"
+            activeId={invCountry}
+            onBarClick={(cc) => {
+              setInvCountry((prev) => (prev === cc ? 'ALL' : cc));
+              setInvLimit(50);
+            }}
+            ariaLabel={t('capital_by_country', 'Tracked capital by country')}
+          />
+        </section>
 
         <section>
           <div className="filter-bar" style={{ justifyContent: 'space-between' }}>
@@ -392,6 +501,49 @@ export function InvestmentsPoliciesView({
 
         {(view === 'all' || view === 'policies') && (
         <section>
+          <div className="chart-grid-two" style={{ marginBottom: 24 }}>
+            <section className="chart-card">
+              <div className="chart-head">
+                <h2 className="section-heading" style={{ margin: 0 }}>
+                  {isKo ? '연도별 정책·표준 발표 추이 (2020–2026)' : 'Annual policy & standard releases (2020–2026)'}
+                </h2>
+              </div>
+              <StackedColumnChart
+                categories={policiesByYear.map(([yr]) => ({ id: yr, label: yr }))}
+                series={[
+                  { id: 'US', label: countryName('US'), color: '#1D4ED8', values: policiesByYear.map(([, v]) => v.US) },
+                  { id: 'CN', label: countryName('CN'), color: '#BE123C', values: policiesByYear.map(([, v]) => v.CN) },
+                  { id: 'EU', label: isKo ? '유럽' : 'Europe', color: '#4338CA', values: policiesByYear.map(([, v]) => v.EU) },
+                  { id: 'KRJP', label: isKo ? '한·일' : 'KR / JP', color: '#0F766E', values: policiesByYear.map(([, v]) => v.KRJP) },
+                  { id: 'OTHER', label: t('other_regions', 'Other'), color: '#64748B', values: policiesByYear.map(([, v]) => v.OTHER) },
+                ]}
+                totalLabel={t('total_label', 'Total')}
+                height={226}
+                ariaLabel={isKo ? '연도별 정책·표준 발표 추이' : 'Annual policy and standard releases'}
+              />
+            </section>
+
+            <section className="chart-card">
+              <div className="chart-head">
+                <h2 className="section-heading" style={{ margin: 0 }}>
+                  {t('chart_policies_by_type', 'Policies and standards by type')}
+                </h2>
+              </div>
+              <DonutChart
+                items={policyDonutItems}
+                centerValue={String(policies.length)}
+                centerLabel={t('layer_policies', 'Policies')}
+                activeId={polType}
+                onSelect={(id) => {
+                  if (id === '__other__') return;
+                  setPolType((prev) => (prev === id ? 'ALL' : id));
+                  setPolLimit(40);
+                }}
+                ariaLabel={t('chart_policies_by_type', 'Policies and standards by type')}
+              />
+            </section>
+          </div>
+
           <div className="filter-bar" style={{ justifyContent: 'space-between' }}>
             <h2 className="section-heading" style={{ margin: 0 }}>
               {t('policies_standards', 'Policies and ISO standards')} ({filteredPolicies.length})

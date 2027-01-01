@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import type { OpenSourceRecord, OssGraphDataset, PaperRecord, SoftwareStackDataset } from '../types/data';
 import { downloadCsv } from '../utils/exportData';
-import { DonutChart, StackedColumnChart } from './Charts';
+import { DonutChart, HorizontalBarChart, ScatterPlotChart, StackedColumnChart } from './Charts';
 
 const OSS_CAT_COLOR: Record<string, string> = {
   simulation_rl: '#1D4ED8',
@@ -77,6 +77,8 @@ export function OpenSourceView({
   const [onlyWithPaper, setOnlyWithPaper] = useState(false);
   const [limit, setLimit] = useState(48);
   const [catMetric, setCatMetric] = useState<'repos' | 'stars'>('repos');
+  const [stackChartMode, setStackChartMode] = useState<'layer' | 'license'>('layer');
+  const [swLayerFilter, setSwLayerFilter] = useState('ALL');
 
   const [relFilter, setRelFilter] = useState<string>('ALL');
   const [graphQuery, setGraphQuery] = useState('');
@@ -189,6 +191,7 @@ export function OpenSourceView({
       if (cat !== 'ALL' && r.category !== cat) return false;
       if (countryFilter !== 'ALL' && r.country_code !== countryFilter) return false;
       if (techFilter !== 'ALL' && !(r.tech_stack || []).includes(techFilter)) return false;
+      if (swLayerFilter !== 'ALL' && r.sw_layer !== swLayerFilter) return false;
       if (onlyWithPaper && (!r.paper_urls || r.paper_urls.length === 0)) return false;
       if (
         q &&
@@ -205,7 +208,62 @@ export function OpenSourceView({
       if (sortBy === 'name') return a.name.localeCompare(b.name);
       return (b.stars ?? 0) - (a.stars ?? 0);
     });
-  }, [repos, cat, countryFilter, techFilter, onlyWithPaper, sortBy, query, countryName]);
+  }, [repos, cat, countryFilter, techFilter, swLayerFilter, onlyWithPaper, sortBy, query, countryName]);
+
+  const isKo = locale.startsWith('ko');
+  const swLayerOrLicenseItems = useMemo(() => {
+    if (stackChartMode === 'layer') {
+      const counts = new Map<string, number>();
+      for (const r of repos) {
+        if (r.sw_layer) counts.set(r.sw_layer, (counts.get(r.sw_layer) || 0) + 1);
+      }
+      const palette = ['#1D4ED8', '#0F766E', '#6D28D9', '#C2410C', '#B45309', '#BE123C', '#0284C7', '#475569'];
+      return softwareStack.layers.map((l, i) => ({
+        id: l.id,
+        badge: l.code,
+        label: isKo ? l.name_ko : l.name_en,
+        value: counts.get(l.id) || 0,
+        color: palette[i % palette.length],
+      }));
+    }
+    const counts = new Map<string, number>();
+    for (const r of repos) {
+      const raw = (r.license || '').trim();
+      const norm =
+        !raw || raw.toLowerCase().includes('see repo') || raw.toLowerCase().includes('check repo')
+          ? 'Other / See repo'
+          : raw.toLowerCase().includes('custom')
+            ? 'Custom'
+            : raw;
+      counts.set(norm, (counts.get(norm) || 0) + 1);
+    }
+    return [...counts.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 8)
+      .map(([k, v]) => ({
+        id: k,
+        label: k,
+        value: v,
+        color: k === 'Apache-2.0' ? '#1D4ED8' : k === 'MIT' ? '#0F766E' : '#64748B',
+      }));
+  }, [repos, softwareStack.layers, stackChartMode, isKo]);
+
+  const repoScatterPoints = useMemo(() => {
+    return [...repos]
+      .filter((r) => (r.stars || 0) > 0 && (r.forks || 0) > 0)
+      .sort((a, b) => (b.stars || 0) - (a.stars || 0))
+      .slice(0, 80)
+      .map((r) => ({
+        id: r.id,
+        label: r.name,
+        sublabel: `${r.org} · ${countryName(r.country_code)}`,
+        x: r.stars as number,
+        y: r.forks as number,
+        color: OSS_CAT_COLOR[r.category] || '#64748B',
+        group: r.category,
+        meta: `${r.license} · ${r.language || ''}`,
+      }));
+  }, [repos, countryName]);
 
   const jumpToTech = (tag: string) => {
     setTechFilter((prev) => (prev === tag && viewMode === 'directory' ? 'ALL' : tag));
@@ -213,7 +271,6 @@ export function OpenSourceView({
     setLimit(48);
   };
 
-  const isKo = locale.startsWith('ko');
   const topTechTags = softwareStack.tech_counts.slice(0, 18);
   const maxTechCount = Math.max(1, topTechTags[0]?.count || 1);
 
@@ -703,6 +760,75 @@ export function OpenSourceView({
                 setLimit(48);
               }}
               ariaLabel={t('chart_oss_by_country', 'Top countries by repositories')}
+            />
+          </section>
+        </div>
+
+        <div className="chart-grid-two" style={{ marginBottom: 24 }}>
+          <section className="chart-card">
+            <div className="chart-head">
+              <h2 className="section-heading" style={{ margin: 0 }}>
+                {stackChartMode === 'layer'
+                  ? (isKo ? '소프트웨어 스택 레이어 분포 (L0–L7)' : 'Software stack layers (L0–L7)')
+                  : (isKo ? '오픈소스 라이선스 분포' : 'License distribution')}
+              </h2>
+              <div className="segmented" role="group" aria-label="Stack or license">
+                <button
+                  type="button"
+                  className={`seg-btn ${stackChartMode === 'layer' ? 'active' : ''}`}
+                  onClick={() => setStackChartMode('layer')}
+                >
+                  {isKo ? 'SW 스택' : 'SW Stack'}
+                </button>
+                <button
+                  type="button"
+                  className={`seg-btn ${stackChartMode === 'license' ? 'active' : ''}`}
+                  onClick={() => setStackChartMode('license')}
+                >
+                  {isKo ? '라이선스' : 'License'}
+                </button>
+              </div>
+            </div>
+            <HorizontalBarChart
+              items={swLayerOrLicenseItems}
+              activeId={stackChartMode === 'layer' ? swLayerFilter : null}
+              onBarClick={
+                stackChartMode === 'layer'
+                  ? (id) => {
+                      setSwLayerFilter((prev) => (prev === id ? 'ALL' : id));
+                      setLimit(48);
+                    }
+                  : undefined
+              }
+              ariaLabel={stackChartMode === 'layer' ? 'Software stack layers' : 'License distribution'}
+            />
+          </section>
+
+          <section className="chart-card">
+            <div className="chart-head">
+              <h2 className="section-heading" style={{ margin: 0 }}>
+                {isKo ? '저장소 인기도 (Stars vs Forks)' : 'Repository popularity: Stars vs Forks'}
+              </h2>
+              <span className="num" style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
+                Top {repoScatterPoints.length}
+              </span>
+            </div>
+            <ScatterPlotChart
+              points={repoScatterPoints}
+              xLabel="GitHub Stars"
+              yLabel="Forks"
+              legend={CATEGORIES.filter((c) => c.id !== 'ALL').map((c) => ({
+                id: c.id,
+                label: t(c.key, c.fallback),
+                color: OSS_CAT_COLOR[c.id] || '#64748B',
+              }))}
+              height={252}
+              clickHint={t('click_dot_to_locate', 'Click point to locate on map')}
+              onPointClick={(id) => {
+                const found = repoById.get(id);
+                if (found) onLocate(found);
+              }}
+              ariaLabel={isKo ? '저장소 인기도' : 'Repository popularity'}
             />
           </section>
         </div>

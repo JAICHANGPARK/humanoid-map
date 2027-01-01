@@ -37,6 +37,8 @@ interface MultiLineAreaChartProps {
   activeSeriesIds?: string[];
   onToggleSeries?: (id: string) => void;
   ariaLabel?: string;
+  minZero?: boolean;
+  referenceLine?: { value: number; label?: string };
 }
 
 export function MultiLineAreaChart({
@@ -48,6 +50,8 @@ export function MultiLineAreaChart({
   activeSeriesIds,
   onToggleSeries,
   ariaLabel = 'Line chart',
+  minZero = true,
+  referenceLine,
 }: MultiLineAreaChartProps) {
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
   const [hidden, setHidden] = useState<Record<string, boolean>>({});
@@ -76,19 +80,38 @@ export function MultiLineAreaChart({
   const plotW = width - padL - padR;
   const plotH = height - padT - padB;
 
-  const maxVal = useMemo(() => {
-    let m = 0;
+  const { minVal, maxVal } = useMemo(() => {
+    let rawMin = Infinity;
+    let rawMax = -Infinity;
     for (const s of visibleSeries) {
-      for (const v of s.values) if (v > m) m = v;
+      for (const v of s.values) {
+        if (v < rawMin) rawMin = v;
+        if (v > rawMax) rawMax = v;
+      }
     }
-    return niceMax(m);
-  }, [visibleSeries]);
+    if (referenceLine) {
+      if (referenceLine.value < rawMin) rawMin = referenceLine.value;
+      if (referenceLine.value > rawMax) rawMax = referenceLine.value;
+    }
+    if (!Number.isFinite(rawMin) || !Number.isFinite(rawMax)) {
+      return { minVal: 0, maxVal: 10 };
+    }
+    if (minZero) {
+      return { minVal: 0, maxVal: niceMax(Math.max(1, rawMax)) };
+    }
+    const span = Math.max(1, rawMax - rawMin);
+    const pad = span * 0.08;
+    const lo = Math.floor((rawMin - pad) / 5) * 5;
+    const hi = Math.ceil((rawMax + pad) / 5) * 5;
+    return { minVal: lo, maxVal: hi <= lo ? lo + 10 : hi };
+  }, [visibleSeries, minZero, referenceLine]);
 
   const xOf = (i: number) =>
     labels.length <= 1 ? padL + plotW / 2 : padL + (i / (labels.length - 1)) * plotW;
-  const yOf = (v: number) => padT + plotH - (Math.max(0, v) / maxVal) * plotH;
+  const yOf = (v: number) =>
+    padT + plotH - ((v - minVal) / Math.max(1e-6, maxVal - minVal)) * plotH;
 
-  const ticks = [0, 0.25, 0.5, 0.75, 1].map((t) => maxVal * t);
+  const ticks = [0, 0.25, 0.5, 0.75, 1].map((t) => minVal + (maxVal - minVal) * t);
   const stepX = labels.length > 10 ? 2 : 1;
 
   const tooltipLeftPct =
@@ -167,6 +190,33 @@ export function MultiLineAreaChart({
               </text>
             );
           })}
+
+          {/* Optional reference line */}
+          {referenceLine && referenceLine.value >= minVal && referenceLine.value <= maxVal && (
+            <g>
+              <line
+                x1={padL}
+                y1={yOf(referenceLine.value)}
+                x2={width - padR}
+                y2={yOf(referenceLine.value)}
+                stroke="var(--text-muted)"
+                strokeWidth="1.2"
+                strokeDasharray="4 3"
+                strokeOpacity="0.6"
+              />
+              {referenceLine.label && (
+                <text
+                  x={width - padR - 2}
+                  y={yOf(referenceLine.value) - 4}
+                  textAnchor="end"
+                  className="chart-axis-text"
+                  style={{ fontWeight: 600 }}
+                >
+                  {referenceLine.label}
+                </text>
+              )}
+            </g>
+          )}
 
           {/* Area fills + lines */}
           {visibleSeries.map((s) => {
@@ -468,10 +518,20 @@ export function ScatterPlotChart({
     const rawMinY = Math.min(...ys);
     const rawMaxY = Math.max(...ys);
     return {
-      minX: rawMinX > 0 && rawMinX < rawMaxX * 0.25 ? 0 : Math.floor(rawMinX * 0.9),
-      maxX: niceMax(rawMaxX * 1.05),
-      minY: rawMinY > 0 && rawMinY < rawMaxY * 0.25 ? 0 : Math.floor(rawMinY * 0.9),
-      maxY: niceMax(rawMaxY * 1.05),
+      minX:
+        rawMinX < 0
+          ? -niceMax(Math.abs(rawMinX) * 1.05)
+          : rawMinX > 0 && rawMinX < rawMaxX * 0.25
+            ? 0
+            : Math.floor(rawMinX * 0.9),
+      maxX: rawMaxX <= 0 ? 0 : niceMax(rawMaxX * 1.05),
+      minY:
+        rawMinY < 0
+          ? -niceMax(Math.abs(rawMinY) * 1.05)
+          : rawMinY > 0 && rawMinY < rawMaxY * 0.25
+            ? 0
+            : Math.floor(rawMinY * 0.9),
+      maxY: rawMaxY <= 0 ? 0 : niceMax(rawMaxY * 1.05),
     };
   }, [points]);
 
@@ -566,6 +626,18 @@ export function ScatterPlotChart({
           >
             {yLabel}
           </text>
+
+          {/* Zero baseline when Y spans negative and positive */}
+          {minY < 0 && maxY > 0 && (
+            <line
+              x1={padL}
+              y1={yOf(0)}
+              x2={width - padR}
+              y2={yOf(0)}
+              stroke="var(--border-strong)"
+              strokeWidth="1.2"
+            />
+          )}
 
           {/* Points */}
           {visiblePoints.map((pt) => {
@@ -961,6 +1033,161 @@ export function RadarProfileChart({
           <span>{axes.map((a) => `${a.label} ${Math.round(a.value)}`).join(' · ')}</span>
         )}
       </div>
+    </div>
+  );
+}
+
+/* =========================================================
+ * 6. DivergingBarChart
+ * ========================================================= */
+export interface DivergingBarItem {
+  id: string;
+  label: string;
+  sublabel?: string;
+  value: number;
+  meta?: string;
+}
+
+interface DivergingBarChartProps {
+  items: DivergingBarItem[];
+  formatValue?: (n: number) => string;
+  positiveColor?: string;
+  negativeColor?: string;
+  onBarClick?: (id: string) => void;
+  ariaLabel?: string;
+}
+
+export function DivergingBarChart({
+  items,
+  formatValue = (n) => `${n >= 0 ? '+' : ''}${n.toFixed(1)}%`,
+  positiveColor = '#0F766E',
+  negativeColor = '#BE123C',
+  onBarClick,
+  ariaLabel = 'Diverging bar chart',
+}: DivergingBarChartProps) {
+  const maxAbs = useMemo(
+    () => Math.max(1, ...items.map((it) => Math.abs(it.value))),
+    [items]
+  );
+
+  return (
+    <div className="divbar-list" role="list" aria-label={ariaLabel}>
+      {items.map((it) => {
+        const isPos = it.value >= 0;
+        const pct = Math.max(2, Math.min(100, (Math.abs(it.value) / maxAbs) * 100));
+        const fill = isPos ? positiveColor : negativeColor;
+        return (
+          <button
+            key={it.id}
+            type="button"
+            role="listitem"
+            className={`divbar-row ${onBarClick ? 'clickable' : ''}`}
+            onClick={() => onBarClick?.(it.id)}
+            title={it.meta ? `${it.label}${it.sublabel ? ` (${it.sublabel})` : ''}: ${formatValue(it.value)} · ${it.meta}` : `${it.label}: ${formatValue(it.value)}`}
+          >
+            <span className="divbar-label">
+              <strong>{it.label}</strong>
+              {it.sublabel && <span className="divbar-sub">{it.sublabel}</span>}
+            </span>
+            <span className="divbar-track">
+              <span className="divbar-half left">
+                {!isPos && (
+                  <span
+                    className="divbar-fill neg"
+                    style={{ width: `${pct}%`, background: fill }}
+                  />
+                )}
+              </span>
+              <span className="divbar-zero" aria-hidden="true" />
+              <span className="divbar-half right">
+                {isPos && (
+                  <span
+                    className="divbar-fill pos"
+                    style={{ width: `${pct}%`, background: fill }}
+                  />
+                )}
+              </span>
+            </span>
+            <span
+              className="divbar-val num"
+              style={{ color: fill }}
+            >
+              {formatValue(it.value)}
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/* =========================================================
+ * 7. HorizontalBarChart
+ * ========================================================= */
+export interface HorizontalBarItem {
+  id: string;
+  label: string;
+  sublabel?: string;
+  value: number;
+  color?: string;
+  badge?: string;
+}
+
+interface HorizontalBarChartProps {
+  items: HorizontalBarItem[];
+  formatValue?: (n: number) => string;
+  defaultColor?: string;
+  activeId?: string | null;
+  onBarClick?: (id: string) => void;
+  ariaLabel?: string;
+}
+
+export function HorizontalBarChart({
+  items,
+  formatValue = (n) => n.toLocaleString(),
+  defaultColor = '#1D4ED8',
+  activeId = null,
+  onBarClick,
+  ariaLabel = 'Horizontal bar chart',
+}: HorizontalBarChartProps) {
+  const maxVal = useMemo(
+    () => Math.max(1, ...items.map((it) => Math.max(0, it.value))),
+    [items]
+  );
+
+  return (
+    <div className="hbar-list" role="list" aria-label={ariaLabel}>
+      {items.map((it) => {
+        const pct = it.value > 0 ? Math.max(2, (it.value / maxVal) * 100) : 0;
+        const isActive = activeId !== null && activeId !== 'ALL' && activeId === it.id;
+        const isDim = activeId !== null && activeId !== 'ALL' && activeId !== it.id;
+        return (
+          <button
+            key={it.id}
+            type="button"
+            role="listitem"
+            className={`hbar-row ${isActive ? 'active' : ''} ${onBarClick ? 'clickable' : ''}`}
+            style={{ opacity: isDim ? 0.5 : 1 }}
+            onClick={() => onBarClick?.(it.id)}
+            title={`${it.label}${it.sublabel ? ` (${it.sublabel})` : ''}: ${formatValue(it.value)}`}
+          >
+            <span className="hbar-label">
+              {it.badge && <span className="hbar-badge num">{it.badge}</span>}
+              <span className="hbar-label-text">
+                <strong>{it.label}</strong>
+                {it.sublabel && <span className="hbar-sub">{it.sublabel}</span>}
+              </span>
+            </span>
+            <span className="hbar-track">
+              <span
+                className="hbar-fill"
+                style={{ width: `${pct}%`, background: it.color || defaultColor }}
+              />
+            </span>
+            <span className="hbar-val num">{formatValue(it.value)}</span>
+          </button>
+        );
+      })}
     </div>
   );
 }

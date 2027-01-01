@@ -3013,6 +3013,224 @@ table.editorial-table tbody tr:hover td {
   color: var(--text);
 }
 
+/* Diverging Bar Chart */
+.divbar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.divbar-row {
+  display: grid;
+  grid-template-columns: minmax(98px, 148px) minmax(0, 1fr) 62px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 5px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font-size: 12.5px;
+  text-align: start;
+  transition: background-color 130ms ease, border-color 130ms ease;
+}
+
+.divbar-row.clickable {
+  cursor: pointer;
+}
+
+.divbar-row.clickable:hover {
+  background: var(--surface-subtle);
+  border-color: var(--border);
+}
+
+.divbar-label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.divbar-label strong {
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.divbar-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.divbar-track {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  align-items: center;
+  height: 14px;
+  background: var(--surface-subtle);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.divbar-half {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  min-width: 0;
+}
+
+.divbar-half.left {
+  justify-content: flex-end;
+}
+
+.divbar-half.right {
+  justify-content: flex-start;
+}
+
+.divbar-zero {
+  width: 1px;
+  height: 100%;
+  background: var(--border-strong);
+}
+
+.divbar-fill {
+  height: 100%;
+  opacity: 0.9;
+  transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.divbar-fill.neg {
+  border-radius: 2px 0 0 2px;
+}
+
+.divbar-fill.pos {
+  border-radius: 0 2px 2px 0;
+}
+
+.divbar-val {
+  text-align: end;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+/* Horizontal Ranked Bar Chart */
+.hbar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.hbar-row {
+  display: grid;
+  grid-template-columns: minmax(112px, 185px) minmax(0, 1fr) 56px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 5px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font-size: 12.5px;
+  text-align: start;
+  transition: background-color 130ms ease, border-color 130ms ease, opacity 130ms ease;
+}
+
+.hbar-row.clickable {
+  cursor: pointer;
+}
+
+.hbar-row.clickable:hover,
+.hbar-row.active {
+  background: var(--surface-subtle);
+  border-color: var(--border-strong);
+}
+
+.hbar-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.hbar-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.hbar-label-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.hbar-label-text strong {
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hbar-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hbar-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  overflow: hidden;
+}
+
+.hbar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hbar-val {
+  text-align: end;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .divbar-row {
+    grid-template-columns: minmax(80px, 112px) minmax(0, 1fr) 54px;
+    gap: 7px;
+    padding: 4px 5px;
+  }
+  .hbar-row {
+    grid-template-columns: minmax(90px, 130px) minmax(0, 1fr) 46px;
+    gap: 7px;
+    padding: 4px 5px;
+  }
+}
+
 @media (max-width: 960px) {
   .chart-grid-two {
     grid-template-columns: 1fr;

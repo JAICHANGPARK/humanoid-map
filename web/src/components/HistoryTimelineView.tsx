@@ -13,6 +13,7 @@ import {
   Table2,
 } from 'lucide-react';
 import type { TimelineDataset, TimelineEvent } from '../types/data';
+import { MultiLineAreaChart } from './Charts';
 
 interface HistoryTimelineViewProps {
   timeline: TimelineDataset;
@@ -106,6 +107,15 @@ export function HistoryTimelineView({
   const [countryFilter, setCountryFilter] = useState<string>('ALL');
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('ALL');
   const [raceMetric, setRaceMetric] = useState<RaceMetric>('cumulative_robots');
+  const [growthRange, setGrowthRange] = useState<'recent' | 'all'>('recent');
+
+  const growthSnapshots = useMemo(
+    () =>
+      growthRange === 'recent'
+        ? snapshots.filter((s) => s.year >= 2010)
+        : snapshots,
+    [snapshots, growthRange]
+  );
 
   const landPaths = useMemo(() => {
     const topo = worldAtlasRaw as unknown as Topology<{ countries: GeometryCollection }>;
@@ -571,6 +581,59 @@ export function HistoryTimelineView({
                 )}
               </section>
             </div>
+
+            {/* Cumulative Ecosystem Growth Curve */}
+            <section className="chart-card" style={{ marginTop: 22 }}>
+              <div className="chart-head">
+                <h3 className="section-heading" style={{ margin: 0 }}>
+                  {isKo
+                    ? `누적 생태계 성장 곡선 (${growthRange === 'recent' ? '2010' : timeline.min_year}–${timeline.max_year})`
+                    : `Cumulative ecosystem growth (${growthRange === 'recent' ? '2010' : timeline.min_year}–${timeline.max_year})`}
+                </h3>
+                <div className="segmented" role="group" aria-label="Growth timeframe">
+                  <button
+                    type="button"
+                    className={`seg-btn ${growthRange === 'recent' ? 'active' : ''}`}
+                    onClick={() => setGrowthRange('recent')}
+                  >
+                    2010–{timeline.max_year}
+                  </button>
+                  <button
+                    type="button"
+                    className={`seg-btn ${growthRange === 'all' ? 'active' : ''}`}
+                    onClick={() => setGrowthRange('all')}
+                  >
+                    {timeline.min_year}–{timeline.max_year}
+                  </button>
+                </div>
+              </div>
+              <MultiLineAreaChart
+                labels={growthSnapshots.map((s) => String(s.year))}
+                series={[
+                  {
+                    id: 'robots',
+                    label: t('layer_robots', 'Robots'),
+                    color: '#C2410C',
+                    values: growthSnapshots.map((s) => s.cumulative_robots),
+                  },
+                  {
+                    id: 'companies',
+                    label: isKo ? '기업 수' : 'Companies',
+                    color: '#0F766E',
+                    values: growthSnapshots.map((s) => s.cumulative_companies),
+                  },
+                  {
+                    id: 'events',
+                    label: t('milestones_in_year', 'Milestones'),
+                    color: '#1D4ED8',
+                    values: growthSnapshots.map((s) => s.cumulative_events),
+                  },
+                ]}
+                formatValue={(n) => formatNumber(n)}
+                height={240}
+                ariaLabel={isKo ? '누적 생태계 성장 곡선' : 'Cumulative ecosystem growth'}
+              />
+            </section>
 
             {/* Active Year Spotlight Events */}
             <section style={{ marginTop: 22 }}>

@@ -2,13 +2,25 @@ import { useEffect, useMemo, useState } from 'react';
 import { Download, ExternalLink, Search } from 'lucide-react';
 import type { NewsRecord } from '../types/data';
 import { downloadCsv, downloadJson } from '../utils/exportData';
+import { DonutChart, StackedColumnChart } from './Charts';
 
 interface NewsViewProps {
   news: NewsRecord[];
+  locale?: string;
   countryName: (cc: string, fallbackEn?: string) => string;
   formatNumber: (n: number) => string;
   t: (key: string, fallback?: string) => string;
 }
+
+const NEWS_CAT_COLOR: Record<string, string> = {
+  product_launch: '#1D4ED8',
+  policy_safety: '#4338CA',
+  research_ai: '#6D28D9',
+  industry_deployment: '#0F766E',
+  funding_market: '#C2410C',
+};
+
+const NEWS_DONUT_PALETTE = ['#1D4ED8', '#0F766E', '#6D28D9', '#C2410C', '#B45309', '#BE123C', '#0284C7', '#64748B'];
 
 const LANG_LABELS: Record<string, string> = {
   ALL: 'All',
@@ -59,7 +71,8 @@ function NewsCoverImage({
   );
 }
 
-export function NewsView({ news, countryName, formatNumber, t }: NewsViewProps) {
+export function NewsView({ news, locale = 'en', countryName, formatNumber, t }: NewsViewProps) {
+  const isKo = locale.startsWith('ko');
   const [query, setQuery] = useState('');
   const [lang, setLang] = useState('ALL');
   const [cat, setCat] = useState('ALL');
@@ -67,6 +80,8 @@ export function NewsView({ news, countryName, formatNumber, t }: NewsViewProps) 
   const [feedType, setFeedType] = useState('ALL');
   const [onlyWithImages, setOnlyWithImages] = useState(false);
   const [limit, setLimit] = useState(40);
+  const [trendMode, setTrendMode] = useState<'14d' | 'monthly'>('14d');
+  const [donutMode, setDonutMode] = useState<'category' | 'language' | 'country'>('category');
 
   const publishers = useMemo(
     () => Array.from(new Set(news.map((n) => n.source_name))).sort((a, b) => a.localeCompare(b)),
@@ -120,6 +135,76 @@ export function NewsView({ news, countryName, formatNumber, t }: NewsViewProps) 
     const found = CAT_META.find((m) => m.id === c);
     return found ? t(found.key, found.fallback) : c;
   };
+
+  const newsTrendBuckets = useMemo(() => {
+    const cats = ['product_launch', 'policy_safety', 'research_ai', 'industry_deployment', 'funding_market'];
+    const map = new Map<string, Record<string, number>>();
+    for (const n of news) {
+      const ds = (n.published_at || '').slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(ds)) continue;
+      const key = trendMode === '14d' ? ds : ds.slice(0, 7);
+      const bucket = map.get(key) || {
+        product_launch: 0,
+        policy_safety: 0,
+        research_ai: 0,
+        industry_deployment: 0,
+        funding_market: 0,
+      };
+      if (cats.includes(n.category)) bucket[n.category] += 1;
+      map.set(key, bucket);
+    }
+    const sorted = [...map.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+    const sliced = trendMode === '14d' ? sorted.slice(-14) : sorted.slice(-12);
+    return sliced.map(([k, v]) => ({
+      id: k,
+      label: trendMode === '14d' ? k.slice(5).replace('-', '/') : k.slice(2),
+      sublabel: k,
+      values: v,
+    }));
+  }, [news, trendMode]);
+
+  const newsDonutItems = useMemo(() => {
+    const counts = new Map<string, number>();
+    if (donutMode === 'category') {
+      for (const n of news) counts.set(n.category, (counts.get(n.category) || 0) + 1);
+      return [...counts.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .map(([k, v]) => ({
+          id: k,
+          label: catLabel(k),
+          value: v,
+          color: NEWS_CAT_COLOR[k] || '#64748B',
+        }));
+    }
+    if (donutMode === 'language') {
+      for (const n of news) counts.set(n.language, (counts.get(n.language) || 0) + 1);
+      return [...counts.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .map(([k, v], i) => ({
+          id: k,
+          label: LANG_LABELS[k] || k,
+          value: v,
+          color: NEWS_DONUT_PALETTE[i % NEWS_DONUT_PALETTE.length],
+        }));
+    }
+    for (const n of news) {
+      const cc = n.country_code || 'OTHER';
+      counts.set(cc, (counts.get(cc) || 0) + 1);
+    }
+    const entries = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+    const top = entries.slice(0, 7);
+    const rest = entries.slice(7).reduce((s, [, v]) => s + v, 0);
+    const items = top.map(([k, v], i) => ({
+      id: k,
+      label: k === 'OTHER' ? (isKo ? '기타' : 'Other') : countryName(k),
+      value: v,
+      color: NEWS_DONUT_PALETTE[i % NEWS_DONUT_PALETTE.length],
+    }));
+    if (rest > 0) {
+      items.push({ id: '__other__', label: isKo ? '기타' : 'Other', value: rest, color: '#64748B' });
+    }
+    return items;
+  }, [news, donutMode, isKo, countryName]);
 
   return (
     <div className="page-scroll">
@@ -228,6 +313,98 @@ export function NewsView({ news, countryName, formatNumber, t }: NewsViewProps) 
             />
             <span>{t('with_images', 'With images')}</span>
           </label>
+        </div>
+
+        {/* News Analytics: Coverage Volume + Category/Language/Country Donut */}
+        <div className="chart-grid-two" style={{ marginBottom: 26 }}>
+          <section className="chart-card">
+            <div className="chart-head">
+              <h2 className="section-heading" style={{ margin: 0 }}>
+                {isKo ? '뉴스 보도량 추이' : 'News coverage volume'}
+              </h2>
+              <div className="segmented" role="group" aria-label="Coverage timeframe">
+                <button
+                  type="button"
+                  className={`seg-btn ${trendMode === '14d' ? 'active' : ''}`}
+                  onClick={() => setTrendMode('14d')}
+                >
+                  {isKo ? '최근 14일' : '14D'}
+                </button>
+                <button
+                  type="button"
+                  className={`seg-btn ${trendMode === 'monthly' ? 'active' : ''}`}
+                  onClick={() => setTrendMode('monthly')}
+                >
+                  {isKo ? '월별' : 'Monthly'}
+                </button>
+              </div>
+            </div>
+            <StackedColumnChart
+              categories={newsTrendBuckets.map((b) => ({
+                id: b.id,
+                label: b.label,
+                sublabel: b.sublabel,
+              }))}
+              series={[
+                { id: 'product_launch', label: catLabel('product_launch'), color: NEWS_CAT_COLOR.product_launch, values: newsTrendBuckets.map((b) => b.values.product_launch) },
+                { id: 'policy_safety', label: catLabel('policy_safety'), color: NEWS_CAT_COLOR.policy_safety, values: newsTrendBuckets.map((b) => b.values.policy_safety) },
+                { id: 'research_ai', label: catLabel('research_ai'), color: NEWS_CAT_COLOR.research_ai, values: newsTrendBuckets.map((b) => b.values.research_ai) },
+                { id: 'industry_deployment', label: catLabel('industry_deployment'), color: NEWS_CAT_COLOR.industry_deployment, values: newsTrendBuckets.map((b) => b.values.industry_deployment) },
+                { id: 'funding_market', label: catLabel('funding_market'), color: NEWS_CAT_COLOR.funding_market, values: newsTrendBuckets.map((b) => b.values.funding_market) },
+              ]}
+              totalLabel={t('total_label', 'Total')}
+              height={226}
+              ariaLabel={isKo ? '뉴스 보도량 추이' : 'News coverage volume'}
+            />
+          </section>
+
+          <section className="chart-card">
+            <div className="chart-head">
+              <h2 className="section-heading" style={{ margin: 0 }}>
+                {isKo ? '뉴스 구성' : 'News breakdown'}
+              </h2>
+              <div className="segmented" role="group" aria-label="News breakdown">
+                <button
+                  type="button"
+                  className={`seg-btn ${donutMode === 'category' ? 'active' : ''}`}
+                  onClick={() => setDonutMode('category')}
+                >
+                  {isKo ? '카테고리' : 'Category'}
+                </button>
+                <button
+                  type="button"
+                  className={`seg-btn ${donutMode === 'language' ? 'active' : ''}`}
+                  onClick={() => setDonutMode('language')}
+                >
+                  {isKo ? '언어' : 'Language'}
+                </button>
+                <button
+                  type="button"
+                  className={`seg-btn ${donutMode === 'country' ? 'active' : ''}`}
+                  onClick={() => setDonutMode('country')}
+                >
+                  {isKo ? '국가' : 'Country'}
+                </button>
+              </div>
+            </div>
+            <DonutChart
+              items={newsDonutItems}
+              centerValue={formatNumber(news.length)}
+              centerLabel={isKo ? '기사' : 'Articles'}
+              activeId={donutMode === 'category' ? cat : donutMode === 'language' ? lang : null}
+              onSelect={(id) => {
+                if (id === '__other__' || id === 'OTHER') return;
+                if (donutMode === 'category') {
+                  setCat((prev) => (prev === id ? 'ALL' : id));
+                  setLimit(40);
+                } else if (donutMode === 'language') {
+                  setLang((prev) => (prev === id ? 'ALL' : id));
+                  setLimit(40);
+                }
+              }}
+              ariaLabel={isKo ? '뉴스 구성' : 'News breakdown'}
+            />
+          </section>
         </div>
 
         {/* Featured Visual Stories (Top 6 with verified photography) */}

@@ -285,6 +285,7 @@ export function App() {
             trends={data.trends}
             repos={data.opensource}
             graphNodeIds={data.ossGraph.nodes.map((n) => n.id)}
+            locale={locale}
             onOpenRepoInGraph={(repoId) => {
               setFocusedRepoId(repoId);
               setActiveTab('opensource');
@@ -340,6 +341,7 @@ export function App() {
             investments={data.investments}
             policies={data.policies}
             stocks={data.stocks}
+            locale={locale}
             onLocatePolicy={(p) =>
               jumpToMap({
                 layer: 'policy',
@@ -368,6 +370,7 @@ export function App() {
         {activeTab === 'news' && (
           <NewsView
             news={data.news}
+            locale={locale}
             countryName={countryName}
             formatNumber={formatNumber}
             t={t}

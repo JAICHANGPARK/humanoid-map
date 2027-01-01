@@ -135,6 +135,7 @@ export function RobotsMarketView({
   formFactorLabel,
   stageLabel,
 }: RobotsMarketViewProps) {
+  const isKo = locale.startsWith('ko');
   const [compCountry, setCompCountry] = useState('ALL');
   const [compType, setCompType] = useState('ALL');
   const [compQuery, setCompQuery] = useState('');
@@ -219,6 +220,45 @@ export function RobotsMarketView({
       map.set(r.country_code, entry);
     }
     return [...map.entries()].sort((a, b) => b[1].total - a[1].total).slice(0, 10);
+  }, [robots]);
+
+  const robotsByReleaseYear = useMemo(() => {
+    const map = new Map<string, { bipedal: number; wheeled: number; upper: number; other: number }>();
+    for (const r of robots) {
+      if (!r.release_year || r.release_year < 2015 || r.release_year > 2026) continue;
+      const yr = String(r.release_year);
+      const row = map.get(yr) || { bipedal: 0, wheeled: 0, upper: 0, other: 0 };
+      if (r.form_factor === 'bipedal_humanoid') row.bipedal += 1;
+      else if (r.form_factor === 'wheeled_humanoid') row.wheeled += 1;
+      else if (r.form_factor === 'upper_body_humanoid') row.upper += 1;
+      else row.other += 1;
+      map.set(yr, row);
+    }
+    return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  }, [robots]);
+
+  const actuatorDonut = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const r of robots) {
+      const raw = (r.actuator_type || '').trim().toLowerCase();
+      if (!raw || raw.includes('undisclosed') || raw === 'unknown' || raw === 'n/a') continue;
+      let bucket = 'SEA / Hydraulic / Other';
+      if (raw.includes('qdd')) bucket = 'QDD';
+      else if (raw.includes('harmonic') || raw.includes('cycloid') || raw.includes('rv')) bucket = 'Harmonic / Cycloidal';
+      else if (raw.includes('linear') || raw.includes('roller screw') || raw.includes('ball screw')) bucket = 'Linear / Roller Screw';
+      else if (raw.includes('rotary') || raw.includes('electric') || raw.includes('dynamixel') || raw.includes('servo')) bucket = 'Electric Rotary';
+      counts.set(bucket, (counts.get(bucket) || 0) + 1);
+    }
+    const items = [...counts.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .map(([k, v], i) => ({
+        id: k,
+        label: k,
+        value: v,
+        color: DONUT_PALETTE[i % DONUT_PALETTE.length],
+      }));
+    const total = items.reduce((s, x) => s + x.value, 0);
+    return { items, total };
   }, [robots]);
 
   const companyCountryCounts = useMemo(() => {
@@ -557,6 +597,46 @@ export function RobotsMarketView({
             ariaLabel={t('chart_robots_by_country', 'Top countries by robot platforms')}
           />
         </section>
+
+        {/* Annual Releases by Form Factor + Actuator Architecture Donut */}
+        <div className="chart-grid-two" style={{ marginBottom: 28 }}>
+          <section className="chart-card">
+            <div className="chart-head">
+              <h2 className="section-heading" style={{ margin: 0 }}>
+                {isKo ? '연도별 로봇 플랫폼 발표 추이 (2015–2026)' : 'Robot releases by year & form factor'}
+              </h2>
+            </div>
+            <StackedColumnChart
+              categories={robotsByReleaseYear.map(([yr]) => ({ id: yr, label: yr.slice(2), sublabel: yr }))}
+              series={[
+                { id: 'bipedal_humanoid', label: formFactorLabel('bipedal_humanoid'), color: '#1D4ED8', values: robotsByReleaseYear.map(([, v]) => v.bipedal) },
+                { id: 'wheeled_humanoid', label: formFactorLabel('wheeled_humanoid'), color: '#0F766E', values: robotsByReleaseYear.map(([, v]) => v.wheeled) },
+                { id: 'upper_body_humanoid', label: formFactorLabel('upper_body_humanoid'), color: '#C2410C', values: robotsByReleaseYear.map(([, v]) => v.upper) },
+                { id: 'other', label: isKo ? '4족·안드로이드 등' : 'Quadruped / Other', color: '#64748B', values: robotsByReleaseYear.map(([, v]) => v.other) },
+              ]}
+              totalLabel={t('total_label', 'Total')}
+              height={226}
+              ariaLabel={isKo ? '연도별 로봇 플랫폼 발표 추이' : 'Robot releases by year and form factor'}
+            />
+          </section>
+
+          <section className="chart-card">
+            <div className="chart-head">
+              <h2 className="section-heading" style={{ margin: 0 }}>
+                {isKo ? '구동기(Actuator) 아키텍처 분포' : 'Actuator architecture breakdown'}
+              </h2>
+              <span className="num" style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
+                {actuatorDonut.total} {isKo ? '공개 모델' : 'disclosed'}
+              </span>
+            </div>
+            <DonutChart
+              items={actuatorDonut.items}
+              centerValue={String(actuatorDonut.total)}
+              centerLabel={isKo ? '모델' : 'Models'}
+              ariaLabel={isKo ? '구동기 아키텍처 분포' : 'Actuator architecture breakdown'}
+            />
+          </section>
+        </div>
 
         {/* Humanoid Price Comparison Chart (Log-scaled starting USD) */}
         {priceComparison.length > 0 && (

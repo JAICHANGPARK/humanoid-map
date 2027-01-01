@@ -8,6 +8,13 @@ import type {
   TrendsDataset,
 } from '../types/data';
 import { downloadCsv, downloadJson } from '../utils/exportData';
+import {
+  DonutChart,
+  HorizontalBarChart,
+  MultiLineAreaChart,
+  ScatterPlotChart,
+  StackedColumnChart,
+} from './Charts';
 
 interface ResearchPapersViewProps {
   countries: CountryRecord[];
@@ -16,6 +23,7 @@ interface ResearchPapersViewProps {
   trends: TrendsDataset;
   repos?: OpenSourceRecord[];
   graphNodeIds?: string[];
+  locale?: string;
   onOpenRepoInGraph?: (repoId: string) => void;
   onLocateInstitution: (inst: InstitutionRecord) => void;
   onLocatePaper: (paper: PaperRecord) => void;
@@ -107,6 +115,7 @@ export function ResearchPapersView({
   trends,
   repos = [],
   graphNodeIds = [],
+  locale = 'en',
   onOpenRepoInGraph,
   onLocateInstitution,
   onLocatePaper,
@@ -114,7 +123,10 @@ export function ResearchPapersView({
   formatNumber,
   t,
 }: ResearchPapersViewProps) {
+  const isKo = locale.startsWith('ko');
   const [metric, setMetric] = useState<MetricField>('humanoid_works_2020_2026');
+  const [trendScope, setTrendScope] = useState<'core' | 'all'>('core');
+  const [paperDonutMode, setPaperDonutMode] = useState<'track' | 'venue'>('track');
   const [instCountry, setInstCountry] = useState('ALL');
   const [instType, setInstType] = useState<InstTypeFilter>('ALL');
   const [instQuery, setInstQuery] = useState('');
@@ -153,10 +165,104 @@ export function ResearchPapersView({
     () =>
       [...countries]
         .sort((a, b) => Number(b[metric] || 0) - Number(a[metric] || 0))
-        .slice(0, 15),
+        .slice(0, 12),
     [countries, metric]
   );
-  const maxMetric = Math.max(1, Number(topCountries[0]?.[metric] || 1));
+
+  const trendLabels = useMemo(
+    () => trends.yearly.map((pt) => String(pt.year)),
+    [trends.yearly]
+  );
+
+  const trendSeries = useMemo(() => {
+    const core = [
+      { id: 'humanoid', label: t('track_humanoid', 'Humanoid'), color: '#1D4ED8', values: trends.yearly.map((pt) => pt.humanoid || 0) },
+      { id: 'vla', label: t('track_vla', 'VLA'), color: '#6D28D9', values: trends.yearly.map((pt) => pt.vla || 0) },
+      { id: 'locomotion', label: t('track_locomotion', 'Locomotion'), color: '#0F766E', values: trends.yearly.map((pt) => pt.locomotion || 0) },
+      { id: 'manipulation', label: t('track_manipulation', 'Manipulation'), color: '#C2410C', values: trends.yearly.map((pt) => pt.manipulation || 0) },
+    ];
+    if (trendScope === 'all') {
+      return [
+        { id: 'robotics', label: t('robotics_papers', 'Robotics (All)'), color: '#475569', values: trends.yearly.map((pt) => pt.robotics || 0) },
+        ...core,
+      ];
+    }
+    return core;
+  }, [trends.yearly, trendScope, t]);
+
+  const curatedPapersByYear = useMemo(() => {
+    const tiers = new Map<string, { ieee: number; tier1: number; arxiv: number; other: number }>();
+    const tier1Set = new Set(['CoRL', 'Science Robotics', 'RSS', 'IJRR', 'AI Top (NeurIPS/ICLR/ICML)', 'Nature Portfolio']);
+    for (const p of papers) {
+      if (!p.year || p.year < 2018 || p.year > 2026) continue;
+      const yr = String(p.year);
+      const row = tiers.get(yr) || { ieee: 0, tier1: 0, arxiv: 0, other: 0 };
+      const vg = p.venue_group || (p.source === 'arxiv' ? 'arXiv Preprint' : 'Other Peer-Reviewed');
+      if (vg.startsWith('IEEE')) row.ieee += 1;
+      else if (tier1Set.has(vg)) row.tier1 += 1;
+      else if (vg === 'arXiv Preprint') row.arxiv += 1;
+      else row.other += 1;
+      tiers.set(yr, row);
+    }
+    return [...tiers.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  }, [papers]);
+
+  const paperDonutItems = useMemo(() => {
+    const palette = ['#1D4ED8', '#0F766E', '#6D28D9', '#C2410C', '#B45309', '#BE123C', '#0284C7', '#64748B'];
+    const map = new Map<string, number>();
+    if (paperDonutMode === 'track') {
+      for (const p of papers) {
+        const k = p.category || 'other';
+        map.set(k, (map.get(k) || 0) + 1);
+      }
+      return [...map.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .map(([k, v], i) => ({
+          id: k,
+          label: k.replaceAll('_', ' '),
+          value: v,
+          color: palette[i % palette.length],
+        }));
+    }
+    for (const p of papers) {
+      const vg = p.venue_group || (p.source === 'arxiv' ? 'arXiv Preprint' : 'Other Peer-Reviewed');
+      map.set(vg, (map.get(vg) || 0) + 1);
+    }
+    const entries = [...map.entries()].sort((a, b) => b[1] - a[1]);
+    const top = entries.slice(0, 7);
+    const rest = entries.slice(7).reduce((s, [, v]) => s + v, 0);
+    const items = top.map(([k, v], i) => ({
+      id: k,
+      label: k,
+      value: v,
+      color: palette[i % palette.length],
+    }));
+    if (rest > 0) {
+      items.push({ id: '__other__', label: t('other_regions', 'Other'), value: rest, color: '#64748B' });
+    }
+    return items;
+  }, [papers, paperDonutMode, t]);
+
+  const instScatterPoints = useMemo(() => {
+    const colorOf = (raw: string) =>
+      raw === 'education' ? '#1D4ED8' : raw === 'company' ? '#C2410C' : raw === 'facility' ? '#0F766E' : '#64748B';
+    const groupOf = (raw: string) =>
+      raw === 'education' || raw === 'company' || raw === 'facility' ? raw : 'other';
+    return [...institutions]
+      .filter((i) => (i.humanoid_works_2020_2026 || 0) > 0 && (i.total_cited_by_count || 0) > 0)
+      .sort((a, b) => (b.humanoid_works_2020_2026 || 0) - (a.humanoid_works_2020_2026 || 0))
+      .slice(0, 80)
+      .map((i) => ({
+        id: i.openalex_id,
+        label: i.name,
+        sublabel: `${i.city}, ${countryName(i.country_code)} · ${shortTypeBadge(i.type, t)}`,
+        x: i.humanoid_works_2020_2026,
+        y: i.total_cited_by_count,
+        color: colorOf(i.type),
+        group: groupOf(i.type),
+        meta: `VLA ${formatNumber(i.vla_works_2020_2026 || 0)} · Locomotion ${formatNumber(i.locomotion_works_2020_2026 || 0)}`,
+      }));
+  }, [institutions, countryName, formatNumber, t]);
 
   const instCountries = useMemo(
     () => Array.from(new Set(institutions.map((i) => i.country_code))).sort(),
@@ -370,55 +476,168 @@ export function ResearchPapersView({
         </div>
 
         {/* Yearly Publication Growth Chart (2010-2026) */}
-        <section style={{ marginBottom: 40 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 12, marginBottom: 6 }}>
-            <h2 className="section-heading" style={{ margin: 0 }}>
-              {t('yearly_trends', 'Yearly publication trends (2010–2026)')}
-            </h2>
-            <span className="num" style={{ fontSize: 'var(--text-sm)', color: 'var(--text-muted)' }}>
-              {formatNumber(trends.totals[trendKey] || 0)} {t('unit_indexed', 'total indexed works')}
-            </span>
+        <section className="chart-card" style={{ marginBottom: 24 }}>
+          <div className="chart-head">
+            <div>
+              <h2 className="section-heading" style={{ margin: 0 }}>
+                {t('yearly_trends', 'Yearly publication trends (2010–2026)')}
+              </h2>
+              <span className="num" style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
+                {formatNumber(trends.totals[trendKey] || 0)} {t('unit_indexed', 'total indexed works')} · OpenAlex CC0
+              </span>
+            </div>
+            <div className="segmented" role="group" aria-label="Trend tracks">
+              <button
+                type="button"
+                className={`seg-btn ${trendScope === 'core' ? 'active' : ''}`}
+                onClick={() => setTrendScope('core')}
+              >
+                {isKo ? '4대 핵심 트랙' : '4 Core Tracks'}
+              </button>
+              <button
+                type="button"
+                className={`seg-btn ${trendScope === 'all' ? 'active' : ''}`}
+                onClick={() => setTrendScope('all')}
+              >
+                {isKo ? '전체 로보틱스 포함' : 'All Robotics'}
+              </button>
+            </div>
           </div>
-          <div className="trend-chart" role="img" aria-label={t('yearly_trends', 'Yearly publication trends (2010–2026)')}>
-            {trends.yearly.map((pt) => {
-              const v = pt[trendKey] || 0;
-              const pct = Math.max(2, (v / maxTrend) * 100);
-              return (
-                <div key={pt.year} className="trend-col" title={`${pt.year}: ${formatNumber(v)}`}>
-                  <span className="trend-val num">
-                    {v >= 1000 ? `${(v / 1000).toFixed(1)}k` : formatNumber(v)}
-                  </span>
-                  <div className="trend-bar-wrap">
-                    <div className="trend-bar" style={{ height: `${pct}%`, background: barColor }} />
-                  </div>
-                  <span className="trend-year num">{String(pt.year).slice(2)}</span>
-                </div>
-              );
-            })}
-          </div>
+          <MultiLineAreaChart
+            labels={trendLabels}
+            series={trendSeries}
+            height={252}
+            formatValue={(n) => formatNumber(n)}
+            ariaLabel={t('yearly_trends', 'Yearly publication trends (2010–2026)')}
+          />
         </section>
 
-        {/* Top 15 Countries */}
-        <section style={{ marginBottom: 40 }}>
-          <h2 className="section-heading">{t('top_countries_research', 'Leading countries by paper count')}</h2>
-          <div className="bar-list">
-            {topCountries.map((c) => {
-              const val = Number(c[metric] || 0);
-              const pct = (val / maxMetric) * 100;
-              return (
-                <div key={c.country_code} className="bar-row">
-                  <span>{countryName(c.country_code, c.name_en)}</span>
-                  <div className="bar-track">
-                    <div className="bar-fill" style={{ width: `${pct}%`, background: barColor }} />
-                  </div>
-                  <span className="num" style={{ textAlign: 'end' }}>
-                    {formatNumber(val)}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </section>
+        {/* Curated Papers: Venue Tier by Year + Track/Venue Donut */}
+        <div className="chart-grid-two" style={{ marginBottom: 24 }}>
+          <section className="chart-card">
+            <div className="chart-head">
+              <h2 className="section-heading" style={{ margin: 0 }}>
+                {isKo ? '연도별 큐레이션 논문 추이 (학회 등급)' : 'Curated papers by year & venue tier'}
+              </h2>
+              <span className="num" style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
+                2018–2026
+              </span>
+            </div>
+            <StackedColumnChart
+              categories={curatedPapersByYear.map(([yr]) => ({ id: yr, label: yr }))}
+              series={[
+                { id: 'ieee', label: 'IEEE', color: '#00629B', values: curatedPapersByYear.map(([, v]) => v.ieee) },
+                { id: 'tier1', label: 'Tier-1', color: '#0F766E', values: curatedPapersByYear.map(([, v]) => v.tier1) },
+                { id: 'arxiv', label: 'arXiv', color: '#6D28D9', values: curatedPapersByYear.map(([, v]) => v.arxiv) },
+                { id: 'other', label: isKo ? '기타' : 'Other', color: '#64748B', values: curatedPapersByYear.map(([, v]) => v.other) },
+              ]}
+              totalLabel={t('total_label', 'Total')}
+              height={236}
+              onBarClick={(yr) => {
+                setYearFilter((prev) => (prev === yr ? 'ALL' : yr));
+                setPaperLimit(50);
+              }}
+              ariaLabel={isKo ? '연도별 큐레이션 논문 추이' : 'Curated papers by year and venue tier'}
+            />
+          </section>
+
+          <section className="chart-card">
+            <div className="chart-head">
+              <h2 className="section-heading" style={{ margin: 0 }}>
+                {isKo ? '큐레이션 논문 구성' : 'Curated paper breakdown'}
+              </h2>
+              <div className="segmented" role="group" aria-label="Breakdown mode">
+                <button
+                  type="button"
+                  className={`seg-btn ${paperDonutMode === 'track' ? 'active' : ''}`}
+                  onClick={() => setPaperDonutMode('track')}
+                >
+                  {isKo ? '분야' : 'Track'}
+                </button>
+                <button
+                  type="button"
+                  className={`seg-btn ${paperDonutMode === 'venue' ? 'active' : ''}`}
+                  onClick={() => setPaperDonutMode('venue')}
+                >
+                  {isKo ? '학회·저널' : 'Venue'}
+                </button>
+              </div>
+            </div>
+            <DonutChart
+              items={paperDonutItems}
+              centerValue={formatNumber(papers.length)}
+              centerLabel={isKo ? '논문' : 'Papers'}
+              activeId={paperDonutMode === 'track' ? catFilter : venueFilter}
+              onSelect={(id) => {
+                if (id === '__other__') return;
+                if (paperDonutMode === 'track') {
+                  setCatFilter((prev) => (prev === id ? 'ALL' : id));
+                } else {
+                  setVenueFilter((prev) => (prev === id ? 'ALL' : id));
+                }
+                setPaperLimit(50);
+              }}
+              ariaLabel={isKo ? '큐레이션 논문 구성' : 'Curated paper breakdown'}
+            />
+          </section>
+        </div>
+
+        {/* Countries Ranked Bar + Institutions Scatter */}
+        <div className="chart-grid-two" style={{ marginBottom: 32 }}>
+          <section className="chart-card">
+            <div className="chart-head">
+              <h2 className="section-heading" style={{ margin: 0 }}>
+                {t('top_countries_research', 'Leading countries by paper count')}
+              </h2>
+            </div>
+            <HorizontalBarChart
+              items={topCountries.map((c, idx) => ({
+                id: c.country_code,
+                badge: String(idx + 1),
+                label: countryName(c.country_code, c.name_en),
+                value: Number(c[metric] || 0),
+                color: barColor,
+              }))}
+              formatValue={(n) => formatNumber(n)}
+              defaultColor={barColor}
+              activeId={instCountry}
+              onBarClick={(cc) => {
+                setInstCountry((prev) => (prev === cc ? 'ALL' : cc));
+                setInstLimit(50);
+              }}
+              ariaLabel={t('top_countries_research', 'Leading countries by paper count')}
+            />
+          </section>
+
+          <section className="chart-card">
+            <div className="chart-head">
+              <h2 className="section-heading" style={{ margin: 0 }}>
+                {isKo ? '주요 연구기관 논문 수 vs 총 인용수' : 'Top institutions: papers vs citations'}
+              </h2>
+              <span className="num" style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
+                Top {instScatterPoints.length}
+              </span>
+            </div>
+            <ScatterPlotChart
+              points={instScatterPoints}
+              xLabel={isKo ? '휴머노이드 논문 수 (2020–2026)' : 'Humanoid papers (2020–2026)'}
+              yLabel={isKo ? '총 인용수' : 'Total citations'}
+              legend={[
+                { id: 'education', label: t('inst_university', 'Universities'), color: '#1D4ED8' },
+                { id: 'company', label: t('inst_company', 'Companies'), color: '#C2410C' },
+                { id: 'facility', label: t('inst_lab', 'Research labs'), color: '#0F766E' },
+                { id: 'other', label: t('inst_other', 'Gov & nonprofit'), color: '#64748B' },
+              ]}
+              height={264}
+              clickHint={t('click_dot_to_locate', 'Click point to locate on map')}
+              onPointClick={(id) => {
+                const found = instById.get(id);
+                if (found) onLocateInstitution(found);
+              }}
+              ariaLabel={isKo ? '주요 연구기관 논문 수 vs 총 인용수' : 'Top institutions papers vs citations'}
+            />
+          </section>
+        </div>
 
         {/* Institutions Directory (500-600+ universities, companies & labs) */}
         <section>

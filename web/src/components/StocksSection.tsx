@@ -2,11 +2,17 @@ import { useMemo, useState } from 'react';
 import { Download, ExternalLink, MapPin, Search } from 'lucide-react';
 import type { StockRecord } from '../types/data';
 import { downloadCsv, downloadJson } from '../utils/exportData';
-import { StackedColumnChart } from './Charts';
+import {
+  DivergingBarChart,
+  MultiLineAreaChart,
+  ScatterPlotChart,
+  StackedColumnChart,
+} from './Charts';
 import { CountryFlag } from './CountryFlag';
 
 interface StocksSectionProps {
   stocks: StockRecord[];
+  locale?: string;
   countryName: (cc: string, fallbackEn?: string) => string;
   formatNumber: (n: number) => string;
   onLocateStock: (s: StockRecord) => void;
@@ -111,11 +117,13 @@ export function RangeBar52W({
 
 export function StocksSection({
   stocks,
+  locale = 'en',
   countryName,
   formatNumber,
   onLocateStock,
   t,
 }: StocksSectionProps) {
+  const isKo = locale.startsWith('ko');
   const [countryFilter, setCountryFilter] = useState('ALL');
   const [sectorFilter, setSectorFilter] = useState('ALL');
   const [query, setQuery] = useState('');
@@ -182,6 +190,80 @@ export function StocksSection({
     }
     return [...map.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
   }, [filtered]);
+
+  const stockById = useMemo(() => new Map(stocks.map((s) => [s.id, s])), [stocks]);
+
+  const sectorIndexLabels = useMemo(
+    () =>
+      isKo
+        ? ['12M전', '11M', '10M', '9M', '8M', '7M', '6M', '5M', '4M', '3M', '2M', '1M', '현재']
+        : ['M-12', 'M-11', 'M-10', 'M-9', 'M-8', 'M-7', 'M-6', 'M-5', 'M-4', 'M-3', 'M-2', 'M-1', 'Now'],
+    [isKo]
+  );
+
+  const sectorIndexSeries = useMemo(() => {
+    return SECTOR_META.map((sec) => {
+      const members = stocks.filter(
+        (s) => s.sector === sec.id && Array.isArray(s.sparkline_1y) && s.sparkline_1y.length >= 13 && s.sparkline_1y[0] > 0
+      );
+      if (members.length === 0) return null;
+      const values = Array.from({ length: 13 }, (_, idx) => {
+        const sum = members.reduce((acc, s) => acc + (s.sparkline_1y[idx] / s.sparkline_1y[0]) * 100, 0);
+        return Number((sum / members.length).toFixed(1));
+      });
+      return {
+        id: sec.id,
+        label: t(sec.key, sec.fallback),
+        color: sec.color,
+        values,
+      };
+    }).filter((x): x is { id: string; label: string; color: string; values: number[] } => x !== null);
+  }, [stocks, t]);
+
+  const gainersLaggards = useMemo(() => {
+    const pool = filtered.filter((s) => typeof s.return_1y_pct === 'number' && Number.isFinite(s.return_1y_pct));
+    const source = pool.length >= 2 ? pool : stocks.filter((s) => typeof s.return_1y_pct === 'number' && Number.isFinite(s.return_1y_pct));
+    const sorted = [...source].sort((a, b) => (b.return_1y_pct ?? 0) - (a.return_1y_pct ?? 0));
+    const top = sorted.slice(0, 6);
+    const bot = sorted.slice(-6);
+    const seen = new Set<string>();
+    const combined: StockRecord[] = [];
+    for (const s of [...top, ...bot]) {
+      if (seen.has(s.id)) continue;
+      seen.add(s.id);
+      combined.push(s);
+    }
+    return combined
+      .sort((a, b) => (b.return_1y_pct ?? 0) - (a.return_1y_pct ?? 0))
+      .map((s) => ({
+        id: s.id,
+        label: s.ticker,
+        sublabel: `${s.company} · ${s.country_code}`,
+        value: s.return_1y_pct ?? 0,
+        meta: formatPrice(s.price, s.currency),
+      }));
+  }, [filtered, stocks]);
+
+  const rangeScatterPoints = useMemo(() => {
+    return filtered
+      .filter(
+        (s) =>
+          typeof s.low_52w === 'number' &&
+          typeof s.high_52w === 'number' &&
+          s.high_52w > s.low_52w &&
+          typeof s.return_1y_pct === 'number'
+      )
+      .map((s) => ({
+        id: s.id,
+        label: `${s.ticker} · ${s.company}`,
+        sublabel: `${countryName(s.country_code)} · ${sectorLabel(s.sector)}`,
+        x: Math.round(((s.price - (s.low_52w as number)) / ((s.high_52w as number) - (s.low_52w as number))) * 100),
+        y: s.return_1y_pct as number,
+        color: SECTOR_COLOR.get(s.sector) || '#64748B',
+        group: s.sector,
+        meta: `${formatPrice(s.price, s.currency)} (52W: ${s.low_52w}–${s.high_52w})`,
+      }));
+  }, [filtered, countryName]);
 
   const renderTable = (rows: StockRecord[], showCountryCol: boolean) => (
     <div className="table-wrap" style={{ marginBottom: 0 }}>
@@ -298,31 +380,107 @@ export function StocksSection({
         </div>
       </div>
 
-      {/* Country × Sector Stacked Chart */}
-      <section className="chart-card" style={{ marginBottom: 18 }}>
-        <div className="chart-head">
-          <h3 className="section-heading" style={{ margin: 0 }}>
-            {t('chart_stocks_by_country', 'Public robotics companies by country & sector')}
-          </h3>
-          {latestAsOf && (
+      {/* Row 1: Country × Sector Stacked + Sector 1Y Index Trend */}
+      <div className="chart-grid-two" style={{ marginBottom: 18 }}>
+        <section className="chart-card">
+          <div className="chart-head">
+            <h3 className="section-heading" style={{ margin: 0 }}>
+              {t('chart_stocks_by_country', 'Public robotics companies by country & sector')}
+            </h3>
+            {latestAsOf && (
+              <span className="num" style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
+                {latestAsOf} · Yahoo Finance
+              </span>
+            )}
+          </div>
+          <StackedColumnChart
+            categories={chartCountries.map(([cc]) => ({
+              id: cc,
+              label: cc,
+              sublabel: countryName(cc),
+            }))}
+            series={chartSeries}
+            totalLabel={t('total_label', 'Total')}
+            height={226}
+            onBarClick={(cc) => setCountryFilter((prev) => (prev === cc ? 'ALL' : cc))}
+            ariaLabel={t('chart_stocks_by_country', 'Public robotics companies by country & sector')}
+          />
+        </section>
+
+        <section className="chart-card">
+          <div className="chart-head">
+            <h3 className="section-heading" style={{ margin: 0 }}>
+              {isKo ? '섹터별 1년 주가 지수 추이 (기준=100)' : 'Sector 1Y equal-weight index (Base=100)'}
+            </h3>
             <span className="num" style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
-              {latestAsOf} · Yahoo Finance
+              {stocks.length} {isKo ? '종목 평균' : 'tickers avg'}
             </span>
-          )}
-        </div>
-        <StackedColumnChart
-          categories={chartCountries.map(([cc]) => ({
-            id: cc,
-            label: cc,
-            sublabel: countryName(cc),
-          }))}
-          series={chartSeries}
-          totalLabel={t('total_label', 'Total')}
-          height={216}
-          onBarClick={(cc) => setCountryFilter((prev) => (prev === cc ? 'ALL' : cc))}
-          ariaLabel={t('chart_stocks_by_country', 'Public robotics companies by country & sector')}
-        />
-      </section>
+          </div>
+          <MultiLineAreaChart
+            labels={sectorIndexLabels}
+            series={sectorIndexSeries}
+            minZero={false}
+            referenceLine={{ value: 100, label: '100' }}
+            formatValue={(n) => n.toFixed(1)}
+            formatAxis={(n) => String(Math.round(n))}
+            height={226}
+            ariaLabel={isKo ? '섹터별 1년 주가 지수 추이' : 'Sector 1Y equal-weight index'}
+          />
+        </section>
+      </div>
+
+      {/* Row 2: 1Y Return Gainers/Laggards + 52W Range Position vs 1Y Return */}
+      <div className="chart-grid-two" style={{ marginBottom: 18 }}>
+        <section className="chart-card">
+          <div className="chart-head">
+            <h3 className="section-heading" style={{ margin: 0 }}>
+              {isKo ? '1년 수익률 상위/하위 종목' : '1Y return gainers & laggards'}
+            </h3>
+            <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
+              {isKo ? '클릭하여 지도 위치 보기' : 'Click bar to locate'}
+            </span>
+          </div>
+          <DivergingBarChart
+            items={gainersLaggards}
+            formatValue={(n) => `${n >= 0 ? '+' : ''}${n.toFixed(1)}%`}
+            onBarClick={(id) => {
+              const found = stockById.get(id);
+              if (found) onLocateStock(found);
+            }}
+            ariaLabel={isKo ? '1년 수익률 상위/하위 종목' : '1Y return gainers and laggards'}
+          />
+        </section>
+
+        <section className="chart-card">
+          <div className="chart-head">
+            <h3 className="section-heading" style={{ margin: 0 }}>
+              {isKo ? '52주 가격 위치 vs 1년 수익률' : '52W range position vs 1Y return'}
+            </h3>
+            <span className="num" style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
+              {rangeScatterPoints.length} {isKo ? '종목' : 'tickers'}
+            </span>
+          </div>
+          <ScatterPlotChart
+            points={rangeScatterPoints}
+            xLabel={isKo ? '52주 범위 내 위치 (%)' : 'Position in 52W range (%)'}
+            yLabel={isKo ? '1년 수익률 (%)' : '1Y return (%)'}
+            formatX={(n) => `${Math.round(n)}%`}
+            formatY={(n) => `${n >= 0 ? '+' : ''}${Math.round(n)}%`}
+            legend={SECTOR_META.map((sec) => ({
+              id: sec.id,
+              label: t(sec.key, sec.fallback),
+              color: sec.color,
+            }))}
+            height={264}
+            clickHint={t('click_dot_to_locate', 'Click point to locate on map')}
+            onPointClick={(id) => {
+              const found = stockById.get(id);
+              if (found) onLocateStock(found);
+            }}
+            ariaLabel={isKo ? '52주 가격 위치 vs 1년 수익률' : '52W range position vs 1Y return'}
+          />
+        </section>
+      </div>
 
       {/* Country Filter Pills */}
       <div className="country-pills" role="group" aria-label={t('layer_countries', 'Countries')}>
