@@ -74,7 +74,7 @@ flowchart LR
 
 | 파일 경로 | 형식 | 용도 |
 | :--- | :--- | :--- |
-| `ontology/schema.ttl` | W3C OWL 2 / Turtle | 클래스 14개·관계 16개·속성 정의(TBox 설계도) |
+| `ontology/schema.ttl` | W3C OWL 2 / Turtle | 클래스 14개·관계 16개(+역관계 `owl:inverseOf`)·IEEE 1872 CORA 정렬 정의(TBox 설계도) |
 | `data/ontology/humanoid-kg.ttl` | W3C RDF / Turtle | 전체 데이터셋(2,054 노드, 18,577 트리플) 표준 지식 그래프 |
 | `data/ontology/humanoid-kg.jsonld` | W3C JSON-LD 1.1 | 웹·API·AI 파이프라인용 링크드 데이터 |
 | `data/ontology.json` | Compact JSON | 웹 앱 **온톨로지 탭** 인터랙티브 탐색용 경량 그래프 |
@@ -105,5 +105,6 @@ cd web && npm run build
 - W3C OWL 2 Web Ontology Language: https://www.w3.org/TR/owl2-overview/
 - W3C RDF 1.1 Turtle: https://www.w3.org/TR/turtle/
 - W3C JSON-LD 1.1: https://www.w3.org/TR/json-ld11/
+- IEEE Std 1872 (CORA — Core Ontology for Robotics and Automation): https://standards.ieee.org/ieee/1872/5794/
 - ISO 8373:2021 Robotics — Vocabulary: https://www.iso.org/standard/75539.html
 - Schema.org Vocabulary: https://schema.org/

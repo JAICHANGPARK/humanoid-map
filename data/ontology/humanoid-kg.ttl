@@ -9668,13 +9668,6 @@ hmr:paper_arxiv-2303.03724 a hm:Paper ;
     hm:externalId "10.1109/ACCESS.2023.3301175" ;
     hm:releaseYear "2023"^^xsd:integer .
 
-hmr:paper_arxiv-2610.18950 a hm:Paper ;
-    rdfs:label "$λ_0$: Scaling Open-World Egocentric Human Data for Humanoid Loco-Manipulation"@en ;
-    hm:sourceUrl "https://arxiv.org/abs/2610.18950v2"^^xsd:anyURI ;
-    hm:externalId "2610.18950v2" ;
-    hm:releaseYear "2026"^^xsd:integer ;
-    hm:citations "13"^^xsd:integer .
-
 hmr:paper_arxiv-2611.05320 a hm:Paper ;
     rdfs:label "PyRUA-DataFarm: LLM Agent as a Cost-Efficient Teleoperator for Real-Ready Robot Data"@en ;
     hm:sourceUrl "https://arxiv.org/abs/2611.05320v1"^^xsd:anyURI ;
@@ -10939,6 +10932,14 @@ hmr:paper_openalex-W4307868887 a hm:Paper ;
     hm:releaseYear "2022"^^xsd:integer ;
     hm:citations "1162"^^xsd:integer .
 
+hmr:paper_openalex-W4310886200 a hm:Paper ;
+    rdfs:label "Walk These Ways: Tuning Robot Control for Generalization with Multiplicity of Behavior"@en ;
+    hm:sourceUrl "https://doi.org/10.48550/arxiv.2212.03238"^^xsd:anyURI ;
+    hm:externalId "10.48550/arxiv.2212.03238" ;
+    hm:releaseYear "2023"^^xsd:integer ;
+    hm:citations "383"^^xsd:integer ;
+    hm:affiliatedWith hmr:inst_I63966007 .
+
 hmr:paper_openalex-W4311843323 a hm:Paper ;
     rdfs:label "The Roles of Personality Traits, AI Anxiety, and Demographic Factors in Attitudes toward Artificial Intelligence"@en ;
     hm:sourceUrl "https://doi.org/10.1080/10447318.2022.2151730"^^xsd:anyURI ;
@@ -12080,6 +12081,18 @@ hmr:paper_openalex-W4413427262 a hm:Paper ;
     hm:releaseYear "2025"^^xsd:integer ;
     hm:citations "1116"^^xsd:integer ;
     hm:affiliatedWith hmr:inst_I205783295 .
+
+hmr:paper_openalex-W4413918871 a hm:Paper ;
+    rdfs:label "HOVER: Versatile Neural Whole-Body Controller for Humanoid Robots"@en ;
+    hm:sourceUrl "https://doi.org/10.1109/icra55743.2025.11128549"^^xsd:anyURI ;
+    hm:externalId "10.1109/icra55743.2025.11128549" ;
+    hm:releaseYear "2025"^^xsd:integer ;
+    hm:citations "286"^^xsd:integer ;
+    hm:affiliatedWith hmr:inst_I36258959 ;
+    hm:affiliatedWith hmr:inst_I4210127875 ;
+    hm:affiliatedWith hmr:inst_I74973139 ;
+    hm:affiliatedWith hmr:inst_I86519309 ;
+    hm:affiliatedWith hmr:inst_I95457486 .
 
 hmr:paper_openalex-W4414079054 a hm:Paper ;
     rdfs:label "π₀: A Vision-Language-Action Flow Model for General Robot Control"@en ;
@@ -14196,7 +14209,7 @@ hmr:repo_gh-improbable-ai-walk-these-ways a hm:OpenSourceRepo ;
     hm:stars "1485"^^xsd:integer ;
     hm:belongsToLayer hmr:layer_L4_physics_sim ;
     hm:buildsOn hmr:repo_gh-leggedrobotics-rsl-rl ;
-    hm:implementsPaper hmr:paper_curated-rudin-walk-minutes-2022 ;
+    hm:implementsPaper hmr:paper_openalex-W4310886200 ;
     hm:locatedIn hmr:country_US ;
     hm:maintainedBy hmr:inst_I63966007 ;
     hm:relatedConcept hmr:concept_rl ;
@@ -15051,7 +15064,7 @@ hmr:repo_gh-nvlabs-hover a hm:OpenSourceRepo ;
     hm:buildsOn hmr:repo_gh-leggedrobotics-rsl-rl ;
     hm:buildsOn hmr:repo_gh-unitreerobotics-unitree-sdk2-python ;
     hm:buildsOn hmr:repo_omnih2o ;
-    hm:implementsPaper hmr:paper_curated-omnih2o-2024 ;
+    hm:implementsPaper hmr:paper_openalex-W4413918871 ;
     hm:locatedIn hmr:country_US ;
     hm:maintainedBy hmr:company_comp-nvidia-gear ;
     hm:relatedConcept hmr:concept_imitation_learning ;
@@ -15843,7 +15856,6 @@ hmr:repo_gh-starvla-starvla a hm:OpenSourceRepo ;
     hm:belongsToLayer hmr:layer_L5_dl_vla ;
     hm:buildsOn hmr:repo_isaac-gr00t ;
     hm:buildsOn hmr:repo_lerobot ;
-    hm:implementsPaper hmr:paper_arxiv-2610.18950 ;
     hm:locatedIn hmr:country_CN ;
     hm:relatedConcept hmr:concept_imitation_learning ;
     hm:relatedConcept hmr:concept_vla .
@@ -18206,6 +18218,7 @@ hmr:robot_osaka-geminoid a hm:Robot ;
     hm:sourceUrl "https://eng.irl.sys.es.osaka-u.ac.jp/"^^xsd:anyURI ;
     hm:dof "50"^^xsd:integer ;
     hm:releaseYear "2015"^^xsd:integer ;
+    hm:developedBy hmr:inst_I98285908 ;
     hm:locatedIn hmr:country_JP ;
     hm:relatedConcept hmr:concept_android .
 
@@ -18742,6 +18755,7 @@ hmr:robot_ucla-artemis a hm:Robot ;
     hm:sourceUrl "https://www.romela.org/"^^xsd:anyURI ;
     hm:dof "28"^^xsd:integer ;
     hm:releaseYear "2023"^^xsd:integer ;
+    hm:developedBy hmr:inst_I161318765 ;
     hm:locatedIn hmr:country_US ;
     hm:relatedConcept hmr:concept_bipedal ;
     hm:relatedConcept hmr:concept_qdd .

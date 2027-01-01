@@ -58,6 +58,7 @@ CLASSES: list[dict[str, Any]] = [
         "color": "#C2410C",
         "uri": f"{NS_HM}Robot",
         "schema_mapping": "schema:Product",
+        "cora_mapping": "cora:Robot",
     },
     {
         "id": "Company",
@@ -80,6 +81,7 @@ CLASSES: list[dict[str, Any]] = [
         "color": "#15803D",
         "uri": f"{NS_HM}SupplyChainVendor",
         "schema_mapping": "schema:Organization",
+        "cora_mapping": "cora:RobotPart",
     },
     {
         "id": "ResearchInstitution",
@@ -146,6 +148,7 @@ CLASSES: list[dict[str, Any]] = [
         "color": "#9333EA",
         "uri": f"{NS_HM}Deployment",
         "schema_mapping": "schema:Event",
+        "cora_mapping": "cora:RobotSystem",
     },
     {
         "id": "FundingRound",
@@ -208,6 +211,7 @@ CLASSES: list[dict[str, Any]] = [
 PREDICATES: list[dict[str, Any]] = [
     {
         "id": "developedBy",
+        "inverse_id": "develops",
         "domain": ["Robot"],
         "range": ["Company", "ResearchInstitution"],
         "label_en": "developed by",
@@ -221,6 +225,7 @@ PREDICATES: list[dict[str, Any]] = [
     },
     {
         "id": "deployedAt",
+        "inverse_id": "deploysRobot",
         "domain": ["Robot"],
         "range": ["Deployment"],
         "label_en": "deployed at",
@@ -234,6 +239,7 @@ PREDICATES: list[dict[str, Any]] = [
     },
     {
         "id": "operatedBy",
+        "inverse_id": "operatesDeployment",
         "domain": ["Deployment"],
         "range": ["Company"],
         "label_en": "operated by",
@@ -247,6 +253,7 @@ PREDICATES: list[dict[str, Any]] = [
     },
     {
         "id": "suppliesTo",
+        "inverse_id": "suppliedBy",
         "domain": ["SupplyChainVendor"],
         "range": ["Company", "Robot"],
         "label_en": "supplies to",
@@ -260,6 +267,7 @@ PREDICATES: list[dict[str, Any]] = [
     },
     {
         "id": "usesComputePlatform",
+        "inverse_id": "powersRobot",
         "domain": ["Robot"],
         "range": ["SupplyChainVendor"],
         "label_en": "uses compute",
@@ -273,6 +281,7 @@ PREDICATES: list[dict[str, Any]] = [
     },
     {
         "id": "listedAs",
+        "inverse_id": "stockOf",
         "domain": ["Company", "SupplyChainVendor"],
         "range": ["PublicStock"],
         "label_en": "listed as",
@@ -286,6 +295,7 @@ PREDICATES: list[dict[str, Any]] = [
     },
     {
         "id": "raisedFunding",
+        "inverse_id": "fundedEntity",
         "domain": ["Company"],
         "range": ["FundingRound"],
         "label_en": "raised funding",
@@ -299,6 +309,7 @@ PREDICATES: list[dict[str, Any]] = [
     },
     {
         "id": "ledByInvestor",
+        "inverse_id": "ledRound",
         "domain": ["FundingRound"],
         "range": ["Investor"],
         "label_en": "led by",
@@ -312,6 +323,7 @@ PREDICATES: list[dict[str, Any]] = [
     },
     {
         "id": "maintainedBy",
+        "inverse_id": "maintainsRepo",
         "domain": ["OpenSourceRepo"],
         "range": ["Company", "ResearchInstitution"],
         "label_en": "maintained by",
@@ -325,6 +337,7 @@ PREDICATES: list[dict[str, Any]] = [
     },
     {
         "id": "belongsToLayer",
+        "inverse_id": "containsRepo",
         "domain": ["OpenSourceRepo"],
         "range": ["SoftwareLayer"],
         "label_en": "in stack layer",
@@ -338,6 +351,7 @@ PREDICATES: list[dict[str, Any]] = [
     },
     {
         "id": "buildsOn",
+        "inverse_id": "dependedOnBy",
         "domain": ["OpenSourceRepo"],
         "range": ["OpenSourceRepo"],
         "label_en": "builds on",
@@ -351,6 +365,7 @@ PREDICATES: list[dict[str, Any]] = [
     },
     {
         "id": "implementsPaper",
+        "inverse_id": "implementedByRepo",
         "domain": ["OpenSourceRepo"],
         "range": ["Paper"],
         "label_en": "implements paper",
@@ -364,6 +379,7 @@ PREDICATES: list[dict[str, Any]] = [
     },
     {
         "id": "affiliatedWith",
+        "inverse_id": "publishedPaper",
         "domain": ["Paper"],
         "range": ["ResearchInstitution"],
         "label_en": "affiliated with",
@@ -377,6 +393,7 @@ PREDICATES: list[dict[str, Any]] = [
     },
     {
         "id": "locatedIn",
+        "inverse_id": "hostsEntity",
         "domain": [
             "Company",
             "Robot",
@@ -399,6 +416,7 @@ PREDICATES: list[dict[str, Any]] = [
     },
     {
         "id": "appliesToCountry",
+        "inverse_id": "governedByPolicy",
         "domain": ["PolicyOrStandard"],
         "range": ["Country"],
         "label_en": "applies to",
@@ -412,6 +430,7 @@ PREDICATES: list[dict[str, Any]] = [
     },
     {
         "id": "relatedConcept",
+        "inverse_id": "referencedBy",
         "domain": ["Robot", "SupplyChainVendor", "OpenSourceRepo", "Concept"],
         "range": ["Concept"],
         "label_en": "related concept",
@@ -656,9 +675,18 @@ INST_ALIASES: list[tuple[str, str]] = [
     ("harbin", "harbin institute of technology"),
     ("beihang", "beihang university"),
     ("sustech", "southern university of science and technology"),
+    ("ucla", "university of california, los angeles"),
+    ("osaka univ", "university of osaka"),
     ("iisc", "indian institute of science"),
     ("iit madras", "indian institute of technology madras"),
 ]
+
+# Audited overrides for README-parsed repo <-> paper links where automatic matching picked a cited/downstream paper
+REPO_PAPER_OVERRIDES: dict[str, list[str]] = {
+    "gh-improbable-ai-walk-these-ways": ["openalex-W4310886200"],  # Walk These Ways (CoRL 2022, MIT)
+    "gh-nvlabs-hover": ["openalex-W4413918871"],                   # HOVER (ICRA 2025, NVIDIA/CMU)
+    "gh-starvla-starvla": [],                                      # Avoid linking downstream λ_0 paper
+}
 
 # Stock-to-SupplyChain / Company manual exact matches (by normalized key)
 GENERIC_USED_BY_SKIP = {
@@ -700,10 +728,12 @@ def build_schema_ttl() -> str:
         "@prefix schema: <https://schema.org/> .",
         "@prefix dct: <http://purl.org/dc/terms/> .",
         "@prefix geo: <http://www.w3.org/2003/01/geo/wgs84_pos#> .",
+        "@prefix cora: <http://purl.org/ieee1872-owl/cora-bare#> .",
         "",
         "<https://jaichangpark.github.io/humanoid-map/ontology> a owl:Ontology ;",
         f'    dct:title "Global Humanoid Map Ontology"@en , "글로벌 휴머노이드 맵 온톨로지"@ko ;',
         f'    owl:versionInfo "{ONT_VERSION}" ;',
+        '    dct:conformsTo <https://standards.ieee.org/ieee/1872/5794/> ;',
         '    dct:description "Bilingual (EN/KO) OWL 2 ontology connecting humanoid robots, OEMs, supply chain vendors, AI compute chips, research institutions, papers, open-source software stacks, funding rounds, investors, public stocks, deployments, policies, countries, and ISO 8373 concepts."@en ;',
         '    dct:license <https://opensource.org/licenses/MIT> .',
         "",
@@ -727,6 +757,8 @@ def build_schema_ttl() -> str:
         lines.append(f"hm:{cls['id']} a owl:Class ;")
         lines.append(f"    rdfs:subClassOf hm:{cls['parent']} ;")
         lines.append(f"    skos:closeMatch {cls['schema_mapping']} ;")
+        if cls.get("cora_mapping"):
+            lines.append(f"    skos:relatedMatch {cls['cora_mapping']} ;")
         lines.append(f"    rdfs:label {ttl_lit(cls['label_en'], 'en')} , {ttl_lit(cls['label_ko'], 'ko')} ;")
         lines.append(f"    rdfs:comment {ttl_lit(cls['description_en'], 'en')} , {ttl_lit(cls['description_ko'], 'ko')} .")
         lines.append("")
@@ -750,7 +782,12 @@ def build_schema_ttl() -> str:
             union_str = " ".join(f"hm:{r}" for r in rngs)
             lines.append(f"    rdfs:range [ a owl:Class ; owl:unionOf ( {union_str} ) ] ;")
         lines.append(f"    rdfs:label {ttl_lit(pred['label_en'], 'en')} , {ttl_lit(pred['label_ko'], 'ko')} ;")
+        lines.append(f"    owl:inverseOf hm:{pred['inverse_id']} ;")
         lines.append(f"    rdfs:comment {ttl_lit(pred['description_en'], 'en')} , {ttl_lit(pred['description_ko'], 'ko')} .")
+        lines.append("")
+        lines.append(f"hm:{pred['inverse_id']} a owl:ObjectProperty ;")
+        lines.append(f"    owl:inverseOf hm:{pred['id']} ;")
+        lines.append(f"    rdfs:label {ttl_lit(pred['inverse_en'], 'en')} , {ttl_lit(pred['inverse_ko'], 'ko')} .")
         lines.append("")
 
     lines.append("# ===========================================================================")
@@ -984,20 +1021,27 @@ def main() -> None:
         if p.get("source") == "curated_landmark":
             connected_paper_ids.add(p["id"])
     for r in opensource:
-        for pid in r.get("linked_paper_ids", []) or []:
+        eff_pids = REPO_PAPER_OVERRIDES.get(r["id"], r.get("linked_paper_ids", []) or [])
+        for pid in eff_pids:
             if pid in paper_by_id:
                 connected_paper_ids.add(pid)
     # Cap web papers to ~180: all curated + repo-linked (prioritized by citations) + top-cited
     curated_pids = [p["id"] for p in papers if p.get("source") == "curated_landmark"]
+    forced_override_pids = [
+        pid
+        for pids in REPO_PAPER_OVERRIDES.values()
+        for pid in pids
+        if pid in paper_by_id
+    ]
     repo_linked_sorted = sorted(
-        [pid for pid in connected_paper_ids if pid not in curated_pids],
+        [pid for pid in connected_paper_ids if pid not in curated_pids and pid not in forced_override_pids],
         key=lambda pid: -(paper_by_id[pid].get("citations") or 0),
     )
     top_cited_extra = sorted(
         [p["id"] for p in papers if p["id"] not in connected_paper_ids],
         key=lambda pid: -(paper_by_id[pid].get("citations") or 0),
     )
-    web_paper_ids: set[str] = set(curated_pids)
+    web_paper_ids: set[str] = set(curated_pids) | set(forced_override_pids)
     for pid in repo_linked_sorted:
         if len(web_paper_ids) >= 165:
             break
@@ -1611,7 +1655,8 @@ def main() -> None:
                 add_edge(rid_node, "usesComputePlatform", "supply:sc-nvidia", note=r.get("compute_gpu_soc") or cf)
                 compute_edges += 1
         if "qualcomm" in combined and "sc-qualcomm" in sc_by_id:
-            add_edge(rid_node, "usesComputePlatform", "supply:sc-qualcomm", note=r.get("compute_gpu_soc") or "Qualcomm")
+            q_note = r.get("compute_cpu") if "qualcomm" in cpu else (r.get("compute_gpu_soc") if "qualcomm" in gpu else "Qualcomm")
+            add_edge(rid_node, "usesComputePlatform", "supply:sc-qualcomm", note=q_note or "Qualcomm")
             compute_edges += 1
         if any(k in combined for k in ("horizon", "rdk", "d-robotics", "journey")) and "sc-d-robotics" in sc_by_id:
             add_edge(rid_node, "usesComputePlatform", "supply:sc-d-robotics", note=r.get("compute_gpu_soc") or "D-Robotics")
@@ -1649,7 +1694,8 @@ def main() -> None:
         swl = o.get("sw_layer")
         if swl and swl in layer_ids:
             add_edge(oid_node, "belongsToLayer", f"layer:{swl}")
-        for pid in o.get("linked_paper_ids", []) or []:
+        eff_pids = REPO_PAPER_OVERRIDES.get(o["id"], o.get("linked_paper_ids", []) or [])
+        for pid in eff_pids:
             if pid in ttl_paper_ids:
                 add_edge(oid_node, "implementsPaper", f"paper:{pid}")
 
