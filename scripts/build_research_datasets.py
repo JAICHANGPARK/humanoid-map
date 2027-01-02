@@ -16,6 +16,7 @@ Outputs:
 
 from __future__ import annotations
 
+import html
 import json
 import re
 from collections import defaultdict
@@ -487,7 +488,10 @@ def build_papers(known_inst_ids: set[str]) -> list[dict[str, Any]]:
     papers: list[dict[str, Any]] = []
     seen_urls: set[str] = set()
     seen_titles: set[str] = set()
+    seen_dois: set[str] = set()
     seen_arxiv: set[str] = set()
+    paper_by_title: dict[str, dict[str, Any]] = {}
+    paper_by_doi: dict[str, dict[str, Any]] = {}
     arxiv_enrich = load_arxiv_enrichment()
 
     # 1) Curated landmarks first
@@ -496,11 +500,16 @@ def build_papers(known_inst_ids: set[str]) -> list[dict[str, Any]]:
         tn = norm_title(p["title"])
         seen_titles.add(tn)
         seen_urls.add(p["url"])
+        if p.get("doi"):
+            dk = str(p["doi"]).replace("https://doi.org/", "").lower().strip()
+            seen_dois.add(dk)
+            paper_by_doi[dk] = p
         if p.get("arxiv_id"):
             seen_arxiv.add(strip_arxiv_ver(p["arxiv_id"]))
         clean_v, v_grp = normalize_venue_and_group(p.get("venue"), "curated_landmark")
         p["venue"] = clean_v or p.get("venue")
         p["venue_group"] = v_grp
+        paper_by_title[tn] = p
         papers.append(p)
 
     # 2) All OpenAlex paper harvest files
@@ -515,7 +524,7 @@ def build_papers(known_inst_ids: set[str]) -> list[dict[str, Any]]:
     for fpath in oa_files:
         payload = load_json(fpath)
         base_category = infer_oa_category(fpath.name)
-        is_venue_file = "venue_" in fpath.name
+        is_venue_file = "venue_" in fpath.name or "expanded" in fpath.name
         for w in payload.get("results", []):
             wid = short_id(w.get("id"))
             title = re.sub(r"\s+", " ", (w.get("display_name") or "").strip())
@@ -569,16 +578,17 @@ def build_papers(known_inst_ids: set[str]) -> list[dict[str, Any]]:
                     if len(cc) == 2 and cc not in country_codes:
                         country_codes.append(cc)
 
+            clean_doi = doi.replace("https://doi.org/", "").strip() if doi else None
             seen_titles.add(tn)
             seen_urls.add(url)
-            papers.append({
+            rec = {
                 "id": f"openalex-{wid}",
                 "title": title,
                 "year": w.get("publication_year"),
                 "published_date": w.get("publication_date"),
                 "citations": int(w.get("cited_by_count") or 0),
                 "url": url,
-                "doi": doi.replace("https://doi.org/", "") if doi else None,
+                "doi": clean_doi,
                 "arxiv_id": None,
                 "category": category,
                 "venue": venue,
@@ -587,7 +597,114 @@ def build_papers(known_inst_ids: set[str]) -> list[dict[str, Any]]:
                 "institution_ids": [i for i in inst_ids if i in known_inst_ids][:8],
                 "country_codes": country_codes[:8],
                 "source": "openalex",
-            })
+            }
+            paper_by_title[tn] = rec
+            if clean_doi:
+                dk = clean_doi.lower()
+                seen_dois.add(dk)
+                paper_by_doi[dk] = rec
+            papers.append(rec)
+
+    # 2b) OpenReview accepted conference/workshop harvest files
+    for fpath in sorted(RAW_DIR.glob("openreview_*.json")):
+        payload = load_json(fpath)
+        for p in payload.get("papers", []):
+            title = re.sub(r"\s+", " ", html.unescape(p.get("title") or "")).strip()
+            fid = (p.get("id") or "").strip()
+            if not title or not fid or len(title) < 8:
+                continue
+            tn = norm_title(title)
+            raw_venue = html.unescape(p.get("venue") or "").strip()
+            venue, venue_group = normalize_venue_and_group(raw_venue, "openreview")
+            # Preserve Oral/Spotlight/Poster tags when normalized venue is short
+            if any(tag in raw_venue.lower() for tag in ("oral", "spotlight", "best paper")) and venue:
+                tag_m = re.search(r"\b(oral|spotlight|best paper)\b", raw_venue, re.IGNORECASE)
+                if tag_m and tag_m.group(1).lower() not in venue.lower():
+                    venue = f"{venue} ({tag_m.group(1).title()})"
+            if tn in seen_titles:
+                existing = paper_by_title.get(tn)
+                if existing and (existing.get("venue_group") in (None, "arXiv Preprint", "Other Peer-Reviewed")):
+                    if venue_group not in ("arXiv Preprint", "Other Peer-Reviewed"):
+                        existing["venue"] = venue
+                        existing["venue_group"] = venue_group
+                continue
+            url = p.get("url") or f"https://openreview.net/forum?id={fid}"
+            if url in seen_urls:
+                continue
+            seen_titles.add(tn)
+            seen_urls.add(url)
+            rec = {
+                "id": f"openreview-{fid}",
+                "title": title,
+                "year": p.get("year"),
+                "published_date": p.get("published_date"),
+                "citations": None,
+                "url": url,
+                "doi": None,
+                "arxiv_id": None,
+                "category": infer_title_category(title, "humanoid_general"),
+                "venue": venue or raw_venue[:48],
+                "venue_group": venue_group,
+                "authors": (p.get("authors") or [])[:8],
+                "institution_ids": [],
+                "country_codes": [],
+                "source": "openreview",
+            }
+            paper_by_title[tn] = rec
+            papers.append(rec)
+
+    # 2c) Crossref peer-reviewed journals & conference proceedings
+    for fpath in sorted(RAW_DIR.glob("crossref_*.json")):
+        payload = load_json(fpath)
+        for p in payload.get("papers", []):
+            title = re.sub(r"\s+", " ", html.unescape(p.get("title") or "")).strip()
+            doi = (p.get("doi") or "").strip()
+            if not title or not doi or len(title) < 8:
+                continue
+            tn = norm_title(title)
+            dk = doi.lower()
+            cites = p.get("citations") if isinstance(p.get("citations"), int) else 0
+            venue, venue_group = normalize_venue_and_group(html.unescape(p.get("venue") or ""), "crossref")
+            if tn in seen_titles or dk in seen_dois:
+                existing = paper_by_doi.get(dk) or paper_by_title.get(tn)
+                if existing:
+                    if not existing.get("doi"):
+                        existing["doi"] = doi
+                        paper_by_doi[dk] = existing
+                    cur_c = existing.get("citations") if isinstance(existing.get("citations"), int) else 0
+                    if cites > cur_c:
+                        existing["citations"] = cites
+                    if existing.get("venue_group") in (None, "arXiv Preprint", "Other Peer-Reviewed") and venue_group not in ("arXiv Preprint", "Other Peer-Reviewed"):
+                        existing["venue"] = venue
+                        existing["venue_group"] = venue_group
+                continue
+            url = f"https://doi.org/{doi}"
+            if url in seen_urls:
+                continue
+            safe_slug = re.sub(r"[^a-zA-Z0-9._-]+", "-", doi).strip("-")[:72]
+            seen_titles.add(tn)
+            seen_dois.add(dk)
+            seen_urls.add(url)
+            rec = {
+                "id": f"crossref-{safe_slug}",
+                "title": title,
+                "year": p.get("year"),
+                "published_date": p.get("published_date"),
+                "citations": cites if cites > 0 else None,
+                "url": url,
+                "doi": doi,
+                "arxiv_id": None,
+                "category": infer_title_category(title, "humanoid_general"),
+                "venue": venue,
+                "venue_group": venue_group,
+                "authors": (p.get("authors") or [])[:8],
+                "institution_ids": [],
+                "country_codes": [],
+                "source": "crossref",
+            }
+            paper_by_title[tn] = rec
+            paper_by_doi[dk] = rec
+            papers.append(rec)
 
     # 3) All arXiv harvest files
     arxiv_files = sorted(RAW_DIR.glob("arxiv_*.json"))
@@ -636,10 +753,19 @@ def build_papers(known_inst_ids: set[str]) -> list[dict[str, Any]]:
                 "source": "arxiv",
             })
 
-    # Sort: landmarks & highest cited first, then newest arXiv
+    # Sort: landmarks & peer-reviewed highest cited first, then newest arXiv
+    def _src_rank(src: str) -> int:
+        if src == "curated_landmark":
+            return 3
+        if src == "openalex":
+            return 2
+        if src in ("openreview", "crossref"):
+            return 1
+        return 0
+
     papers.sort(
         key=lambda x: (
-            2 if x["source"] == "curated_landmark" else (1 if x["source"] == "openalex" else 0),
+            _src_rank(x["source"]),
             x["citations"] if isinstance(x["citations"], int) else -1,
             x["published_date"] or "",
         ),

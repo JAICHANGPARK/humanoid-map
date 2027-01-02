@@ -917,6 +917,8 @@ export function ResearchPapersView({
                 { id: 'ALL', label: t('all', 'All') },
                 { id: 'curated_landmark', label: t('source_landmark', 'Landmark') },
                 { id: 'openalex', label: 'OpenAlex' },
+                { id: 'openreview', label: 'OpenReview' },
+                { id: 'crossref', label: 'Crossref' },
                 { id: 'arxiv', label: 'arXiv' },
               ].map((s) => (
                 <button

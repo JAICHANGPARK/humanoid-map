@@ -1,0 +1,5253 @@
+{
+  "source": "OpenReview API v2",
+  "harvested_at": "2027-01-02T03:40:44Z",
+  "count": 320,
+  "papers": [
+    {
+      "id": "2pBjMDj6uJ",
+      "title": "Universal Humanoid Robot Pose Learning from Internet Human Videos",
+      "authors": [
+        "Jiageng Mao",
+        "Siheng Zhao",
+        "Siqi Song",
+        "Tianheng Shi",
+        "Junjie Ye",
+        "Mingtong Zhang",
+        "Haoran Geng",
+        "Jitendra Malik"
+      ],
+      "venue": "ICRA Workshop Human-Centered Robot Learning",
+      "year": 2025,
+      "published_date": "2025-05-07",
+      "url": "https://openreview.net/forum?id=2pBjMDj6uJ",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "YB4tRduf7q",
+      "title": "Humanoid Policy ~ Human Policy",
+      "authors": [
+        "Ri-Zhao Qiu",
+        "Shiqi Yang",
+        "Xuxin Cheng",
+        "Chaitanya Chawla",
+        "Jialong Li",
+        "Tairan He",
+        "Ge Yan",
+        "David J. Yoon"
+      ],
+      "venue": "CoRL 2025 Robot Data Workshop",
+      "year": 2025,
+      "published_date": "2025-09-06",
+      "url": "https://openreview.net/forum?id=YB4tRduf7q",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "Pg2BQRPy10",
+      "title": "Learning Autonomous Humanoid Loco-manipulation Through Foundation Models",
+      "authors": [
+        "Jin Wang",
+        "Rui Dai",
+        "Weijie Wang"
+      ],
+      "venue": "CoRL 2024 Workshop WCBM",
+      "year": 2024,
+      "published_date": "2024-10-31",
+      "url": "https://openreview.net/forum?id=Pg2BQRPy10",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "DwXsNsT8BJ",
+      "title": "LLM-based Conversational AI Knowledge Assistant for MyBuddy Humanoid Robot",
+      "authors": [
+        "{'username': '~Hanxiao_Chen5', 'fullname': 'Hanxiao Chen', 'institutions': [{'name': 'The University of Tokyo', 'domain': 'u-tokyo.ac.jp', 'country': 'JP'}]}"
+      ],
+      "venue": "WiML @ NeurIPS 2026",
+      "year": 2026,
+      "published_date": "2026-09-30",
+      "url": "https://openreview.net/forum?id=DwXsNsT8BJ",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "UUZ4Yw3lt0",
+      "title": "Harmon: Whole-Body Motion Generation of Humanoid Robots from Language Descriptions",
+      "authors": [
+        "Zhenyu Jiang",
+        "Yuqi Xie",
+        "Jinhan Li",
+        "Ye Yuan",
+        "Yifeng Zhu",
+        "Yuke Zhu"
+      ],
+      "venue": "CoRL 2024",
+      "year": 2024,
+      "published_date": "2024-09-05",
+      "url": "https://openreview.net/forum?id=UUZ4Yw3lt0",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "0hEgmu4aoX",
+      "title": "Learning Low-Level Behaviors and High-Level Strategies in Humanoid Soccer",
+      "authors": [
+        "David Simões",
+        "Pedro Amaro",
+        "Tiago Silva",
+        "Nuno Lau",
+        "Luís Paulo Reis"
+      ],
+      "venue": "ROBOT (2) 2019",
+      "year": 2019,
+      "published_date": "2019-01-01",
+      "url": "https://openreview.net/forum?id=0hEgmu4aoX",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "1fQ18mBmI7",
+      "title": "Human Motion as Humanoid Robot Data: A Scalable Whole-body Motion Transfer via Implicit Kinodynamic Motion Retargeting",
+      "authors": [
+        "Xingyu Chen",
+        "Hanyu Wu",
+        "Sikai Wu",
+        "mingliang zhou",
+        "Diyun Xiang",
+        "Haodong Zhang",
+        "Yangchen Zhou",
+        "Yukang Gao"
+      ],
+      "venue": "RSS 2026 RoboData Workshop",
+      "year": 2026,
+      "published_date": "2026-08-02",
+      "url": "https://openreview.net/forum?id=1fQ18mBmI7",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "JRjrs4tENQ",
+      "title": "Robocup Humanoid Challenge",
+      "authors": [
+        "Norbert Michael Mayer",
+        "Minoru Asada"
+      ],
+      "venue": "Int. J. Humanoid Robotics 2008",
+      "year": 2008,
+      "published_date": "2008-12-31",
+      "url": "https://openreview.net/forum?id=JRjrs4tENQ",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "CUGfPNn4Il",
+      "title": "Robot Magic: A Robust Interactive Humanoid Entertainment Robot",
+      "authors": [
+        "Kyle John Morris",
+        "Vladyslav Samonin",
+        "John Anderson",
+        "Meng Cheng Lau",
+        "Jacky Baltes"
+      ],
+      "venue": "IEA/AIE 2018",
+      "year": 2018,
+      "published_date": "2018-01-01",
+      "url": "https://openreview.net/forum?id=CUGfPNn4Il",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "2kQRkBCr0Q",
+      "title": "Teen Sized Humanoid Robot: Archie",
+      "authors": [
+        "Jacky Baltes",
+        "Ahmad Byagowi",
+        "John Anderson",
+        "Peter Kopacek"
+      ],
+      "venue": "FIRA 2009",
+      "year": 2009,
+      "published_date": "2009-01-01",
+      "url": "https://openreview.net/forum?id=2kQRkBCr0Q",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "EL8hXhrhFK",
+      "title": "TextOp: Real-time Interactive Text-Driven Humanoid Robot Motion Generation and Control",
+      "authors": [
+        "Weiji Xie",
+        "Jiakun Zheng",
+        "Jinrui Han",
+        "Jiyuan Shi",
+        "Weinan Zhang",
+        "Chenjia Bai",
+        "Xuelong Li"
+      ],
+      "venue": "CoRL 2026 Poster",
+      "year": 2026,
+      "published_date": "2026-09-04",
+      "url": "https://openreview.net/forum?id=EL8hXhrhFK",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "p5i8y6qknL",
+      "title": "Geometrical approach to On line Trajectory generation, Obstacle avoidance and Footstep planning for a Humanoid Robot",
+      "authors": [
+        "Aditya Visweswaran"
+      ],
+      "venue": "15th IEEE-RAS International Conference on Humanoid Robots, Seoul, South Korea",
+      "year": 2015,
+      "published_date": "2015-11-02",
+      "url": "https://openreview.net/forum?id=p5i8y6qknL",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "scWkc5k9jC",
+      "title": "Humanoid-Gym: Reinforcement Learning for Humanoid Robot with Zero-Shot Sim2Real Transfer",
+      "authors": [
+        "Xinyang Gu",
+        "Yen-Jen Wang",
+        "Jianyu Chen"
+      ],
+      "venue": "CoRR 2024",
+      "year": 2024,
+      "published_date": "2024-01-01",
+      "url": "https://openreview.net/forum?id=scWkc5k9jC",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "QI6ozZqZy4",
+      "title": "Vizzy: A Humanoid on Wheels for Assistive Robotics",
+      "authors": [
+        "{'fullname': 'Plinio Moreno', 'username': '~Plinio_Moreno1'}",
+        "{'fullname': 'Ricardo Rodrigues Nunes', 'username': ''}",
+        "{'fullname': 'Rui Pimentel de Figueiredo', 'username': ''}",
+        "{'fullname': 'Ricardo Ferreira', 'username': ''}",
+        "{'fullname': 'Alexandre Bernardino', 'username': ''}",
+        "{'fullname': 'José Santos-Victor', 'username': ''}",
+        "{'fullname': 'Ricardo Beira', 'username': ''}",
+        "{'fullname': 'Luís Vargas', 'username': ''}"
+      ],
+      "venue": "ROBOT (1) 2015",
+      "year": 2015,
+      "published_date": "2015-12-31",
+      "url": "https://openreview.net/forum?id=QI6ozZqZy4",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "zJSEIEQrxi",
+      "title": "Complex Motion Planning for NAO Humanoid Robot",
+      "authors": [
+        "Walaa Gouda",
+        "Walid Gomaa"
+      ],
+      "venue": "ICINCO (2) 2014",
+      "year": 2014,
+      "published_date": "2014-01-01",
+      "url": "https://openreview.net/forum?id=zJSEIEQrxi",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "1sqSCnVbIo",
+      "title": "TEXEDO: Test Time Scaling for Controller-aware Language-conditioned Humanoid Motion Generation",
+      "authors": [
+        "Jianuo Cao",
+        "Yuxin Chen",
+        "Yuzhen Song",
+        "Masayoshi Tomizuka",
+        "Chenran Li",
+        "Thomas Tian"
+      ],
+      "venue": "RSS 2026 RoboData Workshop",
+      "year": 2026,
+      "published_date": "2026-08-02",
+      "url": "https://openreview.net/forum?id=1sqSCnVbIo",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "6k09vX5BvY",
+      "title": "Biped Walking Learning from Imitation Using Dynamic Movement Primitives",
+      "authors": [
+        "José Rosado",
+        "Filipe Miguel Teixeira Pereira da Silva",
+        "Vítor Manuel Ferreira dos Santos"
+      ],
+      "venue": "ROBOT (2) 2015",
+      "year": 2015,
+      "published_date": "2015-01-01",
+      "url": "https://openreview.net/forum?id=6k09vX5BvY",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "bX51C6qj7O",
+      "title": "Pivoting based manipulation by a humanoid robot",
+      "authors": [
+        "Eiichi Yoshida",
+        "Mathieu Poirier",
+        "Jean-Paul Laumond",
+        "Oussama Kanoun",
+        "Florent Lamiraux",
+        "Rachid Alami",
+        "Kazuhito Yokoi"
+      ],
+      "venue": "Auton. Robots 2010",
+      "year": 2010,
+      "published_date": "2010-12-31",
+      "url": "https://openreview.net/forum?id=bX51C6qj7O",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "7ChjIptwjF",
+      "title": "SPARK: A Modular Benchmark for Humanoid Robot Safety",
+      "authors": [
+        "Yifan Sun",
+        "Rui Chen",
+        "Kai S. Yun",
+        "Yikuan Fang",
+        "Sebin Jung",
+        "Feihan Li",
+        "Bowei Li",
+        "Weiye Zhao"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-01-01",
+      "url": "https://openreview.net/forum?id=7ChjIptwjF",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "kgsnYWUjxw",
+      "title": "Humanoid Robot Design Assistant - Requirements from Human Motion",
+      "authors": [
+        "Velin Kossev",
+        "Cornelius Klas",
+        "Tamim Asfour"
+      ],
+      "venue": "Humanoids 2024",
+      "year": 2024,
+      "published_date": "2024-01-01",
+      "url": "https://openreview.net/forum?id=kgsnYWUjxw",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "6h8k3zgovD",
+      "title": "Motion planning for a vigilant humanoid robot",
+      "authors": [
+        "Jean-Bernard Hayet",
+        "Claudia Esteves",
+        "Gustavo Arechavaleta",
+        "Eiichi Yoshida"
+      ],
+      "venue": "Humanoids 2009",
+      "year": 2009,
+      "published_date": "2009-12-31",
+      "url": "https://openreview.net/forum?id=6h8k3zgovD",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "hf8X30fAtz",
+      "title": "Social Humanoid: Socially Responsive Human–Humanoid Interaction",
+      "authors": [
+        "Vongani Hlavutelo Maluleke",
+        "James Ni",
+        "Kie Horiuchi",
+        "Lea Wilken",
+        "Jiahui Lei",
+        "Evonne Ng",
+        "Roei Herzig",
+        "Jitendra Malik"
+      ],
+      "venue": "CoRL 2026 Poster",
+      "year": 2026,
+      "published_date": "2026-09-04",
+      "url": "https://openreview.net/forum?id=hf8X30fAtz",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "oPNKJQjU5F",
+      "title": "A sketch drawing humanoid robot using image-based visual servoing",
+      "authors": [
+        "Meng Cheng Lau",
+        "John Anderson",
+        "Jacky Baltes"
+      ],
+      "venue": "Knowl. Eng. Rev. 2019",
+      "year": 2019,
+      "published_date": "2019-01-01",
+      "url": "https://openreview.net/forum?id=oPNKJQjU5F",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "p1skNjMXFU",
+      "title": "Centroidal dynamics of a humanoid robot",
+      "authors": [
+        "David E. Orin",
+        "Ambarish Goswami",
+        "Sung-Hee Lee"
+      ],
+      "venue": "Auton. Robots 2013",
+      "year": 2013,
+      "published_date": "2013-01-01",
+      "url": "https://openreview.net/forum?id=p1skNjMXFU",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "Ujq4Uo4Moo",
+      "title": "Improved task-oriented force feedback control methods for humanoid robot",
+      "authors": [
+        "Huan Tan",
+        "Qingmin Liao"
+      ],
+      "venue": "Humanoids 2007",
+      "year": 2007,
+      "published_date": "2007-01-01",
+      "url": "https://openreview.net/forum?id=Ujq4Uo4Moo",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "LfrNgKfC4y",
+      "title": "Motion generation of the humanoid robot for teleoperation by task model",
+      "authors": [
+        "Masaya Ogawa",
+        "Katsuya Honda",
+        "Yoshihiro Sato",
+        "Shunsuke Kudoh",
+        "Takeshi Oishi",
+        "Katsushi Ikeuchi"
+      ],
+      "venue": "RO-MAN 2015",
+      "year": 2015,
+      "published_date": "2015-12-31",
+      "url": "https://openreview.net/forum?id=LfrNgKfC4y",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "93leGzRaPV",
+      "title": "InfiniDanceRobot: A Streaming and Closed-Loop Music-driven Dance Generation for Humanoid Robot",
+      "authors": [
+        "Jinlu Zhang",
+        "Chenguang Li",
+        "Chunze Lin",
+        "Yu-Hui Wen",
+        "Liping Jing",
+        "He Wang",
+        "Li Yi",
+        "Yizhou Wang"
+      ],
+      "venue": "CoRL 2026 Poster",
+      "year": 2026,
+      "published_date": "2026-09-04",
+      "url": "https://openreview.net/forum?id=93leGzRaPV",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "pWDT36r945",
+      "title": "SPOT: Spatial Perception-Oriented Long-Horizon Humanoid Teleoperation",
+      "authors": [
+        "Lixing Fang",
+        "Ziyan Xiong",
+        "Sunli Chen",
+        "Zhiyang Dou",
+        "Chuang Gan"
+      ],
+      "venue": "CoRL 2026 Poster",
+      "year": 2026,
+      "published_date": "2026-09-04",
+      "url": "https://openreview.net/forum?id=pWDT36r945",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "gp8OIiWhI6",
+      "title": "Humanoid Platforms for Cognitive Developmental Robotics",
+      "authors": [
+        "Hiroshi Ishiguro",
+        "Takashi Minato",
+        "Yuichiro Yoshikawa",
+        "Minoru Asada"
+      ],
+      "venue": "Int. J. Humanoid Robotics 2011",
+      "year": 2011,
+      "published_date": "2011-12-31",
+      "url": "https://openreview.net/forum?id=gp8OIiWhI6",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "UBCK5ydqoD",
+      "title": "Admittance Control Based Humanoid Robot Standing Balance Control",
+      "authors": [
+        "Luocheng Zheng",
+        "Pengfei Rao",
+        "Yingke Li",
+        "Mingguo Zhao"
+      ],
+      "venue": "ARSO 2019",
+      "year": 2019,
+      "published_date": "2019-01-01",
+      "url": "https://openreview.net/forum?id=UBCK5ydqoD",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "kii0w67UUI",
+      "title": "Dexterous Manipulations of the Humanoid Robot Saika",
+      "authors": [
+        "Atsushi Konno",
+        "Koichi Nishiwaki",
+        "Ryo Furukawa",
+        "Mitsunori Tada",
+        "Koichi Nagashima",
+        "Masayuki Inaba",
+        "Hirochika Inoue"
+      ],
+      "venue": "ISER 1997",
+      "year": null,
+      "published_date": null,
+      "url": "https://openreview.net/forum?id=kii0w67UUI",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "DwCXuvlHTA",
+      "title": "Evaluation of Humanoid Robot Design Based on Global Eye-Tracking Metrics",
+      "authors": [
+        "Fan Li",
+        "Danni Chang",
+        "Yisi Liu",
+        "Jian Cui",
+        "Shanshan Feng",
+        "Ning Huang",
+        "Chun-Hsien Chen",
+        "Olga Sourina"
+      ],
+      "venue": "TE 2020",
+      "year": 2020,
+      "published_date": "2020-01-01",
+      "url": "https://openreview.net/forum?id=DwCXuvlHTA",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "rFAfLcvp4S",
+      "title": "Perceptual Social Dimensions of Human - Humanoid Robot Interaction",
+      "authors": [
+        "Hiroshi Ishiguro",
+        "Shuichi Nishio",
+        "Antonio Chella",
+        "Rosario Sorbello",
+        "Giuseppe Balistreri",
+        "Marcello Giardina",
+        "Carmelo Calí"
+      ],
+      "venue": "IAS (2) 2012",
+      "year": 2012,
+      "published_date": "2012-01-01",
+      "url": "https://openreview.net/forum?id=rFAfLcvp4S",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "K812YnRBK6",
+      "title": "Whole-body Humanoid Robot Locomotion with Human Reference",
+      "authors": [
+        "Qiang Zhang",
+        "Peter Cui",
+        "David Yan",
+        "Jingkai Sun",
+        "Yiqun Duan",
+        "Arthur Zhang",
+        "Renjing Xu"
+      ],
+      "venue": "CoRR 2024",
+      "year": 2024,
+      "published_date": "2024-01-01",
+      "url": "https://openreview.net/forum?id=K812YnRBK6",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "jxuBCY6GFG",
+      "title": "Planning Grasping Motions for Humanoid Robots",
+      "authors": [
+        "Jan Rosell",
+        "Raúl Suárez",
+        "Néstor García",
+        "Muhayy Ud Din"
+      ],
+      "venue": "Int. J. Humanoid Robotics 2019",
+      "year": 2019,
+      "published_date": "2019-01-01",
+      "url": "https://openreview.net/forum?id=jxuBCY6GFG",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "7aBsis6YOy",
+      "title": "Changes in perception of a small humanoid robot",
+      "authors": [
+        "Kerstin Sophie Haring",
+        "Katsumi Watanabe",
+        "David Silvera Tawil",
+        "Mari Velonaki",
+        "Tomotaka Takahashi"
+      ],
+      "venue": "ICARA 2015",
+      "year": 2015,
+      "published_date": "2015-01-01",
+      "url": "https://openreview.net/forum?id=7aBsis6YOy",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "wH7Wv0nAm8",
+      "title": "Bi-Level Motion Imitation for Humanoid Robots",
+      "authors": [
+        "Wenshuai Zhao",
+        "Yi Zhao",
+        "Joni Pajarinen",
+        "Michael Muehlebach"
+      ],
+      "venue": "CoRL 2024",
+      "year": 2024,
+      "published_date": "2024-09-05",
+      "url": "https://openreview.net/forum?id=wH7Wv0nAm8",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "MwX69VUUUn",
+      "title": "Human-humanoid robot social interaction: Laughter",
+      "authors": [
+        "Sarah Cosentino",
+        "Tatsuhiro Kishi",
+        "Massimiliano Zecca",
+        "Salvatore Sessa",
+        "Luca Bartolomeo",
+        "Kenji Hashimoto",
+        "Takashi Nozawa",
+        "Atsuo Takanishi"
+      ],
+      "venue": "ROBIO 2013",
+      "year": 2013,
+      "published_date": "2013-12-31",
+      "url": "https://openreview.net/forum?id=MwX69VUUUn",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "fs7ia3FqUM",
+      "title": "Humanoid Parkour Learning",
+      "authors": [
+        "Ziwen Zhuang",
+        "Shenzhe Yao",
+        "Hang Zhao"
+      ],
+      "venue": "CoRL 2024",
+      "year": 2024,
+      "published_date": "2024-09-05",
+      "url": "https://openreview.net/forum?id=fs7ia3FqUM",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "v2buYLflQA",
+      "title": "Incremental Learning of Humanoid Robot Behavior from Natural Interaction and Large Language Models",
+      "authors": [
+        "Leonard Bärmann",
+        "Rainer Kartmann",
+        "Fabian Peller-Konrad",
+        "Alex Waibel",
+        "Tamim Asfour"
+      ],
+      "venue": "LangRob @ CoRL 2023 Poster",
+      "year": 2023,
+      "published_date": "2023-10-21",
+      "url": "https://openreview.net/forum?id=v2buYLflQA",
+      "query": "humanoid robot"
+    },
+    {
+      "id": "AjbabLIbrd",
+      "title": "HuWo: Building Physical Interaction World Models for Humanoid Robot Locomotion",
+      "authors": [
+        "Han Zheng",
+        "Yi Cheng",
+        "Hang Liu",
+        "Linqi Ye",
+        "Houde Liu"
+      ],
+      "venue": "ICLR 2025 Workshop World Models",
+      "year": 2025,
+      "published_date": "2025-03-06",
+      "url": "https://openreview.net/forum?id=AjbabLIbrd",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "cDvyyhnJcn",
+      "title": "Beyond Task Success: Post-Training Humanoid Locomotion with Human Preference",
+      "authors": [
+        "{'username': '~Tommaso_Felice_Banfi1', 'fullname': 'Tommaso Felice Banfi', 'institutions': [{'name': 'Talos Robotics AI', 'domain': 'talosrobotics.ai', 'country': 'CH'}]}",
+        "{'username': '~Davide_Salaorni1', 'fullname': 'Davide Salaorni', 'institutions': [{'name': 'Polytechnic Institute of Milan', 'domain': 'polimi.it', 'country': 'IT'}]}",
+        "{'username': '~Francesco_Dorati1', 'fullname': 'Francesco Dorati', 'institutions': [{'name': 'Polytechnic Institute of Milan', 'domain': 'polimi.it', 'country': 'IT'}]}",
+        "{'username': '~Gabriel_Voss1', 'fullname': 'Gabriel Voss', 'institutions': [{'name': 'Talos Robotics AI', 'domain': 'talosrobotics.ai', 'country': 'IT'}]}"
+      ],
+      "venue": "NeurIPS 2026 RoboPAD Poster",
+      "year": 2026,
+      "published_date": "2026-10-02",
+      "url": "https://openreview.net/forum?id=cDvyyhnJcn",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "yyd9cWnbWA",
+      "title": "PHUMA: Physically-Grounded Humanoid Locomotion Dataset",
+      "authors": [
+        "Kyungmin Lee",
+        "Sibeen Kim",
+        "Minho Park",
+        "Hyunseung Kim",
+        "Dongyoon Hwang",
+        "Hojoon Lee",
+        "Jaegul Choo"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-12-31",
+      "url": "https://openreview.net/forum?id=yyd9cWnbWA",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "lY47GBfn32",
+      "title": "PHUMA: Physically Reliable Humanoid Locomotion Dataset",
+      "authors": [
+        "Kyungmin Lee",
+        "Sibeen Kim",
+        "Youngdo Lee",
+        "Minho Park",
+        "Hyunseung Kim",
+        "Dongyoon Hwang",
+        "Donghu Kim",
+        "Hojoon Lee"
+      ],
+      "venue": "CoRL 2026 Spotlight",
+      "year": 2026,
+      "published_date": "2026-09-04",
+      "url": "https://openreview.net/forum?id=lY47GBfn32",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "IoKu9P3Jln",
+      "title": "BeamDojo: Learning Agile Humanoid Locomotion on Sparse Footholds",
+      "authors": [
+        "Huayi Wang",
+        "Zirui Wang",
+        "Junli Ren",
+        "Qingwei Ben",
+        "Tao Huang",
+        "Weinan Zhang",
+        "Jiangmiao Pang"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-01-01",
+      "url": "https://openreview.net/forum?id=IoKu9P3Jln",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "YRwK3XlUr7",
+      "title": "LocoGPT: GPT-Based Multi-Humanoid-Task Policy for Humanoid Locomotion",
+      "authors": [
+        "{'fullname': 'Siddharth Padmanabhan', 'username': ''}",
+        "{'fullname': 'Kazuki Miyazawa', 'username': ''}",
+        "{'fullname': 'Takato Horii', 'username': '~Takato_Horii1'}"
+      ],
+      "venue": "IEEE Access 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=YRwK3XlUr7",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "34Rtr0WCN2",
+      "title": "StyleLoco: Generative Adversarial Distillation for Natural Humanoid Robot Locomotion",
+      "authors": [
+        "Le Ma",
+        "Ziyu Meng",
+        "Tengyu Liu",
+        "Yuhan Li",
+        "Ran Song",
+        "Wei Zhang",
+        "Siyuan Huang"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-01-01",
+      "url": "https://openreview.net/forum?id=34Rtr0WCN2",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "n5kZpSz2xg",
+      "title": "Dependable Humanoid Navigation System Based on Bipedal Locomotion",
+      "authors": [
+        "{'fullname': 'Yeonsik Kang', 'username': ''}",
+        "{'fullname': 'Hyunsoo Kim', 'username': ''}",
+        "{'fullname': 'Soo-Hyun Ryu', 'username': ''}",
+        "{'fullname': 'Nakju Lett Doh', 'username': ''}",
+        "{'fullname': 'Yonghwan Oh', 'username': ''}",
+        "{'fullname': 'Bum-Jae You', 'username': ''}"
+      ],
+      "venue": "IEEE Trans. Ind. Electron. 2012",
+      "year": 2012,
+      "published_date": "2012-12-31",
+      "url": "https://openreview.net/forum?id=n5kZpSz2xg",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "2Q0p2a82JY",
+      "title": "Learning Humanoid Locomotion with Transformers",
+      "authors": [
+        "Ilija Radosavovic",
+        "Tete Xiao",
+        "Bike Zhang",
+        "Trevor Darrell",
+        "Jitendra Malik",
+        "Koushil Sreenath"
+      ],
+      "venue": "CoRR 2023",
+      "year": 2023,
+      "published_date": "2023-01-01",
+      "url": "https://openreview.net/forum?id=2Q0p2a82JY",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "a1PWmjJyto",
+      "title": "Vision-based 2.5D terrain modeling for humanoid locomotion",
+      "authors": [
+        "Satoshi Kagami",
+        "Koichi Nishiwaki",
+        "James J. Kuffner Jr.",
+        "Kei Okada",
+        "Masayuki Inaba",
+        "Hirochika Inoue"
+      ],
+      "venue": "ICRA 2003",
+      "year": 2003,
+      "published_date": "2003-01-01",
+      "url": "https://openreview.net/forum?id=a1PWmjJyto",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "tYHXe0LLeZ",
+      "title": "Enhancement of humanoid robot locomotion on slippery floors using an adaptive controller",
+      "authors": [
+        "Luís Almeida",
+        "Vítor Santos",
+        "João Paulo Ferreira"
+      ],
+      "venue": "Robotica 2024",
+      "year": 2024,
+      "published_date": "2024-01-01",
+      "url": "https://openreview.net/forum?id=tYHXe0LLeZ",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "r9KMVSKI3n",
+      "title": "Online Humanoid Walking Control and 3D Vision-based Locomotion",
+      "authors": [
+        "Koichi Nishiwaki",
+        "Satoshi Kagami",
+        "James J. Kuffner",
+        "Kei Okada",
+        "Yasuo Kuniyoshi",
+        "Masayuki Inaba",
+        "Hirochika Inoue"
+      ],
+      "venue": "ISER 2002",
+      "year": 2002,
+      "published_date": "2002-01-01",
+      "url": "https://openreview.net/forum?id=r9KMVSKI3n",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "pOUNSiGRcV",
+      "title": "Advancing Humanoid Locomotion: Mastering Challenging Terrains with Denoising World Model Learning",
+      "authors": [
+        "Xinyang Gu",
+        "Yen-Jen Wang",
+        "Xiang Zhu",
+        "Chengming Shi",
+        "Yanjiang Guo",
+        "Yichen Liu",
+        "Jianyu Chen"
+      ],
+      "venue": "CoRR 2024",
+      "year": 2024,
+      "published_date": "2024-01-01",
+      "url": "https://openreview.net/forum?id=pOUNSiGRcV",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "0eU46b0Ar7",
+      "title": "Learning Whole-Body Humanoid Locomotion via Motion Generation and Motion Tracking",
+      "authors": [
+        "Zewei Zhang",
+        "Kehan Wen",
+        "Michael Xu",
+        "Junzhe He",
+        "Chenhao Li",
+        "Takahiro Miki",
+        "Clemens Schwarke",
+        "Chong Zhang"
+      ],
+      "venue": "Beyond Teleop workshop, ICRA 2026 Poster",
+      "year": 2026,
+      "published_date": "2026-05-31",
+      "url": "https://openreview.net/forum?id=0eU46b0Ar7",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "0AT6Ru4Hjp",
+      "title": "The poppy humanoid robot: Leg design for biped locomotion",
+      "authors": [
+        "Matthieu Lapeyre",
+        "Pierre Rouanet",
+        "Pierre-Yves Oudeyer"
+      ],
+      "venue": "IROS 2013",
+      "year": 2013,
+      "published_date": "2013-01-01",
+      "url": "https://openreview.net/forum?id=0AT6Ru4Hjp",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "VKVM1q9FbN",
+      "title": "Physics-Guided Biomechanical Gait Adaptation for Humanoid Locomotion on Extreme Sloped Terrains",
+      "authors": [
+        "Xuanyu Chen",
+        "Mohan Liu",
+        "DENGCHEN MEI",
+        "Zhihao Gu",
+        "Zhang Haitian",
+        "Mao Kaimin",
+        "Haiyue Zhu",
+        "Yan Shijun"
+      ],
+      "venue": "CoRL 2026 Poster",
+      "year": 2026,
+      "published_date": "2026-09-04",
+      "url": "https://openreview.net/forum?id=VKVM1q9FbN",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "V1AHHoH1r3",
+      "title": "WOLF-VLA: Whole-Body Humanoid Optimal Locomotion Framework for Vision-Language-Action Learning",
+      "authors": [
+        "{'fullname': 'Melya Boukheddimi', 'username': '~Melya_Boukheddimi1'}",
+        "{'fullname': 'Omar Adjali', 'username': ''}",
+        "{'fullname': 'Daniel Sontag', 'username': ''}",
+        "{'fullname': 'Frank Kirchner', 'username': '~Frank_Kirchner1'}"
+      ],
+      "venue": "CoRR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=V1AHHoH1r3",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "yQS6lVLT2N",
+      "title": "ADAPT: Analytical Disturbance-Aware Policy Training for Humanoid Locomotion",
+      "authors": [
+        "{'fullname': 'Bofan Lyu', 'username': ''}",
+        "{'fullname': 'Jindou Jia', 'username': '~Jindou_Jia1'}",
+        "{'fullname': 'Kuangji Zuo', 'username': ''}",
+        "{'fullname': 'Yanshuo Lu', 'username': ''}",
+        "{'fullname': 'Shijia Han', 'username': ''}",
+        "{'fullname': 'Gen Li', 'username': ''}",
+        "{'fullname': 'Boyu Ma', 'username': '~Boyu_Ma1'}",
+        "{'fullname': 'Jingliang Li', 'username': ''}"
+      ],
+      "venue": "CoRR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=yQS6lVLT2N",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "O0oK2bVist",
+      "title": "Adapting Humanoid Locomotion over Challenging Terrain via Two-Phase Training",
+      "authors": [
+        "Wenhao Cui",
+        "Shengtao Li",
+        "Huaxing Huang",
+        "Bangyu Qin",
+        "Tianchu Zhang",
+        "hanjinchao",
+        "Liang Zheng",
+        "Ziyang Tang"
+      ],
+      "venue": "CoRL 2024",
+      "year": 2024,
+      "published_date": "2024-09-05",
+      "url": "https://openreview.net/forum?id=O0oK2bVist",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "JWkaXdmqKb",
+      "title": "SOLO: Stable Omni-terrain Long-Horizon Perceptive Humanoid Locomotion",
+      "authors": [
+        "Pihai Sun",
+        "Gang Han",
+        "Jingkai SUN",
+        "Jiahao Ma",
+        "Zeran Su",
+        "Zelin Tao",
+        "Peiran Liu",
+        "Shuai Shi"
+      ],
+      "venue": "CoRL 2026 Poster",
+      "year": 2026,
+      "published_date": "2026-09-04",
+      "url": "https://openreview.net/forum?id=JWkaXdmqKb",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "vrbbXJk6fJ",
+      "title": "HumanMimic: Learning Natural Locomotion and Transitions for Humanoid Robot via Wasserstein Adversarial Imitation",
+      "authors": [
+        "Annan Tang",
+        "Takuma Hiraoka",
+        "Naoki Hiraoka",
+        "Fan Shi",
+        "Kento Kawaharazuka",
+        "Kunio Kojima",
+        "Kei Okada",
+        "Masayuki Inaba"
+      ],
+      "venue": "CoRR 2023",
+      "year": 2023,
+      "published_date": "2023-01-01",
+      "url": "https://openreview.net/forum?id=vrbbXJk6fJ",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "uMgOYXmgn2",
+      "title": "RoboDreamer: Anticipatory Humanoid Locomotion with Predictive State-Space Models",
+      "authors": [
+        "Zhe Li",
+        "Yangyang Wei",
+        "Xichen Yuan",
+        "Zhenzhe Zhang",
+        "Weihao Yuan",
+        "Shanghang Zhang",
+        "Jianfei Yang"
+      ],
+      "venue": "CoRL 2026 Poster",
+      "year": 2026,
+      "published_date": "2026-09-04",
+      "url": "https://openreview.net/forum?id=uMgOYXmgn2",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "st9AS7NWIv",
+      "title": "FLAM: Foundation Model-Based Body Stabilization for Humanoid Locomotion and Manipulation",
+      "authors": [
+        "Xianqi Zhang",
+        "Hongliang Wei",
+        "Wenrui Wang",
+        "Xingtao Wang",
+        "Xiaopeng Fan",
+        "Debin Zhao"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-01-01",
+      "url": "https://openreview.net/forum?id=st9AS7NWIv",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "KHHjSj5Cnh",
+      "title": "Memory-based Deep Reinforcement Learning for Humanoid Locomotion under Noisy Scenarios",
+      "authors": [
+        "Samuel Chenatti",
+        "Esther Luna Colombini"
+      ],
+      "venue": "LARS/SBR/WRE 2022",
+      "year": 2022,
+      "published_date": "2022-01-01",
+      "url": "https://openreview.net/forum?id=KHHjSj5Cnh",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "1cUNJ37Zl1",
+      "title": "HumanoidBench: Simulated Humanoid Benchmark for Whole-Body Locomotion and Manipulation",
+      "authors": [
+        "Carmelo Sferrazza",
+        "Dun-Ming Huang",
+        "Xingyu Lin",
+        "Youngwoon Lee",
+        "Pieter Abbeel"
+      ],
+      "venue": "CoRR 2024",
+      "year": 2024,
+      "published_date": "2024-01-01",
+      "url": "https://openreview.net/forum?id=1cUNJ37Zl1",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "xrzgCqIVzG",
+      "title": "Optimality-Based Vision-Language-Action Model for Whole-Body Humanoid Robot locomotion",
+      "authors": [
+        "{'username': '~Melya_Boukheddimi1', 'fullname': 'Melya Boukheddimi', 'institutions': [{'name': 'German Research Center for AI', 'domain': 'dfki.de', 'country': 'DE'}]}",
+        "{'username': '~Omar_Adjali1', 'fullname': 'Omar Adjali', 'institutions': []}",
+        "{'username': '~Daniel_Sonntag2', 'fullname': 'Daniel Sonntag', 'institutions': [{'name': 'German Research Center for AI', 'domain': 'dfki.de', 'country': 'DE'}]}",
+        "{'username': '~Frank_Kirchner1', 'fullname': 'Frank Kirchner', 'institutions': [{'name': 'German Research Center for AI', 'domain': 'dfki.de'}]}"
+      ],
+      "venue": "WiML @ NeurIPS 2026",
+      "year": 2026,
+      "published_date": "2026-09-30",
+      "url": "https://openreview.net/forum?id=xrzgCqIVzG",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "oq5Byppu7Q",
+      "title": "CAP: Continuously Adaptive Perception-Blind Humanoid Locomotion via Learned Denoising",
+      "authors": [
+        "Hongjin Chen",
+        "Zijun Xu",
+        "Shihao Ma",
+        "Yi Zhao",
+        "Xilai Liu",
+        "Ke Ma",
+        "Wei Zhang",
+        "Chunyang Xie"
+      ],
+      "venue": "CoRL 2026 Poster",
+      "year": 2026,
+      "published_date": "2026-09-04",
+      "url": "https://openreview.net/forum?id=oq5Byppu7Q",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "Qnc07wwVcR",
+      "title": "Learning Smooth Humanoid Locomotion through Lipschitz-Constrained Policies",
+      "authors": [
+        "Zixuan Chen",
+        "Xialin He",
+        "Yen-Jen Wang",
+        "Qiayuan Liao",
+        "Yanjie Ze",
+        "Zhongyu Li",
+        "S. Shankar Sastry",
+        "Jiajun Wu"
+      ],
+      "venue": "CoRR 2024",
+      "year": 2024,
+      "published_date": "2024-01-01",
+      "url": "https://openreview.net/forum?id=Qnc07wwVcR",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "vpZRTapD6g",
+      "title": "Toward Froude-Number-Based Gait Switching for Humanoid Locomotion Control in Lunar Gravity",
+      "authors": [
+        "{'username': '~Jack_Anders_Smitterberg1', 'fullname': 'Jack Anders Smitterberg', 'institutions': [{'name': 'Michigan Technological University', 'domain': 'mtu.edu', 'country': 'US'}]}",
+        "{'username': '~Tan_Chen3', 'fullname': 'Tan Chen', 'institutions': [{'name': 'State University of New York at Binghamton', 'domain': 'binghamton.edu', 'country': 'US'}]}"
+      ],
+      "venue": "IEEE IROS 2026 Workshop SRW Poster",
+      "year": 2026,
+      "published_date": "2026-10-01",
+      "url": "https://openreview.net/forum?id=vpZRTapD6g",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "zYpPmDICVV",
+      "title": "RPL: Learning Robust Humanoid Perceptive Locomotion on Challenging Terrains",
+      "authors": [
+        "Yuanhang Zhang",
+        "Younggyo Seo",
+        "Juyue Chen",
+        "Yifu Yuan",
+        "Koushil Sreenath",
+        "Pieter Abbeel",
+        "Carmelo Sferrazza",
+        "Karen Liu"
+      ],
+      "venue": "CoRL 2026 Poster",
+      "year": 2026,
+      "published_date": "2026-09-04",
+      "url": "https://openreview.net/forum?id=zYpPmDICVV",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "zDXKXdDaLU",
+      "title": "VB-Com: Learning Vision-Blind Composite Humanoid Locomotion Against Deficient Perception",
+      "authors": [
+        "Junli Ren",
+        "Tao Huang",
+        "Huayi Wang",
+        "Zirui Wang",
+        "Qingwei Ben",
+        "Jiangmiao Pang",
+        "Ping Luo"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-01-01",
+      "url": "https://openreview.net/forum?id=zDXKXdDaLU",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "R0BaEb70Uk",
+      "title": "Feasibility-aware whole-body control for terrain-adaptive humanoid locomotion",
+      "authors": [
+        "{'fullname': 'Hongtao Zhang', 'username': 'https://orcid.org/0009-0002-3097-1660'}",
+        "{'fullname': 'Lan Wu', 'username': '~Lan_Wu3'}",
+        "{'fullname': 'Thomas Bräunl', 'username': 'https://orcid.org/0000-0003-3215-0161'}"
+      ],
+      "venue": "Autonomous Robots",
+      "year": 2026,
+      "published_date": "2026-12-01",
+      "url": "https://openreview.net/forum?id=R0BaEb70Uk",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "3UE3Aatcjy",
+      "title": "HWC-Loco: A Hierarchical Whole-Body Control Approach to Robust Humanoid Locomotion",
+      "authors": [
+        "Sixu Lin",
+        "Guanren Qiao",
+        "Yunxin Tai",
+        "Ang Li",
+        "Kui Jia",
+        "Guiliang Liu"
+      ],
+      "venue": "ICLR 2026 Poster",
+      "year": 2026,
+      "published_date": "2026-01-26",
+      "url": "https://openreview.net/forum?id=3UE3Aatcjy",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "YKhydP1cFi",
+      "title": "Bracing for Impact: Robust Humanoid Push Recovery and Locomotion with Reduced Order Models",
+      "authors": [
+        "Lizhi Yang",
+        "Blake Werner",
+        "Adrian B. Ghansah",
+        "Aaron D. Ames"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-12-31",
+      "url": "https://openreview.net/forum?id=YKhydP1cFi",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "rlLTSoIKf5",
+      "title": "Terrain classification and locomotion parameters adaptation for humanoid robots using force/torque sensing",
+      "authors": [
+        "Krzysztof Walas",
+        "Dimitrios Kanoulas",
+        "Przemyslaw Kryczka"
+      ],
+      "venue": "Humanoids 2016",
+      "year": 2016,
+      "published_date": "2016-01-01",
+      "url": "https://openreview.net/forum?id=rlLTSoIKf5",
+      "query": "humanoid locomotion"
+    },
+    {
+      "id": "kovWCrgHxo",
+      "title": "Scalable and General Whole-Body Control for Cross-Humanoid Locomotion",
+      "authors": [
+        "Yufei Xue",
+        "Yunfeng Lin",
+        "Wentao Dong",
+        "Yang Tang",
+        "Jingbo Wang",
+        "Jiangmiao Pang",
+        "Ming Zhou",
+        "Minghuan Liu"
+      ],
+      "venue": "ICML 2026 regular",
+      "year": 2026,
+      "published_date": "2026-04-30",
+      "url": "https://openreview.net/forum?id=kovWCrgHxo",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "rzG7xQPSCE",
+      "title": "ExBody2: Advanced Expressive Humanoid Whole-Body Control",
+      "authors": [
+        "Mazeyu Ji",
+        "Xuanbin Peng",
+        "Fangchen Liu",
+        "Jialong Li",
+        "Ge Yang",
+        "Xuxin Cheng",
+        "Xiaolong Wang"
+      ],
+      "venue": "RSS 2025 Workshop WCBM Spotlight",
+      "year": 2025,
+      "published_date": "2025-06-15",
+      "url": "https://openreview.net/forum?id=rzG7xQPSCE",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "z84fv0KThz",
+      "title": "Expressive Whole-Body Control for Humanoid Robots",
+      "authors": [
+        "Xuxin Cheng",
+        "Yandong Ji",
+        "Junming Chen",
+        "Ruihan Yang",
+        "Ge Yang",
+        "Xiaolong Wang"
+      ],
+      "venue": "CoRR 2024",
+      "year": 2024,
+      "published_date": "2024-01-01",
+      "url": "https://openreview.net/forum?id=z84fv0KThz",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "i1VFeDlt6d",
+      "title": "Hand-centered whole-body motion control for a humanoid robot",
+      "authors": [
+        "Yasutaka Fukumoto",
+        "Koichi Nishiwaki",
+        "Masayuki Inaba",
+        "Hirochika Inoue"
+      ],
+      "venue": "IROS 2004",
+      "year": 2004,
+      "published_date": "2004-01-01",
+      "url": "https://openreview.net/forum?id=i1VFeDlt6d",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "Czs2xH9114",
+      "title": "WoCoCo: Learning Whole-Body Humanoid Control with Sequential Contacts",
+      "authors": [
+        "Chong Zhang",
+        "Wenli Xiao",
+        "Tairan He",
+        "Guanya Shi"
+      ],
+      "venue": "CoRL 2024",
+      "year": 2024,
+      "published_date": "2024-09-05",
+      "url": "https://openreview.net/forum?id=Czs2xH9114",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "PalHPbFePL",
+      "title": "Whole-body humanoid control from upper-body task specifications",
+      "authors": [
+        "Ghassan Bin Hammam",
+        "David E. Orin",
+        "Behzad Dariush"
+      ],
+      "venue": "ICRA 2010",
+      "year": 2010,
+      "published_date": "2010-12-31",
+      "url": "https://openreview.net/forum?id=PalHPbFePL",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "M4ojz8vvhT",
+      "title": "Learning Multi-Modal Whole-Body Control for Real-World Humanoid Robots",
+      "authors": [
+        "Pranay Dugar",
+        "Aayam Shrestha",
+        "Fangzhou Yu",
+        "Bart van Marum",
+        "Alan Fern"
+      ],
+      "venue": "CoRR 2024",
+      "year": 2024,
+      "published_date": "2024-01-01",
+      "url": "https://openreview.net/forum?id=M4ojz8vvhT",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "1oM8KShSr5",
+      "title": "LangWBC: Language-directed Humanoid Whole-Body Control via End-to-end Learning",
+      "authors": [
+        "{'fullname': 'Yiyang Shao', 'username': ''}",
+        "{'fullname': 'Xiaoyu Huang', 'username': ''}",
+        "{'fullname': 'Bike Zhang', 'username': ''}",
+        "{'fullname': 'Qiayuan Liao', 'username': ''}",
+        "{'fullname': 'Yuman Gao', 'username': ''}",
+        "{'fullname': 'Yufeng Chi', 'username': ''}",
+        "{'fullname': 'Zhongyu Li', 'username': '~Zhongyu_Li3'}",
+        "{'fullname': 'Yakun Sophia Shao', 'username': ''}"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-12-31",
+      "url": "https://openreview.net/forum?id=1oM8KShSr5",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "kBoTnjRw4s",
+      "title": "X-WBC: A Cross-Embodiment Foundation Model for Humanoid Whole-Body Control",
+      "authors": [
+        "Juntong Zhang",
+        "Chun Gu",
+        "Li Zhang"
+      ],
+      "venue": "CoRL 2026 Poster",
+      "year": 2026,
+      "published_date": "2026-09-04",
+      "url": "https://openreview.net/forum?id=kBoTnjRw4s",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "td0IqLpLaz",
+      "title": "OMG: Omni-Modal Motion Generation for Generalist Humanoid Control",
+      "authors": [
+        "Siqiao Huang",
+        "Kun-Ying Lee",
+        "Dongming Qiao",
+        "Guanqi He",
+        "Zhenyu Wang",
+        "Yitang Li",
+        "Shaoting Zhu",
+        "Hang Zhao"
+      ],
+      "venue": "RSS 2026 Diff4RL Poster",
+      "year": 2026,
+      "published_date": "2026-08-17",
+      "url": "https://openreview.net/forum?id=td0IqLpLaz",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "GxHWs4xPMY",
+      "title": "KungfuBot2: Learning Versatile Motion Skills for Humanoid Whole-Body Control",
+      "authors": [
+        "Jinrui Han",
+        "Weiji Xie",
+        "Jiakun Zheng",
+        "Jiyuan Shi",
+        "Weinan Zhang",
+        "Ting Xiao",
+        "Chenjia Bai"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-01-01",
+      "url": "https://openreview.net/forum?id=GxHWs4xPMY",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "trTMmn2U1g",
+      "title": "ZeroWBC: Learning Natural Whole-Body Humanoid Interaction from Human Egocentric Data",
+      "authors": [
+        "Haoran Yang",
+        "Jiacheng Bao",
+        "Yucheng Xin",
+        "Haoming Song",
+        "Yuyang Tian",
+        "Bin Zhao",
+        "Dong Wang",
+        "Xuelong Li"
+      ],
+      "venue": "CoRL 2026 Poster",
+      "year": 2026,
+      "published_date": "2026-09-04",
+      "url": "https://openreview.net/forum?id=trTMmn2U1g",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "tlx2Fgld7U",
+      "title": "SphLA: Spherical Latent Action Flow Matching for Humanoid Whole-Body Control",
+      "authors": [],
+      "venue": "ICLR 2027 Conference Submission",
+      "year": 2026,
+      "published_date": "2026-08-23",
+      "url": "https://openreview.net/forum?id=tlx2Fgld7U",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "aaI3iYjaX4",
+      "title": "FRoM-W1: Towards General Humanoid Whole-Body Control with Language Instructions",
+      "authors": [
+        "Peng Li",
+        "Zihan Zhuang",
+        "Yangfan Gao",
+        "Yi Dong",
+        "Sixian Li",
+        "Changhao Jiang",
+        "Shihan Dou",
+        "Zhiheng Xi"
+      ],
+      "venue": "CoRR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=aaI3iYjaX4",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "Irp6ZpirXR",
+      "title": "HOVER: Versatile Neural Whole-Body Controller for Humanoid Robots",
+      "authors": [
+        "Tairan He",
+        "Wenli Xiao",
+        "Toru Lin",
+        "Zhengyi Luo",
+        "Zhenjia Xu",
+        "Zhenyu Jiang",
+        "Jan Kautz",
+        "Changliu Liu"
+      ],
+      "venue": "CoRR 2024",
+      "year": 2024,
+      "published_date": "2024-01-01",
+      "url": "https://openreview.net/forum?id=Irp6ZpirXR",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "rYOZyXYQ3I",
+      "title": "LeVERB: Humanoid Whole-Body Control with Latent Vision-Language Instruction",
+      "authors": [
+        "Haoru Xue",
+        "Xiaoyu Huang",
+        "Dantong Niu",
+        "Qiayuan Liao",
+        "Thomas Kragerud",
+        "Jan Tommy Gravdahl",
+        "Xue Bin Peng",
+        "Guanya Shi"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-12-31",
+      "url": "https://openreview.net/forum?id=rYOZyXYQ3I",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "aq2hmhW0kU",
+      "title": "HuMI: Humanoid Whole-Body Manipulation from Humanoid-Free Demonstrations",
+      "authors": [
+        "Ruiqian Nai",
+        "Boyuan Zheng",
+        "Junming Zhao",
+        "Haodong Zhu",
+        "Sicong Dai",
+        "Zunhao Chen",
+        "Yihang Hu",
+        "Yingdong Hu"
+      ],
+      "venue": "CoRL 2026 Poster",
+      "year": 2026,
+      "published_date": "2026-09-04",
+      "url": "https://openreview.net/forum?id=aq2hmhW0kU",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "5QcLrcetsl",
+      "title": "End-to-End Language-Action Model for Humanoid Whole Body Control",
+      "authors": [
+        "Yuxuan Wang",
+        "Haobin Jiang",
+        "Shiqing Yao",
+        "Ziluo Ding",
+        "Zongqing Lu"
+      ],
+      "venue": "CVPR 2026",
+      "year": 2026,
+      "published_date": "2026-09-17",
+      "url": "https://openreview.net/forum?id=5QcLrcetsl",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "nhWxTmnPzX",
+      "title": "HumanoidExo: Scalable Whole-Body Humanoid Manipulation via Wearable Exoskeleton",
+      "authors": [
+        "Rui Zhong",
+        "Yizhe Sun",
+        "Junjie Wen",
+        "Jinming Li",
+        "Chuang Cheng",
+        "Wei Dai",
+        "Zhiwen Zeng",
+        "Huimin Lu"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-12-31",
+      "url": "https://openreview.net/forum?id=nhWxTmnPzX",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "OMnw4xkD26",
+      "title": "SMAP: Self-supervised Motion Adaptation for Physically Plausible Humanoid Whole-body Control",
+      "authors": [
+        "Haoyu Zhao",
+        "Sixu Lin",
+        "Qingwei Ben",
+        "Minyue Dai",
+        "Hao Fei",
+        "Jingbo Wang",
+        "Hua Zou",
+        "Junting Dong"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-01-01",
+      "url": "https://openreview.net/forum?id=OMnw4xkD26",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "HWaigsXLaH",
+      "title": "General Humanoid Whole-Body Control via Pretraining and Fast Adaptation",
+      "authors": [
+        "Zepeng Wang",
+        "Jiangxing Wang",
+        "Shiqing Yao",
+        "Yu Zhang",
+        "Ziluo Ding",
+        "Ming Yang",
+        "Yuxuan Wang",
+        "Haobin Jiang"
+      ],
+      "venue": "CoRL 2026 Poster",
+      "year": 2026,
+      "published_date": "2026-09-04",
+      "url": "https://openreview.net/forum?id=HWaigsXLaH",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "kYswn3kliN",
+      "title": "Safety-Critical Whole-Body Control for Humanoid Robots via Input-to-State Safe Control Barrier Functions",
+      "authors": [
+        "{'fullname': 'Kwanwoo Lee', 'username': '~Kwanwoo_Lee1'}",
+        "{'fullname': 'Sanghyuk Park', 'username': ''}",
+        "{'fullname': 'Gyeongjae Park', 'username': ''}",
+        "{'fullname': 'Myeong-Ju Kim', 'username': ''}",
+        "{'fullname': 'Jaeheung Park', 'username': ''}"
+      ],
+      "venue": "CoRR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=kYswn3kliN",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "Bw9NHYjDqR",
+      "title": "CLONE: Closed-Loop Whole-Body Humanoid Teleoperation for Long-Horizon Tasks",
+      "authors": [
+        "Yixuan Li",
+        "Yutang Lin",
+        "Jieming Cui",
+        "Tengyu Liu",
+        "Wei Liang",
+        "Yixin Zhu",
+        "Siyuan Huang"
+      ],
+      "venue": "CoRL 2025 Poster",
+      "year": 2025,
+      "published_date": "2025-08-08",
+      "url": "https://openreview.net/forum?id=Bw9NHYjDqR",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "ruXtGtjMhR",
+      "title": "HOTICE: Whole-Body Humanoid Object Transportation in Cluttered Environments",
+      "authors": [
+        "{'fullname': 'Toan Nguyen', 'username': '~Toan_Nguyen3'}",
+        "{'fullname': 'Weiduo Yuan', 'username': ''}",
+        "{'fullname': 'Siheng Zhao', 'username': ''}",
+        "{'fullname': 'Yue Wang', 'username': ''}",
+        "{'fullname': 'Daniel Seita', 'username': ''}"
+      ],
+      "venue": "CoRR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=ruXtGtjMhR",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "4KbNCr51B2",
+      "title": "HDMI: Learning Interactive Humanoid Whole-Body Control from Human Videos",
+      "authors": [
+        "Haoyang Weng",
+        "Yitang Li",
+        "Nikhil Sobanbabu",
+        "Zihan Wang",
+        "Zhengyi Luo",
+        "Tairan He",
+        "Deva Ramanan",
+        "Guanya Shi"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-01-01",
+      "url": "https://openreview.net/forum?id=4KbNCr51B2",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "vO52z6BJlV",
+      "title": "OmniH2O: Universal and Dexterous Human-to-Humanoid Whole-Body Teleoperation and Learning",
+      "authors": [
+        "Tairan He",
+        "Zhengyi Luo",
+        "Xialin He",
+        "Wenli Xiao",
+        "Chong Zhang",
+        "Weinan Zhang",
+        "Kris Kitani",
+        "Changliu Liu"
+      ],
+      "venue": "CoRR 2024",
+      "year": 2024,
+      "published_date": "2024-01-01",
+      "url": "https://openreview.net/forum?id=vO52z6BJlV",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "NzvfxoRvOC",
+      "title": "Constrained Whole-Body Tracking for Humanoid Robots",
+      "authors": [
+        "Daniel Morton",
+        "Pranit Mohnot",
+        "Marco Pavone"
+      ],
+      "venue": "CoRL 2026 Poster",
+      "year": 2026,
+      "published_date": "2026-09-04",
+      "url": "https://openreview.net/forum?id=NzvfxoRvOC",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "1hhcZ86wIr",
+      "title": "Hierarchical World Models as Visual Whole-Body Humanoid Controllers",
+      "authors": [
+        "Nicklas Hansen",
+        "Jyothir S. V",
+        "Vlad Sobal",
+        "Yann LeCun",
+        "Xiaolong Wang",
+        "Hao Su"
+      ],
+      "venue": "CoRR 2024",
+      "year": 2024,
+      "published_date": "2024-01-01",
+      "url": "https://openreview.net/forum?id=1hhcZ86wIr",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "Tfi7NL1HoD",
+      "title": "HEX: Humanoid-Aligned Experts for Cross-Embodiment Whole-Body Manipulation",
+      "authors": [
+        "Shuanghao Bai",
+        "Meng Li",
+        "Xinyuan Lv",
+        "Jiawei Wang",
+        "Xinhua Wang",
+        "Fei Liao",
+        "Chengkai Hou",
+        "Langzhe Gu"
+      ],
+      "venue": "RSS 2026 Workshop ExWBC Oral",
+      "year": 2026,
+      "published_date": "2026-07-23",
+      "url": "https://openreview.net/forum?id=Tfi7NL1HoD",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "ZBSkyMwdEB",
+      "title": "From Experts to a Generalist: Toward General Whole-Body Control for Humanoid Robots",
+      "authors": [
+        "Yuxuan Wang",
+        "Ming Yang",
+        "Ziluo Ding",
+        "Yu Zhang",
+        "Weishuai Zeng",
+        "Xinrun Xu",
+        "Haobin Jiang",
+        "Zongqing Lu"
+      ],
+      "venue": "NeurIPS 2025 spotlight",
+      "year": 2025,
+      "published_date": "2025-09-18",
+      "url": "https://openreview.net/forum?id=ZBSkyMwdEB",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "bI8RA2y3kU",
+      "title": "Whole-Body Multi-Contact Motion Control for Humanoid Robots Based on Distributed Tactile Sensors",
+      "authors": [
+        "Masaki Murooka",
+        "Kensuke Fukumitsu",
+        "Marwan Hamze",
+        "Mitsuharu Morisawa",
+        "Hiroshi Kaminaga",
+        "Fumio Kanehiro",
+        "Eiichi Yoshida"
+      ],
+      "venue": "IEEE Robotics Autom. Lett. 2024",
+      "year": 2024,
+      "published_date": "2024-12-31",
+      "url": "https://openreview.net/forum?id=bI8RA2y3kU",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "SESXhQBEaW",
+      "title": "MASkillBlender: Decentralized Whole-Body Coordination for Multi-Humanoid Loco-Manipulation via Skill Blending",
+      "authors": [],
+      "venue": "ICLR 2027 Conference Submission",
+      "year": 2026,
+      "published_date": "2026-09-17",
+      "url": "https://openreview.net/forum?id=SESXhQBEaW",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "ffYXv8vjjB",
+      "title": "SP-HLM: Sparse-Pose-Driven Motion Generation and Whole-Body Control for Humanoid Loco-Manipulation",
+      "authors": [
+        "{'fullname': 'Zhaohui Yang', 'username': ''}",
+        "{'fullname': 'Quanbao Lin', 'username': ''}",
+        "{'fullname': 'Chengqi Shi', 'username': ''}",
+        "{'fullname': 'Zhenglang Weng', 'username': ''}",
+        "{'fullname': 'Jicheng Lin', 'username': '~Jicheng_Lin1'}",
+        "{'fullname': 'Boyu Chen', 'username': ''}",
+        "{'fullname': 'Tengjie Zhu', 'username': ''}",
+        "{'fullname': 'Guanzhu Ren', 'username': ''}"
+      ],
+      "venue": "CoRR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=ffYXv8vjjB",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "psNqjklVOK",
+      "title": "SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model",
+      "authors": [
+        "Qiayuan Liao",
+        "Yiyang Shao",
+        "Junfeng Long",
+        "Kevin Zakka",
+        "Roberto Horowitz",
+        "Pieter Abbeel",
+        "Koushil Sreenath"
+      ],
+      "venue": "CoRL 2026 Oral",
+      "year": 2026,
+      "published_date": "2026-09-04",
+      "url": "https://openreview.net/forum?id=psNqjklVOK",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "M2ntW8I0Iz",
+      "title": "AnyBody: Free-Form Whole-Body Humanoid Control from Arbitrary Keypoint Guidance",
+      "authors": [
+        "{'fullname': 'Shuning Li', 'username': ''}",
+        "{'fullname': 'Sikai Li', 'username': ''}",
+        "{'fullname': 'Jiachen Li', 'username': '~Jiachen_Li1'}",
+        "{'fullname': 'Mingyu Ding', 'username': ''}"
+      ],
+      "venue": "CoRR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=M2ntW8I0Iz",
+      "query": "humanoid whole-body control"
+    },
+    {
+      "id": "eKjEe6yFST",
+      "title": "HUMANO: A Large-Scale Benchmark for Generalist Humanoid Loco-Manipulation",
+      "authors": [],
+      "venue": "ICLR 2027 Conference Submission",
+      "year": 2026,
+      "published_date": "2026-09-17",
+      "url": "https://openreview.net/forum?id=eKjEe6yFST",
+      "query": "humanoid manipulation"
+    },
+    {
+      "id": "URj5TQTAXM",
+      "title": "OKAMI: Teaching Humanoid Robots Manipulation Skills through Single Video Imitation",
+      "authors": [
+        "Jinhan Li",
+        "Yifeng Zhu",
+        "Yuqi Xie",
+        "Zhenyu Jiang",
+        "Mingyo Seo",
+        "Georgios Pavlakos",
+        "Yuke Zhu"
+      ],
+      "venue": "CoRL 2024",
+      "year": 2024,
+      "published_date": "2024-09-05",
+      "url": "https://openreview.net/forum?id=URj5TQTAXM",
+      "query": "humanoid manipulation"
+    },
+    {
+      "id": "ZwBdKnxFzz",
+      "title": "Deep Imitation Learning for Humanoid Loco-manipulation through Human Teleoperation",
+      "authors": [
+        "Mingyo Seo",
+        "Steve Han",
+        "Kyutae Sim",
+        "Seung Hyeon Bang",
+        "Carlos Gonzalez",
+        "Luis Sentis",
+        "Yuke Zhu"
+      ],
+      "venue": "IEEE-RAS International Conference on Humanoid Robots (Humanoids), 2023",
+      "year": 2023,
+      "published_date": "2023-09-05",
+      "url": "https://openreview.net/forum?id=ZwBdKnxFzz",
+      "query": "humanoid manipulation"
+    },
+    {
+      "id": "gmHLRNzAR4",
+      "title": "ResTrack: Residual Joint Refinement for Improving Whole-Body Tracking in Humanoid Loco-Manipulation",
+      "authors": [
+        "Yuming Huang",
+        "Zhidan Liu",
+        "Yixiong Lin",
+        "Di Guo",
+        "Xiaojian Ma"
+      ],
+      "venue": "RSS 2026 Workshop on Human-centric Mobile Manipulation",
+      "year": 2026,
+      "published_date": "2026-07-08",
+      "url": "https://openreview.net/forum?id=gmHLRNzAR4",
+      "query": "humanoid manipulation"
+    },
+    {
+      "id": "dVmx4u2U0c",
+      "title": "Humanoid Everyday: A Comprehensive Robotic Dataset for Open-World Humanoid Manipulation",
+      "authors": [
+        "Zhenyu Zhao",
+        "Hongyi Jing",
+        "Xiawei Liu",
+        "Jiageng Mao",
+        "Abha Jha",
+        "Hanwen Yang",
+        "Rong Xue",
+        "Sergey Zakharov"
+      ],
+      "venue": "ICRA 2026: From Data to Decisions Oral",
+      "year": 2026,
+      "published_date": "2026-05-13",
+      "url": "https://openreview.net/forum?id=dVmx4u2U0c",
+      "query": "humanoid manipulation"
+    },
+    {
+      "id": "Xz60r5yiFr",
+      "title": "Humanoid Manipulation Interface: Humanoid Whole-Body Manipulation from Robot-Free Demonstrations",
+      "authors": [
+        "Ruiqian Nai",
+        "Boyuan Zheng",
+        "Junming Zhao",
+        "Haodong Zhu",
+        "Sicong Dai",
+        "Zunhao Chen",
+        "Yihang Hu",
+        "Yingdong Hu"
+      ],
+      "venue": "ScaleBot @ CVPR 2026",
+      "year": 2026,
+      "published_date": "2026-05-24",
+      "url": "https://openreview.net/forum?id=Xz60r5yiFr",
+      "query": "humanoid manipulation"
+    },
+    {
+      "id": "BxqMIgaUIl",
+      "title": "Learning Versatile Humanoid Manipulation with Touch Dreaming",
+      "authors": [
+        "Yaru Niu",
+        "Zhenlong Fang",
+        "Binghong Chen",
+        "Shuai Zhou",
+        "Revanth Krishna Senthilkumaran",
+        "Hao Zhang",
+        "Bingqing Chen",
+        "Chen Qiu"
+      ],
+      "venue": "RSS SemRob 2026 Poster",
+      "year": 2026,
+      "published_date": "2026-06-30",
+      "url": "https://openreview.net/forum?id=BxqMIgaUIl",
+      "query": "humanoid manipulation"
+    },
+    {
+      "id": "iOT5HsWklm",
+      "title": "CoLM: Controllable Text-Driven Humanoid Loco-Manipulation Generation",
+      "authors": [],
+      "venue": "ICLR 2027 Conference Submission",
+      "year": 2026,
+      "published_date": "2026-08-21",
+      "url": "https://openreview.net/forum?id=iOT5HsWklm",
+      "query": "humanoid manipulation"
+    },
+    {
+      "id": "QSXxKnocO1",
+      "title": "DemoHLM: From One Demonstration to Generalizable Humanoid Loco-Manipulation",
+      "authors": [
+        "Yuhui Fu",
+        "Feiyang Xie",
+        "Chaoyi Xu",
+        "Jing Xiong",
+        "Haoqi Yuan",
+        "Zongqing Lu"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-12-31",
+      "url": "https://openreview.net/forum?id=QSXxKnocO1",
+      "query": "humanoid manipulation"
+    },
+    {
+      "id": "7bK1XFE6bA",
+      "title": "SIGMA: Interaction-Conditioned Geometry Tokenization for Cross-Shape Humanoid Manipulation",
+      "authors": [],
+      "venue": "ICLR 2027 Conference Submission",
+      "year": 2026,
+      "published_date": "2026-09-01",
+      "url": "https://openreview.net/forum?id=7bK1XFE6bA",
+      "query": "humanoid manipulation"
+    },
+    {
+      "id": "dITqecSG9w",
+      "title": "Kinodynamic Pose Optimization for Humanoid Loco-Manipulation",
+      "authors": [
+        "Junheng Li",
+        "Quan Nguyen"
+      ],
+      "venue": "Humanoids 2023",
+      "year": 2023,
+      "published_date": "2023-01-01",
+      "url": "https://openreview.net/forum?id=dITqecSG9w",
+      "query": "humanoid manipulation"
+    },
+    {
+      "id": "S7PvTQ5vBG",
+      "title": "Regrasp planning for pivoting manipulation by a humanoid robot",
+      "authors": [
+        "Eiichi Yoshida",
+        "Mathieu Poirier",
+        "Jean-Paul Laumond",
+        "Oussama Kanoun",
+        "Florent Lamiraux",
+        "Rachid Alami",
+        "Kazuhito Yokoi"
+      ],
+      "venue": "ICRA 2009",
+      "year": 2009,
+      "published_date": "2009-12-31",
+      "url": "https://openreview.net/forum?id=S7PvTQ5vBG",
+      "query": "humanoid manipulation"
+    },
+    {
+      "id": "SSTczPxW3H",
+      "title": "Vision-based Belt Manipulation by Humanoid Robot",
+      "authors": [
+        "Yili Qin",
+        "Adrien Escande",
+        "Arnaud Tanguy",
+        "Eiichi Yoshida"
+      ],
+      "venue": "IROS 2020",
+      "year": 2020,
+      "published_date": "2020-12-31",
+      "url": "https://openreview.net/forum?id=SSTczPxW3H",
+      "query": "humanoid manipulation"
+    },
+    {
+      "id": "XJgz1iK29G",
+      "title": "MotionDisco: Motion Discovery for Extreme Humanoid Loco-manipulation",
+      "authors": [
+        "Ilyass Taouil",
+        "Michal Ciebielski",
+        "Shafeef Omar",
+        "Haizhou Zhao",
+        "Angela Dai",
+        "Aaron M. Johnson",
+        "Majid Khadiv"
+      ],
+      "venue": "CoRL 2026 Poster",
+      "year": 2026,
+      "published_date": "2026-09-04",
+      "url": "https://openreview.net/forum?id=XJgz1iK29G",
+      "query": "humanoid manipulation"
+    },
+    {
+      "id": "dwLwIy2Fhu",
+      "title": "A Humanoid Two-Arm System for Dexterous Manipulation",
+      "authors": [
+        "Christian Ott",
+        "Oliver Eiberger",
+        "Werner Friedl",
+        "Berthold Bäuml",
+        "Ulrich Hillenbrand",
+        "Christoph Borst",
+        "Alin Albu-Schäffer",
+        "Bernhard Brunner"
+      ],
+      "venue": "Humanoids 2006",
+      "year": 2006,
+      "published_date": "2006-01-01",
+      "url": "https://openreview.net/forum?id=dwLwIy2Fhu",
+      "query": "humanoid manipulation"
+    },
+    {
+      "id": "Kb6qoUZBvn",
+      "title": "Task and Motion Planning for Humanoid Loco-manipulation",
+      "authors": [
+        "{'fullname': 'Michal Ciebielski', 'username': ''}",
+        "{'fullname': 'Victor Dhédin', 'username': ''}",
+        "{'fullname': 'Majid Khadiv', 'username': '~Majid_Khadiv1'}"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-12-31",
+      "url": "https://openreview.net/forum?id=Kb6qoUZBvn",
+      "query": "humanoid manipulation"
+    },
+    {
+      "id": "Z47uvz8Pcc",
+      "title": "InterMimicGen: Scaling Humanoid Loco-Manipulation through Self-Evolving Motion Imitation",
+      "authors": [],
+      "venue": "ICLR 2027 Conference Submission",
+      "year": 2026,
+      "published_date": "2026-09-17",
+      "url": "https://openreview.net/forum?id=Z47uvz8Pcc",
+      "query": "humanoid manipulation"
+    },
+    {
+      "id": "CJqKrLZXA7",
+      "title": "Humanoid teleoperation for whole body manipulation",
+      "authors": [
+        "Mike Stilman",
+        "Koichi Nishiwaki",
+        "Satoshi Kagami"
+      ],
+      "venue": "ICRA 2008",
+      "year": 2008,
+      "published_date": "2008-01-01",
+      "url": "https://openreview.net/forum?id=CJqKrLZXA7",
+      "query": "humanoid manipulation"
+    },
+    {
+      "id": "6Sm8sPa0Bx",
+      "title": "A humanoid upper body system for two-handed manipulation",
+      "authors": [
+        "Christoph Borst",
+        "Christian Ott",
+        "Thomas Wimböck",
+        "Bernhard Brunner",
+        "Franziska Zacharias",
+        "Berthold Bäuml",
+        "Ulrich Hillenbrand",
+        "Sami Haddadin"
+      ],
+      "venue": "ICRA 2007",
+      "year": 2007,
+      "published_date": "2007-01-01",
+      "url": "https://openreview.net/forum?id=6Sm8sPa0Bx",
+      "query": "humanoid manipulation"
+    },
+    {
+      "id": "PYrIb4nYf0",
+      "title": "HALOMI: Learning Humanoid Loco-Manipulation with Active Perception from Human Demonstrations",
+      "authors": [
+        "{'fullname': 'Zehui Zhao', 'username': ''}",
+        "{'fullname': 'Yuxuan Zhao', 'username': ''}",
+        "{'fullname': 'Gaojing Zhang', 'username': '~Gaojing_Zhang1'}",
+        "{'fullname': 'Chenxi Liu', 'username': ''}",
+        "{'fullname': 'Maolin Zheng', 'username': ''}",
+        "{'fullname': 'Wenzhao Lian', 'username': ''}"
+      ],
+      "venue": "CoRR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=PYrIb4nYf0",
+      "query": "humanoid manipulation"
+    },
+    {
+      "id": "1cAy7CW2GO",
+      "title": "Toward humanoid manipulation in human-centred environments",
+      "authors": [
+        "Tamim Asfour",
+        "Pedram Azad",
+        "Nikolaus Vahrenkamp",
+        "Kristian Regenstein",
+        "Alexander Bierbaum",
+        "Kai Welke",
+        "Joachim Schröder",
+        "Rüdiger Dillmann"
+      ],
+      "venue": "Robotics Auton. Syst. 2008",
+      "year": 2008,
+      "published_date": "2008-01-01",
+      "url": "https://openreview.net/forum?id=1cAy7CW2GO",
+      "query": "humanoid manipulation"
+    },
+    {
+      "id": "68IDCxQrjR",
+      "title": "VIRAL: Visual Sim-to-Real at Scale for Humanoid Loco-Manipulation",
+      "authors": [
+        "{'fullname': 'Tairan He', 'username': ''}",
+        "{'fullname': 'Zi Wang', 'username': ''}",
+        "{'fullname': 'Haoru Xue', 'username': ''}",
+        "{'fullname': 'Qingwei Ben', 'username': ''}",
+        "{'fullname': 'Zhengyi Luo', 'username': ''}",
+        "{'fullname': 'Wenli Xiao', 'username': ''}",
+        "{'fullname': 'Ye Yuan', 'username': '~Ye_Yuan5'}",
+        "{'fullname': 'Xingye Da', 'username': ''}"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-12-31",
+      "url": "https://openreview.net/forum?id=68IDCxQrjR",
+      "query": "humanoid manipulation"
+    },
+    {
+      "id": "BWd248uIBZ",
+      "title": "FALCON: Learning Force-Adaptive Humanoid Loco-Manipulation",
+      "authors": [
+        "Yuanhang Zhang",
+        "Yifu Yuan",
+        "Prajwal Gurunath",
+        "Tairan He",
+        "Shayegan Omidshafiei",
+        "Ali-akbar Agha-mohammadi",
+        "Marcell Vazquez-Chanlatte",
+        "Liam Pedersen"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-01-01",
+      "url": "https://openreview.net/forum?id=BWd248uIBZ",
+      "query": "humanoid manipulation"
+    },
+    {
+      "id": "2dEfANeQL7",
+      "title": "GRAIL: Generating Humanoid Loco-Manipulation from World Models",
+      "authors": [
+        "Tianyi Xie",
+        "Haotian Zhang",
+        "Jinhyung Park",
+        "Zi Wang",
+        "Bowen Wen",
+        "Jiefeng Li",
+        "Xueting Li",
+        "Qingwei Ben"
+      ],
+      "venue": "CoRL 2026 Oral",
+      "year": 2026,
+      "published_date": "2026-09-04",
+      "url": "https://openreview.net/forum?id=2dEfANeQL7",
+      "query": "humanoid manipulation"
+    },
+    {
+      "id": "qF26obIUEX",
+      "title": "EVOLVE: Egocentric Vision-based Humanoid Loco-Manipulation via Demonstration Editing",
+      "authors": [
+        "Feiyang Xie",
+        "Yuhui Fu",
+        "Haoqi Yuan",
+        "Zongqing Lu"
+      ],
+      "venue": "CoRL 2026 Poster",
+      "year": 2026,
+      "published_date": "2026-09-04",
+      "url": "https://openreview.net/forum?id=qF26obIUEX",
+      "query": "humanoid manipulation"
+    },
+    {
+      "id": "s0f8EIquZ6",
+      "title": "Egocentric Cross-Embodiment Manipulation with Embodiment Dreaming",
+      "authors": [
+        "{'username': '~Binghong_Chen8', 'fullname': 'Binghong Chen', 'institutions': [{'name': 'Carnegie Mellon University', 'domain': 'cmu.edu', 'country': 'US'}]}",
+        "{'username': '~Yaru_Niu1', 'fullname': 'Yaru Niu', 'institutions': [{'name': 'Carnegie Mellon University', 'domain': 'andrew.cmu.edu', 'country': 'US'}]}",
+        "{'username': '~Changwei_Yao1', 'fullname': 'Changwei Yao', 'institutions': [{'name': 'Carnegie Mellon University', 'domain': 'cmu.edu', 'country': 'US'}]}",
+        "{'username': '~Shangtao_Li1', 'fullname': 'Shangtao Li', 'institutions': [{'name': 'Carnegie Mellon University', 'domain': 'cmu.edu', 'country': 'US'}]}",
+        "{'username': '~Zhenlong_Fang1', 'fullname': 'Zhenlong Fang', 'institutions': [{'name': 'University of California, Berkeley', 'domain': 'berkeley.edu', 'country': 'US'}]}",
+        "{'username': '~Revanth_Krishna_Senthilkumaran1', 'fullname': 'Revanth Krishna Senthilkumaran', 'institutions': [{'name': 'Bosch', 'domain': 'bosch-ai.com', 'country': 'US'}]}",
+        "{'username': '~Shuai_Zhou3', 'fullname': 'Shuai Zhou', 'institutions': [{'name': 'The Hong Kong University of Science and Technology', 'domain': 'hkust-gz.edu.cn', 'country': 'CN'}]}",
+        "{'username': '~Yuemin_Mao1', 'fullname': 'Yuemin Mao', 'institutions': [{'name': 'CMU, Carnegie Mellon University', 'domain': 'andrew.cmu.edu', 'country': 'US'}]}"
+      ],
+      "venue": "IROS 2026 Bimanual Manipulation Workshop",
+      "year": 2026,
+      "published_date": "2026-09-24",
+      "url": "https://openreview.net/forum?id=s0f8EIquZ6",
+      "query": "humanoid manipulation"
+    },
+    {
+      "id": "Vg8F6Ypmmr",
+      "title": "A Humanoid Visual-Tactile-Action Dataset for Contact-Rich Manipulation",
+      "authors": [
+        "{'fullname': 'Eunju Kwon', 'username': ''}",
+        "{'fullname': 'Seungwon Oh', 'username': ''}",
+        "{'fullname': 'In-Chang Baek', 'username': '~In-Chang_Baek1'}",
+        "{'fullname': 'Yucheon Park', 'username': ''}",
+        "{'fullname': 'Gyungbo Kim', 'username': ''}",
+        "{'fullname': 'JaeYoung Moon', 'username': ''}",
+        "{'fullname': 'Yunho Choi', 'username': ''}",
+        "{'fullname': 'KyungJoong Kim', 'username': '~KyungJoong_Kim1'}"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-12-31",
+      "url": "https://openreview.net/forum?id=Vg8F6Ypmmr",
+      "query": "humanoid manipulation"
+    },
+    {
+      "id": "71KBgIrY89",
+      "title": "Multi-contact MPC for Dynamic Loco-manipulation on Humanoid Robots",
+      "authors": [
+        "Junheng Li",
+        "Quan Nguyen"
+      ],
+      "venue": "ACC 2023",
+      "year": 2023,
+      "published_date": "2023-01-01",
+      "url": "https://openreview.net/forum?id=71KBgIrY89",
+      "query": "humanoid manipulation"
+    },
+    {
+      "id": "I6Uagz2GHR",
+      "title": "Learning Visual Humanoid Loco-Manipulation Policies from Simulated Experiences",
+      "authors": [
+        "Omar Rayyan",
+        "Zhi Li",
+        "Max Argus",
+        "Yuxin Jiang",
+        "Chang Yu",
+        "Chenfanfu Jiang",
+        "Yuchen Cui"
+      ],
+      "venue": "RSS 2026 WCBM Workshop",
+      "year": 2026,
+      "published_date": "2026-07-03",
+      "url": "https://openreview.net/forum?id=I6Uagz2GHR",
+      "query": "humanoid manipulation"
+    },
+    {
+      "id": "RH9qQh3PRc",
+      "title": "SkillBlender: Towards Versatile Humanoid Whole-Body Loco-Manipulation via Skill Blending",
+      "authors": [
+        "Yuxuan Kuang",
+        "Haoran Geng",
+        "Amine Elhafsi",
+        "Tan-Dzung Do",
+        "Pieter Abbeel",
+        "Jitendra Malik",
+        "Marco Pavone",
+        "Yue Wang"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-01-01",
+      "url": "https://openreview.net/forum?id=RH9qQh3PRc",
+      "query": "humanoid manipulation"
+    },
+    {
+      "id": "CLaSEml8U5",
+      "title": "TACT: Humanoid Whole-body Contact Manipulation through Deep Imitation Learning with Tactile Modality",
+      "authors": [
+        "Masaki Murooka",
+        "Takahiro Hoshi",
+        "Kensuke Fukumitsu",
+        "Shimpei Masuda",
+        "Marwan Hamze",
+        "Tomoya Sasaki",
+        "Mitsuharu Morisawa",
+        "Eiichi Yoshida"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-12-31",
+      "url": "https://openreview.net/forum?id=CLaSEml8U5",
+      "query": "humanoid manipulation"
+    },
+    {
+      "id": "gd6WImAXOV",
+      "title": "Cross-Hand Latent Representation for Vision-Language-Action Models",
+      "authors": [
+        "{'fullname': 'Guangqi Jiang', 'username': ''}",
+        "{'fullname': 'Yutong Liang', 'username': ''}",
+        "{'fullname': 'Jianglong Ye', 'username': ''}",
+        "{'fullname': 'Jia-Yang Huang', 'username': ''}",
+        "{'fullname': 'Changwei Jing', 'username': ''}",
+        "{'fullname': 'Rocky Duan', 'username': ''}",
+        "{'fullname': 'Pieter Abbeel', 'username': ''}",
+        "{'fullname': 'Xiaolong Wang', 'username': ''}"
+      ],
+      "venue": "CVPR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=gd6WImAXOV",
+      "query": "vision-language-action"
+    },
+    {
+      "id": "qND6CCTUBW",
+      "title": "NS-VLA: Towards Neuro-Symbolic Vision-Language-Action Models",
+      "authors": [
+        "Ziyue Zhu",
+        "Shangyang Wu",
+        "Shuai Zhao",
+        "Zhao ZhiQiu",
+        "Jian Zhang",
+        "Li Shengjie",
+        "Yi Wang",
+        "Anh Tuan Luu"
+      ],
+      "venue": "NeurIPS 2026 poster",
+      "year": 2026,
+      "published_date": "2026-09-24",
+      "url": "https://openreview.net/forum?id=qND6CCTUBW",
+      "query": "vision-language-action"
+    },
+    {
+      "id": "vxQtGe5HoA",
+      "title": "Actra: Optimized Transformer Architecture for Vision-Language-Action Models in Robot Learning",
+      "authors": [
+        "Yueen Ma",
+        "Dafeng Chi",
+        "Shiguang Wu",
+        "Yuecheng Liu",
+        "Yuzheng Zhuang",
+        "Jianye Hao",
+        "Irwin King"
+      ],
+      "venue": "CoRR 2024",
+      "year": 2024,
+      "published_date": "2024-01-01",
+      "url": "https://openreview.net/forum?id=vxQtGe5HoA",
+      "query": "vision-language-action"
+    },
+    {
+      "id": "zZ9ngQvwdt",
+      "title": "A Survey on Efficient Vision-Language-Action Models",
+      "authors": [
+        "{'fullname': 'Zhaoshu Yu', 'username': ''}",
+        "{'fullname': 'Bo Wang', 'username': ''}",
+        "{'fullname': 'Pengpeng Zeng', 'username': ''}",
+        "{'fullname': 'Haonan Zhang', 'username': ''}",
+        "{'fullname': 'Ji Zhang', 'username': ''}",
+        "{'fullname': 'Lianli Gao', 'username': '~Lianli_Gao1'}",
+        "{'fullname': 'Jingkuan Song', 'username': ''}",
+        "{'fullname': 'Nicu Sebe', 'username': ''}"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-12-31",
+      "url": "https://openreview.net/forum?id=zZ9ngQvwdt",
+      "query": "vision-language-action"
+    },
+    {
+      "id": "J9I5EQyL1h",
+      "title": "Vision-Language-Action Jump-Starting for Reinforcement Learning Robotic Agents",
+      "authors": [
+        "Angelo Moroncelli",
+        "Roberto Zanetti",
+        "Marco Maccarini",
+        "Loris Roveda"
+      ],
+      "venue": "ICRA 2026 Workshop RL4IL Poster",
+      "year": 2026,
+      "published_date": "2026-05-08",
+      "url": "https://openreview.net/forum?id=J9I5EQyL1h",
+      "query": "vision-language-action"
+    },
+    {
+      "id": "Fg9HufTI0K",
+      "title": "CogVLA: Cognition-Aligned Vision-Language-Action Models via Instruction-Driven Routing & Sparsification",
+      "authors": [
+        "Wei Li",
+        "Renshan Zhang",
+        "Rui Shao",
+        "Jie He",
+        "Liqiang Nie"
+      ],
+      "venue": "NeurIPS 2025 poster",
+      "year": 2025,
+      "published_date": "2025-09-18",
+      "url": "https://openreview.net/forum?id=Fg9HufTI0K",
+      "query": "vision-language-action"
+    },
+    {
+      "id": "tsxwloasw5",
+      "title": "Vision-Language-Action Instruction Tuning: From Understanding to Manipulation",
+      "authors": [
+        "Shuai Yang",
+        "Hao Li",
+        "Bin Wang",
+        "Yilun Chen",
+        "Yang Tian",
+        "Tai Wang",
+        "Hanqing Wang",
+        "Feng Zhao"
+      ],
+      "venue": "ICLR 2026 Poster",
+      "year": 2026,
+      "published_date": "2026-01-26",
+      "url": "https://openreview.net/forum?id=tsxwloasw5",
+      "query": "vision-language-action"
+    },
+    {
+      "id": "OwF2xH9ZLq",
+      "title": "Vela: Scaling Vision-Language-Action Models with Adaptive Action Curve Parametrization",
+      "authors": [
+        "{'fullname': 'Yifan Li', 'username': ''}",
+        "{'fullname': 'Jiaxu Wang', 'username': ''}",
+        "{'fullname': 'Dongming Wu', 'username': ''}",
+        "{'fullname': 'Yicheng Jiang', 'username': ''}",
+        "{'fullname': 'Ryan Ji', 'username': ''}",
+        "{'fullname': 'Xiangyu Yue', 'username': '~Xiangyu_Yue1'}",
+        "{'fullname': 'Yanwei Fu', 'username': ''}"
+      ],
+      "venue": "CoRR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=OwF2xH9ZLq",
+      "query": "vision-language-action"
+    },
+    {
+      "id": "oUCUTcnhDD",
+      "title": "CoT-VLA: Visual Chain-of-Thought Reasoning for Vision-Language-Action Models",
+      "authors": [
+        "Qingqing Zhao",
+        "Yao Lu",
+        "Moo Jin Kim",
+        "Zipeng Fu",
+        "Zhuoyang Zhang",
+        "Yecheng Wu",
+        "Zhaoshuo Li",
+        "Qianli Ma"
+      ],
+      "venue": "CVPR 2025",
+      "year": 2025,
+      "published_date": "2025-01-01",
+      "url": "https://openreview.net/forum?id=oUCUTcnhDD",
+      "query": "vision-language-action"
+    },
+    {
+      "id": "PklMD8PwUy",
+      "title": "Unified Vision-Language-Action Model",
+      "authors": [
+        "Yuqi Wang",
+        "Xinghang Li",
+        "Wenxuan Wang",
+        "Junbo Zhang",
+        "Yingyan Li",
+        "Yuntao Chen",
+        "Xinlong Wang",
+        "Zhaoxiang Zhang"
+      ],
+      "venue": "ICLR 2026 Poster",
+      "year": 2026,
+      "published_date": "2026-01-26",
+      "url": "https://openreview.net/forum?id=PklMD8PwUy",
+      "query": "vision-language-action"
+    },
+    {
+      "id": "a8rkUEN0qt",
+      "title": "Adversarial Attacks on Robotic Vision Language Action Models",
+      "authors": [
+        "Eliot Krzysztof Jones",
+        "Alexander Robey",
+        "Andy Zou",
+        "Zachary Ravichandran",
+        "George J. Pappas",
+        "Hamed Hassani",
+        "Matt Fredrikson",
+        "J Zico Kolter"
+      ],
+      "venue": "RSS 2025 Workshop ReliableRobotics",
+      "year": 2025,
+      "published_date": "2025-06-20",
+      "url": "https://openreview.net/forum?id=a8rkUEN0qt",
+      "query": "vision-language-action"
+    },
+    {
+      "id": "mHCqiRUiHi",
+      "title": "BitVLA: 1-bit Vision-Language-Action Models for Robotics Manipulation",
+      "authors": [
+        "Hongyu Wang",
+        "Chuyan Xiong",
+        "Ruiping Wang",
+        "Xilin CHEN"
+      ],
+      "venue": "CoRL 2026 Spotlight",
+      "year": 2026,
+      "published_date": "2026-09-04",
+      "url": "https://openreview.net/forum?id=mHCqiRUiHi",
+      "query": "vision-language-action"
+    },
+    {
+      "id": "5ZTatWjf5k",
+      "title": "Hierarchical Vision Language Action Model Using Success and Failure Demonstrations",
+      "authors": [
+        "Jeongeun Park",
+        "Jihwan Yoon",
+        "Byungwoo Jeon",
+        "Juhan Park",
+        "Jinwoo Shin",
+        "Namhoon Cho",
+        "Kyungjae Lee",
+        "Sangdoo Yun"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-12-31",
+      "url": "https://openreview.net/forum?id=5ZTatWjf5k",
+      "query": "vision-language-action"
+    },
+    {
+      "id": "yGgw9RVGoD",
+      "title": "InstructVLA: Vision-Language-Action Instruction Tuning from Understanding to Manipulation",
+      "authors": [
+        "Shuai Yang",
+        "Hao Li",
+        "Yilun Chen",
+        "Bin Wang",
+        "Yang Tian",
+        "Tai Wang",
+        "Hanqing Wang",
+        "Feng Zhao"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-01-01",
+      "url": "https://openreview.net/forum?id=yGgw9RVGoD",
+      "query": "vision-language-action"
+    },
+    {
+      "id": "HqcD1XNFYs",
+      "title": "LIBERO-MOR: A Multimodal Robustness Benchmark Across the Vision-Language-Action Pipeline",
+      "authors": [],
+      "venue": "ICLR 2027 Conference Submission",
+      "year": 2026,
+      "published_date": "2026-09-18",
+      "url": "https://openreview.net/forum?id=HqcD1XNFYs",
+      "query": "vision-language-action"
+    },
+    {
+      "id": "UJTcZzX9tS",
+      "title": "CoVLA: Comprehensive Vision-Language-Action Dataset for Autonomous Driving",
+      "authors": [
+        "Hidehisa Arai",
+        "Keita Miwa",
+        "Kento Sasaki",
+        "Kohei Watanabe",
+        "Yu Yamaguchi",
+        "Shunsuke Aoki",
+        "Issei Yamamoto"
+      ],
+      "venue": "WACV 2025",
+      "year": 2025,
+      "published_date": "2025-01-01",
+      "url": "https://openreview.net/forum?id=UJTcZzX9tS",
+      "query": "vision-language-action"
+    },
+    {
+      "id": "KvnInP7Vy6",
+      "title": "$S^3$-VLA: Visual Self-Grounding for Vision-Language-Action Policies",
+      "authors": [],
+      "venue": "ICLR 2027 Conference Submission",
+      "year": 2026,
+      "published_date": "2026-08-22",
+      "url": "https://openreview.net/forum?id=KvnInP7Vy6",
+      "query": "vision-language-action"
+    },
+    {
+      "id": "OmpTwegbHR",
+      "title": "Confidence Calibration in Vision-Language-Action Models",
+      "authors": [
+        "Thomas P Zollo",
+        "Richard Zemel"
+      ],
+      "venue": "Accepted by TMLR",
+      "year": 2026,
+      "published_date": "2026-10-31",
+      "url": "https://openreview.net/forum?id=OmpTwegbHR",
+      "query": "vision-language-action"
+    },
+    {
+      "id": "hTr9huE4P9",
+      "title": "Vela: Large-Scale Vision-Language-Action Pretraining with Compact Action Curve Parametrization",
+      "authors": [],
+      "venue": "ICLR 2027 Conference Submission",
+      "year": 2026,
+      "published_date": "2026-09-01",
+      "url": "https://openreview.net/forum?id=hTr9huE4P9",
+      "query": "vision-language-action"
+    },
+    {
+      "id": "pWVgeHmJf4",
+      "title": "CRAFT: Constrained Rollout Allocation from Feedback for Vision Language Action Reinforcement Learning",
+      "authors": [],
+      "venue": "ICLR 2027 Conference Submission",
+      "year": 2026,
+      "published_date": "2026-09-19",
+      "url": "https://openreview.net/forum?id=pWVgeHmJf4",
+      "query": "vision-language-action"
+    },
+    {
+      "id": "Qlv5FabcEb",
+      "title": "V-VLAPS: Value-Guided Planning for Vision-Language-Action Models",
+      "authors": [
+        "Ke Ren",
+        "Ali Salamatian",
+        "Kieran Pattison",
+        "Cyrus Neary"
+      ],
+      "venue": "DEMO 2026 Poster",
+      "year": 2026,
+      "published_date": "2026-05-25",
+      "url": "https://openreview.net/forum?id=Qlv5FabcEb",
+      "query": "vision-language-action"
+    },
+    {
+      "id": "y2clwvuNRN",
+      "title": "TAP-VLA: Tactile Annotation Prompting for Vision Language Action Models",
+      "authors": [
+        "{'fullname': 'Mark Van der Merwe', 'username': ''}",
+        "{'fullname': 'Mohamad Louai Shehab', 'username': ''}",
+        "{'fullname': 'Jayjun Lee', 'username': ''}",
+        "{'fullname': 'Youngsun Wi', 'username': ''}",
+        "{'fullname': 'Yinpei Dai', 'username': '~Yinpei_Dai1'}",
+        "{'fullname': 'Dmitry Berenson', 'username': ''}",
+        "{'fullname': 'Nima Fazeli', 'username': ''}"
+      ],
+      "venue": "CoRR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=y2clwvuNRN",
+      "query": "vision-language-action"
+    },
+    {
+      "id": "i7mfaYYLDf",
+      "title": "A Generalist Pair-wise Progress Critic Model for Vision-Language-Action Robots",
+      "authors": [
+        "Qi Zhang",
+        "Shaopeng Zhai",
+        "Shengzhe Zhang",
+        "Litao Liu",
+        "Tianyi Zhang",
+        "Fuxian Huang",
+        "Ming Zhou"
+      ],
+      "venue": "ICML 2026 regular",
+      "year": 2026,
+      "published_date": "2026-04-30",
+      "url": "https://openreview.net/forum?id=i7mfaYYLDf",
+      "query": "vision-language-action"
+    },
+    {
+      "id": "xEjNRCSXMc",
+      "title": "ChatVLA: Unified Multimodal Understanding and Robot Control with Vision-Language-Action Model",
+      "authors": [
+        "Zhongyi Zhou",
+        "Yichen Zhu",
+        "Minjie Zhu",
+        "Junjie Wen",
+        "Ning Liu",
+        "Zhiyuan Xu",
+        "Weibin Meng",
+        "Ran Cheng"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-01-01",
+      "url": "https://openreview.net/forum?id=xEjNRCSXMc",
+      "query": "vision-language-action"
+    },
+    {
+      "id": "hwzJoalTI8",
+      "title": "ShowUI: One Vision-Language-Action Model for GUI Visual Agent",
+      "authors": [
+        "Kevin Qinghong Lin",
+        "Linjie Li",
+        "Difei Gao",
+        "Zhengyuan Yang",
+        "Shiwei Wu",
+        "Zechen Bai",
+        "Stan Weixian Lei",
+        "Lijuan Wang"
+      ],
+      "venue": "CVPR 2025",
+      "year": 2025,
+      "published_date": "2025-01-01",
+      "url": "https://openreview.net/forum?id=hwzJoalTI8",
+      "query": "vision-language-action"
+    },
+    {
+      "id": "kuZrNI5oZM",
+      "title": "FlashDrive: Flash Vision-Language-Action Inference for Autonomous Driving",
+      "authors": [
+        "Zekai Li",
+        "Yihao Liang",
+        "Hongfei Zhang",
+        "Jian Chen",
+        "Zhijian Liu"
+      ],
+      "venue": "ES-Reasoning @ ICLR 2026",
+      "year": 2026,
+      "published_date": "2026-03-02",
+      "url": "https://openreview.net/forum?id=kuZrNI5oZM",
+      "query": "vision-language-action"
+    },
+    {
+      "id": "XB3NCAheab",
+      "title": "Improving Pre-Trained Vision-Language-Action Policies with Model-Based Search",
+      "authors": [
+        "Cyrus Neary",
+        "Omar G. Younis",
+        "Artur Kuramshin",
+        "Ozgur Aslan",
+        "Glen Berseth"
+      ],
+      "venue": "CoRL 2025 Workshop LEAP (Early-bird)",
+      "year": 2026,
+      "published_date": "2026-02-01",
+      "url": "https://openreview.net/forum?id=XB3NCAheab",
+      "query": "vision-language-action"
+    },
+    {
+      "id": "ifo8oWSLSq",
+      "title": "FLOWER: Democratizing Generalist Robot Policies with Efficient Vision-Language-Action Flow Policies",
+      "authors": [
+        "Moritz Reuss",
+        "Hongyi Zhou",
+        "Marcel Rühle",
+        "Ömer Erdinç Yağmurlu",
+        "Fabian Otto",
+        "Rudolf Lioutikov"
+      ],
+      "venue": "WRL@ICLR 2025 Poster",
+      "year": 2025,
+      "published_date": "2025-02-28",
+      "url": "https://openreview.net/forum?id=ifo8oWSLSq",
+      "query": "vision-language-action"
+    },
+    {
+      "id": "diM2jCKgZW",
+      "title": "Scaling by Diversified Experience for Vision-Language-Action Models",
+      "authors": [
+        "Leiyu Wang",
+        "Zhaofengnian Wang",
+        "Xueqi Li",
+        "Luoyi Fan",
+        "Cewu Lu",
+        "Nanyang Ye"
+      ],
+      "venue": "ICML 2026 regular",
+      "year": 2026,
+      "published_date": "2026-04-30",
+      "url": "https://openreview.net/forum?id=diM2jCKgZW",
+      "query": "vision-language-action"
+    },
+    {
+      "id": "VrZFuJLvqp",
+      "title": "EvoVLA: Self-evolving Vision-Language-Action Model",
+      "authors": [
+        "{'fullname': 'Zeting Liu', 'username': 'https://orcid.org/orcid-search/search?searchQuery=Zeting%20Liu'}",
+        "{'fullname': 'Zida Yang', 'username': '~Zida_Yang1'}",
+        "{'fullname': 'Zeyu Zhang', 'username': 'https://orcid.org/orcid-search/search?searchQuery=Zeyu%20Zhang'}",
+        "{'fullname': 'Hao Tang', 'username': 'https://orcid.org/orcid-search/search?searchQuery=Hao%20Tang'}"
+      ],
+      "venue": "Crossref",
+      "year": 2026,
+      "published_date": "2026-01-01",
+      "url": "https://openreview.net/forum?id=VrZFuJLvqp",
+      "query": "vision-language-action"
+    },
+    {
+      "id": "gy23MwOFWN",
+      "title": "Infer and Adapt: Bipedal Locomotion Reward Learning from Demonstrations via Inverse Reinforcement Learning",
+      "authors": [
+        "Feiyang Wu",
+        "Zhaoyuan Gu",
+        "Hanran Wu",
+        "Anqi Wu",
+        "Ye Zhao"
+      ],
+      "venue": "CoRR 2023",
+      "year": 2023,
+      "published_date": "2023-01-01",
+      "url": "https://openreview.net/forum?id=gy23MwOFWN",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "LlsdNkTMfY",
+      "title": "Reinforcement Learning for Versatile, Dynamic, and Robust Bipedal Locomotion Control",
+      "authors": [
+        "Zhongyu Li",
+        "Xue Bin Peng",
+        "Pieter Abbeel",
+        "Sergey Levine",
+        "Glen Berseth",
+        "Koushil Sreenath"
+      ],
+      "venue": "CoRR 2024",
+      "year": 2024,
+      "published_date": "2024-01-01",
+      "url": "https://openreview.net/forum?id=LlsdNkTMfY",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "mBkOr4y0RM",
+      "title": "Learning Task Space Actions for Bipedal Locomotion",
+      "authors": [
+        "Helei Duan",
+        "Jeremy Dao",
+        "Kevin Green",
+        "Taylor Apgar",
+        "Alan Fern",
+        "Jonathan W. Hurst"
+      ],
+      "venue": "CoRR 2020",
+      "year": 2020,
+      "published_date": "2020-01-01",
+      "url": "https://openreview.net/forum?id=mBkOr4y0RM",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "m0mrbDxwX1",
+      "title": "Learning Vision-Based Bipedal Locomotion for Challenging Terrain",
+      "authors": [
+        "Helei Duan",
+        "Bikram Pandit",
+        "Mohitvishnu S. Gadde",
+        "Bart van Marum",
+        "Jeremy Dao",
+        "Chanho Kim",
+        "Alan Fern"
+      ],
+      "venue": "ICRA 2024",
+      "year": 2024,
+      "published_date": "2024-01-01",
+      "url": "https://openreview.net/forum?id=m0mrbDxwX1",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "XFs6o8q68i",
+      "title": "Reinforcement Learning-Based Cascade Motion Policy Design for Robust 3D Bipedal Locomotion",
+      "authors": [
+        "Guillermo A. Castillo",
+        "Bowen Weng",
+        "Wei Zhang",
+        "Ayonga Hereid"
+      ],
+      "venue": "IEEE Access 2022",
+      "year": 2022,
+      "published_date": "2022-01-01",
+      "url": "https://openreview.net/forum?id=XFs6o8q68i",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "HEDYOvG1c0",
+      "title": "Biomechanically-Inspired Bipedal Robot Locomotion via Hybrid Gait Representation and Model-Guided Reinforcement Learning",
+      "authors": [
+        "Lijie Xie",
+        "Haomin Rong",
+        "Zujian Chen",
+        "Zida Zhou",
+        "Shaolin Mo",
+        "Hui Cheng"
+      ],
+      "venue": "IROS 2025",
+      "year": 2025,
+      "published_date": "2025-12-31",
+      "url": "https://openreview.net/forum?id=HEDYOvG1c0",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "9lEHonjPjN",
+      "title": "Template Model Inspired Task Space Learning for Robust Bipedal Locomotion",
+      "authors": [
+        "Guillermo A. Castillo",
+        "Bowen Weng",
+        "Shunpeng Yang",
+        "Wei Zhang",
+        "Ayonga Hereid"
+      ],
+      "venue": "CoRR 2023",
+      "year": 2023,
+      "published_date": "2023-01-01",
+      "url": "https://openreview.net/forum?id=9lEHonjPjN",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "I5ifUz05Ha",
+      "title": "Sim-to-Real Learning for Bipedal Locomotion Under Unsensed Dynamic Loads",
+      "authors": [
+        "Jeremy Dao",
+        "Kevin Green",
+        "Helei Duan",
+        "Alan Fern",
+        "Jonathan W. Hurst"
+      ],
+      "venue": "CoRR 2022",
+      "year": 2022,
+      "published_date": "2022-01-01",
+      "url": "https://openreview.net/forum?id=I5ifUz05Ha",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "ouX0vU6DUG",
+      "title": "Data-Driven Latent Space Representation for Robust Bipedal Locomotion Learning",
+      "authors": [
+        "Guillermo A. Castillo",
+        "Bowen Weng",
+        "Wei Zhang",
+        "Ayonga Hereid"
+      ],
+      "venue": "CoRR 2023",
+      "year": 2023,
+      "published_date": "2023-01-01",
+      "url": "https://openreview.net/forum?id=ouX0vU6DUG",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "8dbC7QELC9",
+      "title": "TOLEBI: Learning Fault-Tolerant Bipedal Locomotion via Online Status Estimation and Fallibility Rewards",
+      "authors": [
+        "{'fullname': 'Hokyun Lee', 'username': '~Hokyun_Lee1'}",
+        "{'fullname': 'Woo-Jeong Baek', 'username': ''}",
+        "{'fullname': 'Junhyeok Cha', 'username': ''}",
+        "{'fullname': 'Jaeheung Park', 'username': ''}"
+      ],
+      "venue": "CoRR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=8dbC7QELC9",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "BfBAQQ7j1v",
+      "title": "Learning Control Policies for Fall prevention and safety in bipedal locomotion",
+      "authors": [
+        "Visak Kumar"
+      ],
+      "venue": "CoRR 2022",
+      "year": 2022,
+      "published_date": "2022-01-01",
+      "url": "https://openreview.net/forum?id=BfBAQQ7j1v",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "qqkl7tnKKs",
+      "title": "Reward-Adaptive Reinforcement Learning: Dynamic Policy Gradient Optimization for Bipedal Locomotion",
+      "authors": [
+        "Changxin Huang",
+        "Guangrun Wang",
+        "Zhibo Zhou",
+        "Ronghui Zhang",
+        "Liang Lin"
+      ],
+      "venue": "IEEE Trans. Pattern Anal. Mach. Intell. 2023",
+      "year": 2023,
+      "published_date": "2023-01-01",
+      "url": "https://openreview.net/forum?id=qqkl7tnKKs",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "BAQu6Q9Dqg",
+      "title": "Bipedal Locomotion Primitive Learning, Control and Prediction from Human Data",
+      "authors": [
+        "Kai Hu",
+        "Dongheui Lee"
+      ],
+      "venue": "SyRoCo 2012",
+      "year": 2012,
+      "published_date": "2012-01-01",
+      "url": "https://openreview.net/forum?id=BAQu6Q9Dqg",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "Nn3Y4jn61z",
+      "title": "Learning Bipedal Walking for Humanoid Robots in Challenging Environments with Obstacle Avoidance",
+      "authors": [
+        "Marwan Hamze",
+        "Mitsuharu Morisawa",
+        "Eiichi Yoshida"
+      ],
+      "venue": "CoRR 2024",
+      "year": 2024,
+      "published_date": "2024-12-31",
+      "url": "https://openreview.net/forum?id=Nn3Y4jn61z",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "EwqKwDDVMP",
+      "title": "BiRoDiff: Diffusion policies for bipedal robot locomotion on unseen terrains",
+      "authors": [
+        "GVS Mothish",
+        "Manan Tayal",
+        "Shishir Kolathaya"
+      ],
+      "venue": "CoRR 2024",
+      "year": 2024,
+      "published_date": "2024-01-01",
+      "url": "https://openreview.net/forum?id=EwqKwDDVMP",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "s4SWkV3JGj",
+      "title": "Bayesian Optimization Meets Hybrid Zero Dynamics: Safe Parameter Learning for Bipedal Locomotion Control",
+      "authors": [
+        "{'fullname': 'Lizhi Yang', 'username': ''}",
+        "{'fullname': 'Zhongyu Li', 'username': '~Zhongyu_Li3'}",
+        "{'fullname': 'Jun Zeng', 'username': ''}",
+        "{'fullname': 'Koushil Sreenath', 'username': ''}"
+      ],
+      "venue": "CoRR 2022",
+      "year": 2022,
+      "published_date": "2022-12-31",
+      "url": "https://openreview.net/forum?id=s4SWkV3JGj",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "QfN47fVKeZ",
+      "title": "A Pathological Condition Affects Motor Modules in a Bipedal Locomotion Model",
+      "authors": [
+        "Daisuke Ichimura",
+        "Tadashi Yamazaki"
+      ],
+      "venue": "Frontiers Neurorobotics 2019",
+      "year": 2019,
+      "published_date": "2019-01-01",
+      "url": "https://openreview.net/forum?id=QfN47fVKeZ",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "q2mZGr3G6x",
+      "title": "Robust-Locomotion-By-Logic: Perturbation-Resilient Bipedal Locomotion via Signal Temporal Logic Guided Model Predictive Control",
+      "authors": [
+        "{'fullname': 'Zhaoyuan Gu', 'username': '~Zhaoyuan_Gu1'}",
+        "{'fullname': 'Yuntian Zhao'}",
+        "{'fullname': 'Yipu Chen', 'username': '~Yipu_Chen1'}",
+        "{'fullname': 'Rongming Guo'}",
+        "{'fullname': 'Jennifer K. Leestma'}",
+        "{'fullname': 'Gregory S. Sawicki'}",
+        "{'fullname': 'Ye Zhao'}"
+      ],
+      "venue": "IEEE Transactions on Robotics",
+      "year": 2025,
+      "published_date": "2025-01-01",
+      "url": "https://openreview.net/forum?id=q2mZGr3G6x",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "e4BL2GedmV",
+      "title": "Ground Contact Angle in Bipedal Locomotion towards Passive Dynamic Walking and Running",
+      "authors": [
+        "{'fullname': 'Qining Wang', 'username': '~Qining_Wang1'}",
+        "{'fullname': 'Long Wang', 'username': ''}"
+      ],
+      "venue": "ACC 2007",
+      "year": 2007,
+      "published_date": "2007-12-31",
+      "url": "https://openreview.net/forum?id=e4BL2GedmV",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "iR4qaP84Ky",
+      "title": "Hierarchical Control for Bipedal Locomotion using Central Pattern Generators and Neural Networks",
+      "authors": [
+        "Sayantan Auddy",
+        "Sven Magg",
+        "Stefan Wermter"
+      ],
+      "venue": "CoRR 2019",
+      "year": 2019,
+      "published_date": "2019-01-01",
+      "url": "https://openreview.net/forum?id=iR4qaP84Ky",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "StUnmRqq9A",
+      "title": "Interruptive Language Control of Bipedal Locomotion",
+      "authors": [
+        "Ashish Malik",
+        "Stefan Lee",
+        "Alan Fern"
+      ],
+      "venue": "IROS 2024",
+      "year": 2024,
+      "published_date": "2024-01-01",
+      "url": "https://openreview.net/forum?id=StUnmRqq9A",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "olkCIuwpHs",
+      "title": "Control of Thruster-Assisted, Bipedal Legged Locomotion of the Harpy Robot",
+      "authors": [
+        "Pravin Dangol",
+        "Eric Sihite",
+        "Alireza Ramezani"
+      ],
+      "venue": "Frontiers Robotics AI 2021",
+      "year": 2021,
+      "published_date": "2021-01-01",
+      "url": "https://openreview.net/forum?id=olkCIuwpHs",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "Bs4pN2Kxjc",
+      "title": "Autotuning Bipedal Locomotion MPC with GRFM-Net for Efficient Sim-to-Real Transfer",
+      "authors": [
+        "Qianzhong Chen",
+        "Junheng Li",
+        "Sheng Cheng",
+        "Naira Hovakimyan",
+        "Quan Nguyen"
+      ],
+      "venue": "IROS 2025",
+      "year": 2025,
+      "published_date": "2025-01-01",
+      "url": "https://openreview.net/forum?id=Bs4pN2Kxjc",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "xAnJPpOkil",
+      "title": "Learning Multimodal Bipedal Locomotion and Implicit Transitions: A Versatile Policy Approach",
+      "authors": [
+        "Lokesh Krishna",
+        "Quan Nguyen"
+      ],
+      "venue": "2023 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+      "year": 2023,
+      "published_date": "2023-10-02",
+      "url": "https://openreview.net/forum?id=xAnJPpOkil",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "IiHqMZm9Fo",
+      "title": "Sim-to-Real Learning of Footstep-Constrained Bipedal Dynamic Walking",
+      "authors": [
+        "Helei Duan",
+        "Ashish Malik",
+        "Jeremy Dao",
+        "Aseem Saxena",
+        "Kevin Green",
+        "Jonah Siekmann",
+        "Alan Fern",
+        "Jonathan W. Hurst"
+      ],
+      "venue": "CoRR 2022",
+      "year": 2022,
+      "published_date": "2022-01-01",
+      "url": "https://openreview.net/forum?id=IiHqMZm9Fo",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "v5yqimjQgV",
+      "title": "Foot-terrain Deformation based Parameters Identification of MuJoCo for Simulation of Bipedal Locomotion on Deformable Terrain",
+      "authors": [
+        "Sunil Gora",
+        "Ashish Dutta"
+      ],
+      "venue": "CR2@ICRA2026 Poster",
+      "year": 2026,
+      "published_date": "2026-05-06",
+      "url": "https://openreview.net/forum?id=v5yqimjQgV",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "IqrY3ghaI8",
+      "title": "Learning Advanced Locomotion for Quadrupedal Robots: A Distributed Multi-Agent Reinforcement Learning Framework with Riemannian Motion Policies",
+      "authors": [
+        "Yuliu Wang",
+        "Ryusuke Sagawa",
+        "Yusuke Yoshiyasu"
+      ],
+      "venue": "Robotics 2024",
+      "year": 2024,
+      "published_date": "2024-01-01",
+      "url": "https://openreview.net/forum?id=IqrY3ghaI8",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "y717krp19u",
+      "title": "Multi-Rate Nonlinear Model Predictive Control for Wall-Supported Bipedal Locomotion of Quadrupedal Robots",
+      "authors": [
+        "{'fullname': 'Taizoon Chunawala', 'username': ''}",
+        "{'fullname': 'Jeeseop Kim', 'username': '~Jeeseop_Kim1'}",
+        "{'fullname': 'Kaveh Akbari Hamed', 'username': ''}"
+      ],
+      "venue": "CoRR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=y717krp19u",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "aIIFxt9gO6",
+      "title": "Learning Bipedal Walking on a Quadruped Robot via Adversarial Motion Priors",
+      "authors": [
+        "{'fullname': 'Tianhu Peng', 'username': ''}",
+        "{'fullname': 'Lingfan Bao', 'username': ''}",
+        "{'fullname': 'Joseph Humphreys', 'username': ''}",
+        "{'fullname': 'Andromachi Maria Delfaki', 'username': ''}",
+        "{'fullname': 'Dimitrios Kanoulas', 'username': '~Dimitrios_Kanoulas1'}",
+        "{'fullname': 'Chengxu Zhou', 'username': ''}"
+      ],
+      "venue": "TAROS (2) 2024",
+      "year": 2024,
+      "published_date": "2024-12-31",
+      "url": "https://openreview.net/forum?id=aIIFxt9gO6",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "HMAPDwZEMt",
+      "title": "MoE-Loco: Mixture of Experts for Multitask Locomotion",
+      "authors": [
+        "Runhan Huang",
+        "Shaoting Zhu",
+        "Yilun Du",
+        "Hang Zhao"
+      ],
+      "venue": "IROS 2025",
+      "year": 2025,
+      "published_date": "2025-12-31",
+      "url": "https://openreview.net/forum?id=HMAPDwZEMt",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "OoxoY7pzIV",
+      "title": "Learning Dynamic Bipedal Walking Across Stepping Stones",
+      "authors": [
+        "Helei Duan",
+        "Ashish Malik",
+        "Mohitvishnu S. Gadde",
+        "Jeremy Dao",
+        "Alan Fern",
+        "Jonathan W. Hurst"
+      ],
+      "venue": "CoRR 2022",
+      "year": 2022,
+      "published_date": "2022-01-01",
+      "url": "https://openreview.net/forum?id=OoxoY7pzIV",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "5kH4S2iUTh",
+      "title": "Contact-aware Reinforcement Learning for Snake Robot Locomotion",
+      "authors": [
+        "Henry Noyes",
+        "Matthew Fernandez",
+        "Arthur Bouton",
+        "Michael Paton",
+        "Masahiro Ono"
+      ],
+      "venue": "IROS 2026 Contact and Learning Poster",
+      "year": 2026,
+      "published_date": "2026-09-17",
+      "url": "https://openreview.net/forum?id=5kH4S2iUTh",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "CLhBdzSGvj",
+      "title": "Walking Motion Generation of Bipedal Robot Based on Planar Covariation Using Deep Reinforcement Learning",
+      "authors": [
+        "{'fullname': 'Junsei Yamano', 'username': ''}",
+        "{'fullname': 'Masaki Kurokawa', 'username': ''}",
+        "{'fullname': 'Yuki Sakai', 'username': ''}",
+        "{'fullname': 'Kenji Hashimoto', 'username': '~Kenji_Hashimoto2'}"
+      ],
+      "venue": "CLAWAR (1) 2023",
+      "year": 2023,
+      "published_date": "2023-12-31",
+      "url": "https://openreview.net/forum?id=CLhBdzSGvj",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "jI2kCDmSai",
+      "title": "Benchmarking Human Likeness of Bipedal Robot Locomotion: State of the Art and Future Trends",
+      "authors": [
+        "Diego Torricelli",
+        "S. M. Mizanoor Rahman",
+        "Vittorio Lippi",
+        "Maarten Weckx",
+        "Glenn Mathijssen",
+        "Bram Vanderborght",
+        "Thomas Mergner",
+        "Dirk Lefeber"
+      ],
+      "venue": "Metrics of Sensory Motor Coordination and Integration in Robots and Animals 2020",
+      "year": 2020,
+      "published_date": "2020-12-31",
+      "url": "https://openreview.net/forum?id=jI2kCDmSai",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "lYntEgZKLq",
+      "title": "Walking-by-Logic: Signal Temporal Logic-Guided Model Predictive Control for Bipedal Locomotion Resilient to External Perturbations",
+      "authors": [
+        "Zhaoyuan Gu",
+        "Rongming Guo",
+        "William Yates",
+        "Yipu Chen",
+        "Yuntian Zhao",
+        "Ye Zhao"
+      ],
+      "venue": "ICRA 2024",
+      "year": 2024,
+      "published_date": "2024-12-31",
+      "url": "https://openreview.net/forum?id=lYntEgZKLq",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "l0xLeGfNAl",
+      "title": "Reinforcement Learning for Quadruped Locomotion",
+      "authors": [
+        "Kangqiao Zhao",
+        "Feng Lin",
+        "Hock Soon Seah"
+      ],
+      "venue": "CGI 2021",
+      "year": 2021,
+      "published_date": "2021-01-01",
+      "url": "https://openreview.net/forum?id=l0xLeGfNAl",
+      "query": "bipedal locomotion reinforcement learning"
+    },
+    {
+      "id": "k4LVptE87a",
+      "title": "Human hand motion retargeting for dexterous robotic hand",
+      "authors": [
+        "Jedrzej Orbik",
+        "Shile Li",
+        "Dongheui Lee"
+      ],
+      "venue": "UR 2021",
+      "year": 2021,
+      "published_date": "2021-01-01",
+      "url": "https://openreview.net/forum?id=k4LVptE87a",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "edVs2ht61C",
+      "title": "A Dexterous Robotic Hand for In-Hand Manipulation of Long, Thin Objects",
+      "authors": [
+        "Abdullah Nazir"
+      ],
+      "venue": "DM 2024",
+      "year": 2024,
+      "published_date": "2024-07-02",
+      "url": "https://openreview.net/forum?id=edVs2ht61C",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "Pk3AzY14Gq",
+      "title": "HRDexDB: A Large-Scale Dataset of Dexterous Human and Robotic Hand Grasps",
+      "authors": [
+        "{'fullname': 'Jongbin Lim', 'username': ''}",
+        "{'fullname': 'Taeyun Ha', 'username': ''}",
+        "{'fullname': 'Mingi Choi', 'username': ''}",
+        "{'fullname': 'Jisoo Kim', 'username': ''}",
+        "{'fullname': 'Byungjun Kim', 'username': ''}",
+        "{'fullname': 'Subin Jeon', 'username': '~Subin_Jeon1'}",
+        "{'fullname': 'Hanbyul Joo', 'username': ''}"
+      ],
+      "venue": "CoRR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=Pk3AzY14Gq",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "EkigXMH9Ik",
+      "title": "DexUMI: Using Human Hand as the Universal Manipulation Interface for Dexterous Manipulation",
+      "authors": [
+        "Mengda Xu",
+        "Han Zhang",
+        "Yifan Hou",
+        "Zhenjia Xu",
+        "Linxi Fan",
+        "Manuela Veloso",
+        "Shuran Song"
+      ],
+      "venue": "CoRL 2025 Workshop Dexterous Manipulation Spotlight",
+      "year": 2025,
+      "published_date": "2025-09-19",
+      "url": "https://openreview.net/forum?id=EkigXMH9Ik",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "QJnd9iQXUy",
+      "title": "A Tendon-Driven Robotic Dexterous Hand Design for Grasping",
+      "authors": [
+        "{'fullname': 'Ziwei Xia', 'username': ''}",
+        "{'fullname': 'Jiahui Yuan', 'username': ''}",
+        "{'fullname': 'Bin Fang', 'username': '~Bin_Fang5'}",
+        "{'fullname': 'Fuchun Sun', 'username': ''}",
+        "{'fullname': 'Chang Zhu', 'username': ''}",
+        "{'fullname': 'Yiyong Yang', 'username': ''}",
+        "{'fullname': 'Huasong Min', 'username': ''}"
+      ],
+      "venue": "ICCSIP (1) 2018",
+      "year": 2018,
+      "published_date": "2018-12-31",
+      "url": "https://openreview.net/forum?id=QJnd9iQXUy",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "skJWa7rYf5",
+      "title": "MAPLE: Encoding Dexterous Robotic Manipulation Priors Learned From Egocentric Videos",
+      "authors": [
+        "Alexey Gavryushin",
+        "Xi Wang",
+        "Robert J. S. Malate",
+        "Chenyu Yang",
+        "Xiangyi Jia",
+        "Shubh Goel",
+        "Davide Liconti",
+        "René Zurbrügg"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-01-01",
+      "url": "https://openreview.net/forum?id=skJWa7rYf5",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "gYQPuUdw45",
+      "title": "FunGrasp: Functional Grasping for Diverse Dexterous Hands",
+      "authors": [
+        "Linyi Huang",
+        "Hui Zhang",
+        "Zijian wu",
+        "Sammy Christen",
+        "Jie Song"
+      ],
+      "venue": "CoRL 2025 Workshop Dexterous Manipulation Spotlight",
+      "year": 2025,
+      "published_date": "2025-09-19",
+      "url": "https://openreview.net/forum?id=gYQPuUdw45",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "cVX3VqO8BO",
+      "title": "UniHM: Unified Dexterous Hand Manipulation with Vision Language Model",
+      "authors": [
+        "Zhenhao Zhang",
+        "Jiaxin Liu",
+        "Ye Shi",
+        "Jingya Wang"
+      ],
+      "venue": "ICLR 2026 Poster",
+      "year": 2026,
+      "published_date": "2026-01-26",
+      "url": "https://openreview.net/forum?id=cVX3VqO8BO",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "P6a2Jw1HjN",
+      "title": "DeltaHands: A Synergistic Dexterous Hand Framework Based on Delta Robots",
+      "authors": [
+        "Zilin Si",
+        "Kevin Zhang",
+        "Oliver Kroemer",
+        "Fatma Zeynep Temel"
+      ],
+      "venue": "IEEE Robotics Autom. Lett. 2024",
+      "year": 2024,
+      "published_date": "2024-01-01",
+      "url": "https://openreview.net/forum?id=P6a2Jw1HjN",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "ZEuY3asL71",
+      "title": "HERMES: Human-to-Robot Embodied Learning from Multi-Source Motion Data for Mobile Dexterous Manipulation",
+      "authors": [
+        "Zhecheng Yuan",
+        "Tianming Wei",
+        "Langzhe Gu",
+        "Pu Hua",
+        "Tianhai Liang",
+        "Yuanpei Chen",
+        "Huazhe Xu"
+      ],
+      "venue": "CoRL 2025 Workshop Dexterous Manipulation Spotlight",
+      "year": 2025,
+      "published_date": "2025-09-19",
+      "url": "https://openreview.net/forum?id=ZEuY3asL71",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "wIdexQercx",
+      "title": "A Hand Telerobotic System with Enhanced Dexterity towards Dexterous Manipulation Data Acquisition",
+      "authors": [
+        "Ruize Wang",
+        "Yangbin Bao",
+        "Qi Ye",
+        "Peng Cheng",
+        "Jiming Chen",
+        "Gaofeng Li"
+      ],
+      "venue": "ICRA2025-Dexterity",
+      "year": 2025,
+      "published_date": "2025-05-05",
+      "url": "https://openreview.net/forum?id=wIdexQercx",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "fX25mjs6ov",
+      "title": "RealDex: Towards Human-like Grasping for Robotic Dexterous Hand",
+      "authors": [
+        "Yumeng Liu",
+        "Yaxun Yang",
+        "Youzhuo Wang",
+        "Xiaofei Wu",
+        "Jiamin Wang",
+        "Yichen Yao",
+        "Sören Schwertfeger",
+        "Sibei Yang"
+      ],
+      "venue": "IJCAI 2024",
+      "year": 2024,
+      "published_date": "2024-01-01",
+      "url": "https://openreview.net/forum?id=fX25mjs6ov",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "EvapfdGjfY",
+      "title": "Tilde: Teleoperation for Dexterous In-Hand Manipulation Learning with a DeltaHand",
+      "authors": [
+        "Zilin Si",
+        "Kevin Lee Zhang",
+        "Zeynep Temel",
+        "Oliver Kroemer"
+      ],
+      "venue": "DM 2024",
+      "year": 2024,
+      "published_date": "2024-07-02",
+      "url": "https://openreview.net/forum?id=EvapfdGjfY",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "dYOnmedjXv",
+      "title": "AnyDexRT: Calibration-Efficient Dexterous Hand Retargeting with Few-Shot Human Guidance",
+      "authors": [
+        "Chenxi Wang",
+        "Feng Ying",
+        "Hongjie Fang",
+        "Shangning Xia",
+        "Lixin Yang",
+        "Chuan Wen",
+        "Cewu Lu"
+      ],
+      "venue": "CoRL 2026 Poster",
+      "year": 2026,
+      "published_date": "2026-09-04",
+      "url": "https://openreview.net/forum?id=dYOnmedjXv",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "0oeBnWPtyZ",
+      "title": "ORCA: An Open-Source, Reliable, Cost-Effective, Anthropomorphic Robotic Hand for Uninterrupted Dexterous Task Learning",
+      "authors": [
+        "Clemens C. Christoph",
+        "Maximilian Eberlein",
+        "Filippos Katsimalis",
+        "Arturo Roberti",
+        "Aristotelis Sympetheros",
+        "Michel R. Vogt",
+        "Davide Liconti",
+        "Chenyu Yang"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-12-31",
+      "url": "https://openreview.net/forum?id=0oeBnWPtyZ",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "6m9vd6phQ7",
+      "title": "AnyDexRT: Calibration-Free Dexterous Hand Retargeting with Few-Shot Human Guidance",
+      "authors": [
+        "{'fullname': 'Chenxi Wang', 'username': ''}",
+        "{'fullname': 'Ying Feng', 'username': ''}",
+        "{'fullname': 'Hongjie Fang', 'username': ''}",
+        "{'fullname': 'Shangning Xia', 'username': ''}",
+        "{'fullname': 'Lixin Yang', 'username': '~Lixin_Yang1'}",
+        "{'fullname': 'Chuan Wen', 'username': ''}",
+        "{'fullname': 'Cewu Lu', 'username': ''}"
+      ],
+      "venue": "CoRR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=6m9vd6phQ7",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "XX9fv8Zx4a",
+      "title": "Suction Leap-Hand: Suction Cups on a Multi-fingered Hand Enables Embodied Dexterity and In-Hand Teleoperation",
+      "authors": [
+        "Zhaole Sun"
+      ],
+      "venue": "CoRL 2025 Workshop Dexterous Manipulation Spotlight",
+      "year": 2025,
+      "published_date": "2025-09-19",
+      "url": "https://openreview.net/forum?id=XX9fv8Zx4a",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "pT9vWCuyhj",
+      "title": "GEX: Democratizing Dexterity with Fully-Actuated Dexterous Hand and Exoskeleton Glove",
+      "authors": [
+        "Yunlong Dong",
+        "Xing Liu",
+        "Jun Wan",
+        "Zelin Deng"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-01-01",
+      "url": "https://openreview.net/forum?id=pT9vWCuyhj",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "ZhX1Fnei3C",
+      "title": "Robotic hand synergies for in-hand regrasping driven by object information",
+      "authors": [
+        "{'fullname': 'Dimitrios Dimou', 'username': ''}",
+        "{'fullname': 'José Santos-Victor', 'username': ''}",
+        "{'fullname': 'Plinio Moreno', 'username': '~Plinio_Moreno1'}"
+      ],
+      "venue": "Auton. Robots 2023",
+      "year": 2023,
+      "published_date": "2023-12-31",
+      "url": "https://openreview.net/forum?id=ZhX1Fnei3C",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "lkBdCSSFaq",
+      "title": "DEFT: Dexterous Fine-Tuning for Hand Policies",
+      "authors": [
+        "Aditya Kannan",
+        "Kenneth Shaw",
+        "Shikhar Bahl",
+        "Pragna Mannam",
+        "Deepak Pathak"
+      ],
+      "venue": "OOD Workshop @ CoRL 2023",
+      "year": 2023,
+      "published_date": "2023-11-05",
+      "url": "https://openreview.net/forum?id=lkBdCSSFaq",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "A4VGzlupeB",
+      "title": "Leveraging Pretrained Latent Representations for Few-Shot Imitation Learning on a Dexterous Robotic Hand",
+      "authors": [
+        "Davide Liconti",
+        "Yasunori Toshimitsu",
+        "Robert K. Katzschmann"
+      ],
+      "venue": "CoRR 2024",
+      "year": 2024,
+      "published_date": "2024-01-01",
+      "url": "https://openreview.net/forum?id=A4VGzlupeB",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "rd5iXeQ5SH",
+      "title": "HandEdit: A Unified Benchmark for Egocentric Human-to-Robot Dexterous Hand Image Editing",
+      "authors": [
+        "Zhenjie Yang",
+        "Xingyu Jiao",
+        "Guopeng Zhong",
+        "Shuzhe Yang",
+        "Shi Che",
+        "Chao Wu",
+        "Chenyu Jiang",
+        "Dongjie Zhang"
+      ],
+      "venue": "NeurIPS 2026 Evaluations and Datasets Track poster",
+      "year": 2026,
+      "published_date": "2026-09-25",
+      "url": "https://openreview.net/forum?id=rd5iXeQ5SH",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "eQomRzRZEP",
+      "title": "LEAP Hand V2: Dexterous, Low-cost Anthropomorphic Hybrid Rigid Soft Hand for Robot Learning",
+      "authors": [
+        "Kenneth Shaw",
+        "Deepak Pathak"
+      ],
+      "venue": "DM 2024",
+      "year": 2024,
+      "published_date": "2024-07-02",
+      "url": "https://openreview.net/forum?id=eQomRzRZEP",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "63BnDKdKyq",
+      "title": "Handroid: Bridging Dexterous Hand and Humanoid",
+      "authors": [
+        "{'fullname': 'Ruogu Li', 'username': '~Ruogu_Li2'}",
+        "{'fullname': 'Chenyang Ma', 'username': ''}",
+        "{'fullname': 'Sikai Li', 'username': ''}",
+        "{'fullname': 'Zhenyu Wei', 'username': '~Zhenyu_Wei3'}",
+        "{'fullname': 'Yunchao Yao', 'username': ''}",
+        "{'fullname': 'Haochen Shi', 'username': ''}",
+        "{'fullname': 'C. Karen Liu', 'username': ''}",
+        "{'fullname': 'Shuran Song', 'username': ''}"
+      ],
+      "venue": "CoRR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=63BnDKdKyq",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "P8MtyAZ5Xv",
+      "title": "VQ-ACE: Efficient Policy Search for Dexterous Robotic Manipulation via Action Chunking Embedding",
+      "authors": [
+        "Chenyu Yang",
+        "Davide Liconti",
+        "Robert K. Katzschmann"
+      ],
+      "venue": "CoRR 2024",
+      "year": 2024,
+      "published_date": "2024-01-01",
+      "url": "https://openreview.net/forum?id=P8MtyAZ5Xv",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "tTUBwp5ZG6",
+      "title": "UniTacHand: Unified Spatio-Tactile Representation for Human to Robotic Hand Skill Transfer",
+      "authors": [
+        "Chi Zhang",
+        "Penglin Cai",
+        "Haoqi Yuan",
+        "Chaoyi Xu",
+        "Zongqing Lu"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-12-31",
+      "url": "https://openreview.net/forum?id=tTUBwp5ZG6",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "JBaCudl9TY",
+      "title": "The MOTIF Hand: A Robotic Hand for Multimodal Observations with Thermal, Inertial, and Force Sensors",
+      "authors": [
+        "Hanyang Zhou",
+        "Haozhe Lou",
+        "Wenhao Liu",
+        "Enyu Zhao",
+        "Yue Wang",
+        "Daniel Seita"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-01-01",
+      "url": "https://openreview.net/forum?id=JBaCudl9TY",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "5kj8uifi2w",
+      "title": "A Low-Cost Tactile Fingertip Design for Dexterous Robotic Hands",
+      "authors": [
+        "Zhuowei Xu",
+        "Zilin Si",
+        "Kevin Lee Zhang",
+        "Moonyoung Lee",
+        "Shashwat Singh",
+        "Oliver Kroemer",
+        "Zeynep Temel"
+      ],
+      "venue": "ICRA2025-Dexterity",
+      "year": 2025,
+      "published_date": "2025-05-05",
+      "url": "https://openreview.net/forum?id=5kj8uifi2w",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "aTFd8OmhAw",
+      "title": "DexFlow: A Unified Approach for Dexterous Hand Pose Retargeting and Interaction",
+      "authors": [
+        "Xiaoyi Lin",
+        "Kunpeng Yao",
+        "Lixin Xu",
+        "Xueqiang Wang",
+        "Xuetao Li",
+        "Yuchen Wang",
+        "Miao Li"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-01-01",
+      "url": "https://openreview.net/forum?id=aTFd8OmhAw",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "emMLRpMJs2",
+      "title": "Dexterous Manipulation Policies from RGB Human Videos via 3D Hand-Object Trajectory Reconstruction",
+      "authors": [
+        "Hongyi Chen",
+        "Tony Dong",
+        "Tiancheng Wu",
+        "Liquan Wang",
+        "Yash Jangir",
+        "Yaru Niu",
+        "Yufei Ye",
+        "Homanga Bharadhwaj"
+      ],
+      "venue": "CoRR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=emMLRpMJs2",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "AUCYD32HIa",
+      "title": "Vision-based Teleoperation of Shadow Dexterous Hand using End-to-End Deep Neural Network",
+      "authors": [
+        "Shuang Li",
+        "Xiaojian Ma",
+        "Hongzhuo Liang",
+        "Michael Görner",
+        "Philipp Ruppel",
+        "Bin Fang",
+        "Fuchun Sun",
+        "Jianwei Zhang"
+      ],
+      "venue": "CoRR 2018",
+      "year": 2018,
+      "published_date": "2018-01-01",
+      "url": "https://openreview.net/forum?id=AUCYD32HIa",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "Wf2usHADW2",
+      "title": "Vision-Free Object 6D Pose Estimation for In-Hand Manipulation via Multi-Modal Haptic Attention",
+      "authors": [
+        "Chanyoung Ahn",
+        "SungwooPark",
+        "Donghyun Hwang"
+      ],
+      "venue": "CoRL 2025 Workshop Dexterous Manipulation Spotlight",
+      "year": 2025,
+      "published_date": "2025-09-19",
+      "url": "https://openreview.net/forum?id=Wf2usHADW2",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "vIvL1pasUZ",
+      "title": "Cross-Embodiment Robot Manipulation via a Unified Hand Action Space",
+      "authors": [
+        "Luis Felipe Casas",
+        "Robert Teal",
+        "Keval Shah",
+        "Abhijit Tadepalli",
+        "Wanxin Jin",
+        "Yu Xiang"
+      ],
+      "venue": "Dex-RSS-26",
+      "year": 2026,
+      "published_date": "2026-07-09",
+      "url": "https://openreview.net/forum?id=vIvL1pasUZ",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "0hUpkQ5Na8",
+      "title": "An Efficient RGB-D Hand Gesture Detection Framework for Dexterous Robot Hand-Arm Teleoperation System",
+      "authors": [
+        "Qing Gao",
+        "Zhaojie Ju",
+        "Yongquan Chen",
+        "Qiwen Wang",
+        "Chuliang Chi"
+      ],
+      "venue": "IEEE Trans. Hum. Mach. Syst. 2023",
+      "year": 2023,
+      "published_date": "2023-01-01",
+      "url": "https://openreview.net/forum?id=0hUpkQ5Na8",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "DhjvVzPHiP",
+      "title": "DexSkin: High-Coverage Conformable Robotic Skin for Learning Contact-Rich Manipulation",
+      "authors": [
+        "Suzannah Wistreich",
+        "Baiyu Shi",
+        "Stephen Tian",
+        "Samuel Clarke",
+        "Michael Nath",
+        "Chengyi Xu",
+        "Zhenan Bao",
+        "Jiajun Wu"
+      ],
+      "venue": "CoRL 2025 Workshop Dexterous Manipulation Spotlight",
+      "year": 2025,
+      "published_date": "2025-09-19",
+      "url": "https://openreview.net/forum?id=DhjvVzPHiP",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "9r0hkuU5qO",
+      "title": "Toward a vision based hand gesture interface for robotic grasping",
+      "authors": [
+        "Raghuraman Gopalan",
+        "Behzad Dariush"
+      ],
+      "venue": "IROS 2009",
+      "year": 2009,
+      "published_date": "2009-12-31",
+      "url": "https://openreview.net/forum?id=9r0hkuU5qO",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "cIrQAdjzUc",
+      "title": "RAPID Hand Prototype: Design of an Affordable, Fully-Actuated Biomimetic Hand for Dexterous Teleoperation",
+      "authors": [
+        "Zhaoliang Wan",
+        "Zida Zhou",
+        "Zetong Bi",
+        "Zehui Yang",
+        "Hao Ding",
+        "Hui Cheng"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-12-31",
+      "url": "https://openreview.net/forum?id=cIrQAdjzUc",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "Vs2N2JCOeH",
+      "title": "Function-based Parametric Co-Design Optimization of Dexterous Hands",
+      "authors": [
+        "{'fullname': 'Mohammad Amin Mirzaee', 'username': ''}",
+        "{'fullname': 'Harsh Gupta', 'username': ''}",
+        "{'fullname': 'Wenzhen Yuan', 'username': '~Wenzhen_Yuan1'}"
+      ],
+      "venue": "CoRR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=Vs2N2JCOeH",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "olX4suGDtH",
+      "title": "RBO Hand 3 - A Platform for Soft Dexterous Manipulation",
+      "authors": [
+        "{'fullname': 'Steffen Puhlmann', 'username': ''}",
+        "{'fullname': 'Jason Harris', 'username': ''}",
+        "{'fullname': 'Oliver Brock', 'username': '~Oliver_Brock1'}"
+      ],
+      "venue": "CoRR 2022",
+      "year": 2022,
+      "published_date": "2022-12-31",
+      "url": "https://openreview.net/forum?id=olX4suGDtH",
+      "query": "dexterous robotic hand"
+    },
+    {
+      "id": "kvruZdscRm",
+      "title": "Teleoperation of Humanoid Robots: A Survey",
+      "authors": [
+        "Kourosh Darvish",
+        "Luigi Penco",
+        "João Ramos",
+        "Rafael Cisneros",
+        "Jerry E. Pratt",
+        "Eiichi Yoshida",
+        "Serena Ivaldi",
+        "Daniele Pucci"
+      ],
+      "venue": "IEEE Trans. Robotics 2023",
+      "year": 2023,
+      "published_date": "2023-01-01",
+      "url": "https://openreview.net/forum?id=kvruZdscRm",
+      "query": "humanoid teleoperation"
+    },
+    {
+      "id": "TSE8sbhs1E",
+      "title": "Unsupervised Neural Motion Retargeting for Humanoid Teleoperation",
+      "authors": [
+        "Satoshi Yagi",
+        "Mitsunori Tada",
+        "Eiji Uchibe",
+        "Suguru Kanoga",
+        "Takamitsu Matsubara",
+        "Jun Morimoto"
+      ],
+      "venue": "CoRR 2024",
+      "year": 2024,
+      "published_date": "2024-01-01",
+      "url": "https://openreview.net/forum?id=TSE8sbhs1E",
+      "query": "humanoid teleoperation"
+    },
+    {
+      "id": "K17jluH0sI",
+      "title": "Learning Human-to-Humanoid Real-Time Whole-Body Teleoperation",
+      "authors": [
+        "Tairan He",
+        "Zhengyi Luo",
+        "Wenli Xiao",
+        "Chong Zhang",
+        "Kris Kitani",
+        "Changliu Liu",
+        "Guanya Shi"
+      ],
+      "venue": "CoRR 2024",
+      "year": 2024,
+      "published_date": "2024-01-01",
+      "url": "https://openreview.net/forum?id=K17jluH0sI",
+      "query": "humanoid teleoperation"
+    },
+    {
+      "id": "mlngw2nFd7",
+      "title": "TeleMotion: A Realtime Humanoid Teleoperation System with Motion Capture",
+      "authors": [
+        "{'fullname': 'Jiabao Gan', 'username': ''}",
+        "{'fullname': 'Shihui Guo', 'username': '~Shihui_Guo1'}",
+        "{'fullname': 'Zhijun Li', 'username': ''}",
+        "{'fullname': 'Xiangren Shi', 'username': ''}"
+      ],
+      "venue": "ICXR 2024",
+      "year": 2024,
+      "published_date": "2024-12-31",
+      "url": "https://openreview.net/forum?id=mlngw2nFd7",
+      "query": "humanoid teleoperation"
+    },
+    {
+      "id": "KJeHcip6Er",
+      "title": "CHILD (Controller for Humanoid Imitation and Live Demonstration): a Whole-Body Humanoid Teleoperation System",
+      "authors": [
+        "Noboru Myers",
+        "Obin Kwon",
+        "Sankalp Yamsani",
+        "Joohyung Kim"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-01-01",
+      "url": "https://openreview.net/forum?id=KJeHcip6Er",
+      "query": "humanoid teleoperation"
+    },
+    {
+      "id": "ydX5gIKPIu",
+      "title": "Development of interface for teleoperation of humanoid robot using task model method",
+      "authors": [
+        "Masaya Ogawa",
+        "Katsuya Honda",
+        "Yoshihiro Sato",
+        "Takeshi Oishi",
+        "Katsushi Ikeuchi"
+      ],
+      "venue": "SII 2016",
+      "year": 2016,
+      "published_date": "2016-12-31",
+      "url": "https://openreview.net/forum?id=ydX5gIKPIu",
+      "query": "humanoid teleoperation"
+    },
+    {
+      "id": "IiAj47E03b",
+      "title": "OmniClone: Engineering a Robust, All-Rounder Whole-Body Humanoid Teleoperation System",
+      "authors": [
+        "{'fullname': 'Yixuan Li', 'username': ''}",
+        "{'fullname': 'Le Ma', 'username': '~Le_Ma6'}",
+        "{'fullname': 'Yutang Lin', 'username': ''}",
+        "{'fullname': 'Yushi Du', 'username': ''}",
+        "{'fullname': 'Mengya Liu', 'username': ''}",
+        "{'fullname': 'Kaizhe Hu', 'username': '~Kaizhe_Hu1'}",
+        "{'fullname': 'Jieming Cui', 'username': ''}",
+        "{'fullname': 'Yixin Zhu', 'username': ''}"
+      ],
+      "venue": "CoRR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=IiAj47E03b",
+      "query": "humanoid teleoperation"
+    },
+    {
+      "id": "XEtyk099Wf",
+      "title": "Prescient Teleoperation of Humanoid Robots",
+      "authors": [
+        "Luigi Penco",
+        "Jean-Baptiste Mouret",
+        "Serena Ivaldi"
+      ],
+      "venue": "Humanoids 2023",
+      "year": 2023,
+      "published_date": "2023-01-01",
+      "url": "https://openreview.net/forum?id=XEtyk099Wf",
+      "query": "humanoid teleoperation"
+    },
+    {
+      "id": "O3JMtuvyOg",
+      "title": "ExtremControl: Low-Latency Humanoid Teleoperation with Direct Extremity Control",
+      "authors": [
+        "{'fullname': 'Ziyan Xiong', 'username': ''}",
+        "{'fullname': 'Lixing Fang', 'username': '~Lixing_Fang1'}",
+        "{'fullname': 'Junyun Huang', 'username': ''}",
+        "{'fullname': 'Kashu Yamazaki', 'username': ''}",
+        "{'fullname': 'Hao Zhang', 'username': ''}",
+        "{'fullname': 'Chuang Gan', 'username': ''}"
+      ],
+      "venue": "CoRR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=O3JMtuvyOg",
+      "query": "humanoid teleoperation"
+    },
+    {
+      "id": "X4i3kSa2kd",
+      "title": "ExtremControl: Low-Latency Humanoid Teleoperation with Scaled Velocity Feedforward",
+      "authors": [
+        "Ziyan Xiong",
+        "Lixing Fang",
+        "Junyun Huang",
+        "Kashu Yamazaki",
+        "Hao Zhang",
+        "Chuang Gan"
+      ],
+      "venue": "CoRL 2026 Poster",
+      "year": 2026,
+      "published_date": "2026-09-04",
+      "url": "https://openreview.net/forum?id=X4i3kSa2kd",
+      "query": "humanoid teleoperation"
+    },
+    {
+      "id": "I47xEF2fl2",
+      "title": "Telexistence and Teleoperation for Walking Humanoid Robots",
+      "authors": [
+        "Mohamed Elobaid",
+        "Yue Hu",
+        "Giulio Romualdi",
+        "Stefano Dafarra",
+        "Jan Babic",
+        "Daniele Pucci"
+      ],
+      "venue": "IntelliSys (2) 2019",
+      "year": 2019,
+      "published_date": "2019-01-01",
+      "url": "https://openreview.net/forum?id=I47xEF2fl2",
+      "query": "humanoid teleoperation"
+    },
+    {
+      "id": "GVvNXaEcPR",
+      "title": "Bimanual Haptics for Humanoid Robot Teleoperation Using ROS and V-REP",
+      "authors": [
+        "João José Oliveira Barros",
+        "Vítor Manuel Ferreira dos Santos",
+        "Filipe Miguel Teixeira Pereira da Silva"
+      ],
+      "venue": "ICARSC 2015",
+      "year": 2015,
+      "published_date": "2015-01-01",
+      "url": "https://openreview.net/forum?id=GVvNXaEcPR",
+      "query": "humanoid teleoperation"
+    },
+    {
+      "id": "yQ5jfodr0C",
+      "title": "Evaluating Lightweight Contact Feedback in Dual-Operator Collaborative Humanoid Teleoperation",
+      "authors": [
+        "{'fullname': 'Austin Graves', 'username': ''}",
+        "{'fullname': 'Chuizheng Kong', 'username': ''}",
+        "{'fullname': 'Yunho Cho', 'username': ''}",
+        "{'fullname': 'Yuanshao Yang', 'username': ''}",
+        "{'fullname': 'Advaith Nidumukkala', 'username': ''}",
+        "{'fullname': 'Shreyas Kousik', 'username': '~Shreyas_Kousik1'}",
+        "{'fullname': 'Mohsen Moghaddam', 'username': ''}"
+      ],
+      "venue": "CoRR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=yQ5jfodr0C",
+      "query": "humanoid teleoperation"
+    },
+    {
+      "id": "PeX3MlysAI",
+      "title": "HEFT: Heavy-Payload Full-size Humanoid Teleoperation with Privileged Motion Guidance and Windowed Payload Curriculum",
+      "authors": [
+        "{'fullname': 'Chenxin Liu', 'username': ''}",
+        "{'fullname': 'Qingzhou Lu', 'username': '~Qingzhou_Lu1'}",
+        "{'fullname': 'Guangxiao Yang', 'username': ''}",
+        "{'fullname': 'Xuanyang Shi', 'username': ''}",
+        "{'fullname': 'Chenghan Yang', 'username': ''}",
+        "{'fullname': 'Yanjiang Guo', 'username': ''}",
+        "{'fullname': 'Jianyu Chen', 'username': ''}"
+      ],
+      "venue": "CoRR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=PeX3MlysAI",
+      "query": "humanoid teleoperation"
+    },
+    {
+      "id": "JhdmNwpT4o",
+      "title": "HEFT: Heavy Load Full-size Humanoid Teleoperation with Privileged Motion Guidance and Windowed Payload Curriculum",
+      "authors": [
+        "Chenxin Liu",
+        "Qingzhou Lu",
+        "Guangxiao Yang",
+        "Xuanyang Shi",
+        "Chenghan Yang",
+        "Yanjiang Guo",
+        "Jianyu Chen"
+      ],
+      "venue": "CoRL 2026 Poster",
+      "year": 2026,
+      "published_date": "2026-09-04",
+      "url": "https://openreview.net/forum?id=JhdmNwpT4o",
+      "query": "humanoid teleoperation"
+    },
+    {
+      "id": "7LRJ5RnATg",
+      "title": "HuMiT: Low-Latency Whole-Body Humanoid Teleoperation via Compact Reference Tracking",
+      "authors": [
+        "{'fullname': 'Liu Cao', 'username': ''}",
+        "{'fullname': 'Botian Xu', 'username': ''}",
+        "{'fullname': 'Ruoqu Chen', 'username': ''}",
+        "{'fullname': 'Jiajun Liu', 'username': ''}",
+        "{'fullname': 'Mingzhi Pei', 'username': ''}",
+        "{'fullname': 'Zihao Wang', 'username': ''}",
+        "{'fullname': 'Zhongyu Li', 'username': '~Zhongyu_Li3'}",
+        "{'fullname': 'Mengdi Xu', 'username': ''}"
+      ],
+      "venue": "CoRR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=7LRJ5RnATg",
+      "query": "humanoid teleoperation"
+    },
+    {
+      "id": "PSvlcVUNnf",
+      "title": "NuExo: A Wearable Exoskeleton Covering all Upper Limb ROM for Outdoor Data Collection and Teleoperation of Humanoid Robots",
+      "authors": [
+        "Rui Zhong",
+        "Chuang Cheng",
+        "Junpeng Xu",
+        "Yantong Wei",
+        "Ce Guo",
+        "Daoxun Zhang",
+        "Wei Dai",
+        "Huimin Lu"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-12-31",
+      "url": "https://openreview.net/forum?id=PSvlcVUNnf",
+      "query": "humanoid teleoperation"
+    },
+    {
+      "id": "rxIUKdpIKH",
+      "title": "A Closed-Form Geometric Retargeting Solver for Upper Body Humanoid Robot Teleoperation",
+      "authors": [
+        "{'fullname': 'Chuizheng Kong', 'username': ''}",
+        "{'fullname': 'Yunho Cho', 'username': ''}",
+        "{'fullname': 'Wonsuhk Jung', 'username': ''}",
+        "{'fullname': 'Idris Wibowo', 'username': ''}",
+        "{'fullname': 'Parth Shinde', 'username': ''}",
+        "{'fullname': 'Sundhar Vinodh Sangeetha', 'username': ''}",
+        "{'fullname': 'Long Kiu Chung', 'username': '~Long_Kiu_Chung1'}",
+        "{'fullname': 'Zhenyang Chen', 'username': ''}"
+      ],
+      "venue": "CoRR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=rxIUKdpIKH",
+      "query": "humanoid teleoperation"
+    },
+    {
+      "id": "yBa38tiG30",
+      "title": "3D Whole-Body Pose Estimation Using Graph High-Resolution Network for Humanoid Robot Teleoperation",
+      "authors": [
+        "Mingyu Zhang",
+        "Qing Gao",
+        "Yuanchuan Lai",
+        "Ye Zhang",
+        "Tao Chang",
+        "Yulan Guo"
+      ],
+      "venue": "ICRA 2025",
+      "year": 2025,
+      "published_date": "2025-01-01",
+      "url": "https://openreview.net/forum?id=yBa38tiG30",
+      "query": "humanoid teleoperation"
+    },
+    {
+      "id": "T4fe6WhwOU",
+      "title": "Online adaptive teleoperation via motion primitives for mobile robots",
+      "authors": [
+        "{'fullname': 'Xuning Yang', 'username': '~Xuning_Yang1'}",
+        "{'fullname': 'Ayush Agrawal', 'username': ''}",
+        "{'fullname': 'Koushil Sreenath', 'username': ''}",
+        "{'fullname': 'Nathan Michael', 'username': ''}"
+      ],
+      "venue": "Auton. Robots 2019",
+      "year": 2019,
+      "published_date": "2019-12-31",
+      "url": "https://openreview.net/forum?id=T4fe6WhwOU",
+      "query": "humanoid teleoperation"
+    },
+    {
+      "id": "IcHnNjf88Y",
+      "title": "Can People Distinguish Human and AI Agency in Humanoid Teleoperation? A Preliminary Study of Agency Perception",
+      "authors": [
+        "{'fullname': 'Xiang Li', 'username': ''}",
+        "{'fullname': 'Koya Dendo', 'username': ''}",
+        "{'fullname': 'Keigo Minamida', 'username': ''}",
+        "{'fullname': 'Yuto Nakamura', 'username': ''}",
+        "{'fullname': 'Per Ola Kristensson', 'username': ''}",
+        "{'fullname': 'Jun Rekimoto', 'username': '~Jun_Rekimoto2'}"
+      ],
+      "venue": "CoRR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=IcHnNjf88Y",
+      "query": "humanoid teleoperation"
+    },
+    {
+      "id": "ssVj8icWAc",
+      "title": "TWIST2: Scalable, Portable, and Holistic Humanoid Data Collection System",
+      "authors": [
+        "Yanjie Ze",
+        "Siheng Zhao",
+        "Weizhuo Wang",
+        "Angjoo Kanazawa",
+        "Rocky Duan",
+        "Pieter Abbeel",
+        "Guanya Shi",
+        "Jiajun Wu"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-12-31",
+      "url": "https://openreview.net/forum?id=ssVj8icWAc",
+      "query": "humanoid teleoperation"
+    },
+    {
+      "id": "Wwep8WYlxz",
+      "title": "Human-Like Redundancy Resolution for Real-Time Bimanual Humanoid Teleoperation",
+      "authors": [
+        "{'fullname': 'Chao Tan', 'username': ''}",
+        "{'fullname': 'Ming Shin Cindy Sung', 'username': ''}",
+        "{'fullname': 'Shuxian Liang', 'username': '~Shuxian_Liang1'}",
+        "{'fullname': 'Chaoqun Wan', 'username': '~Chaoqun_Wan1'}",
+        "{'fullname': 'Zhen Huang', 'username': ''}",
+        "{'fullname': 'Xian-Sheng Hua', 'username': ''}"
+      ],
+      "venue": "CoRR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=Wwep8WYlxz",
+      "query": "humanoid teleoperation"
+    },
+    {
+      "id": "oe8K08LGxo",
+      "title": "Human-as-Humanoid: Enabling Zero-Shot Humanoid Learning from Ego-Exo Human Videos with Human-Aligned Embodiments",
+      "authors": [
+        "{'fullname': 'Xiaopeng Lin', 'username': ''}",
+        "{'fullname': 'Ruoqi Yang', 'username': ''}",
+        "{'fullname': 'Shijie Lian', 'username': '~Shijie_Lian1'}",
+        "{'fullname': 'Zhaolong Shen', 'username': ''}",
+        "{'fullname': 'Bin Yu', 'username': '~Bin_Yu14'}",
+        "{'fullname': 'Changti Wu', 'username': ''}",
+        "{'fullname': 'Haibao Liu', 'username': ''}",
+        "{'fullname': 'Yuxiang Zhang', 'username': ''}"
+      ],
+      "venue": "CoRR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=oe8K08LGxo",
+      "query": "humanoid teleoperation"
+    },
+    {
+      "id": "TTFZrb0Hw3",
+      "title": "OpenHLM: An Empirical Recipe for Whole-Body Humanoid Loco-Manipulation",
+      "authors": [
+        "Yingdong Hu",
+        "Haodong Zhu",
+        "Boyuan Zheng",
+        "Yihang Hu",
+        "Tong Zhang",
+        "Zunhao Chen",
+        "Junming Zhao",
+        "Ruiqian Nai"
+      ],
+      "venue": "CoRL 2026 Spotlight",
+      "year": 2026,
+      "published_date": "2026-09-04",
+      "url": "https://openreview.net/forum?id=TTFZrb0Hw3",
+      "query": "humanoid teleoperation"
+    },
+    {
+      "id": "sVlBSoKfzy",
+      "title": "Augmented Action-space Whole-Body Teleoperation of Mobile Manipulation Robots",
+      "authors": [
+        "Sophie C. Lueth",
+        "Georgia Chalvatzaki"
+      ],
+      "venue": "CoRL 2024 Workshop WCBM",
+      "year": 2024,
+      "published_date": "2024-10-31",
+      "url": "https://openreview.net/forum?id=sVlBSoKfzy",
+      "query": "humanoid teleoperation"
+    },
+    {
+      "id": "54ZANwAVdh",
+      "title": "CoHuB: A Simulation Benchmark for Multi-Humanoid Collaboration",
+      "authors": [],
+      "venue": "ICLR 2027 Conference Submission",
+      "year": 2026,
+      "published_date": "2026-09-19",
+      "url": "https://openreview.net/forum?id=54ZANwAVdh",
+      "query": "humanoid teleoperation"
+    },
+    {
+      "id": "jRuOhLW7Mz",
+      "title": "Open-TeleVision: Teleoperation with Immersive Active Visual Feedback",
+      "authors": [
+        "Xuxin Cheng",
+        "Jialong Li",
+        "Shiqi Yang",
+        "Ge Yang",
+        "Xiaolong Wang"
+      ],
+      "venue": "CoRR 2024",
+      "year": 2024,
+      "published_date": "2024-01-01",
+      "url": "https://openreview.net/forum?id=jRuOhLW7Mz",
+      "query": "humanoid teleoperation"
+    },
+    {
+      "id": "tR0z5vm4Ha",
+      "title": "Humanoid Bimanual Dexterous Manipulation Driven by Egocentric Video",
+      "authors": [
+        "Hao Huang",
+        "Geeta Chandra Raju Bethala",
+        "Wentian Zhao",
+        "Shuaihang Yuan",
+        "Congcong Wen",
+        "Mengyu Wang",
+        "Anthony Tzes",
+        "Yi Fang"
+      ],
+      "venue": "Beyond Teleop workshop, ICRA 2026 Oral",
+      "year": 2026,
+      "published_date": "2026-05-31",
+      "url": "https://openreview.net/forum?id=tR0z5vm4Ha",
+      "query": "humanoid teleoperation"
+    },
+    {
+      "id": "zeX8dKfpJu",
+      "title": "ACE: A Cross-Platform Visual-Exoskeletons System for Low-Cost Dexterous Teleoperation",
+      "authors": [
+        "Shiqi Yang",
+        "Minghuan Liu",
+        "Yuzhe Qin",
+        "Runyu Ding",
+        "Jialong Li",
+        "Xuxin Cheng",
+        "Ruihan Yang",
+        "Sha Yi"
+      ],
+      "venue": "CoRR 2024",
+      "year": 2024,
+      "published_date": "2024-01-01",
+      "url": "https://openreview.net/forum?id=zeX8dKfpJu",
+      "query": "humanoid teleoperation"
+    },
+    {
+      "id": "pb7jUhcCmH",
+      "title": "Humanoid Everywhere: Large-Scale Real-to-Sim Environment and Data Generator for Humanoid Loco-Manipulation",
+      "authors": [
+        "Junying Wang",
+        "Xinjie Chen",
+        "Yunkai Zhan",
+        "Junsoo Kim",
+        "Songlin Wei",
+        "Xulang Guan",
+        "Vitor Campagnolo Guizilini",
+        "Chuhang Zou"
+      ],
+      "venue": "RSS 2026 RoboData Workshop",
+      "year": 2026,
+      "published_date": "2026-08-02",
+      "url": "https://openreview.net/forum?id=pb7jUhcCmH",
+      "query": "sim-to-real humanoid"
+    },
+    {
+      "id": "WTC8yVum1K",
+      "title": "Opening the Sim-to-Real Door for Humanoid Pixel-to-Action Policy Transfer",
+      "authors": [
+        "Zi Wang"
+      ],
+      "venue": "CVPR 2026",
+      "year": 2026,
+      "published_date": "2026-06-15",
+      "url": "https://openreview.net/forum?id=WTC8yVum1K",
+      "query": "sim-to-real humanoid"
+    },
+    {
+      "id": "Zi1oawm4cA",
+      "title": "Bridging the Sim-to-Real Gap in Humanoid Dynamics via Learned Nonlinear Operators",
+      "authors": [
+        "Jieming Cui",
+        "Zhenghao Qi",
+        "Yutang Lin",
+        "Yifei Zhao",
+        "Yuntian Hu",
+        "Lei Kuang",
+        "Shuang Qiu",
+        "Ruihua Zhang"
+      ],
+      "venue": "NeurIPS 2025 Workshop EWM",
+      "year": 2025,
+      "published_date": "2025-09-19",
+      "url": "https://openreview.net/forum?id=Zi1oawm4cA",
+      "query": "sim-to-real humanoid"
+    },
+    {
+      "id": "WJiQjddlMb",
+      "title": "Real-to-Sim Adaptation via High-Fidelity Simulation to Control a Wheeled-Humanoid Robot with Unknown Dynamics",
+      "authors": [
+        "Donghoon Baek",
+        "Youngwoo Sim",
+        "Amartya Purushottam",
+        "Saurabh Gupta",
+        "Joao Ramos"
+      ],
+      "venue": "CoRR 2024",
+      "year": 2024,
+      "published_date": "2024-01-01",
+      "url": "https://openreview.net/forum?id=WJiQjddlMb",
+      "query": "sim-to-real humanoid"
+    },
+    {
+      "id": "8DHSyMFLbB",
+      "title": "Sim-to-Real Reinforcement Learning for Vision-Based Dexterous Manipulation on Humanoids",
+      "authors": [
+        "Toru Lin",
+        "Kartik Sachdev",
+        "Linxi Fan",
+        "Jitendra Malik",
+        "Yuke Zhu"
+      ],
+      "venue": "CoRL 2025 Poster",
+      "year": 2025,
+      "published_date": "2025-08-08",
+      "url": "https://openreview.net/forum?id=8DHSyMFLbB",
+      "query": "sim-to-real humanoid"
+    },
+    {
+      "id": "nk4NIyK2BB",
+      "title": "Learning Inertial Parameter Identification of Unknown Object with Humanoid Robot using Sim-to-Real Adaptation",
+      "authors": [
+        "Donghoon Baek",
+        "Bo Peng",
+        "Saurabh Gupta",
+        "Joao Ramos"
+      ],
+      "venue": "CoRR 2023",
+      "year": 2023,
+      "published_date": "2023-01-01",
+      "url": "https://openreview.net/forum?id=nk4NIyK2BB",
+      "query": "sim-to-real humanoid"
+    },
+    {
+      "id": "wmxeNgRUTh",
+      "title": "X-Sim: Cross-Embodiment Learning via Real-to-Sim-to-Real",
+      "authors": [
+        "Prithwish Dan",
+        "Kushal Kedia",
+        "Angela Chao",
+        "Maximus Adrian Pace",
+        "Edward Duan",
+        "Wei-Chiu Ma",
+        "Sanjiban Choudhury"
+      ],
+      "venue": "Dex-RSS-25",
+      "year": 2025,
+      "published_date": "2025-06-25",
+      "url": "https://openreview.net/forum?id=wmxeNgRUTh",
+      "query": "sim-to-real humanoid"
+    },
+    {
+      "id": "gOT6CdSbPQ",
+      "title": "ReVeal: A Reconstruction-Aware Real-to-Sim Framework for VLA Policy Evaluation",
+      "authors": [
+        "{'fullname': 'Xinyi Wang', 'username': '~Xinyi_Wang62'}",
+        "{'fullname': 'Heng Hao', 'username': ''}",
+        "{'fullname': 'Wenjun Hu', 'username': ''}",
+        "{'fullname': 'Anna Enyu Li', 'username': ''}",
+        "{'fullname': 'Dizhi Ma', 'username': ''}",
+        "{'fullname': 'Karthik Ramani', 'username': ''}",
+        "{'fullname': 'Hankyu Moon', 'username': ''}",
+        "{'fullname': 'Yeong-Dae Kwon', 'username': ''}"
+      ],
+      "venue": "CoRR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=gOT6CdSbPQ",
+      "query": "sim-to-real humanoid"
+    },
+    {
+      "id": "MH1pV5BGQ8",
+      "title": "DexMirror: Real-to-Sim Scene Mirroring for Sim-to-Real Dexterous Manipulation",
+      "authors": [
+        "Pu Hua",
+        "Zhecheng Yuan",
+        "Meng Chu",
+        "Peiqi Duan",
+        "Huazhe Xu"
+      ],
+      "venue": "NeurIPS 2026 poster",
+      "year": 2026,
+      "published_date": "2026-09-24",
+      "url": "https://openreview.net/forum?id=MH1pV5BGQ8",
+      "query": "sim-to-real humanoid"
+    },
+    {
+      "id": "g8EDN2DJzk",
+      "title": "NeRD2Real: Adapting Neural Robot Dynamics for Humanoid Control from Real-World Data",
+      "authors": [
+        "Chang Yu",
+        "Iretiayo Akinola",
+        "Eric Heiden",
+        "Eliot Xing",
+        "Chenfanfu Jiang",
+        "Miles Macklin",
+        "Yashraj Narang",
+        "Jie Xu"
+      ],
+      "venue": "CoRL 2026 Workshop PhysWM Poster",
+      "year": 2026,
+      "published_date": "2026-11-11",
+      "url": "https://openreview.net/forum?id=g8EDN2DJzk",
+      "query": "sim-to-real humanoid"
+    },
+    {
+      "id": "NcM05yT7ze",
+      "title": "Sim-to-Real Transfer for Mobile Robots with Reinforcement Learning: from NVIDIA Isaac Sim to Gazebo and Real ROS 2 Robots",
+      "authors": [
+        "Sahar Salimpour",
+        "Jorge Peña Queralta",
+        "Diego Paez-Granados",
+        "Jukka Heikkonen",
+        "Tomi Westerlund"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-01-01",
+      "url": "https://openreview.net/forum?id=NcM05yT7ze",
+      "query": "sim-to-real humanoid"
+    },
+    {
+      "id": "5Q3sTRnx0Q",
+      "title": "ReSAV: A Real-to-Sim-to-Real Pipeline for Humanoid Visual Safety Monitoring",
+      "authors": [
+        "{'username': '~Siyuan_Li29', 'fullname': 'Siyuan Li', 'institutions': [{'name': 'Carnegie Mellon University', 'domain': 'cmu.edu', 'country': 'US'}]}",
+        "{'username': '~Ziyu_Xu9', 'fullname': 'Ziyu Xu', 'institutions': [{'name': 'CMU, Carnegie Mellon University', 'domain': 'andrew.cmu.edu', 'country': 'US'}]}",
+        "{'username': '~Yifan_Sun9', 'fullname': 'Yifan Sun', 'institutions': [{'name': 'CMU, Carnegie Mellon University', 'domain': 'andrew.cmu.edu', 'country': 'US'}]}",
+        "{'username': '~Yuner_Zhang1', 'fullname': 'Yuner Zhang', 'institutions': [{'name': 'CMU, Carnegie Mellon University', 'domain': 'andrew.cmu.edu', 'country': 'US'}]}",
+        "{'username': '~Sichen_Guo2', 'fullname': 'Sichen Guo', 'institutions': [{'name': 'Carnegie Mellon University', 'domain': 'cmu.edu', 'country': 'US'}]}",
+        "{'username': '~Changliu_Liu1', 'fullname': 'Changliu Liu', 'institutions': [{'name': 'Carnegie Mellon University', 'domain': 'cmu.edu', 'country': 'US'}]}"
+      ],
+      "venue": "HRS 2026",
+      "year": 2026,
+      "published_date": "2026-11-29",
+      "url": "https://openreview.net/forum?id=5Q3sTRnx0Q",
+      "query": "sim-to-real humanoid"
+    },
+    {
+      "id": "e9JRvqIKGK",
+      "title": "Integrating Walking and Vision to Increase Humanoid Autonomy",
+      "authors": [
+        "Olivier Stasse",
+        "François Saïdi",
+        "Kazuhito Yokoi",
+        "Björn Verrelst",
+        "Bram Vanderborght",
+        "Andrew J. Davison",
+        "Nicolas Mansard",
+        "Claudia Esteves"
+      ],
+      "venue": "Int. J. Humanoid Robotics 2008",
+      "year": 2008,
+      "published_date": "2008-12-31",
+      "url": "https://openreview.net/forum?id=e9JRvqIKGK",
+      "query": "sim-to-real humanoid"
+    },
+    {
+      "id": "if8Tavkq4H",
+      "title": "NavDP: Learning Sim-to-Real Navigation Diffusion Policy with Privileged Information Guidance",
+      "authors": [
+        "Wenzhe Cai",
+        "Jiaqi Peng",
+        "Yuqiang Yang",
+        "Yujian Zhang",
+        "Meng Wei",
+        "Hanqing Wang",
+        "Yilun Chen",
+        "Tai Wang"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-01-01",
+      "url": "https://openreview.net/forum?id=if8Tavkq4H",
+      "query": "sim-to-real humanoid"
+    },
+    {
+      "id": "Adv2hlau5G",
+      "title": "Sim-to-Real Neural Learning with Domain Randomisation for Humanoid Robot Grasping",
+      "authors": [
+        "Connor Gaede",
+        "Matthias Kerzel",
+        "Erik Strahl",
+        "Stefan Wermter"
+      ],
+      "venue": "ICANN (1) 2022",
+      "year": 2022,
+      "published_date": "2022-01-01",
+      "url": "https://openreview.net/forum?id=Adv2hlau5G",
+      "query": "sim-to-real humanoid"
+    },
+    {
+      "id": "FPT3BrdPrN",
+      "title": "HuB: Learning Extreme Humanoid Balance",
+      "authors": [
+        "Tong Zhang",
+        "Boyuan Zheng",
+        "Ruiqian Nai",
+        "Yingdong Hu",
+        "Yen-Jen Wang",
+        "Geng Chen",
+        "Fanqi Lin",
+        "Jiongye Li"
+      ],
+      "venue": "RSS 2025 Workshop WCBM Poster",
+      "year": 2025,
+      "published_date": "2025-06-15",
+      "url": "https://openreview.net/forum?id=FPT3BrdPrN",
+      "query": "sim-to-real humanoid"
+    },
+    {
+      "id": "cqPfEIu8Wo",
+      "title": "Provably Safe Sim-to-Real Transfer",
+      "authors": [],
+      "venue": "ICLR 2027 Conference Submission",
+      "year": 2026,
+      "published_date": "2026-09-18",
+      "url": "https://openreview.net/forum?id=cqPfEIu8Wo",
+      "query": "sim-to-real humanoid"
+    },
+    {
+      "id": "mT9ca96u3f",
+      "title": "Agentic Visuomotor Policy Learning via Real-to-Sim-to-Real",
+      "authors": [
+        "{'username': '~Kaifeng_Zhang2', 'fullname': 'Kaifeng Zhang', 'institutions': [{'name': 'Columbia University', 'domain': 'columbia.edu', 'country': 'US'}]}",
+        "{'username': '~Chao-Yuan_Wu1', 'fullname': 'Chao-Yuan Wu', 'institutions': []}",
+        "{'username': '~Yunzhu_Li1', 'fullname': 'Yunzhu Li', 'institutions': [{'name': 'Columbia University', 'domain': 'columbia.edu', 'country': 'US'}]}"
+      ],
+      "venue": "CoRL 2026 LBR",
+      "year": 2026,
+      "published_date": "2026-11-09",
+      "url": "https://openreview.net/forum?id=mT9ca96u3f",
+      "query": "sim-to-real humanoid"
+    },
+    {
+      "id": "nqmHBBoQNH",
+      "title": "Sim-to-Real Reinforcement Learning for Local Mobile Robot Navigation in Dynamic Environments",
+      "authors": [
+        "Sahar Salimpour",
+        "Jorge Peña Queralta",
+        "Diego Paez-Granados",
+        "Jukka Heikkonen",
+        "Tomi Westerlund"
+      ],
+      "venue": "ECMR 2025",
+      "year": 2025,
+      "published_date": "2025-01-01",
+      "url": "https://openreview.net/forum?id=nqmHBBoQNH",
+      "query": "sim-to-real humanoid"
+    },
+    {
+      "id": "Plth4KTzL5",
+      "title": "Domain Adaption as Auxiliary Task for Sim-to-Real Transfer in Vision-based Neuro-Robotic Control",
+      "authors": [
+        "Connor Gäde",
+        "Jan-Gerrit Habekost",
+        "Stefan Wermter"
+      ],
+      "venue": "IJCNN 2024",
+      "year": 2024,
+      "published_date": "2024-01-01",
+      "url": "https://openreview.net/forum?id=Plth4KTzL5",
+      "query": "sim-to-real humanoid"
+    },
+    {
+      "id": "AV1VVyJgKQ",
+      "title": "Berkeley Humanoid: A Research Platform for Learning-based Control",
+      "authors": [
+        "Qiayuan Liao",
+        "Bike Zhang",
+        "Xuanyu Huang",
+        "Xiaoyu Huang",
+        "Zhongyu Li",
+        "Koushil Sreenath"
+      ],
+      "venue": "CoRR 2024",
+      "year": 2024,
+      "published_date": "2024-01-01",
+      "url": "https://openreview.net/forum?id=AV1VVyJgKQ",
+      "query": "sim-to-real humanoid"
+    },
+    {
+      "id": "5ZhOrQRju0",
+      "title": "Value Sim-to-Real: Simulation Values for Efficient Real-World RL",
+      "authors": [
+        "Weijun Dong",
+        "Yilin Wang",
+        "Fu Jiawei",
+        "Yuchen Zhou",
+        "Henrik I Christensen",
+        "Zhao-Heng Yin",
+        "Hao Su"
+      ],
+      "venue": "CoRL 2026 Workshop CSIR",
+      "year": 2026,
+      "published_date": "2026-11-04",
+      "url": "https://openreview.net/forum?id=5ZhOrQRju0",
+      "query": "sim-to-real humanoid"
+    },
+    {
+      "id": "d0EKZmaQCX",
+      "title": "Zero-HLM: Generalizable Humanoid Loco-Manipulation without Real Robot Data",
+      "authors": [],
+      "venue": "ICLR 2027 Conference Submission",
+      "year": 2026,
+      "published_date": "2026-09-04",
+      "url": "https://openreview.net/forum?id=d0EKZmaQCX",
+      "query": "sim-to-real humanoid"
+    },
+    {
+      "id": "HQ4EVkgE2G",
+      "title": "DrEureka: Language Model Guided Sim-To-Real Transfer",
+      "authors": [
+        "Yecheng Jason Ma",
+        "William Liang",
+        "Hung-Ju Wang",
+        "Sam Wang",
+        "Yuke Zhu",
+        "Linxi Fan",
+        "Osbert Bastani",
+        "Dinesh Jayaraman"
+      ],
+      "venue": "CoRR 2024",
+      "year": 2024,
+      "published_date": "2024-01-01",
+      "url": "https://openreview.net/forum?id=HQ4EVkgE2G",
+      "query": "sim-to-real humanoid"
+    },
+    {
+      "id": "REHKfxKypI",
+      "title": "Betting for Sim-to-Real Performance Testing",
+      "authors": [
+        "{'username': '~Yujia_Chen8', 'fullname': 'Yujia Chen', 'institutions': [{'name': 'Iowa State University', 'domain': 'iastate.edu', 'country': 'US'}]}",
+        "{'username': '~Bowen_Weng2', 'fullname': 'Bowen Weng', 'institutions': [{'name': 'Iowa State University', 'domain': 'iastate.edu', 'country': 'US'}]}"
+      ],
+      "venue": "IEEE IROS 2026 Workshop Rethinking Uncertainty",
+      "year": 2026,
+      "published_date": "2026-09-21",
+      "url": "https://openreview.net/forum?id=REHKfxKypI",
+      "query": "sim-to-real humanoid"
+    },
+    {
+      "id": "gpbAkD2PHA",
+      "title": "Xiaomi-Robotics-U0: Unified Embodied Synthesis with World Foundation Model",
+      "authors": [
+        "{'fullname': 'Xinghang Li', 'username': ''}",
+        "{'fullname': 'Jun Guo', 'username': ''}",
+        "{'fullname': 'Qiwei Li', 'username': ''}",
+        "{'fullname': 'Long Qian', 'username': ''}",
+        "{'fullname': 'Hang Lai', 'username': ''}",
+        "{'fullname': 'Yueze Wang', 'username': ''}",
+        "{'fullname': 'Hongyu Yan', 'username': ''}",
+        "{'fullname': 'Jiahang Cao', 'username': '~Jiahang_Cao2'}"
+      ],
+      "venue": "CoRR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=gpbAkD2PHA",
+      "query": "embodied world model robot"
+    },
+    {
+      "id": "v7hqqBLosx",
+      "title": "Ctrl-World: A Controllable Generative World Model for Robot Manipulation",
+      "authors": [
+        "Yanjiang Guo",
+        "Lucy Xiaoyang Shi",
+        "Jianyu Chen",
+        "Chelsea Finn"
+      ],
+      "venue": "ICLR 2026 Workshop World Models",
+      "year": 2026,
+      "published_date": "2026-03-02",
+      "url": "https://openreview.net/forum?id=v7hqqBLosx",
+      "query": "embodied world model robot"
+    },
+    {
+      "id": "JUPfOCuBDJ",
+      "title": "Towards Embodiment Scaling Laws in Robot Locomotion",
+      "authors": [
+        "Bo Ai",
+        "Liu Dai",
+        "Nico Bohlinger",
+        "Dichen Li",
+        "Tongzhou Mu",
+        "Zhanxin Wu",
+        "K. Fay",
+        "Henrik I Christensen"
+      ],
+      "venue": "CoRL 2025 Robot Data Workshop",
+      "year": 2025,
+      "published_date": "2025-09-06",
+      "url": "https://openreview.net/forum?id=JUPfOCuBDJ",
+      "query": "embodied world model robot"
+    },
+    {
+      "id": "u09cXJuBXX",
+      "title": "AtomEgo: Exploring Ego-Robot Integration for Embodied Foundation Model Pretraining",
+      "authors": [
+        "{'fullname': 'Di Wu', 'username': ''}",
+        "{'fullname': 'Dongchen Zheng', 'username': ''}",
+        "{'fullname': 'Junhe Sheng', 'username': ''}",
+        "{'fullname': 'Zhongxing Wei', 'username': ''}",
+        "{'fullname': 'Songxin Zhang', 'username': ''}",
+        "{'fullname': 'Zejian Xie', 'username': ''}",
+        "{'fullname': 'Xiaoquan Sun', 'username': ''}",
+        "{'fullname': 'Junyang Zheng', 'username': ''}"
+      ],
+      "venue": "CoRR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=u09cXJuBXX",
+      "query": "embodied world model robot"
+    },
+    {
+      "id": "qvM42YWOA9",
+      "title": "World Model for Robot Learning: A Comprehensive Survey",
+      "authors": [
+        "{'fullname': 'Bohan Hou', 'username': ''}",
+        "{'fullname': 'Gen Li', 'username': ''}",
+        "{'fullname': 'Jindou Jia', 'username': '~Jindou_Jia1'}",
+        "{'fullname': 'Tuo An', 'username': '~Tuo_An1'}",
+        "{'fullname': 'Xinying Guo', 'username': ''}",
+        "{'fullname': 'Sicong Leng', 'username': ''}",
+        "{'fullname': 'Haoran Geng', 'username': ''}",
+        "{'fullname': 'Yanjie Ze', 'username': ''}"
+      ],
+      "venue": "CoRR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=qvM42YWOA9",
+      "query": "embodied world model robot"
+    },
+    {
+      "id": "vMStDQtxGX",
+      "title": "TriBrain: A Three-System Embodied Foundation Model for Scalable Robot Manipulation",
+      "authors": [],
+      "venue": "ICLR 2027 Conference Submission",
+      "year": 2026,
+      "published_date": "2026-08-27",
+      "url": "https://openreview.net/forum?id=vMStDQtxGX",
+      "query": "embodied world model robot"
+    },
+    {
+      "id": "FOISkm6j6R",
+      "title": "Embody4D: A Generalist 4D World Model for Embodied AI",
+      "authors": [
+        "{'fullname': 'Peiyan Tu', 'username': ''}",
+        "{'fullname': 'Hanxin Zhu', 'username': ''}",
+        "{'fullname': 'Jingwen Sun', 'username': '~Jingwen_Sun2'}",
+        "{'fullname': 'Shaojie Ren', 'username': ''}",
+        "{'fullname': 'Cong Wang', 'username': ''}",
+        "{'fullname': 'Jiayi Luo', 'username': '~Jiayi_Luo1'}",
+        "{'fullname': 'Xiaoqian Cheng', 'username': '~Xiaoqian_Cheng1'}",
+        "{'fullname': 'Zhibo Chen', 'username': ''}"
+      ],
+      "venue": "CoRR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=FOISkm6j6R",
+      "query": "embodied world model robot"
+    },
+    {
+      "id": "AB0cuIkj5e",
+      "title": "Learning Primitive Embodied World Models: Towards Scalable Robot Learning",
+      "authors": [],
+      "venue": "ICLR 2027 Conference Submission",
+      "year": 2026,
+      "published_date": "2026-09-18",
+      "url": "https://openreview.net/forum?id=AB0cuIkj5e",
+      "query": "embodied world model robot"
+    },
+    {
+      "id": "2nityiXWGJ",
+      "title": "Robot-Factored World Models via Robot Rendering",
+      "authors": [
+        "Byungjun Kim",
+        "Taeksoo Kim",
+        "Hyunsoo Cha",
+        "Hanbyul Joo"
+      ],
+      "venue": "CoRL 2026 Poster",
+      "year": 2026,
+      "published_date": "2026-09-04",
+      "url": "https://openreview.net/forum?id=2nityiXWGJ",
+      "query": "embodied world model robot"
+    },
+    {
+      "id": "aCaaVRzpI5",
+      "title": "ActForge: Action-Faithful Robot World Model with Counterfactual Feedback",
+      "authors": [],
+      "venue": "ICLR 2027 Conference Submission",
+      "year": 2026,
+      "published_date": "2026-09-18",
+      "url": "https://openreview.net/forum?id=aCaaVRzpI5",
+      "query": "embodied world model robot"
+    },
+    {
+      "id": "BiYyAixYMz",
+      "title": "Hy-Embodied-0.5-VLA: From Vision-Language-Action Models to a Real-World Robot Learning Stack",
+      "authors": [
+        "{'fullname': 'He Zhang', 'username': ''}",
+        "{'fullname': 'Lingzhu Xiang', 'username': ''}",
+        "{'fullname': 'Haitao Lin', 'username': ''}",
+        "{'fullname': 'Zeyu Huang', 'username': ''}",
+        "{'fullname': 'Minghui Wang', 'username': ''}",
+        "{'fullname': 'Dingyan Zhong', 'username': '~Dingyan_Zhong1'}",
+        "{'fullname': 'Yubo Dong', 'username': ''}",
+        "{'fullname': 'Yihao Wu', 'username': ''}"
+      ],
+      "venue": "CoRR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=BiYyAixYMz",
+      "query": "embodied world model robot"
+    },
+    {
+      "id": "g52Xqypuwy",
+      "title": "$\\tau_0$-VLA: a Hierarchical Robot Foundation Model with World-Model-Guided Test-Time Computation",
+      "authors": [
+        "Xiaowei Cai",
+        "Yunuo Cai",
+        "Bingao Chen",
+        "Jingxiao Chen",
+        "Zhi Chen",
+        "Siyuan Feng",
+        "Tengyu Hou",
+        "Jingshun Huang"
+      ],
+      "venue": "LEAP 2026",
+      "year": 2026,
+      "published_date": "2026-10-30",
+      "url": "https://openreview.net/forum?id=g52Xqypuwy",
+      "query": "embodied world model robot"
+    },
+    {
+      "id": "xombt7ofur",
+      "title": "DepthWorld: 3D World Model for Robot Manipulation",
+      "authors": [
+        "Jai Bardhan",
+        "Josef Sivic",
+        "Vladimir Petrik"
+      ],
+      "venue": "CoRL 2026 Poster",
+      "year": 2026,
+      "published_date": "2026-09-04",
+      "url": "https://openreview.net/forum?id=xombt7ofur",
+      "query": "embodied world model robot"
+    },
+    {
+      "id": "VHaxpy3dzw",
+      "title": "Y-BotFrame: An Extensible Embodied Agent Framework for Quadruped Robot Assistants",
+      "authors": [
+        "{'fullname': 'Luyao Zhang', 'username': ''}",
+        "{'fullname': 'Ke Li', 'username': ''}",
+        "{'fullname': 'Yuan Ding', 'username': ''}",
+        "{'fullname': 'Xulong Zhao', 'username': ''}",
+        "{'fullname': 'Guo Yu', 'username': ''}",
+        "{'fullname': 'Chengwei Yan', 'username': ''}",
+        "{'fullname': 'Fuyu Dong', 'username': ''}",
+        "{'fullname': 'Jiawei Hu', 'username': ''}"
+      ],
+      "venue": "CoRR 2026",
+      "year": 2026,
+      "published_date": "2026-12-31",
+      "url": "https://openreview.net/forum?id=VHaxpy3dzw",
+      "query": "embodied world model robot"
+    },
+    {
+      "id": "N3jMxWfJlb",
+      "title": "World-Gymnast: Training Robots with Reinforcement Learning in a World Model",
+      "authors": [
+        "Ansh Kumar Sharma",
+        "Yixiang Sun",
+        "Ninghao Lu",
+        "Yunzhe Zhang",
+        "Jiarao Liu",
+        "Sherry Yang"
+      ],
+      "venue": "ICLR 2026 Workshop World Models",
+      "year": 2026,
+      "published_date": "2026-03-02",
+      "url": "https://openreview.net/forum?id=N3jMxWfJlb",
+      "query": "embodied world model robot"
+    },
+    {
+      "id": "315PUz8tBK",
+      "title": "WorldEval: World Model as Real-World Robot Policies Evaluator",
+      "authors": [
+        "Yaxuan Li",
+        "Yichen Zhu",
+        "Junjie Wen",
+        "Chaomin Shen",
+        "Yi Xu"
+      ],
+      "venue": "CoRR 2025",
+      "year": 2025,
+      "published_date": "2025-12-31",
+      "url": "https://openreview.net/forum?id=315PUz8tBK",
+      "query": "embodied world model robot"
+    },
+    {
+      "id": "mEFXC7VnOI",
+      "title": "Surfer: A World Model-Based Framework for Vision-Language Robot Manipulation",
+      "authors": [
+        "Pengzhen Ren",
+        "Kaidong Zhang",
+        "Hetao Zheng",
+        "Zixuan Li",
+        "Yuhang Wen",
+        "Fengda Zhu",
+        "Shikui Ma",
+        "Xiaodan Liang"
+      ],
+      "venue": "IEEE Trans. Neural Networks Learn. Syst. 2025",
+      "year": 2025,
+      "published_date": "2025-12-31",
+      "url": "https://openreview.net/forum?id=mEFXC7VnOI",
+      "query": "embodied world model robot"
+    },
+    {
+      "id": "o2w2iiMyEU",
+      "title": "LaDi-WM: A Latent Diffusion-Based World Model for Predictive Manipulation",
+      "authors": [
+        "Yuhang Huang",
+        "Jiazhao Zhang",
+        "Shilong Zou",
+        "Xinwang Liu",
+        "Ruizhen Hu",
+        "Kai Xu"
+      ],
+      "venue": "CoRL 2025 Poster",
+      "year": 2025,
+      "published_date": "2025-08-08",
+      "url": "https://openreview.net/forum?id=o2w2iiMyEU",
+      "query": "embodied world model robot"
+    },
+    {
+      "id": "EXZDc0OHYF",
+      "title": "World Action Planner: Generalizable Robot Decision-Making with Action-Conditioned World Models",
+      "authors": [
+        "{'username': '~XiangCheng_Zhang1', 'fullname': 'XiangCheng Zhang', 'institutions': [{'name': 'Harvard University, Harvard University', 'domain': 'fas.harvard.edu', 'country': 'US'}]}",
+        "{'username': '~Runhan_Huang1', 'fullname': 'Runhan Huang', 'institutions': [{'name': 'School of Engineering and Applied Sciences, Harvard University', 'domain': 'seas.harvard.edu', 'country': 'US'}]}",
+        "{'username': '~Yilun_Du1', 'fullname': 'Yilun Du', 'institutions': [{'name': 'School of Engineering and Applied Sciences, Harvard University', 'domain': 'seas.harvard.edu', 'country': 'US'}]}"
+      ],
+      "venue": "TAG 2026 Poster",
+      "year": 2026,
+      "published_date": "2026-11-02",
+      "url": "https://openreview.net/forum?id=EXZDc0OHYF",
+      "query": "embodied world model robot"
+    }
+  ]
+}

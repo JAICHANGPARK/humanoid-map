@@ -1158,9 +1158,7 @@
       "https://arxiv.org/abs/2608.27550",
       "https://arxiv.org/abs/2610.18950"
     ],
-    "linked_paper_ids": [
-      "arxiv-2610.18950"
-    ],
+    "linked_paper_ids": [],
     "related_repo_ids": [
       "lerobot",
       "isaac-gr00t",
@@ -3132,12 +3130,9 @@
     "pushed_at": "2026-11-26",
     "topics": [],
     "paper_urls": [
-      "https://arxiv.org/abs/2311.02496",
-      "https://arxiv.org/abs/2611.26293v2"
+      "https://arxiv.org/abs/2311.02496"
     ],
-    "linked_paper_ids": [
-      "arxiv-2611.26293"
-    ],
+    "linked_paper_ids": [],
     "related_repo_ids": [
       "nvlabs-gr00t-wbc"
     ],

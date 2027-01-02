@@ -200,7 +200,7 @@ export interface PaperRecord {
   authors: string[];
   institution_ids: string[];
   country_codes: string[];
-  source: 'curated_landmark' | 'openalex' | 'arxiv' | string;
+  source: 'curated_landmark' | 'openalex' | 'openreview' | 'crossref' | 'arxiv' | string;
   github_urls?: string[];
   linked_repo_ids?: string[];
 }

@@ -1,0 +1,1774 @@
+{
+  "source": "Crossref REST API",
+  "harvested_at": "2027-01-02T03:41:25Z",
+  "count": 102,
+  "papers": [
+    {
+      "doi": "10.1016/j.tourman.2019.104042",
+      "title": "Leveraging human-robot interaction in hospitality services: Incorporating the role of perceived value, empathy, and information sharing into visitors’ intentions to use social robots",
+      "year": 2020,
+      "published_date": "2020-06-01",
+      "citations": 579,
+      "venue": "Tourism Management",
+      "authors": [
+        "Ronan de Kervenoael",
+        "Rajibul Hasan",
+        "Alexandre Schwob",
+        "Edwin Goh"
+      ],
+      "url": "https://doi.org/10.1016/j.tourman.2019.104042",
+      "type": "journal-article"
+    },
+    {
+      "doi": "10.1126/scirobotics.abc8134",
+      "title": "Skin-inspired quadruple tactile sensors integrated on a robot hand enable object recognition",
+      "year": 2020,
+      "published_date": "2020-12-16",
+      "citations": 478,
+      "venue": "Science Robotics",
+      "authors": [
+        "Guozhen Li",
+        "Shiqiang Liu",
+        "Liangqi Wang",
+        "Rong Zhu"
+      ],
+      "url": "https://doi.org/10.1126/scirobotics.abc8134",
+      "type": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.rcim.2021.102231",
+      "title": "A Survey of Robot Learning Strategies for Human-Robot Collaboration in Industrial Settings",
+      "year": 2022,
+      "published_date": "2022-02-01",
+      "citations": 365,
+      "venue": "Robotics and Computer-Integrated Manufacturing",
+      "authors": [
+        "Debasmita Mukherjee",
+        "Kashish Gupta",
+        "Li Hsin Chang",
+        "Homayoun Najjaran"
+      ],
+      "url": "https://doi.org/10.1016/j.rcim.2021.102231",
+      "type": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.jbusres.2022.03.087",
+      "title": "The role of the human-robot interaction in consumers’ acceptance of humanoid retail service robots",
+      "year": 2022,
+      "published_date": "2022-07-01",
+      "citations": 353,
+      "venue": "Journal of Business Research",
+      "authors": [
+        "Christina Soyoung Song",
+        "Youn-Kyung Kim"
+      ],
+      "url": "https://doi.org/10.1016/j.jbusres.2022.03.087",
+      "type": "journal-article"
+    },
+    {
+      "doi": "10.1109/jas.2023.124140",
+      "title": "Advancements in Humanoid Robots: A Comprehensive Review and Future Prospects",
+      "year": 2024,
+      "published_date": "2024-02-01",
+      "citations": 349,
+      "venue": "IEEE/CAA Journal of Automatica Sinica",
+      "authors": [
+        "Yuchuang Tong",
+        "Haotian Liu",
+        "Zhengtao Zhang"
+      ],
+      "url": "https://doi.org/10.1109/jas.2023.124140",
+      "type": "journal-article"
+    },
+    {
+      "doi": "10.1109/tro.2023.3236952",
+      "title": "Teleoperation of Humanoid Robots: A Survey",
+      "year": 2023,
+      "published_date": "2023-06-01",
+      "citations": 324,
+      "venue": "IEEE Transactions on Robotics",
+      "authors": [
+        "Kourosh Darvish",
+        "Luigi Penco",
+        "Joao Ramos",
+        "Rafael Cisneros",
+        "Jerry Pratt",
+        "Eiichi Yoshida",
+        "Serena Ivaldi",
+        "Daniele Pucci"
+      ],
+      "url": "https://doi.org/10.1109/tro.2023.3236952",
+      "type": "journal-article"
+    },
+    {
+      "doi": "10.1126/scirobotics.adi9579",
+      "title": "Real-world humanoid locomotion with reinforcement learning",
+      "year": 2024,
+      "published_date": "2024-04-17",
+      "citations": 322,
+      "venue": "Science Robotics",
+      "authors": [
+        "Ilija Radosavovic",
+        "Tete Xiao",
+        "Bike Zhang",
+        "Trevor Darrell",
+        "Jitendra Malik",
+        "Koushil Sreenath"
+      ],
+      "url": "https://doi.org/10.1126/scirobotics.adi9579",
+      "type": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.csl.2020.101178",
+      "title": "Turn-taking in Conversational Systems and Human-Robot Interaction: A Review",
+      "year": 2021,
+      "published_date": "2021-05-01",
+      "citations": 308,
+      "venue": "Computer Speech &amp; Language",
+      "authors": [
+        "Gabriel Skantze"
+      ],
+      "url": "https://doi.org/10.1016/j.csl.2020.101178",
+      "type": "journal-article"
+    },
+    {
+      "doi": "10.1126/scirobotics.abm7187",
+      "title": "A biomimetic elastomeric robot skin using electrical impedance and acoustic tomography for tactile sensing",
+      "year": 2022,
+      "published_date": "2022-06-29",
+      "citations": 299,
+      "venue": "Science Robotics",
+      "authors": [
+        "K. Park",
+        "H. Yuk",
+        "M. Yang",
+        "J. Cho",
+        "H. Lee",
+        "J. Kim"
+      ],
+      "url": "https://doi.org/10.1126/scirobotics.abm7187",
+      "type": "journal-article"
+    },
+    {
+      "doi": "10.1007/s40747-023-01173-6",
+      "title": "Computer vision-based hand gesture recognition for human-robot interaction: a review",
+      "year": 2023,
+      "published_date": "2023-07-19",
+      "citations": 298,
+      "venue": "Complex &amp; Intelligent Systems",
+      "authors": [
+        "Jing Qi",
+        "Li Ma",
+        "Zhenchao Cui",
+        "Yushu Yu"
+      ],
+      "url": "https://doi.org/10.1007/s40747-023-01173-6",
+      "type": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.ssci.2020.104667",
+      "title": "Safety bounds in human robot interaction: A survey",
+      "year": 2020,
+      "published_date": "2020-07-01",
+      "citations": 293,
+      "venue": "Safety Science",
+      "authors": [
+        "Angeliki Zacharaki",
+        "Ioannis Kostavelis",
+        "Antonios Gasteratos",
+        "Ioannis Dokas"
+      ],
+      "url": "https://doi.org/10.1016/j.ssci.2020.104667",
+      "type": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.rcim.2020.102092",
+      "title": "Digital twins for collaborative robots: A case study in human-robot interaction",
+      "year": 2021,
+      "published_date": "2021-04-01",
+      "citations": 293,
+      "venue": "Robotics and Computer-Integrated Manufacturing",
+      "authors": [
+        "Ali Ahmad Malik",
+        "Alexander Brem"
+      ],
+      "url": "https://doi.org/10.1016/j.rcim.2020.102092",
+      "type": "journal-article"
+    },
+    {
+      "doi": "10.1126/scirobotics.abj5425",
+      "title": "A meta-analysis on the effectiveness of anthropomorphism in human-robot interaction",
+      "year": 2021,
+      "published_date": "2021-09-29",
+      "citations": 287,
+      "venue": "Science Robotics",
+      "authors": [
+        "E. Roesler",
+        "D. Manzey",
+        "L. Onnasch"
+      ],
+      "url": "https://doi.org/10.1126/scirobotics.abj5425",
+      "type": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.jmsy.2022.04.007",
+      "title": "Evaluating quality in human-robot interaction: A systematic search and classification of performance and human-centered factors, measures and metrics towards an industry 5.0",
+      "year": 2022,
+      "published_date": "2022-04-01",
+      "citations": 284,
+      "venue": "Journal of Manufacturing Systems",
+      "authors": [
+        "Enrique Coronado",
+        "Takuya Kiyokawa",
+        "Gustavo A. Garcia Ricardez",
+        "Ixchel G. Ramirez-Alpizar",
+        "Gentiane Venture",
+        "Natsuki Yamanobe"
+      ],
+      "url": "https://doi.org/10.1016/j.jmsy.2022.04.007",
+      "type": "journal-article"
+    },
+    {
+      "doi": "10.1109/lra.2022.3180108",
+      "title": "CALVIN: A Benchmark for Language-Conditioned Policy Learning for Long-Horizon Robot Manipulation Tasks",
+      "year": 2022,
+      "published_date": "2022-07-01",
+      "citations": 283,
+      "venue": "IEEE Robotics and Automation Letters",
+      "authors": [
+        "Oier Mees",
+        "Lukas Hermann",
+        "Erick Rosete-Beas",
+        "Wolfram Burgard Burgard"
+      ],
+      "url": "https://doi.org/10.1109/lra.2022.3180108",
+      "type": "journal-article"
+    },
+    {
+      "doi": "10.3389/frobt.2020.532279",
+      "title": "Emotion Recognition for Human-Robot Interaction: Recent Advances and Future Perspectives",
+      "year": 2020,
+      "published_date": "2020-12-21",
+      "citations": 276,
+      "venue": "Frontiers in Robotics and AI",
+      "authors": [
+        "Matteo Spezialetti",
+        "Giuseppe Placidi",
+        "Silvia Rossi"
+      ],
+      "url": "https://doi.org/10.3389/frobt.2020.532279",
+      "type": "journal-article"
+    },
+    {
+      "doi": "10.1126/scirobotics.abc5986",
+      "title": "Learning quadrupedal locomotion over challenging terrain",
+      "year": 2020,
+      "published_date": "2020-10-21",
+      "citations": 1322,
+      "venue": "Science Robotics",
+      "authors": [
+        "Joonho Lee",
+        "Jemin Hwangbo",
+        "Lorenz Wellhausen",
+        "Vladlen Koltun",
+        "Marco Hutter"
+      ],
+      "url": "https://doi.org/10.1126/scirobotics.abc5986",
+      "type": "journal-article"
+    },
+    {
+      "doi": "10.1126/scirobotics.abk2822",
+      "title": "Learning robust perceptive locomotion for quadrupedal robots in the wild",
+      "year": 2022,
+      "published_date": "2022-01-26",
+      "citations": 972,
+      "venue": "Science Robotics",
+      "authors": [
+        "Takahiro Miki",
+        "Joonho Lee",
+        "Jemin Hwangbo",
+        "Lorenz Wellhausen",
+        "Vladlen Koltun",
+        "Marco Hutter"
+      ],
+      "url": "https://doi.org/10.1126/scirobotics.abk2822",
+      "type": "journal-article"
+    },
+    {
+      "doi": "10.1126/scirobotics.abb9822",
+      "title": "Fast and programmable locomotion of hydrogel-metal hybrids under light and magnetic fields",
+      "year": 2020,
+      "published_date": "2020-12-16",
+      "citations": 288,
+      "venue": "Science Robotics",
+      "authors": [
+        "Chuang Li",
+        "Garrett C. Lau",
+        "Hang Yuan",
+        "Aaveg Aggarwal",
+        "Victor Lopez Dominguez",
+        "Shuangping Liu",
+        "Hiroaki Sai",
+        "Liam C. Palmer"
+      ],
+      "url": "https://doi.org/10.1126/scirobotics.abb9822",
+      "type": "journal-article"
+    },
+    {
+      "doi": "10.1126/science.abd0380",
+      "title": "A brain-computer interface that evokes tactile sensations improves robotic arm control",
+      "year": 2021,
+      "published_date": "2021-05-21",
+      "citations": 680,
+      "venue": "Science",
+      "authors": [
+        "Sharlene N. Flesher",
+        "John E. Downey",
+        "Jeffrey M. Weiss",
+        "Christopher L. Hughes",
+        "Angelica J. Herrera",
+        "Elizabeth C. Tyler-Kabara",
+        "Michael L. Boninger",
+        "Jennifer L. Collinger"
+      ],
+      "url": "https://doi.org/10.1126/science.abd0380",
+      "type": "journal-article"
+    },
+    {
+      "doi": "10.1002/aisy.202000128",
+      "title": "Soft Actuators for Soft Robotic Applications: A Review",
+      "year": 2020,
+      "published_date": "2020-08-23",
+      "citations": 550,
+      "venue": "Advanced Intelligent Systems",
+      "authors": [
+        "Nazek El-Atab",
+        "Rishabh B. Mishra",
+        "Fhad Al-Modaf",
+        "Lana Joharji",
+        "Aljohara A. Alsharif",
+        "Haneen Alamoudi",
+        "Marlon Diaz",
+        "Nadeem Qaiser"
+      ],
+      "url": "https://doi.org/10.1002/aisy.202000128",
+      "type": "journal-article"
+    },
+    {
+      "doi": "10.1007/s10462-020-09888-5",
+      "title": "Vision-based robotic grasping from object localization, object pose estimation to grasp estimation for parallel grippers: a review",
+      "year": 2020,
+      "published_date": "2020-08-17",
+      "citations": 509,
+      "venue": "Artificial Intelligence Review",
+      "authors": [
+        "Guoguang Du",
+        "Kai Wang",
+        "Shiguo Lian",
+        "Kaiyong Zhao"
+      ],
+      "url": "https://doi.org/10.1007/s10462-020-09888-5",
+      "type": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.compag.2020.105694",
+      "title": "State-of-the-art robotic grippers, grasping and control strategies, as well as their applications in agricultural robots: A review",
+      "year": 2020,
+      "published_date": "2020-10-01",
+      "citations": 462,
+      "venue": "Computers and Electronics in Agriculture",
+      "authors": [
+        "Baohua Zhang",
+        "Yuanxin Xie",
+        "Jun Zhou",
+        "Kai Wang",
+        "Zhen Zhang"
+      ],
+      "url": "https://doi.org/10.1016/j.compag.2020.105694",
+      "type": "journal-article"
+    },
+    {
+      "doi": "10.1007/s43154-020-00021-6",
+      "title": "A Survey on Learning-Based Robotic Grasping",
+      "year": 2020,
+      "published_date": "2020-09-20",
+      "citations": 295,
+      "venue": "Current Robotics Reports",
+      "authors": [
+        "Kilian Kleeberger",
+        "Richard Bormann",
+        "Werner Kraus",
+        "Marco F. Huber"
+      ],
+      "url": "https://doi.org/10.1007/s43154-020-00021-6",
+      "type": "journal-article"
+    },
+    {
+      "doi": "10.3390/s23073762",
+      "title": "A Survey on Deep Reinforcement Learning Algorithms for Robotic Manipulation",
+      "year": 2023,
+      "published_date": "2023-04-05",
+      "citations": 281,
+      "venue": "Sensors",
+      "authors": [
+        "Dong Han",
+        "Beni Mulyana",
+        "Vladimir Stankovic",
+        "Samuel Cheng"
+      ],
+      "url": "https://doi.org/10.3390/s23073762",
+      "type": "journal-article"
+    },
+    {
+      "doi": "10.1109/mra.2022.3147415",
+      "title": "Challenges and Outlook in Robotic Manipulation of Deformable Objects",
+      "year": 2022,
+      "published_date": "2022-09-01",
+      "citations": 280,
+      "venue": "IEEE Robotics &amp; Automation Magazine",
+      "authors": [
+        "Jihong Zhu",
+        "Andrea Cherubini",
+        "Claire Dune",
+        "David Navarro-Alarcon",
+        "Farshid Alambeigi",
+        "Dmitry Berenson",
+        "Fanny Ficuciello",
+        "Kensuke Harada"
+      ],
+      "url": "https://doi.org/10.1109/mra.2022.3147415",
+      "type": "journal-article"
+    },
+    {
+      "doi": "10.1109/lra.2023.3246839",
+      "title": "Real-Time Neural MPC: Deep Learning Model Predictive Control for Quadrotors and Agile Robotic Platforms",
+      "year": 2023,
+      "published_date": "2023-04-01",
+      "citations": 262,
+      "venue": "IEEE Robotics and Automation Letters",
+      "authors": [
+        "Tim Salzmann",
+        "Elia Kaufmann",
+        "Jon Arrizabalaga",
+        "Marco Pavone",
+        "Davide Scaramuzza",
+        "Markus Ryll"
+      ],
+      "url": "https://doi.org/10.1109/lra.2023.3246839",
+      "type": "journal-article"
+    },
+    {
+      "doi": "10.1109/lra.2020.3007411",
+      "title": "A Dexterous Soft Robotic Hand for Delicate In-Hand Manipulation",
+      "year": 2020,
+      "published_date": "2020-10-01",
+      "citations": 259,
+      "venue": "IEEE Robotics and Automation Letters",
+      "authors": [
+        "Sylvain Abondance",
+        "Clark B. Teeple",
+        "Robert J. Wood"
+      ],
+      "url": "https://doi.org/10.1109/lra.2020.3007411",
+      "type": "journal-article"
+    },
+    {
+      "doi": "10.1002/adma.202308829",
+      "title": "Multimodal Soft Robotic Actuation and Locomotion",
+      "year": 2024,
+      "published_date": "2024-02-12",
+      "citations": 257,
+      "venue": "Advanced Materials",
+      "authors": [
+        "Dickson R. Yao",
+        "Inho Kim",
+        "Shukun Yin",
+        "Wei Gao"
+      ],
+      "url": "https://doi.org/10.1002/adma.202308829",
+      "type": "journal-article"
+    },
+    {
+      "doi": "10.1016/j.nanoen.2022.107137",
+      "title": "Skin-inspired textile-based tactile sensors enable multifunctional sensing of wearables and soft robots",
+      "year": 2022,
+      "published_date": "2022-06-01",
+      "citations": 296,
+      "venue": "Nano Energy",
+      "authors": [
+        "Yaokun Pang",
+        "Xianchen Xu",
+        "Shoue Chen",
+        "Yuhui Fang",
+        "Xiaodong Shi",
+        "Yiming Deng",
+        "Zhong-Lin Wang",
+        "Changyong Cao"
+      ],
+      "url": "https://doi.org/10.1016/j.nanoen.2022.107137",
+      "type": "journal-article"
+    },
+    {
+      "doi": "10.15607/rss.2025.xxi.010",
+      "title": "π₀: A Vision-Language-Action Flow Model for General Robot Control",
+      "year": 2025,
+      "published_date": "2025-06-21",
+      "citations": 619,
+      "venue": "Robotics: Science and Systems XXI",
+      "authors": [
+        "Kevin Black",
+        "Noah Brown",
+        "Danny Driess",
+        "Adnan Esmail",
+        "Michael Equi",
+        "Chelsea Finn",
+        "Niccolo Fusai",
+        "Lachy Groom"
+      ],
+      "url": "https://doi.org/10.15607/rss.2025.xxi.010",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.15607/rss.2024.xx.120",
+      "title": "DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset",
+      "year": 2024,
+      "published_date": "2024-07-15",
+      "citations": 279,
+      "venue": "Robotics: Science and Systems XX",
+      "authors": [
+        "Alexander Khazatsky",
+        "Karl Pertsch",
+        "Suraj Nair",
+        "Ashwin Balakrishna",
+        "Sudeep Dasari",
+        "Siddharth Karamcheti",
+        "Soroush Nasiriany",
+        "Mohan Srirama"
+      ],
+      "url": "https://doi.org/10.15607/rss.2024.xx.120",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1145/3491102.3517719",
+      "title": "Augmented Reality and Robotics: A Survey and Taxonomy for AR-enhanced Human-Robot Interaction and Robotic Interfaces",
+      "year": 2022,
+      "published_date": "2022-04-29",
+      "citations": 260,
+      "venue": "CHI Conference on Human Factors in Computing Systems",
+      "authors": [
+        "Ryo Suzuki",
+        "Adnan Karim",
+        "Tian Xia",
+        "Hooman Hedayati",
+        "Nicolai Marquardt"
+      ],
+      "url": "https://doi.org/10.1145/3491102.3517719",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1145/3610977.3634966",
+      "title": "Understanding Large-Language Model (LLM)-powered Human-Robot Interaction",
+      "year": 2024,
+      "published_date": "2024-03-11",
+      "citations": 171,
+      "venue": "Proceedings of the 2024 ACM/IEEE International Conference on Human-Robot Interaction",
+      "authors": [
+        "Callie Y. Kim",
+        "Christine P. Lee",
+        "Bilge Mutlu"
+      ],
+      "url": "https://doi.org/10.1145/3610977.3634966",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/iccv51070.2023.01000",
+      "title": "Perpetual Humanoid Control for Real-time Simulated Avatars",
+      "year": 2023,
+      "published_date": "2023-10-01",
+      "citations": 158,
+      "venue": "2023 IEEE/CVF International Conference on Computer Vision (ICCV)",
+      "authors": [
+        "Zhengyi Luo",
+        "Jinkun Cao",
+        "Alexander Winkler",
+        "Kris Kitani",
+        "Weipeng Xu"
+      ],
+      "url": "https://doi.org/10.1109/iccv51070.2023.01000",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.15607/rss.2023.xix.015",
+      "title": "AnyTeleop: A General Vision-Based Dexterous Robot Arm-Hand Teleoperation System",
+      "year": 2023,
+      "published_date": "2023-07-10",
+      "citations": 155,
+      "venue": "Robotics: Science and Systems XIX",
+      "authors": [
+        "Yuzhe Qin",
+        "Wei Yang",
+        "Binghao Huang",
+        "Karl Wyk",
+        "Hao Su",
+        "Xiaolong Wang",
+        "Yu-Wei Chao",
+        "Dieter Fox"
+      ],
+      "url": "https://doi.org/10.15607/rss.2023.xix.015",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/humanoids47582.2021.9555782",
+      "title": "The MIT Humanoid Robot: Design, Motion Planning, and Control For Acrobatic Behaviors",
+      "year": 2021,
+      "published_date": "2021-07-19",
+      "citations": 153,
+      "venue": "2020 IEEE-RAS 20th International Conference on Humanoid Robots (Humanoids)",
+      "authors": [
+        "Matthew Chignoli",
+        "Donghyun Kim",
+        "Elijah Stanger-Jones",
+        "Sangbae Kim"
+      ],
+      "url": "https://doi.org/10.1109/humanoids47582.2021.9555782",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/icra48891.2023.10160857",
+      "title": "Dynamic Control Barrier Function-based Model Predictive Control to Safety-Critical Obstacle-Avoidance of Mobile Robot",
+      "year": 2023,
+      "published_date": "2023-05-29",
+      "citations": 151,
+      "venue": "2023 IEEE International Conference on Robotics and Automation (ICRA)",
+      "authors": [
+        "Zhuozhu Jian",
+        "Zihong Yan",
+        "Xuanang Lei",
+        "Zihong Lu",
+        "Bin Lan",
+        "Xueqian Wang",
+        "Bin Liang"
+      ],
+      "url": "https://doi.org/10.1109/icra48891.2023.10160857",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/iros58592.2024.10801581",
+      "title": "GELLO: A General, Low-Cost, and Intuitive Teleoperation Framework for Robot Manipulators",
+      "year": 2024,
+      "published_date": "2024-10-14",
+      "citations": 144,
+      "venue": "2024 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+      "authors": [
+        "Philipp Wu",
+        "Yide Shentu",
+        "Zhongke Yi",
+        "Xingyu Lin",
+        "Pieter Abbeel"
+      ],
+      "url": "https://doi.org/10.1109/iros58592.2024.10801581",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/iros58592.2024.10801984",
+      "title": "Learning Human-to-Humanoid Real-Time Whole-Body Teleoperation",
+      "year": 2024,
+      "published_date": "2024-10-14",
+      "citations": 141,
+      "venue": "2024 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+      "authors": [
+        "Tairan He",
+        "Zhengyi Luo",
+        "Wenli Xiao",
+        "Chong Zhang",
+        "Kris Kitani",
+        "Changliu Liu",
+        "Guanya Shi"
+      ],
+      "url": "https://doi.org/10.1109/iros58592.2024.10801984",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/icra48506.2021.9561579",
+      "title": "Balance Control of a Novel Wheel-legged Robot: Design and Experiments",
+      "year": 2021,
+      "published_date": "2021-05-30",
+      "citations": 128,
+      "venue": "2021 IEEE International Conference on Robotics and Automation (ICRA)",
+      "authors": [
+        "Shuai Wang",
+        "Leilei Cui",
+        "Jingfan Zhang",
+        "Jie Lai",
+        "Dongsheng Zhang",
+        "Ke Chen",
+        "Yu Zheng",
+        "Zhengyou Zhang"
+      ],
+      "url": "https://doi.org/10.1109/icra48506.2021.9561579",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.15607/rss.2024.xx.107",
+      "title": "Expressive Whole-Body Control for Humanoid Robots",
+      "year": 2024,
+      "published_date": "2024-07-15",
+      "citations": 126,
+      "venue": "Robotics: Science and Systems XX",
+      "authors": [
+        "Xuxin Cheng",
+        "Yandong Ji",
+        "Junming Chen",
+        "Ruihan Yang",
+        "Ge Yang",
+        "Xiaolong Wang"
+      ],
+      "url": "https://doi.org/10.15607/rss.2024.xx.107",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.15607/rss.2025.xxi.066",
+      "title": "ASAP: Aligning Simulation and Real-World Physics for Learning Agile Humanoid Whole-Body Skills",
+      "year": 2025,
+      "published_date": "2025-06-21",
+      "citations": 123,
+      "venue": "Robotics: Science and Systems XXI",
+      "authors": [
+        "Tairan He",
+        "Jiawei Gao",
+        "Wenli Xiao",
+        "Yuanhang Zhang",
+        "Zi Wang",
+        "Jiashun Wang",
+        "Zhengyi Luo",
+        "Guanqi He"
+      ],
+      "url": "https://doi.org/10.15607/rss.2025.xxi.066",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.15607/rss.2025.xxi.018",
+      "title": "NaVILA: Legged Robot Vision-Language-Action Model for Navigation",
+      "year": 2025,
+      "published_date": "2025-06-21",
+      "citations": 122,
+      "venue": "Robotics: Science and Systems XXI",
+      "authors": [
+        "An-Chieh Cheng",
+        "Yandong Ji",
+        "Zhaojing Yang",
+        "Zaitian Gongye",
+        "Xueyan Zou",
+        "Jan Kautz",
+        "Erdem Biyik",
+        "Hongxu Yin"
+      ],
+      "url": "https://doi.org/10.15607/rss.2025.xxi.018",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1145/3568162.3576973",
+      "title": "Feminist Human-Robot Interaction",
+      "year": 2023,
+      "published_date": "2023-03-13",
+      "citations": 122,
+      "venue": "Proceedings of the 2023 ACM/IEEE International Conference on Human-Robot Interaction",
+      "authors": [
+        "Katie Winkle",
+        "Donald McMillan",
+        "Maria Arnelid",
+        "Katherine Harrison",
+        "Madeline Balaam",
+        "Ericka Johnson",
+        "Iolanda Leite"
+      ],
+      "url": "https://doi.org/10.1145/3568162.3576973",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/icra48506.2021.9560942",
+      "title": "Coarse-to-Fine Imitation Learning: Robot Manipulation from a Single Demonstration",
+      "year": 2021,
+      "published_date": "2021-05-30",
+      "citations": 113,
+      "venue": "2021 IEEE International Conference on Robotics and Automation (ICRA)",
+      "authors": [
+        "Edward Johns"
+      ],
+      "url": "https://doi.org/10.1109/icra48506.2021.9560942",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/icra57147.2024.10611293",
+      "title": "RoboAgent: Generalization and Efficiency in Robot Manipulation via Semantic Augmentations and Action Chunking",
+      "year": 2024,
+      "published_date": "2024-05-13",
+      "citations": 110,
+      "venue": "2024 IEEE International Conference on Robotics and Automation (ICRA)",
+      "authors": [
+        "Homanga Bharadhwaj",
+        "Jay Vakil",
+        "Mohit Sharma",
+        "Abhinav Gupta",
+        "Shubham Tulsiani",
+        "Vikash Kumar"
+      ],
+      "url": "https://doi.org/10.1109/icra57147.2024.10611293",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1145/3613905.3651029",
+      "title": "LaMI: Large Language Models for Multi-Modal Human-Robot Interaction",
+      "year": 2024,
+      "published_date": "2024-05-02",
+      "citations": 93,
+      "venue": "Extended Abstracts of the CHI Conference on Human Factors in Computing Systems",
+      "authors": [
+        "Chao Wang",
+        "Stephan Hasler",
+        "Daniel Tanneberg",
+        "Felix Ocker",
+        "Frank Joublin",
+        "Antonello Ceravola",
+        "Joerg Deigmoeller",
+        "Michael Gienger"
+      ],
+      "url": "https://doi.org/10.1145/3613905.3651029",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/iros55552.2023.10341488",
+      "title": "Large Language Models as Zero-Shot Human Models for Human-Robot Interaction",
+      "year": 2023,
+      "published_date": "2023-10-01",
+      "citations": 91,
+      "venue": "2023 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+      "authors": [
+        "Bowen Zhang",
+        "Harold Soh"
+      ],
+      "url": "https://doi.org/10.1109/iros55552.2023.10341488",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/icra48506.2021.9561170",
+      "title": "Reactive Human-to-Robot Handovers of Arbitrary Objects",
+      "year": 2021,
+      "published_date": "2021-05-30",
+      "citations": 90,
+      "venue": "2021 IEEE International Conference on Robotics and Automation (ICRA)",
+      "authors": [
+        "Wei Yang",
+        "Chris Paxton",
+        "Arsalan Mousavian",
+        "Yu-Wei Chao",
+        "Maya Cakmak",
+        "Dieter Fox"
+      ],
+      "url": "https://doi.org/10.1109/icra48506.2021.9561170",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.15607/rss.2024.xx.058",
+      "title": "Advancing Humanoid Locomotion: Mastering Challenging Terrains with Denoising World Model Learning",
+      "year": 2024,
+      "published_date": "2024-07-15",
+      "citations": 83,
+      "venue": "Robotics: Science and Systems XX",
+      "authors": [
+        "Xinyang Gu",
+        "Yen-Jen Wang",
+        "Xiang Zhu",
+        "Chengming Shi",
+        "Yanjiang Guo",
+        "Yichen Liu",
+        "Jianyu Chen"
+      ],
+      "url": "https://doi.org/10.15607/rss.2024.xx.058",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/hri53351.2022.9889366",
+      "title": "The Shape of Our Bias: Perceived Age and Gender in the Humanoid Robots of the ABOT Database",
+      "year": 2022,
+      "published_date": "2022-03-07",
+      "citations": 78,
+      "venue": "2022 17th ACM/IEEE International Conference on Human-Robot Interaction (HRI)",
+      "authors": [
+        "Giulia Perugia",
+        "Stefano Guidi",
+        "Margherita Bicchi",
+        "Oronzo Parlangeli"
+      ],
+      "url": "https://doi.org/10.1109/hri53351.2022.9889366",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1145/3411764.3445542",
+      "title": "A Meta-Analysis of Human Personality and Robot Acceptance in Human-Robot Interaction",
+      "year": 2021,
+      "published_date": "2021-05-06",
+      "citations": 77,
+      "venue": "Proceedings of the 2021 CHI Conference on Human Factors in Computing Systems",
+      "authors": [
+        "Connor Esterwood",
+        "Kyle Essenmacher",
+        "Han Yang",
+        "Fanpan Zeng",
+        "Lionel Peter Robert"
+      ],
+      "url": "https://doi.org/10.1145/3411764.3445542",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/icra48506.2021.9560769",
+      "title": "Reinforcement Learning for Robust Parameterized Locomotion Control of Bipedal Robots",
+      "year": 2021,
+      "published_date": "2021-05-30",
+      "citations": 223,
+      "venue": "2021 IEEE International Conference on Robotics and Automation (ICRA)",
+      "authors": [
+        "Zhongyu Li",
+        "Xuxin Cheng",
+        "Xue Bin Peng",
+        "Pieter Abbeel",
+        "Sergey Levine",
+        "Glen Berseth",
+        "Koushil Sreenath"
+      ],
+      "url": "https://doi.org/10.1109/icra48506.2021.9560769",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/icra48891.2023.10161144",
+      "title": "DreamWaQ: Learning Robust Quadrupedal Locomotion With Implicit Terrain Imagination via Deep Reinforcement Learning",
+      "year": 2023,
+      "published_date": "2023-05-29",
+      "citations": 210,
+      "venue": "2023 IEEE International Conference on Robotics and Automation (ICRA)",
+      "authors": [
+        "I Made Aswin Nahrendra",
+        "Byeongho Yu",
+        "Hyun Myung"
+      ],
+      "url": "https://doi.org/10.1109/icra48891.2023.10161144",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/icra48506.2021.9561814",
+      "title": "Sim-to-Real Learning of All Common Bipedal Gaits via Periodic Reward Composition",
+      "year": 2021,
+      "published_date": "2021-05-30",
+      "citations": 198,
+      "venue": "2021 IEEE International Conference on Robotics and Automation (ICRA)",
+      "authors": [
+        "Jonah Siekmann",
+        "Yesh Godse",
+        "Alan Fern",
+        "Jonathan Hurst"
+      ],
+      "url": "https://doi.org/10.1109/icra48506.2021.9561814",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.15607/rss.2021.xvii.061",
+      "title": "Blind Bipedal Stair Traversal via Sim-to-Real Reinforcement Learning",
+      "year": 2021,
+      "published_date": "2021-07-12",
+      "citations": 194,
+      "venue": "Robotics: Science and Systems XVII",
+      "authors": [
+        "Jonah Siekmann",
+        "Kevin Green",
+        "John Warila",
+        "Alan Fern",
+        "Jonathan Hurst"
+      ],
+      "url": "https://doi.org/10.15607/rss.2021.xvii.061",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/iros47612.2022.9981507",
+      "title": "Elevation Mapping for Locomotion and Navigation using GPU",
+      "year": 2022,
+      "published_date": "2022-10-23",
+      "citations": 146,
+      "venue": "2022 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+      "authors": [
+        "Takahiro Miki",
+        "Lorenz Wellhausen",
+        "Ruben Grandia",
+        "Fabian Jenelten",
+        "Timon Homberger",
+        "Marco Hutter"
+      ],
+      "url": "https://doi.org/10.1109/iros47612.2022.9981507",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/iros47612.2022.9981198",
+      "title": "Advanced Skills by Learning Locomotion and Local Navigation End-to-End",
+      "year": 2022,
+      "published_date": "2022-10-23",
+      "citations": 105,
+      "venue": "2022 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+      "authors": [
+        "Nikita Rudin",
+        "David Hoeller",
+        "Marko Bjelonic",
+        "Marco Hutter"
+      ],
+      "url": "https://doi.org/10.1109/iros47612.2022.9981198",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/icra46639.2022.9812166",
+      "title": "Legged Robots that Keep on Learning: Fine-Tuning Locomotion Policies in the Real World",
+      "year": 2022,
+      "published_date": "2022-05-23",
+      "citations": 90,
+      "venue": "2022 International Conference on Robotics and Automation (ICRA)",
+      "authors": [
+        "Laura Smith",
+        "J. Chase Kew",
+        "Xue Bin Peng",
+        "Sehoon Ha",
+        "Jie Tan",
+        "Sergey Levine"
+      ],
+      "url": "https://doi.org/10.1109/icra46639.2022.9812166",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/icra46639.2022.9812280",
+      "title": "A Collision-Free MPC for Whole-Body Dynamic Locomotion and Manipulation",
+      "year": 2022,
+      "published_date": "2022-05-23",
+      "citations": 85,
+      "venue": "2022 International Conference on Robotics and Automation (ICRA)",
+      "authors": [
+        "Jia-Ruei Chiu",
+        "Jean-Pierre Sleiman",
+        "Mayank Mittal",
+        "Farbod Farshidian",
+        "Marco Hutter"
+      ],
+      "url": "https://doi.org/10.1109/icra46639.2022.9812280",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/iros47612.2022.9981091",
+      "title": "Adapting Rapid Motor Adaptation for Bipedal Robots",
+      "year": 2022,
+      "published_date": "2022-10-23",
+      "citations": 79,
+      "venue": "2022 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+      "authors": [
+        "Ashish Kumar",
+        "Zhongyu Li",
+        "Jun Zeng",
+        "Deepak Pathak",
+        "Koushil Sreenath",
+        "Jitendra Malik"
+      ],
+      "url": "https://doi.org/10.1109/iros47612.2022.9981091",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.15607/rss.2023.xix.052",
+      "title": "Robust and Versatile Bipedal Jumping Control through Reinforcement Learning",
+      "year": 2023,
+      "published_date": "2023-07-10",
+      "citations": 75,
+      "venue": "Robotics: Science and Systems XIX",
+      "authors": [
+        "Zhongyu Li",
+        "Xue Peng",
+        "Pieter Abbeel",
+        "Sergey Levine",
+        "Glen Berseth",
+        "Koushil Sreenath"
+      ],
+      "url": "https://doi.org/10.15607/rss.2023.xix.052",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/icra48506.2021.9560837",
+      "title": "Dynamics Randomization Revisited: A Case Study for Quadrupedal Locomotion",
+      "year": 2021,
+      "published_date": "2021-05-30",
+      "citations": 69,
+      "venue": "2021 IEEE International Conference on Robotics and Automation (ICRA)",
+      "authors": [
+        "Zhaoming Xie",
+        "Xingye Da",
+        "Michiel van de Panne",
+        "Buck Babich",
+        "Animesh Garg"
+      ],
+      "url": "https://doi.org/10.1109/icra48506.2021.9560837",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/iros51168.2021.9636467",
+      "title": "Robust Feedback Motion Policy Design Using Reinforcement Learning on a 3D Digit Bipedal Robot",
+      "year": 2021,
+      "published_date": "2021-09-27",
+      "citations": 68,
+      "venue": "2021 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+      "authors": [
+        "Guillermo A. Castillo",
+        "Bowen Weng",
+        "Wei Zhang",
+        "Ayonga Hereid"
+      ],
+      "url": "https://doi.org/10.1109/iros51168.2021.9636467",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/humanoids57100.2023.10375203",
+      "title": "Deep Imitation Learning for Humanoid Loco-manipulation Through Human Teleoperation",
+      "year": 2023,
+      "published_date": "2023-12-12",
+      "citations": 66,
+      "venue": "2023 IEEE-RAS 22nd International Conference on Humanoid Robots (Humanoids)",
+      "authors": [
+        "Mingyo Seo",
+        "Steve Han",
+        "Kyutae Sim",
+        "Seung Hyeon Bang",
+        "Carlos Gonzalez",
+        "Luis Sentis",
+        "Yuke Zhu"
+      ],
+      "url": "https://doi.org/10.1109/humanoids57100.2023.10375203",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/iros47612.2022.9982190",
+      "title": "Locomotion Policy Guided Traversability Learning using Volumetric Representations of Complex Environments",
+      "year": 2022,
+      "published_date": "2022-10-23",
+      "citations": 65,
+      "venue": "2022 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+      "authors": [
+        "Jonas Frey",
+        "David Hoeller",
+        "Shehryar Khattak",
+        "Marco Hutter"
+      ],
+      "url": "https://doi.org/10.1109/iros47612.2022.9982190",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/icra46639.2022.9811670",
+      "title": "Online Non-linear Centroidal MPC for Humanoid Robot Locomotion with Step Adjustment",
+      "year": 2022,
+      "published_date": "2022-05-23",
+      "citations": 64,
+      "venue": "2022 International Conference on Robotics and Automation (ICRA)",
+      "authors": [
+        "Giulio Romualdi",
+        "Stefano Dafarra",
+        "Giuseppe L'Erario",
+        "Ines Sorrentino",
+        "Silvio Traversaro",
+        "Daniele Pucci"
+      ],
+      "url": "https://doi.org/10.1109/icra46639.2022.9811670",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/humanoids53995.2022.10000129",
+      "title": "Whole-Body Model Predictive Control for Biped Locomotion on a Torque-Controlled Humanoid Robot",
+      "year": 2022,
+      "published_date": "2022-11-28",
+      "citations": 63,
+      "venue": "2022 IEEE-RAS 21st International Conference on Humanoid Robots (Humanoids)",
+      "authors": [
+        "Ewen Dantec",
+        "Maximilien Naveau",
+        "Pierre Fernbach",
+        "Nahuel Villa",
+        "Guilhem Saurel",
+        "Olivier Stasse",
+        "Michel Taix",
+        "Nicolas Mansard"
+      ],
+      "url": "https://doi.org/10.1109/humanoids53995.2022.10000129",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/iros58592.2024.10801451",
+      "title": "Whole-body Humanoid Robot Locomotion with Human Reference",
+      "year": 2024,
+      "published_date": "2024-10-14",
+      "citations": 62,
+      "venue": "2024 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+      "authors": [
+        "Qiang Zhang",
+        "Peter Cui",
+        "David Yan",
+        "Jingkai Sun",
+        "Yiqun Duan",
+        "Gang Han",
+        "Wen Zhao",
+        "Weining Zhang"
+      ],
+      "url": "https://doi.org/10.1109/iros58592.2024.10801451",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/icra48506.2021.9561717",
+      "title": "DeepWalk: Omnidirectional Bipedal Gait by Deep Reinforcement Learning",
+      "year": 2021,
+      "published_date": "2021-05-30",
+      "citations": 61,
+      "venue": "2021 IEEE International Conference on Robotics and Automation (ICRA)",
+      "authors": [
+        "Diego Rodriguez",
+        "Sven Behnke"
+      ],
+      "url": "https://doi.org/10.1109/icra48506.2021.9561717",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/icra57147.2024.10610449",
+      "title": "HumanMimic: Learning Natural Locomotion and Transitions for Humanoid Robot via Wasserstein Adversarial Imitation",
+      "year": 2024,
+      "published_date": "2024-05-13",
+      "citations": 60,
+      "venue": "2024 IEEE International Conference on Robotics and Automation (ICRA)",
+      "authors": [
+        "Annan Tang",
+        "Takuma Hiraoka",
+        "Naoki Hiraoka",
+        "Fan Shi",
+        "Kento Kawaharazuka",
+        "Kunio Kojima",
+        "Kei Okada",
+        "Masayuki Inaba"
+      ],
+      "url": "https://doi.org/10.1109/icra57147.2024.10610449",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/icra57147.2024.10611621",
+      "title": "Learning Vision-Based Bipedal Locomotion for Challenging Terrain",
+      "year": 2024,
+      "published_date": "2024-05-13",
+      "citations": 57,
+      "venue": "2024 IEEE International Conference on Robotics and Automation (ICRA)",
+      "authors": [
+        "Helei Duan",
+        "Bikram Pandit",
+        "Mohitvishnu S. Gadde",
+        "Bart Van Marum",
+        "Jeremy Dao",
+        "Chanho Kim",
+        "Alan Fern"
+      ],
+      "url": "https://doi.org/10.1109/icra57147.2024.10611621",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.15607/rss.2025.xxi.070",
+      "title": "HOMIE: Humanoid Loco-Manipulation with Isomorphic Exoskeleton Cockpit",
+      "year": 2025,
+      "published_date": "2025-06-21",
+      "citations": 57,
+      "venue": "Robotics: Science and Systems XXI",
+      "authors": [
+        "Qingwei Ben",
+        "Feiyu Jia",
+        "Jia Zeng",
+        "Junting Dong",
+        "Dahua Lin",
+        "Jiangmiao Pang"
+      ],
+      "url": "https://doi.org/10.15607/rss.2025.xxi.070",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/icra48891.2023.10161470",
+      "title": "Legs as Manipulator: Pushing Quadrupedal Agility Beyond Locomotion",
+      "year": 2023,
+      "published_date": "2023-05-29",
+      "citations": 57,
+      "venue": "2023 IEEE International Conference on Robotics and Automation (ICRA)",
+      "authors": [
+        "Xuxin Cheng",
+        "Ashish Kumar",
+        "Deepak Pathak"
+      ],
+      "url": "https://doi.org/10.1109/icra48891.2023.10161470",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/icra48506.2021.9560821",
+      "title": "One-Step Ahead Prediction of Angular Momentum about the Contact Point for Control of Bipedal Locomotion: Validation in a LIP-inspired Controller",
+      "year": 2021,
+      "published_date": "2021-05-30",
+      "citations": 56,
+      "venue": "2021 IEEE International Conference on Robotics and Automation (ICRA)",
+      "authors": [
+        "Yukai Gong",
+        "Jessy Grizzle"
+      ],
+      "url": "https://doi.org/10.1109/icra48506.2021.9560821",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/cdc45484.2021.9683500",
+      "title": "Force-and-moment-based Model Predictive Control for Achieving Highly Dynamic Locomotion on Bipedal Robots",
+      "year": 2021,
+      "published_date": "2021-12-14",
+      "citations": 55,
+      "venue": "2021 60th IEEE Conference on Decision and Control (CDC)",
+      "authors": [
+        "Junheng Li",
+        "Quan Nguyen"
+      ],
+      "url": "https://doi.org/10.1109/cdc45484.2021.9683500",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1145/3544548.3581027",
+      "title": "HandAvatar: Embodying Non-Humanoid Virtual Avatars through Hands",
+      "year": 2023,
+      "published_date": "2023-04-19",
+      "citations": 54,
+      "venue": "Proceedings of the 2023 CHI Conference on Human Factors in Computing Systems",
+      "authors": [
+        "Yu Jiang",
+        "Zhipeng Li",
+        "Mufei He",
+        "David Lindlbauer",
+        "Yukang Yan"
+      ],
+      "url": "https://doi.org/10.1145/3544548.3581027",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/iros47612.2022.9981969",
+      "title": "Terrain-Adaptive, ALIP-Based Bipedal Locomotion Controller via Model Predictive Control and Virtual Constraints",
+      "year": 2022,
+      "published_date": "2022-10-23",
+      "citations": 52,
+      "venue": "2022 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+      "authors": [
+        "Grant Gibson",
+        "Oluwami Dosunmu-Ogunbi",
+        "Yukai Gong",
+        "Jessy Grizzle"
+      ],
+      "url": "https://doi.org/10.1109/iros47612.2022.9981969",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/iros47612.2022.9981985",
+      "title": "An Adaptive Approach to Whole-Body Balance Control of Wheel-Bipedal Robot Ollie",
+      "year": 2022,
+      "published_date": "2022-10-23",
+      "citations": 51,
+      "venue": "2022 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+      "authors": [
+        "Jingfan Zhang",
+        "Shuai Wang",
+        "Haitao Wang",
+        "Jie Lai",
+        "Zhenshan Bing",
+        "Yu Jiang",
+        "Yu Zheng",
+        "Zhengyou Zhang"
+      ],
+      "url": "https://doi.org/10.1109/iros47612.2022.9981985",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/icra55743.2025.11128549",
+      "title": "HOVER: Versatile Neural Whole-Body Controller for Humanoid Robots",
+      "year": 2025,
+      "published_date": "2025-05-19",
+      "citations": 51,
+      "venue": "2025 IEEE International Conference on Robotics and Automation (ICRA)",
+      "authors": [
+        "Tairan He",
+        "Wenli Xiao",
+        "Toru Lin",
+        "Zhengyi Luo",
+        "Zhenjia Xu",
+        "Zhenyu Jiang",
+        "Jan Kautz",
+        "Changliu Liu"
+      ],
+      "url": "https://doi.org/10.1109/icra55743.2025.11128549",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/icra46639.2022.9811790",
+      "title": "Design and Control of a Miniature Bipedal Robot with Proprioceptive Actuation for Dynamic Behaviors",
+      "year": 2022,
+      "published_date": "2022-05-23",
+      "citations": 51,
+      "venue": "2022 International Conference on Robotics and Automation (ICRA)",
+      "authors": [
+        "Yeting Liu",
+        "Junjie Shen",
+        "Jingwen Zhang",
+        "Xiaoguang Zhang",
+        "Taoyuanmin Zhu",
+        "Dennis Hong"
+      ],
+      "url": "https://doi.org/10.1109/icra46639.2022.9811790",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/icra48891.2023.10160760",
+      "title": "Learning Visual Locomotion with Cross-Modal Supervision",
+      "year": 2023,
+      "published_date": "2023-05-29",
+      "citations": 49,
+      "venue": "2023 IEEE International Conference on Robotics and Automation (ICRA)",
+      "authors": [
+        "Antonio Loquercio",
+        "Ashish Kumar",
+        "Jitendra Malik"
+      ],
+      "url": "https://doi.org/10.1109/icra48891.2023.10160760",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/icra48891.2023.10160486",
+      "title": "Cerberus: Low-Drift Visual-Inertial-Leg Odometry For Agile Locomotion",
+      "year": 2023,
+      "published_date": "2023-05-29",
+      "citations": 47,
+      "venue": "2023 IEEE International Conference on Robotics and Automation (ICRA)",
+      "authors": [
+        "Shuo Yang",
+        "Zixin Zhang",
+        "Zhengyu Fu",
+        "Zachary Manchester"
+      ],
+      "url": "https://doi.org/10.1109/icra48891.2023.10160486",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.15607/rss.2025.xxi.068",
+      "title": "BeamDojo: Learning Agile Humanoid Locomotion on Sparse Footholds",
+      "year": 2025,
+      "published_date": "2025-06-21",
+      "citations": 47,
+      "venue": "Robotics: Science and Systems XXI",
+      "authors": [
+        "Huayi Wang",
+        "Zirui Wang",
+        "Junli Ren",
+        "Qingwei Ben",
+        "Tao Huang",
+        "Weinan Zhang",
+        "Jiangmiao Pang"
+      ],
+      "url": "https://doi.org/10.15607/rss.2025.xxi.068",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/iros58592.2024.10801909",
+      "title": "Learning Agile Locomotion on Risky Terrains",
+      "year": 2024,
+      "published_date": "2024-10-14",
+      "citations": 46,
+      "venue": "2024 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+      "authors": [
+        "Chong Zhang",
+        "Nikita Rudin",
+        "David Hoeller",
+        "Marco Hutter"
+      ],
+      "url": "https://doi.org/10.1109/iros58592.2024.10801909",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/icra48506.2021.9561705",
+      "title": "Learning Task Space Actions for Bipedal Locomotion",
+      "year": 2021,
+      "published_date": "2021-05-30",
+      "citations": 46,
+      "venue": "2021 IEEE International Conference on Robotics and Automation (ICRA)",
+      "authors": [
+        "Helei Duan",
+        "Jeremy Dao",
+        "Kevin Green",
+        "Taylor Apgar",
+        "Alan Fern",
+        "Jonathan Hurst"
+      ],
+      "url": "https://doi.org/10.1109/icra48506.2021.9561705",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/icra57147.2024.10610948",
+      "title": "Prompt, Plan, Perform: LLM-based Humanoid Control via Quantized Imitation Learning",
+      "year": 2024,
+      "published_date": "2024-05-13",
+      "citations": 46,
+      "venue": "2024 IEEE International Conference on Robotics and Automation (ICRA)",
+      "authors": [
+        "Jingkai Sun",
+        "Qiang Zhang",
+        "Yiqun Duan",
+        "Xiaoyang Jiang",
+        "Chong Cheng",
+        "Renjing Xu"
+      ],
+      "url": "https://doi.org/10.1109/icra57147.2024.10610948",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/humanoids53995.2022.10000235",
+      "title": "Humanoid Self-Collision Avoidance Using Whole-Body Control with Control Barrier Functions",
+      "year": 2022,
+      "published_date": "2022-11-28",
+      "citations": 46,
+      "venue": "2022 IEEE-RAS 21st International Conference on Humanoid Robots (Humanoids)",
+      "authors": [
+        "Charles Khazoom",
+        "Daniel Gonzalez-Diaz",
+        "Yanran Ding",
+        "Sangbae Kim"
+      ],
+      "url": "https://doi.org/10.1109/humanoids53995.2022.10000235",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/icra48506.2021.9561145",
+      "title": "Deep Reinforcement Learning Framework for Underwater Locomotion of Soft Robot",
+      "year": 2021,
+      "published_date": "2021-05-30",
+      "citations": 45,
+      "venue": "2021 IEEE International Conference on Robotics and Automation (ICRA)",
+      "authors": [
+        "Guanda Li",
+        "Jun Shintake",
+        "Mitsuhiro Hayashibe"
+      ],
+      "url": "https://doi.org/10.1109/icra48506.2021.9561145",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/icra48891.2023.10161544",
+      "title": "NeRF2Real: Sim2real Transfer of Vision-guided Bipedal Motion Skills using Neural Radiance Fields",
+      "year": 2023,
+      "published_date": "2023-05-29",
+      "citations": 45,
+      "venue": "2023 IEEE International Conference on Robotics and Automation (ICRA)",
+      "authors": [
+        "Arunkumar Byravan",
+        "Jan Humplik",
+        "Leonard Hasenclever",
+        "Arthur Brussee",
+        "Francesco Nori",
+        "Tuomas Haarnoja",
+        "Ben Moran",
+        "Steven Bohez"
+      ],
+      "url": "https://doi.org/10.1109/icra48891.2023.10161544",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/icra57147.2024.10610977",
+      "title": "Sim-to-Real Learning for Humanoid Box Loco-Manipulation",
+      "year": 2024,
+      "published_date": "2024-05-13",
+      "citations": 44,
+      "venue": "2024 IEEE International Conference on Robotics and Automation (ICRA)",
+      "authors": [
+        "Jeremy Dao",
+        "Helei Duan",
+        "Alan Fern"
+      ],
+      "url": "https://doi.org/10.1109/icra57147.2024.10610977",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.15607/rss.2024.xx.061",
+      "title": "HumanoidBench: Simulated Humanoid Benchmark for Whole-Body Locomotion and Manipulation",
+      "year": 2024,
+      "published_date": "2024-07-15",
+      "citations": 44,
+      "venue": "Robotics: Science and Systems XX",
+      "authors": [
+        "Carmelo Sferrazza",
+        "Dun-Ming Huang",
+        "Xingyu Lin",
+        "Youngwoon Lee",
+        "Pieter Abbeel"
+      ],
+      "url": "https://doi.org/10.15607/rss.2024.xx.061",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/icra46639.2022.9811755",
+      "title": "Design of KAIST HOUND, a Quadruped Robot Platform for Fast and Efficient Locomotion with Mixed-Integer Nonlinear Optimization of a Gear Train",
+      "year": 2022,
+      "published_date": "2022-05-23",
+      "citations": 43,
+      "venue": "2022 International Conference on Robotics and Automation (ICRA)",
+      "authors": [
+        "Young-Ha Shin",
+        "Seungwoo Hong",
+        "Sangyoung Woo",
+        "JongHun Choe",
+        "Harim Son",
+        "Gijeong Kim",
+        "Joon-Ha Kim",
+        "KangKyu Lee"
+      ],
+      "url": "https://doi.org/10.1109/icra46639.2022.9811755",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.15607/rss.2025.xxi.064",
+      "title": "Learning Humanoid Standing-up Control across Diverse Postures",
+      "year": 2025,
+      "published_date": "2025-06-21",
+      "citations": 43,
+      "venue": "Robotics: Science and Systems XXI",
+      "authors": [
+        "Tao Huang",
+        "Junli Ren",
+        "Huayi Wang",
+        "Zirui Wang",
+        "Qingwei Ben",
+        "Muning Wen",
+        "Xiao Chen",
+        "Jianan Li"
+      ],
+      "url": "https://doi.org/10.15607/rss.2025.xxi.064",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/icra48891.2023.10160436",
+      "title": "Optimizing Bipedal Locomotion for The 100m Dash With Comparison to Human Running",
+      "year": 2023,
+      "published_date": "2023-05-29",
+      "citations": 41,
+      "venue": "2023 IEEE International Conference on Robotics and Automation (ICRA)",
+      "authors": [
+        "Devin Crowley",
+        "Jeremy Dao",
+        "Helei Duan",
+        "Kevin Green",
+        "Jonathan Hurst",
+        "Alan Fern"
+      ],
+      "url": "https://doi.org/10.1109/icra48891.2023.10160436",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/humanoids57100.2023.10375154",
+      "title": "Learning Torque Control for Quadrupedal Locomotion",
+      "year": 2023,
+      "published_date": "2023-12-12",
+      "citations": 41,
+      "venue": "2023 IEEE-RAS 22nd International Conference on Humanoid Robots (Humanoids)",
+      "authors": [
+        "Shuxiao Chen",
+        "Bike Zhang",
+        "Mark W. Mueller",
+        "Akshara Rai",
+        "Koushil Sreenath"
+      ],
+      "url": "https://doi.org/10.1109/humanoids57100.2023.10375154",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/iros60139.2025.11246340",
+      "title": "Generalizable Humanoid Manipulation with 3D Diffusion Policies",
+      "year": 2025,
+      "published_date": "2025-10-19",
+      "citations": 41,
+      "venue": "2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+      "authors": [
+        "Yanjie Ze",
+        "Zixuan Chen",
+        "Wenhao Wang",
+        "Tianyi Chen",
+        "Xialin He",
+        "Ying Yuan",
+        "Xue Bin Peng",
+        "Jiajun Wu"
+      ],
+      "url": "https://doi.org/10.1109/iros60139.2025.11246340",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/humanoids47582.2021.9555775",
+      "title": "MPC-based Locomotion Control of Bipedal Robots with Line-Feet Contact using Centroidal Dynamics",
+      "year": 2021,
+      "published_date": "2021-07-19",
+      "citations": 41,
+      "venue": "2020 IEEE-RAS 20th International Conference on Humanoid Robots (Humanoids)",
+      "authors": [
+        "Gabriel Garcia",
+        "Robert Griffin",
+        "Jerry Pratt"
+      ],
+      "url": "https://doi.org/10.1109/humanoids47582.2021.9555775",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/iros51168.2021.9636371",
+      "title": "Whole-Body MPC and Online Gait Sequence Generation for Wheeled-Legged Robots",
+      "year": 2021,
+      "published_date": "2021-09-27",
+      "citations": 135,
+      "venue": "2021 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+      "authors": [
+        "Marko Bjelonic",
+        "Ruben Grandia",
+        "Oliver Harley",
+        "Cla Galliard",
+        "Samuel Zimmermann",
+        "Marco Hutter"
+      ],
+      "url": "https://doi.org/10.1109/iros51168.2021.9636371",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/icra48506.2021.9561510",
+      "title": "Multi-Layered Safety for Legged Robots via Control Barrier Functions and Model Predictive Control",
+      "year": 2021,
+      "published_date": "2021-05-30",
+      "citations": 132,
+      "venue": "2021 IEEE International Conference on Robotics and Automation (ICRA)",
+      "authors": [
+        "Ruben Grandia",
+        "Andrew J. Taylor",
+        "Aaron D. Ames",
+        "Marco Hutter"
+      ],
+      "url": "https://doi.org/10.1109/icra48506.2021.9561510",
+      "type": "proceedings-article"
+    },
+    {
+      "doi": "10.1109/iccv51070.2023.00280",
+      "title": "LLM-Planner: Few-Shot Grounded Planning for Embodied Agents with Large Language Models",
+      "year": 2023,
+      "published_date": "2023-10-01",
+      "citations": 470,
+      "venue": "2023 IEEE/CVF International Conference on Computer Vision (ICCV)",
+      "authors": [
+        "Chan Hee Song",
+        "Brian M. Sadler",
+        "Jiaman Wu",
+        "Wei-Lun Chao",
+        "Clayton Washington",
+        "Yu Su"
+      ],
+      "url": "https://doi.org/10.1109/iccv51070.2023.00280",
+      "type": "proceedings-article"
+    }
+  ]
+}
