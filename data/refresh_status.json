@@ -1,13 +1,28 @@
 {
-  "last_refresh_utc": "2027-01-02T05:58:02Z",
-  "mode": "news",
-  "duration_sec": 25.36,
+  "last_refresh_utc": "2027-01-02T08:07:28Z",
+  "mode": "daily",
+  "duration_sec": 53.08,
   "sources": {
     "news": {
       "status": "ok",
       "before": 1200,
       "after": 1200,
       "images_ok": true
+    },
+    "stocks": {
+      "status": "ok",
+      "before": 85,
+      "after": 85
+    },
+    "github": {
+      "status": "ok",
+      "updated": 313,
+      "errors": 0
+    },
+    "arxiv": {
+      "status": "ok",
+      "fetched": 128,
+      "errors": 0
     }
   },
   "dataset_counts": {

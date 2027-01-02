@@ -1,6 +1,6 @@
 {
   "source": "arXiv API (auto-refresh)",
-  "fetched_at_utc": "2027-01-01T08:45:00Z",
+  "fetched_at_utc": "2027-01-02T08:07:27Z",
   "queries": [
     "cat:cs.RO AND (ti:humanoid OR ti:bipedal)",
     "cat:cs.RO AND (ti:\"vision-language-action\" OR ti:VLA OR ti:\"whole-body\")",
